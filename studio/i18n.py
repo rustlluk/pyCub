@@ -11,6 +11,9 @@ STRINGS: Dict[str, Dict[str, str]] = {
     "app_title": {"cs": "pyCub Studio – Simulátor humanoidního robota iCub", "en": "pyCub Studio – iCub Humanoid Simulator"},
     "home_btn": {"cs": "🏠 Domů", "en": "🏠 Home"},
     "handbook": {"cs": "📖 Příručka", "en": "📖 Handbook"},
+    "presentations": {"cs": "Prezentace", "en": "Presentations"},
+    "enter_fullscreen": {"cs": "Celá obrazovka", "en": "Fullscreen"},
+    "exit_fullscreen": {"cs": "Ukončit celou obrazovku", "en": "Exit fullscreen"},
     "handbook_title": {"cs": "Příručka a návody pyCub", "en": "pyCub Handbook & Handouts"},
     "handbook_back": {"cs": "← Zpět do Studia", "en": "← Back to Studio"},
     "handbook_popout": {"cs": "❐ Samostatné okno", "en": "❐ Separate Window"},
@@ -78,8 +81,8 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "en": "⚽ Ball is on the table — try pushing it!",
     },
     "ball_stats": {
-        "cs": "⚽ Zásahy: {hits}  |  Vzdálenost od stolu: {dist} cm  |  Po 3 s: {after} cm",
-        "en": "⚽ Hits: {hits}  |  Distance from table: {dist} cm  |  After 3 s: {after} cm",
+        "cs": "⚽ Zásahy: {hits}  |  Vzdálenost od stolu: {dist} cm  |  Po 2 s: {after} cm",
+        "en": "⚽ Hits: {hits}  |  Distance from table: {dist} cm  |  After 2 s: {after} cm",
     },
     # Scratch & Kid Programming
     "run_program": {"cs": "▶️ Spustit program", "en": "▶️ Run Program"},

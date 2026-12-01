@@ -1,0 +1,322 @@
+import { buildDeck, definitions, equation as eq, exerciseBrief, inlineMath, question, steps as sequence } from '../build-deck.mjs';
+
+const shared = '../01-push-the-ball';
+const exercise = '../../../exercises/exercise_4';
+const p = text => `<p>${text}</p>`;
+const ask = text => `<aside>${text}</aside>`;
+const lab = name => `<div class="lab" data-lab="${name}"></div>`;
+const photo = (path, alt, caption) => `<figure class="photo">
+  <img src="${path}" alt="${alt}">
+  <figcaption>${caption}</figcaption>
+</figure>`;
+const clip = (label, caption) => `<figure class="photo">
+  <video controls playsinline preload="metadata" poster="assets/exercise-4.jpg" aria-label="${label}">
+    <source src="assets/exercise-4.webm" type="video/webm">
+    <source src="assets/exercise-4.mp4" type="video/mp4">
+  </video>
+  <figcaption>${caption}</figcaption>
+</figure>`;
+const clipEn = clip('Four simulator runs in which iCub moves away from falling balls',
+  'Exercise 4 simulator · Cases 0–3 in reading order. Black balls fall toward the robot.');
+const clipCs = clip('Čtyři běhy simulátoru, ve kterých iCub uhýbá padajícím míčkům',
+  'Simulátor cvičení 4 · Scénáře 0 až 3 v pořadí čtení. Černé míčky padají směrem k robotovi.');
+const reading = (label, url) => `<a href="${url}">${label}</a>`;
+const whitney = reading('Whitney (1969)', 'https://doi.org/10.1109/TMMS.1969.299896');
+const buss = reading('Buss (2009)', 'https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf');
+const wampler = reading('Wampler (1986)', 'https://doi.org/10.1109/TSMC.1986.289285');
+
+const university = [
+  ['Exercise 4', 'Reactive <em>control</em>', [
+    p('iCub uses its artificial skin to decide which limb should move and in which direction. Exercise 4 turns that decision into joint velocities with resolved-rate motion control (RRMC).'),
+    ask('Watch the four runs. Which limb moves when the first ball reaches it? What changes when several balls fall?'),
+  ], clipEn],
+  ['Feedback loop', 'React to the latest sensor reading', [
+    p('A falling ball can reach different links at different times. Each time the tester observes a new simulation step, <code>RRMC.process()</code> reads the current skin data and decides what to command.'),
+    p('RRMC specifies the velocity of a point along the coordinate axes, then resolves it into joint rates at the current pose. As the limb moves, the same joint rates can produce a different Cartesian velocity.'),
+  ], sequence([
+    'Read the active taxels and current joint configuration.',
+    'Choose a retreat velocity and convert it into joint rates.',
+    'Send the command. The tester advances physics and the skin is sampled again.',
+  ], `One cycle of reactive control · ${whitney}`)],
+  ['Skin processing', 'Find one contact per touched link', [
+    p('A taxel is a skin sensing point. In pyCub, rays extend outward from each taxel, perpendicular to the skin. This direction is its normal. For each link, <code>activated_skin_points</code> and <code>activated_skin_normals</code> contain matching world-frame entries at the same indices.'),
+    p('Group nearby active points <b>on each link</b>, for example by connecting points within a distance threshold suited to taxel spacing. Keep the largest connected group by taxel count.'),
+    question('Activate both patches. Which cluster wins?', 'Cluster A has six active taxels and B has three. Use the indices of A to select both the points and their corresponding normals.'),
+  ], lab('skin')],
+  ['Retreat velocity', 'Move against the skin normal', [
+    p('Use the centroid (average position) of the selected cluster as a representative point <i>p</i>. Average its outward normals and normalize the result to get <i>n̂</i>. Check the norm before dividing.'),
+    eq('<b>v</b><sub>d</sub> = −<i>s</i><b>n̂</b> &nbsp; (speed <i>s</i> in m/s)'),
+    p('The outward skin normal points toward the sensed obstacle. The negative direction is the requested retreat. Express this velocity and the Jacobian in a common frame.'),
+    definitions('en', [
+      ["p", "Mean position of the active points, in metres in a common frame."],
+      ["n̂", "Unit vector along their average outward normal. The hat denotes length 1."],
+      ["v<sub>d</sub>, s", "Desired retreat velocity vector and its speed, in m/s. The minus sign reverses the normal."],
+    ]),
+    question('Which arrow should iCub follow?', 'Follow the green retreat arrow, opposite the outward normal. Reversing the sign sends the limb toward the ball.'),
+  ], lab('skin')],
+  ['Differential kinematics', 'The Jacobian depends on the pose', [
+    eq('<b>v</b> = J(<b>q</b>) <b>q̇</b> &nbsp; · &nbsp; J<sub>ij</sub> = ∂p<sub>i</sub>/∂q<sub>j</sub>'),
+    p('Each column gives the point’s linear velocity from one joint moving at 1 rad/s. In 3D the position Jacobian has 3 rows and one column per joint. The geometric Jacobian also has 3 angular rows.'),
+    definitions('en', [
+      ["p, v", "Position and linear velocity of the point in a fixed frame."],
+      ["q, q̇", "Joint angles and their rates of change in rad/s. A dot above a symbol means a time derivative."],
+      ["J(q), Jᵢⱼ", "Jacobian matrix at the current angles. Entry i, j is how much coordinate pᵢ changes per small change in joint angle qⱼ, with other joints fixed. ∂ marks this partial derivative."],
+    ]),
+    question('Straighten the arm to 0°. Can the tip move horizontally at that instant?', 'At that pose the joint rotations give the tip vertical velocity only. A slight bend restores a horizontal component.'),
+  ], lab('arm')],
+  ['Inverse and pseudoinverse', 'Solve for the joint rates', [
+    eq('<b>q̇</b> = J<sup>−1</sup><b>v</b><sub>d</sub> &nbsp; or &nbsp; <b>q̇</b> = J<sup>+</sup><b>v</b><sub>d</sub>'),
+    p('A square, full-rank Jacobian has a unique exact solution. Use a linear solve for that case. The Moore–Penrose pseudoinverse also handles rectangular and rank-deficient matrices. It minimizes velocity error, then picks the smallest joint-rate norm among ties.'),
+    definitions('en', [
+      ["q̇, v<sub>d</sub>", "Joint angular velocities in rad/s and desired Cartesian retreat velocity in m/s."],
+      ["J⁻¹, J⁺", "Inverse and pseudoinverse of the matrix J that maps joint rates to point velocity."],
+      ["σ", "Singular value, the amount of point velocity the Jacobian produces per unit joint rate in a corresponding direction. A zero value marks a lost direction."],
+      ["diag(a, b)", "Matrix with a and b on the diagonal and zeros elsewhere."],
+    ]),
+    p(`A small nonzero singular value ${inlineMath('σ')} gives gain ${inlineMath('1/σ')} in its direction. Near a singularity even a modest retreat can demand very high joint rates. At ${inlineMath('σ = 0')} that component is discarded.`),
+  ], sequence([
+    `Example at one pose with ${inlineMath('J = diag(0.50, 0.02) m/rad')} and a target speed of 0.10 m/s along either axis.`,
+    `Along the first axis, the required rate is ${inlineMath('0.10 / 0.50 = 0.20 rad/s')}.`,
+    `Along the second axis, the required rate is ${inlineMath('0.10 / 0.02 = 5.00 rad/s')}.`,
+  ], 'Two independent directions in a simplified Jacobian')],
+  ['Jacobian transpose', 'Take a step in joint space', [
+    eq('<b>q̇</b> = α J<sup>T</sup><b>v</b><sub>d</sub> &nbsp; (α &gt; 0)'),
+    p(`The transpose maps the desired velocity to a joint-space direction. The achieved velocity is ${inlineMath('αJJ<sup>T</sup><b>v</b><sub>d</sub>')}, so its speed and direction depend on the pose and gain. Weak directions get small commands.`),
+    definitions('en', [
+      ["q̇, v<sub>d</sub>", "Joint angular velocities in rad/s and desired Cartesian retreat velocity in m/s."],
+      ["J, Jᵀ", "Jacobian and its transpose, which swaps rows and columns."],
+      ["α", "Positive gain that scales the commanded joint rates."],
+    ]),
+    ask('At an elbow angle of 60°, switch between Pseudoinverse and Transpose. Compare the direction and length of the achieved velocity arrow.'),
+  ], lab('arm')],
+  ['Damped least squares', 'Trade velocity accuracy for smaller joint rates', [
+    eq('min<sub><b>q̇</b></sub> ‖J<b>q̇</b> − <b>v</b><sub>d</sub>‖² + λ²‖<b>q̇</b>‖²'),
+    eq('<b>q̇</b> = J<sup>T</sup>(JJ<sup>T</sup> + λ²I)<sup>−1</sup><b>v</b><sub>d</sub> &nbsp; (λ &gt; 0)'),
+    p(`Use a linear solve for the parenthesized system. The gain becomes ${inlineMath('σ/(σ² + λ²)')}. A larger λ can reduce the joint rates while increasing the retreat velocity error.`),
+    definitions('en', [
+      ["q̇, v<sub>d</sub>", "Joint angular velocities in rad/s and desired Cartesian retreat velocity in m/s."],
+      ["J, Jᵀ, I", "Jacobian, its transpose, and the identity matrix (ones on the diagonal). Superscript −1 means matrix inverse."],
+      ["λ, σ", "Damping and a singular value of J, both in m/rad here. The λ slider sets the cost of large joint rates."],
+      ["min, ‖…‖", "Choose the rates that minimize the sum of squared lengths. The two lengths measure velocity error and joint-rate magnitude."],
+    ]),
+    ask('Set the elbow to 5°. Compare Pseudoinverse with Damped least squares, then raise λ. Read both norms.'),
+  ], lab('arm-damped')],
+  ['Exercise API', 'Use the Jacobian of the touched link', [
+    p('Map the skin link to its chain with <code>self.get_body_part_from_skin_part(skin_part)</code>. Request <code>jac, joints = client.compute_jacobian(chain, end=skin_part)</code>.'),
+    p(`Use the first three rows for linear velocity at the link origin. For a centroid offset <b>r</b> from that origin, each column becomes ${inlineMath('<b>j</b><sub>v</sub> + <b>j</b><sub>ω</sub> × <b>r</b>')}, all in the Jacobian frame. Using the origin alone approximates motion at the contact.`),
+    definitions('en', [
+      ["j<sub>v</sub>, j<sub>ω</sub>", "Linear and angular parts of the Jacobian column for one joint."],
+      ["r", "Vector from the link origin to the contact in metres. The cross product × gives the extra linear velocity at that offset."],
+    ]),
+    p('Check that the column count matches the joint list. Keep the returned column order when passing rates in rad/s to <code>client.move_velocity(joints, rates)</code>.'),
+  ], sequence([
+    '<code>r_forearm</code> belongs to <code>right_arm</code>.',
+    '<code>end="r_forearm"</code> sets the Jacobian tip at the forearm link.',
+    'The arm chain starts at <code>chest</code>. Rotate the world-frame retreat velocity into that frame before solving.',
+  ], 'Example arm contact')],
+  ['Simultaneous contacts', 'Send one command per joint', [
+    p('Distinct limbs can be controlled independently. If two contacted links share joints, collect their rows into one task over the union of joints, with zero columns for joints outside each chain. A damped solve can balance conflicting requests.'),
+    p('Apply joint speed limits before issuing commands. Track the joints commanded on the previous step. Stop joints that are no longer needed with <code>client.stop_robot(joints)</code>.'),
+  ], sequence([
+    'Pick one cluster per active skin link.',
+    'Resolve all active retreat tasks and issue a single rate for each affected joint.',
+    'Check for released contacts and stop only the joints whose tasks have ended.',
+  ], 'Control step with more than one touched link')],
+  ['Compare controllers', 'Check direction, speed and release', [
+    p(`Start with a single contact. Compare the initial measured link velocity with the requested retreat. The component along ${inlineMath('−n̂')}, the direction opposite to the outward normal, should be positive. Compare the achieved speed in m/s and peak joint rate in rad/s across methods.`),
+    p('Then replay a multi-limb case. Check that each touched limb reacts and that releasing one contact does not stop another limb’s active response.'),
+    p(`Jacobian methods · ${buss} · ${wampler}`),
+  ], clipEn],
+  ['Contact and release', 'Release one contact at a time', [
+    p('Each button represents a ball detected near a different link. The dashed segment marks where the limb was before moving away.'),
+    ask('Turn on both arms and the leg. Remove the ball near the left arm. Which retreat commands should still be active?'),
+    p('This model treats the limbs as independent and illustrates the requested motion. A controller must account for shared joints and limits.'),
+  ], lab('retreat')],
+  ['Exercise 4 · Assignment', 'Make every touched limb retreat', [
+    p('Switch to Studio’s <b>Normal Mode</b> and open <b>Examples &amp; Exercises → Course Exercises (1–5) → Exercise 4</b>. Implement <code>process()</code> in <code>RRMC</code> in <code>exercise_4.py</code> and keep those names. Use the client passed to <code>RRMC(client)</code>, leave gravity on and let the tester call <code>update_simulation()</code>.'),
+    p('For each touched skin part, use one contact from its largest cluster of activated taxels (skin sensors). Use resolved-rate motion control to command joint velocities that move every touched part against its contact normal.'),
+    p('Select <b>Run Exercise Tester</b>. Studio advances automatically through four scenarios. Assess success by watching whether every touched limb moves away.'),
+    p(`${exerciseBrief(4)} · <a href="${exercise}/exercise_4.py">Starter file</a>`),
+  ], sequence([
+    'Leg',
+    'Arm',
+    'Leg and arm',
+    'Leg and both arms',
+  ], 'Four scenarios to judge by observation')],
+];
+
+const universityCs = [
+  ['Cvičení 4', 'Reaktivní <em>řízení</em>', [
+    p('iCub pomocí umělé kůže určuje, která končetina má uhnout a kam. Ve cvičení 4 převedete tento požadavek na rychlosti kloubů metodou RRMC (Resolved-Rate Motion Control).'),
+    ask('Podívejte se na čtyři běhy. Která končetina se pohne, když k ní dopadne první míček? Co se změní, když padá více míčků?'),
+  ], clipCs],
+  ['Zpětná vazba', 'Reagujte na aktuální stav', [
+    p('Padající míček se může v různých okamžicích dotknout různých článků. Když tester zjistí nový krok simulace, metoda <code>RRMC.process()</code> načte aktuální údaje z kůže a určí povel.'),
+    p('RRMC převádí požadovanou rychlost bodu podél souřadnicových os na rychlosti kloubů v aktuální konfiguraci. Při pohybu končetiny mohou stejné kloubové rychlosti vyvolat jinou kartézskou rychlost.'),
+  ], sequence([
+    'Načtěte aktivní taxely a aktuální polohy kloubů.',
+    'Zvolte rychlost úhybu a převeďte ji na rychlosti kloubů.',
+    'Odešlete povel. Tester posune simulaci a kůže změří nový stav.',
+  ], `Jeden cyklus reaktivního řízení · ${whitney}`)],
+  ['Zpracování dat z kůže', 'Najděte jeden kontakt na každém zasaženém článku', [
+    p('Taxel je snímací bod kůže. V pyCubu z taxelů vycházejí paprsky směrem ven, kolmo ke kůži. Tomuto směru říkáme normála. Pro každý článek jsou v <code>activated_skin_points</code> a <code>activated_skin_normals</code> na stejných indexech odpovídající body a normály ve světové soustavě.'),
+    p('Seskupte blízké aktivní body <b>na každém článku zvlášť</b>. Můžete propojit body podle vzdálenosti s prahem odpovídajícím rozestupu taxelů. Vyberte souvislý shluk s největším počtem taxelů.'),
+    question('Aktivujte oba shluky. Který vyhraje?', 'Shluk A má šest aktivních taxelů, B má tři. Podle indexů shluku A vyberte body i příslušné normály.'),
+  ], lab('skin')],
+  ['Rychlost úhybu', 'Pohybujte se proti směru normály', [
+    p('Jako reprezentativní bod <i>p</i> použijte průměrnou polohu bodů vybraného shluku. Vypočtěte průměr jeho vnějších normál a normalizujte ho na jednotkový vektor <i>n̂</i>. Před dělením ověřte délku vektoru.'),
+    eq('<b>v</b><sub>d</sub> = −<i>s</i><b>n̂</b> &nbsp; (rychlost <i>s</i> v m/s)'),
+    p('Vnější normála kůže míří k detekované překážce. Opačný směr udává požadovaný úhyb. Rychlost a jakobián vyjádřete ve stejné soustavě.'),
+    definitions('cs', [
+      ["p", "Průměrná poloha aktivních bodů v metrech ve společné soustavě."],
+      ["n̂", "Jednotkový vektor ve směru průměrné vnější normály. Stříška označuje délku 1."],
+      ["v<sub>d</sub>, s", "Vektor požadované rychlosti úhybu a její velikost v m/s. Znaménko minus obrací směr normály."],
+    ]),
+    question('Kterou šipkou se má iCub řídit?', 'Zelenou šipkou úhybu, proti vnější normále. Po obrácení znaménka by končetina mířila k míčku.'),
+  ], lab('skin')],
+  ['Diferenciální kinematika', 'Jakobián závisí na poloze kloubů', [
+    eq('<b>v</b> = J(<b>q</b>) <b>q̇</b> &nbsp; · &nbsp; J<sub>ij</sub> = ∂p<sub>i</sub>/∂q<sub>j</sub>'),
+    p('Každý sloupec udává lineární rychlost bodu při pohybu jednoho kloubu rychlostí 1 rad/s. V prostoru má polohový jakobián 3 řádky a jeden sloupec pro každý kloub. Geometrický jakobián má navíc 3 řádky pro úhlovou rychlost.'),
+    definitions('cs', [
+      ["p, v", "Poloha a lineární rychlost bodu v pevné soustavě."],
+      ["q, q̇", "Úhly kloubů a jejich rychlosti v rad/s. Tečka nad symbolem značí derivaci podle času."],
+      ["J(q), Jᵢⱼ", "Matice jakobiánu pro aktuální úhly. Prvek i, j udává změnu souřadnice pᵢ na malou změnu úhlu qⱼ při pevných ostatních kloubech. Znak ∂ označuje tuto parciální derivaci."],
+    ]),
+    question('Natáhněte paži na 0°. Může se její konec pohybovat vodorovně?', 'Otáčení kloubů v této poloze udělí konci paže jen svislou rychlost. Malé ohnutí umožní i vodorovnou složku.'),
+  ], lab('arm')],
+  ['Inverze a pseudoinverze', 'Vypočtěte rychlosti kloubů', [
+    eq('<b>q̇</b> = J<sup>−1</sup><b>v</b><sub>d</sub> &nbsp; nebo &nbsp; <b>q̇</b> = J<sup>+</sup><b>v</b><sub>d</sub>'),
+    p('Čtvercový jakobián plné hodnosti dává jediné přesné řešení. Řešte soustavu lineárních rovnic. Mooreova–Penroseova pseudoinverze funguje i pro obdélníkové a singulární matice. Minimalizuje chybu rychlosti a při více řešeních vybírá nejmenší normu kloubových rychlostí.'),
+    definitions('cs', [
+      ["q̇, v<sub>d</sub>", "Úhlové rychlosti kloubů v rad/s a požadovaná kartézská rychlost úhybu v m/s."],
+      ["J⁻¹, J⁺", "Inverze a pseudoinverze matice J, která převádí rychlosti kloubů na rychlost bodu."],
+      ["σ", "Singulární hodnota udává rychlost bodu na jednotku kloubové rychlosti v odpovídajícím směru. Nulová hodnota označuje ztracený směr pohybu."],
+      ["diag(a, b)", "Matice s a a b na hlavní diagonále a nulami mimo ni."],
+    ]),
+    p(`Malá nenulová singulární hodnota ${inlineMath('σ')} znamená zesílení ${inlineMath('1/σ')} v daném směru. Blízko singularity tak i pomalý úhyb může vyžadovat vysoké kloubové rychlosti. Pro ${inlineMath('σ = 0')} se daná složka vynechá.`),
+  ], sequence([
+    `Příklad v jedné poloze s ${inlineMath('J = diag(0,50; 0,02) m/rad')} a požadovanou rychlostí 0,10 m/s v jedné z os.`,
+    `Podél první osy je potřeba rychlost ${inlineMath('0,10 / 0,50 = 0,20 rad/s')}.`,
+    `Podél druhé osy je potřeba rychlost ${inlineMath('0,10 / 0,02 = 5,00 rad/s')}.`,
+  ], 'Dva nezávislé směry ve zjednodušeném jakobiánu')],
+  ['Transponovaný jakobián', 'Najděte směr v prostoru kloubů', [
+    eq('<b>q̇</b> = α J<sup>T</sup><b>v</b><sub>d</sub> &nbsp; (α &gt; 0)'),
+    p(`Transpozice převádí požadovanou rychlost na směr v prostoru kloubů. Výsledná rychlost je ${inlineMath('αJJ<sup>T</sup><b>v</b><sub>d</sub>')}. Její velikost a směr závisí na konfiguraci a zesílení. Ve slabě ovladatelných směrech jsou povely malé.`),
+    definitions('cs', [
+      ["q̇, v<sub>d</sub>", "Úhlové rychlosti kloubů v rad/s a požadovaná kartézská rychlost úhybu v m/s."],
+      ["J, Jᵀ", "Jakobián a jeho transpozice, která zamění řádky a sloupce."],
+      ["α", "Kladné zesílení, které určuje velikost povelu pro rychlosti kloubů."],
+    ]),
+    ask('Při úhlu lokte 60° přepínejte mezi pseudoinverzí a transpozicí. Porovnejte směr a délku šipky výsledné rychlosti.'),
+  ], lab('arm')],
+  ['Tlumené nejmenší čtverce', 'Omezte rychlosti kloubů za cenu větší chyby', [
+    eq('min<sub><b>q̇</b></sub> ‖J<b>q̇</b> − <b>v</b><sub>d</sub>‖² + λ²‖<b>q̇</b>‖²'),
+    eq('<b>q̇</b> = J<sup>T</sup>(JJ<sup>T</sup> + λ²I)<sup>−1</sup><b>v</b><sub>d</sub> &nbsp; (λ &gt; 0)'),
+    p(`Výraz v závorce použijte jako matici soustavy lineárních rovnic. Zesílení je ${inlineMath('σ/(σ² + λ²)')}. Větší λ může snížit rychlosti kloubů a zároveň zvětšit chybu rychlosti úhybu.`),
+    definitions('cs', [
+      ["q̇, v<sub>d</sub>", "Úhlové rychlosti kloubů v rad/s a požadovaná kartézská rychlost úhybu v m/s."],
+      ["J, Jᵀ, I", "Jakobián, jeho transpozice a jednotková matice (jedničky na diagonále). Exponent −1 značí inverzní matici."],
+      ["λ, σ", "Tlumení a singulární hodnota matice J, zde v m/rad. Posuvník λ určuje penalizaci velkých kloubových rychlostí."],
+      ["min, ‖…‖", "Hledáme rychlosti kloubů s nejmenším součtem čtverců délek. První délka měří chybu rychlosti, druhá velikost kloubových rychlostí."],
+    ]),
+    ask('Nastavte loket na 5°. Porovnejte pseudoinverzi s tlumenými nejmenšími čtverci a potom zvyšte λ. Sledujte obě normy.'),
+  ], lab('arm-damped')],
+  ['Rozhraní cvičení', 'Použijte jakobián zasaženého článku', [
+    p('Pomocí <code>self.get_body_part_from_skin_part(skin_part)</code> najděte příslušný řetězec. Zavolejte <code>jac, joints = client.compute_jacobian(chain, end=skin_part)</code>.'),
+    p(`První tři řádky udávají lineární rychlost počátku článku. Pro těžiště shluku posunuté o <b>r</b> má každý sloupec tvar ${inlineMath('<b>j</b><sub>v</sub> + <b>j</b><sub>ω</sub> × <b>r</b>')}, vše v soustavě jakobiánu. Rychlost počátku článku je aproximací rychlosti kontaktu.`),
+    definitions('cs', [
+      ["j<sub>v</sub>, j<sub>ω</sub>", "Lineární a úhlová část sloupce jakobiánu pro jeden kloub."],
+      ["r", "Vektor od počátku článku ke kontaktu v metrech. Vektorový součin × udává příspěvek k lineární rychlosti v posunutém bodě."],
+    ]),
+    p('Ověřte, že počet sloupců odpovídá počtu kloubů. Dodržte pořadí sloupců při předávání rychlostí v rad/s metodě <code>client.move_velocity(joints, rates)</code>.'),
+  ], sequence([
+    '<code>r_forearm</code> patří do <code>right_arm</code>.',
+    '<code>end="r_forearm"</code> nastaví konec řetězce na článek předloktí.',
+    'Řetězec paže začíná článkem <code>chest</code>. Před řešením otočte vektor úhybu ze světové soustavy do jeho soustavy.',
+  ], 'Příklad kontaktu na paži')],
+  ['Souběžné kontakty', 'Odešlete jeden povel pro každý kloub', [
+    p('Různé končetiny lze řídit nezávisle. Pokud dva zasažené články sdílejí klouby, sestavte společnou soustavu z řádků obou úloh. Ve sloupcích mimo daný řetězec použijte nuly. Tlumené řešení umožní kompromis mezi protichůdnými požadavky.'),
+    p('Před odesláním povelů omezte rychlosti kloubů. Uložte si, které klouby jste řídili v minulém kroku. Klouby, jež už nejsou potřeba, zastavte pomocí <code>client.stop_robot(joints)</code>.'),
+  ], sequence([
+    'Vyberte jeden shluk na každém aktivním článku.',
+    'Vyřešte všechny aktivní úlohy úhybu a odešlete jednu rychlost pro každý zúčastněný kloub.',
+    'Zjistěte, které kontakty skončily, a zastavte pouze klouby, jejichž úlohy skončily.',
+  ], 'Krok řízení při kontaktu na několika článcích')],
+  ['Porovnání metod', 'Ověřte směr, rychlost a zastavení', [
+    p(`Začněte s jedním kontaktem. Porovnejte počáteční naměřenou rychlost článku s požadovaným úhybem. Její složka ve směru ${inlineMath('−n̂')}, tedy proti vnější normále, má být kladná. Porovnejte dosaženou rychlost v m/s a nejvyšší kloubovou rychlost v rad/s.`),
+    p('Pak spusťte scénář s více končetinami. Ověřte, že každá zasažená končetina reaguje i v okamžiku, kdy na jiné končetině kontakt zanikne.'),
+    p(`Metody práce s jakobiánem · ${buss} · ${wampler}`),
+  ], clipCs],
+  ['Vznik a zánik kontaktu', 'Zrušte jeden kontakt po druhém', [
+    p('Každé tlačítko představuje míček zaznamenaný u jiného článku. Čárkovaná čára ukazuje, kde byla končetina před úhybem.'),
+    ask('Zapněte obě ruce i nohu. Odstraňte míček u levé ruky. Které povely k úhybu mají zůstat aktivní?'),
+    p('Model ukazuje požadovaný pohyb nezávislých končetin. Regulátor musí počítat se společnými klouby a jejich mezemi.'),
+  ], lab('retreat')],
+  ['Cvičení 4 · Zadání', 'Nechte uhnout každou zasaženou končetinu', [
+    p('Přepněte do <b>Normálního režimu</b> Studia a zvolte <b>Příklady &amp; Cvičení → Course Exercises (1–5) → Exercise 4</b>. Doplňte metodu <code>process()</code> třídy <code>RRMC</code> v souboru <code>exercise_4.py</code> a zachovejte tyto názvy. Použijte objekt předaný do <code>RRMC(client)</code>, nechte zapnutou gravitaci a volání <code>update_simulation()</code> přenechte testeru.'),
+    p('Na každé zasažené části kůže použijte jeden kontakt z největšího shluku aktivních taxelů (kožních čidel). Pomocí RRMC zadejte rychlosti kloubů tak, aby každá zasažená část uhnula proti normále dotyku.'),
+    p('Klikněte na <b>Spustit tester cvičení</b>. Studio přejde mezi čtyřmi scénáři automaticky. Sledujte, zda uhne každá zasažená končetina.'),
+    p(`${exerciseBrief(4, 'cs')} · <a href="${exercise}/exercise_4.py">Šablona</a>`),
+  ], sequence([
+    'Noha',
+    'Paže',
+    'Noha a paže',
+    'Noha a obě paže',
+  ], 'Čtyři scénáře k posouzení pohledem')],
+];
+
+const kids = [
+  ['Exercise 4', 'How does a robot <em>feel</em>?', [
+    p('iCub has lots of tiny sensing spots on its skin. They tell the robot where something has come close.'),
+    ask('Play the video. Point to a spot where a ball makes the robot move. Was it on a leg or an arm?'),
+  ], clipEn],
+  ['Artificial skin', 'Which spots sensed something?', [
+    p('The coloured dots show skin spots that sense something nearby. The robot can look for a group of neighbouring spots. Each sensing spot is called a taxel.'),
+    question('Turn on both groups. Which has more spots?', 'Group A has six and Group B has three. The robot uses the larger group to decide which way to move.'),
+  ], lab('skin')],
+  ['Studio activity', 'Make iCub bend its arm', [
+    p('Switch to pyCub Studio and open <b>Kid GUI (Buttons)</b>. Find the <b>Right arm</b> panel.'),
+    ask('Press <b>Bend</b> in the <b>Elbow</b> row. Watch the hand move. Press <b>Straighten</b> and see where it goes next.'),
+  ], photo(`${shared}/assets/right-arm-en.png`, 'Right arm panel with the Bend and Straighten buttons', 'pyCub Studio · Right arm')],
+  ['React to several balls', 'Can two limbs dodge at once?', [
+    p('Click a body part to put a ball near it. Watch the robot from behind as that part moves out of the way.'),
+    ask('Put one ball by an arm and one by a leg. Click the arm again to take its ball away. Which body part is still dodging?'),
+  ], lab('retreat')],
+  ['Exercise 4 · Your challenge', 'Decide what should move away', [
+    p('Watch the four video runs. Pause as a ball gets close. Point to the body part that should move and show which way it should go.'),
+    ask('Check your guess. When two or three balls approach, can you name every limb that should move? Then play iCub with a partner calling out which limbs a pretend ball is near.'),
+    p('In <b>Normal Mode</b>, the full assignment uses a Python program to read the robot’s skin and choose each move. Here, you decide which limb should move.'),
+  ], clipEn],
+];
+
+const kidsCs = [
+  ['Cvičení 4', 'Jak robot <em>cítí</em>?', [
+    p('iCub má na kůži spoustu malých čidel. Ta robotovi prozradí, kde se k němu něco přiblížilo.'),
+    ask('Pusť video. Ukaž na místo, kde míček přiměje robota uhnout. Bylo na noze, nebo na ruce?'),
+  ], clipCs],
+  ['Umělá kůže', 'Která čidla něco zaznamenala?', [
+    p('Barevné tečky označují čidla, která něco zaznamenala. Robot může hledat skupinu čidel, která leží blízko sebe. Takovému bodu na umělé kůži se říká taxel.'),
+    question('Zapni obě skupiny. Která má víc teček?', 'Skupina A má šest teček a skupina B tři. Podle větší skupiny robot pozná, kam má uhnout.'),
+  ], lab('skin')],
+  ['Úkol ve Studiu', 'Ohni robotovi ruku', [
+    p('Přepni do pyCub Studia a otevři <b>Dětské ovládání (Tlačítka)</b>. Najdi panel <b>Pravá ruka</b>.'),
+    ask('V řádku <b>Loket</b> stiskni <b>Ohnout</b>. Sleduj, kam se pohne dlaň. Stiskni <b>Natáhnout</b> a podívej se, kam se pohne teď.'),
+  ], photo(`${shared}/assets/right-arm-cs.png`, 'Panel Pravá ruka s tlačítky Ohnout a Natáhnout', 'pyCub Studio · Pravá ruka')],
+  ['Reakce na více míčků', 'Můžou uhnout dvě končetiny najednou?', [
+    p('Klikni na část těla a objeví se u ní míček. Dívej se na robota zezadu a sleduj, jak před míčkem uhne.'),
+    ask('Dej jeden míček k ruce a druhý k noze. Klikni znovu na ruku a míček zmizí. Která část těla ještě uhýbá?'),
+  ], lab('retreat')],
+  ['Cvičení 4 · Tvůj úkol', 'Rozhodni, co má uhnout', [
+    p('Podívej se na čtyři pokusy ve videu. Zastav ho, když se míček přiblíží. Ukaž, která část těla má uhnout a kterým směrem.'),
+    ask('Ověř si svůj tip. Poznáš všechny končetiny, které mají uhnout, když letí dva nebo tři míčky? Pak si zahraj na iCuba. Spolužák říká, ke kterým končetinám se blíží vymyšlený míček.'),
+    p('Celé cvičení v <b>Normálním režimu</b> používá program v Pythonu, který vybírá pohyby podle údajů z kůže. Tady rozhoduješ ty.'),
+  ], clipCs],
+];
+
+buildDeck(import.meta.url, {
+  number: 4,
+  title: { en: 'Reactive Control', cs: 'Reaktivní řízení' },
+  stylesheet: 'reactive.css',
+  en: { university, kids: kids },
+  cs: { university: universityCs, kids: kidsCs },
+});

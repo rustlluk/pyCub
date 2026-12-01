@@ -22,7 +22,7 @@ You should move every skin part that is in collision with any ball! But always u
 you should find the biggest cluster of activated taxels (skin points) on each skin part.
 
 The tester script [exercise_4_tester.py](https://github.com/rustlluk/pycub/blob/master/exercises/exercise_4/exercise_4_tester.py)
-will run all four tests in sequence from the easier one. You need to manually close the visualization window after each test.
+will run all four scenarios in order. In Studio, each scenario advances automatically after 2 seconds of simulated time. With the standalone tester, close each visualization window to advance.
 
 ## Scoring
 There is no automatic evaluation for this task. But basically the task will be correctly fulfilled if the robot moves 
@@ -36,4 +36,4 @@ that those are not the only correct solutions as the movements depends on the pa
   - **do not call** `update_simulation()` in any of your code
 
 **Those apply so that you fulfill the exercise as intended:**
-  - **Do not** turn of gravity
+  - **Do not** turn off gravity

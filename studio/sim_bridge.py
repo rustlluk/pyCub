@@ -34,6 +34,7 @@ from typing import Any, Callable, Dict, Generator, List, Optional, Set, Tuple
 import numpy as np
 import yaml
 
+import icub_pybullet
 from icub_pybullet.runtime_paths import (
     ensure_user_workspace,
     get_user_workspace_dir,
@@ -61,6 +62,7 @@ BUILTIN_KID_WORLDS: Dict[str, Tuple[Tuple[str, str], str]] = {
     "empty": (("Prázdný pokoj", "Empty room"), "default.yaml"),
     "skin": (("Dotyková kůže", "Tactile skin"), "skin_test.yaml"),
 }
+ICUB_PKG_DIR = os.path.dirname(os.path.abspath(icub_pybullet.__file__))
 
 
 def discover_all_worlds() -> Dict[str, Tuple[Tuple[str, str], str]]:
@@ -76,24 +78,20 @@ def discover_all_worlds() -> Dict[str, Tuple[Tuple[str, str], str]]:
     return worlds
 
 
+def _resolve_world_yaml(world_or_path: str) -> str:
+    if os.path.isabs(world_or_path) and os.path.isfile(world_or_path):
+        return world_or_path
+    entry = discover_all_worlds().get(world_or_path)
+    return resolve_config_path(entry[1] if entry else world_or_path, ICUB_PKG_DIR)
+
+
 def prepare_world_config(world_or_path: str) -> str:
     """
     Resolve a world ID or custom `.yaml` path and write a temporary config prepared for embedded rendering,
     resolving relative robot/object mesh paths against the original config's directory.
     """
-    import icub_pybullet.pycub as pycub_mod
-
-    pkg_dir = os.path.dirname(os.path.abspath(pycub_mod.__file__))
-    worlds = discover_all_worlds()
-    if world_or_path in worlds:
-        target = worlds[world_or_path][1]
-        if os.path.isabs(target) and os.path.isfile(target):
-            src_yaml = target
-        else:
-            src_yaml = resolve_config_path(target, pkg_dir)
-    else:
-        src_yaml = resolve_config_path(world_or_path, pkg_dir)
-
+    src_yaml = _resolve_world_yaml(world_or_path)
+    pkg_dir = ICUB_PKG_DIR
     src_dir = os.path.dirname(os.path.abspath(src_yaml))
     with open(src_yaml, "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f) or {}
@@ -417,6 +415,7 @@ class EmbeddedVisualizerProxy:
                 "floor_z": floor_z,
                 "meshes": manifest_meshes,
                 "skin_parts": skin_parts_manifest,
+                "show_ball_counter": self._runtime_cfg.get("show_ball_counter", False),
             },
             drop_if_full=False,
         )
@@ -717,13 +716,13 @@ def _compute_ball_telemetry(
                 tracker["hits"] += 1
             tracker["in_contact"] = True
             tracker["last_contact_step"] = steps
-            tracker["after_3s"] = float("nan")
+            tracker["after"] = float("nan")
             tracker["moving_time"] = 0.0
         else:
             tracker["in_contact"] = False
             last_cs = tracker["last_contact_step"]
-            if last_cs is not None and math.isnan(tracker["after_3s"]) and (steps - last_cs) * dt >= 3.0:
-                tracker["after_3s"] = dist
+            if last_cs is not None and math.isnan(tracker["after"]) and (steps - last_cs) * dt >= 2.0:
+                tracker["after"] = dist
             if last_cs is not None:
                 lin, ang = client.getBaseVelocity(ball_id)
                 if np.linalg.norm(lin) > 0.01 or np.linalg.norm(ang) > 0.1:
@@ -736,7 +735,7 @@ def _compute_ball_telemetry(
     mv = tracker["moving_time"]
     return {
         "distance": _cm(dist),
-        "after": _cm(tracker["after_3s"]),
+        "after": _cm(tracker["after"]),
         "touched": bool(tracker["last_contact_step"] is not None),
         "moving": None if math.isnan(mv) else round(mv, 2),
         "hits": int(tracker["hits"]),
@@ -793,7 +792,11 @@ def interactive_worker_main(
             runtime_cfg["stop_requested"] = False
 
             event_queue.put({"type": "status", "state": "loading", "world": world_to_load, "detail": ""})
-            cfg_path = prepare_world_config(world_to_load)
+            src_yaml = _resolve_world_yaml(world_to_load)
+            ball_config = os.path.join(ICUB_PKG_DIR, "configs", BUILTIN_KID_WORLDS["ball"][1])
+            show_ball_counter = os.path.realpath(src_yaml) == os.path.realpath(ball_config)
+            runtime_cfg["show_ball_counter"] = show_ball_counter
+            cfg_path = prepare_world_config(src_yaml)
             try:
                 client = pyCub(config=cfg_path)
             except Exception:
@@ -823,7 +826,7 @@ def interactive_worker_main(
             dt = client.getPhysicsEngineParameters()["fixedTimeStep"]
             ball_tracker: Dict[str, Any] = {
                 "last_contact_step": None,
-                "after_3s": float("nan"),
+                "after": float("nan"),
                 "moving_time": float("nan"),
                 "hits": 0,
                 "in_contact": False,
@@ -996,16 +999,17 @@ def interactive_worker_main(
                         current_gen, current_name = None, None
                         event_queue.put({"type": "status", "state": "ready", "world": world_to_load, "detail": ""})
 
+                previous_step = client.steps_done
                 client.update_simulation(0.01)
 
-                now = time.time()
-                if ball_id is not None and (now - last_ball_emit >= 0.08):
-                    last_ball_emit = now
+                if ball_id is not None and client.steps_done != previous_step:
                     b_info = _compute_ball_telemetry(client, ball_id, table_id, dt, ball_tracker)
                     if b_info is not None:
-                        latest_ball_dict.clear()
-                        latest_ball_dict.update(b_info)
-                        event_queue.put({"type": "ball", "ball": b_info})
+                        latest_ball_dict = b_info
+                        now = time.time()
+                        if show_ball_counter and now - last_ball_emit >= 0.08:
+                            last_ball_emit = now
+                            event_queue.put({"type": "ball", "ball": b_info})
 
                 time.sleep(0.002)
 
@@ -1091,11 +1095,14 @@ def script_worker_main(
         abs_script = os.path.abspath(script_path)
         cwd = os.path.abspath(working_dir) if working_dir else os.path.dirname(abs_script)
         os.chdir(cwd)
-        if cwd not in sys.path:
-            sys.path.insert(0, cwd)
         script_dir = os.path.dirname(abs_script)
         if script_dir not in sys.path:
             sys.path.insert(0, script_dir)
+        if cwd != script_dir:
+            # A bundled tester must import the learner's exercise from the workspace.
+            if cwd in sys.path:
+                sys.path.remove(cwd)
+            sys.path.insert(0, cwd)
 
         sys.argv = [abs_script] + list(script_args)
         event_queue.put({"type": "status", "state": "running_script", "detail": os.path.basename(abs_script)})

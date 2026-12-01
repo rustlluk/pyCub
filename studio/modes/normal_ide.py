@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
 )
 
 import icub_pybullet as icub_pkg
-from icub_pybullet.runtime_paths import ensure_user_workspace
+from icub_pybullet.runtime_paths import ensure_user_workspace, get_user_workspace_dir
 from icub_pybullet.utils import CHAINS, JOINTS
 from studio.i18n import I18nManager
 from studio.resource_paths import iter_studio_data_roots
@@ -630,18 +630,33 @@ class NormalIDEMode(QWidget):
         if not tester:
             return
         self._save_current_tab()
-        ex_dir = os.path.dirname(tester)
-        self._pending_tester_results_dir = os.path.join(ex_dir, "results")
+        tester_path = Path(tester)
+        ex_dir = tester_path.parent
+        active_path = self._tab_paths[self._current_editor()]
+        if (
+            ex_dir.parent == get_user_workspace_dir() / "exercises"
+            and Path(active_path).name == f"{ex_dir.name}.py"
+        ):
+            # Course folders can contain tester copies from an older Studio release.
+            bundled_root = _locate_bundled_exercises_root()
+            if bundled_root is not None:
+                bundled_tester = bundled_root / ex_dir.name / tester_path.name
+                if bundled_tester.is_file():
+                    tester_path = bundled_tester
+        self._pending_tester_results_dir = str(ex_dir / "results")
         # Pass small rep count ("3") for interactive responsiveness if exercise_3_tester
-        args = ["3"] if os.path.basename(tester) == "exercise_3_tester.py" else []
-        self.run_script_path(tester, args=args)
+        args = ["3"] if tester_path.name == "exercise_3_tester.py" else []
+        self.run_script_path(str(tester_path), args=args, working_dir=str(ex_dir))
 
-    def run_script_path(self, script_path: str, args: Optional[List[str]] = None) -> None:
+    def run_script_path(
+        self, script_path: str, args: Optional[List[str]] = None, *, working_dir: Optional[str] = None
+    ) -> None:
         """
         Execute a Python script inside the simulator worker process.
 
         :param script_path: Path to the Python script to run.
         :param args: Optional command-line arguments forwarded to the script.
+        :param working_dir: Optional directory for imports and relative file paths.
         """
         abs_p = os.path.abspath(script_path)
         self.console.clear()
@@ -649,7 +664,7 @@ class NormalIDEMode(QWidget):
         self.status_lbl.setText(f"▶ {os.path.basename(abs_p)}")
         self.viewer.set_overlay_status(f"Running {os.path.basename(abs_p)}…")
         self.sup.set_enabled_eyes(self._enabled_eyes)
-        self.sup.start_user_script(abs_p, working_dir=os.path.dirname(abs_p), args=args)
+        self.sup.start_user_script(abs_p, working_dir=working_dir or os.path.dirname(abs_p), args=args)
 
     def stop_execution(self) -> None:
         """Stop the currently running worker script and reset status indicators."""

@@ -4,6 +4,7 @@ Exercise 4 RRMC tester
 :Author: Lukas Rustler
 """
 from icub_pybullet.pycub import pyCub
+import os
 import traceback
 
 
@@ -24,12 +25,18 @@ def main() -> int:
 
         return 1
 
-    for test in [0, 1, 2, 3]: # 4 different configs to test
+    embedded = os.environ.get("PYCUB_EMBEDDED_VIEWER") == "1"
+    for test in range(4):
         client = pyCub(config=f"configs/exercise_4_{test}.yaml")
-        rrmc = RRMC(client)
-        last_steps = None
         try:
+            client.logger.info(f"Scenario {test + 1} of 4")
+            rrmc = RRMC(client)
+            last_steps = None
+            start_step = client.steps_done
             while client.is_alive():
+                # The Studio viewport has no per-scenario window to close.
+                if embedded and (client.steps_done - start_step) * client.config.simulation_step >= 2:
+                    break
                 if last_steps is None or last_steps != client.steps_done:  # if simulation step was done
                     rrmc.process()
 
@@ -41,6 +48,11 @@ def main() -> int:
             tr = str(traceback.format_exc())
             client.logger.error(tr)
             return 2
+        finally:
+            client.disconnect()
+
+        if embedded and not client.visualizer.is_alive:
+            break
 
     return 0
 

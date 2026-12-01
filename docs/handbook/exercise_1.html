@@ -99,7 +99,7 @@
 <p>The goal is to hit the ball to push it as far as possible from <strong>any part</strong> of the table.
 The ball will always spawn at the same place. The robot can be moved with position or cartesian control.
 The trajectories should be collision free and max allowed velocity is 10 (rad/s).</p>
-<p>The resulting distance is checked after 2 seconds.</p>
+<p>After <code class="docutils literal notranslate"><span class="pre">push_the_ball()</span></code> returns, the tester advances the simulation by 2 seconds and measures the shortest gap from the ball to any part of the table.</p>
 <p><img alt="Push the Ball!" src="images/exercise_1.gif" /></p>
 <section id="task">
 <h2>Task<a class="headerlink" href="#task" title="Link to this heading"></a></h2>
@@ -138,7 +138,7 @@ The trajectories should be collision free and max allowed velocity is 10 (rad/s)
 <ul class="simple">
 <li><p>Trajectories must be collision free with the table (self-collisions of the robot are allowed)</p></li>
 <li><p>Max allowed velocity is 10 (rad/s)</p></li>
-<li><p><strong>Do not</strong> turn of gravity</p></li>
+<li><p><strong>Do not</strong> turn off gravity</p></li>
 </ul>
 </section>
 </section>

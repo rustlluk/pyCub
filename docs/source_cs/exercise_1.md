@@ -5,7 +5,7 @@ Míček se vždy objeví na stejném místě. Robota lze ovládat pomocí pozič
 kartézského řízení. Trajektorie musí být bezkolizní (vůči stolu) a maximální
 povolená rychlost je 10 rad/s.
 
-Výsledná vzdálenost se vyhodnocuje po 2 sekundách.
+Po návratu z `push_the_ball()` tester posune simulaci o 2 sekundy a změří nejkratší vzdálenost mezi míčkem a libovolnou částí stolu.
 
 ![Odtlačení míčku!](../../exercises/exercise_1/exercise_1.gif)
 

@@ -14,7 +14,10 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
 from PySide6.QtCore import QEvent, Qt, QUrl, Signal
-from PySide6.QtGui import QColor, QDesktopServices, QGuiApplication, QIcon, QOpenGLContext, QPalette, QPixmap
+from PySide6.QtGui import (
+    QColor, QDesktopServices, QGuiApplication, QIcon, QKeySequence, QOpenGLContext, QPalette,
+    QPixmap, QShortcut,
+)
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
 from PySide6.QtWidgets import (
     QComboBox,
@@ -267,6 +270,7 @@ class PyCubMainWindow(QMainWindow):
         self._work_mode_id: str = "home"
         self._theme: str = normalize_theme(initial_theme if initial_theme is not None else get_active_theme())
         self._handbook_window: Optional[HandbookWindow] = None
+        self._was_maximized_before_fullscreen = False
 
         if not icon_path:
             icon_path = locate_app_icon()
@@ -360,6 +364,11 @@ class PyCubMainWindow(QMainWindow):
         self.handbook_btn.toggled.connect(self._toggle_handbook)
         h_lay.addWidget(self.handbook_btn)
 
+        self.presentations_btn = QPushButton()
+        self.presentations_btn.setStyleSheet(self.handbook_btn.styleSheet())
+        self.presentations_btn.clicked.connect(self.open_presentations)
+        h_lay.addWidget(self.presentations_btn)
+
         self.packages_btn = QPushButton()
         self.packages_btn.setStyleSheet(
             "QPushButton { background: #475569; color: #f8fafc; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: none; }"
@@ -375,6 +384,18 @@ class PyCubMainWindow(QMainWindow):
         )
         self.workspace_btn.clicked.connect(self._open_workspace_folder)
         h_lay.addWidget(self.workspace_btn)
+
+        self.fullscreen_btn = QPushButton()
+        self.fullscreen_btn.setStyleSheet(self.handbook_btn.styleSheet())
+        self.fullscreen_btn.clicked.connect(self.toggle_fullscreen)
+        h_lay.addWidget(self.fullscreen_btn)
+
+        self._fullscreen_shortcut = QShortcut(QKeySequence(Qt.Key.Key_F11), self)
+        self._fullscreen_shortcut.setAutoRepeat(False)
+        self._fullscreen_shortcut.activated.connect(self.toggle_fullscreen)
+        self._exit_fullscreen_shortcut = QShortcut(QKeySequence(Qt.Key.Key_Escape), self)
+        self._exit_fullscreen_shortcut.setEnabled(False)
+        self._exit_fullscreen_shortcut.activated.connect(self.toggle_fullscreen)
 
         self.theme_btn = QPushButton()
         self.theme_btn.setStyleSheet(
@@ -402,6 +423,8 @@ class PyCubMainWindow(QMainWindow):
         self.handbook_viewer = HandbookViewer(self.i18n, self, is_popout=False)
         self.handbook_viewer.backRequested.connect(self.close_handbook)
         self.handbook_viewer.popoutRequested.connect(self._popout_handbook_window)
+        self.handbook_viewer.locationChanged.connect(self._sync_handbook_btn)
+        self.presentations_btn.setVisible(self.handbook_viewer.has_presentations)
 
         _report(58, "Spouštím domovskou obrazovku…" if initial_lang == "cs" else "Building Home launcher…")
         self.home_widget = LauncherHomeWidget(self.i18n, self)
@@ -506,12 +529,40 @@ class PyCubMainWindow(QMainWindow):
         key = "theme_to_light" if self._theme == "dark" else "theme_to_dark"
         self.theme_btn.setText(self.i18n.t(key))
 
+    def toggle_fullscreen(self) -> None:
+        """Toggle native fullscreen while preserving the previous window state."""
+        if not self.isFullScreen():
+            self.showFullScreen()
+        elif self._was_maximized_before_fullscreen:
+            self.showMaximized()
+        else:
+            self.showNormal()
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.WindowStateChange and hasattr(self, "fullscreen_btn"):
+            old_state = event.oldState()
+            if self.isFullScreen() and not old_state & Qt.WindowState.WindowFullScreen:
+                self._was_maximized_before_fullscreen = bool(old_state & Qt.WindowState.WindowMaximized)
+            self._sync_fullscreen_btn()
+
+    def _sync_fullscreen_btn(self) -> None:
+        fullscreen = self.isFullScreen()
+        key = "exit_fullscreen" if fullscreen else "enter_fullscreen"
+        self.fullscreen_btn.setText(self.i18n.t(key))
+        self.fullscreen_btn.setToolTip("F11 / Esc" if fullscreen else "F11")
+        self._exit_fullscreen_shortcut.setEnabled(fullscreen)
+
     def _sync_handbook_btn(self) -> None:
-        """Synchronize the Handbook toggle button checked state with embedded or pop-out visibility."""
-        pop_vis = self._handbook_window is not None and self._handbook_window.isVisible()
-        checked = self._active_mode_id == "handbook" or pop_vis
+        """Show the Handbook toggle as active while a handbook page is visible."""
+        embedded = self._active_mode_id == "handbook" and not self.handbook_viewer.is_showing_presentations()
+        popout = (
+            self._handbook_window is not None
+            and self._handbook_window.isVisible()
+            and not self._handbook_window.viewer.is_showing_presentations()
+        )
         self.handbook_btn.blockSignals(True)
-        self.handbook_btn.setChecked(checked)
+        self.handbook_btn.setChecked(embedded or popout)
         self.handbook_btn.blockSignals(False)
 
     def _toggle_handbook(self, visible: bool) -> None:
@@ -519,9 +570,13 @@ class PyCubMainWindow(QMainWindow):
         if visible:
             self.open_handbook()
         else:
-            if self._handbook_window is not None and self._handbook_window.isVisible():
+            if (self._handbook_window is not None and self._handbook_window.isVisible()
+                    and not self._handbook_window.viewer.is_showing_presentations()):
                 self._handbook_window.close()
-            self.close_handbook()
+            if self.handbook_viewer.is_showing_presentations():
+                self._sync_handbook_btn()
+            else:
+                self.close_handbook()
 
     def open_handbook(self, url: Optional[QUrl] = None) -> None:
         """Display the embedded Handbook viewer, optionally navigating to ``url``.
@@ -530,8 +585,18 @@ class PyCubMainWindow(QMainWindow):
         """
         if url is not None and url.isValid():
             self.handbook_viewer.load_url(url)
+        elif self.handbook_viewer.is_showing_presentations():
+            self.handbook_viewer.go_home()
         else:
             self.handbook_viewer.ensure_loaded()
+        self._show_handbook_viewer()
+
+    def open_presentations(self) -> None:
+        """Open the offline presentation library from Studio's header."""
+        if self.handbook_viewer.open_presentations():
+            self._show_handbook_viewer()
+
+    def _show_handbook_viewer(self) -> None:
         self._active_mode_id = "handbook"
         self.stack.setCurrentWidget(self.handbook_viewer)
         self._sync_handbook_btn()
@@ -559,6 +624,7 @@ class PyCubMainWindow(QMainWindow):
             self._handbook_window.apply_theme(self._theme)
             self._handbook_window.embedRequested.connect(self._on_handbook_embed_requested)
             self._handbook_window.closed.connect(self._sync_handbook_btn)
+            self._handbook_window.viewer.locationChanged.connect(self._sync_handbook_btn)
 
         cur_url = self.handbook_viewer.current_url()
         if cur_url is not None and cur_url.isValid():
@@ -634,7 +700,9 @@ class PyCubMainWindow(QMainWindow):
         self.home_btn.setText(self.i18n.t("home_btn"))
         self.packages_btn.setText(self.i18n.t("packages_btn"))
         self.handbook_btn.setText(self.i18n.t("handbook"))
+        self.presentations_btn.setText(self.i18n.t("presentations"))
         self.workspace_btn.setText(self.i18n.t("workspace_btn"))
+        self._sync_fullscreen_btn()
         self._sync_theme_btn()
         self.lang_btn.setText(self.i18n.t("lang_toggle"))
 

@@ -7,6 +7,7 @@ Run from repository root:
 """
 import os
 import sys
+from pathlib import Path
 from PyInstaller.utils.hooks import collect_all, collect_submodules, copy_metadata
 
 SPEC_DIR = os.path.dirname(os.path.abspath(SPEC))
@@ -37,6 +38,10 @@ datas = [
     (os.path.join(REPO_ROOT, "THIRD_PARTY_LICENSES.md"), "."),
     (os.path.join(REPO_ROOT, "licenses"), "licenses"),
 ]
+presentations = Path(REPO_ROOT) / "studio" / "presentations"
+for asset in sorted(presentations.rglob("*")):
+    if asset.is_file() and asset.suffix in {".html", ".css", ".js", ".png", ".jpg", ".mp4", ".webm"}:
+        datas.append((str(asset), str(asset.parent.relative_to(REPO_ROOT))))
 # Jedi resolves simulator definitions from source inside the installer.
 for module in ("__init__", "pycub", "utils", "visualizer", "kid_api", "runtime_paths"):
     datas.append((os.path.join(REPO_ROOT, "icub_pybullet", module + ".py"), "icub_pybullet"))

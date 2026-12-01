@@ -109,7 +109,7 @@
 <p>Třída přijímá dva argumenty:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">client</span></code> – instance třídy <code class="docutils literal notranslate"><span class="pre">pyCub</span></code> ovládající simulaci</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">eye</span></code> – název oka s kamerou (<code class="docutils literal notranslate"><span class="pre">'l_eye'</span></code> nebo <code class="docutils literal notranslate"><span class="pre">'r_eye'</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eye</span></code> – název oka s kamerou (<code class="docutils literal notranslate"><span class="pre">'l_eye'</span></code> je výchozí oko testeru, <code class="docutils literal notranslate"><span class="pre">'r_eye'</span></code> je druhá možnost)</p></li>
 </ul>
 <p>Předepsané rozhraní obou metod:</p>
 <ul class="simple">
@@ -117,12 +117,12 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">grasp(center)</span></code> – přijímá jeden argument <code class="docutils literal notranslate"><span class="pre">center</span></code> (2D střed z <code class="docutils literal notranslate"><span class="pre">find_the_ball()</span></code>) a při úspěšném uchopení vrací <code class="docutils literal notranslate"><span class="pre">0</span></code></p></li>
 </ul>
 <p>Do třídy můžete libovolně přidávat vlastní metody a atributy, tester však volá pouze <code class="docutils literal notranslate"><span class="pre">find_the_ball()</span></code> a <code class="docutils literal notranslate"><span class="pre">grasp()</span></code>. Třída <code class="docutils literal notranslate"><span class="pre">Grasper</span></code> obsahuje pomocné metody pro získání RGB a hloubkového obrazu, zpětnou projekci 2D bodu do 3D i zavření prstů.</p>
-<p>Míček je vždy zelený <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">255,</span> <span class="pre">0)</span></code> a má poloměr 2,5 cm.</p>
+<p>Míček má poloměr 2,5 cm a zelený materiál s hodnotami RGB <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">255,</span> <span class="pre">0)</span></code>. Osvětlení může změnit hodnoty pixelů v obraze.</p>
 </section>
 <section id="bodovani">
 <h2>Bodování<a class="headerlink" href="#bodovani" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Pokud je míček po návratu z <code class="docutils literal notranslate"><span class="pre">grasp()</span></code> alespoň 5 cm nad stolem a v ruce robota, testem projdete.</p></li>
+<li><p>Pro úspěch vraťte z <code class="docutils literal notranslate"><span class="pre">grasp()</span></code> hodnotu <code class="docutils literal notranslate"><span class="pre">0</span></code> se spodním okrajem míčku alespoň 5 cm svisle nad deskou stolu. Tester při návratu ověří silový kontakt s dlaní nebo prstem.</p></li>
 </ul>
 </section>
 <section id="pozadavky">
@@ -130,8 +130,8 @@
 <p><strong>Pro správnou funkci testeru</strong> <a class="reference external" href="https://github.com/rustlluk/pycub/blob/master/exercises/exercise_5/exercise_5_tester.py">exercise_5_tester.py</a>:</p>
 <ul class="simple">
 <li><p>nevytvářejte nového klienta, použijte předaný argument <code class="docutils literal notranslate"><span class="pre">client</span></code></p></li>
-<li><p>nepřejmenovávejte <code class="docutils literal notranslate"><span class="pre">find_the_ball()</span></code>, <code class="docutils literal notranslate"><span class="pre">grasp()</span></code> ani soubor</p></li>
-<li><p>po návratu z <code class="docutils literal notranslate"><span class="pre">grasp()</span></code> musí být míček alespoň 5 cm nad stolem a držen v ruce robota</p></li>
+<li><p>zachovejte názvy <code class="docutils literal notranslate"><span class="pre">Grasper</span></code>, <code class="docutils literal notranslate"><span class="pre">find_the_ball()</span></code>, <code class="docutils literal notranslate"><span class="pre">grasp()</span></code> a <code class="docutils literal notranslate"><span class="pre">exercise_5.py</span></code></p></li>
+<li><p>při návratu z <code class="docutils literal notranslate"><span class="pre">grasp()</span></code> držte míček v ruce v požadované výšce</p></li>
 </ul>
 <p><strong>Pro správné splnění úlohy:</strong></p>
 <ul class="simple">

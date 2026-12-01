@@ -1,0 +1,70 @@
+.lab canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: #f6fafb;
+  background-image: radial-gradient(#c7d9e1 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35em 1.25em;
+  list-style: none;
+  padding: .65em .9em;
+  margin: 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: .79em;
+}
+
+.legend li {
+  display: flex;
+  gap: .45em;
+  align-items: center;
+}
+
+.legend span {
+  width: 1.35em;
+  border-top: 3px solid #a6520a;
+}
+
+.legend .target {
+  border-top-style: dashed;
+}
+
+.legend .retreat {
+  border-color: #15796c;
+}
+
+.lab .slider,
+.lab .method {
+  grid-template-columns: minmax(5.5em, auto) minmax(0, 1fr) 3em;
+  gap: .5em;
+}
+
+.lab .method select {
+  grid-column: span 2;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lab .slider:has(input:disabled) {
+  opacity: .55;
+}
+
+@media (min-width: 761px) and (max-height: 820px) {
+  .slide {
+    padding-block: 1.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 3.75vw, 4.25rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .photo video {
+    max-height: 48vh;
+  }
+}

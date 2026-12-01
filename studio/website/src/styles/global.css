@@ -4,38 +4,40 @@
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap");
 
 @import "tailwindcss";
+@import "../../../presentations/theme.css";
 
 /* Path relative to current CSS file */
 @config "../../tailwind.config.mjs";
 
 /* Define theme font and color mappings */
 @theme {
-  --font-brand: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-brand: var(--studio-serif);
+  --font-sans: var(--studio-sans);
+  --font-body: var(--studio-sans);
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --max-screen: 1200px;
   --inner-screen: 860px;
+  --breakpoint-nav: 70rem;
 
   --color-neutral-50: #f7f9fc;
-  --color-neutral-100: #edf1f8;
+  --color-neutral-100: var(--studio-ink-dark);
   --color-neutral-200: #dfe4ed;
   --color-neutral-300: #c5cedb;
   --color-neutral-400: #92a1b7;
   --color-neutral-500: #677487;
   --color-neutral-600: #4f5a6d;
-  --color-neutral-700: #3f4a5a;
+  --color-neutral-700: var(--studio-muted);
   --color-neutral-800: #2c3542;
-  --color-neutral-900: #19222f;
+  --color-neutral-900: var(--studio-ink);
   --color-neutral-950: #10161f;
 
   /* pyCub Studio blue & indigo accent tokens */
-  --color-primary: #2563eb;
+  --color-primary: var(--studio-blue);
   --color-primary-rgb: 37, 99, 235;
   --color-primary-strong: #1d4ed8;
-  --color-primary-dark: #3b82f6;
-  --color-primary-light: #93c5fd;
+  --color-primary-dark: var(--studio-blue-dark);
+  --color-primary-light: var(--studio-blue-light);
   --color-primary-light-dark: #bfdbfe;
   --color-primary-lighter: #60a5fa;
 
@@ -52,13 +54,13 @@
   --color-accent-light: #fef08a;
 
   /* Warm paper light surface & deep slate dark canvas */
-  --color-bg-primary: #fdfaf5;
-  --color-bg-secondary: #ffffff;
+  --color-bg-primary: var(--studio-paper);
+  --color-bg-secondary: var(--studio-surface);
   --color-bg-primary-light: #faf9f5;
   --color-bg-primary-deep: #fefcf4;
 
-  --color-bg-primary-dark: #0b1220;
-  --color-bg-secondary-dark: #111c30;
+  --color-bg-primary-dark: var(--studio-paper-dark);
+  --color-bg-secondary-dark: var(--studio-surface-dark);
 
   /* Text colors */
   --color-text-primary: #1d4ed8;
@@ -66,7 +68,7 @@
   --color-text-tertiary: #7a6550;
 
   --color-text-primary-dark: #60a5fa;
-  --color-text-secondary-dark: #cbd5e1;
+  --color-text-secondary-dark: var(--studio-muted-dark);
   --color-text-tertiary-dark: #94a3b8;
 }
 

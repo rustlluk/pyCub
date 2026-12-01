@@ -56,3 +56,19 @@ def locate_studio_asset(*rel_parts: str) -> Optional[Path]:
         if cand.is_file():
             return cand.resolve()
     return None
+
+
+def locate_presentations_dir() -> Optional[Path]:
+    """Find the offline presentation library in source, wheel, or frozen builds."""
+    candidates = [Path(__file__).resolve().with_name("presentations")]
+    if getattr(sys, "frozen", False):
+        exe_dir = Path(sys.executable).resolve().parent
+        candidates.extend(
+            root / "studio" / "presentations"
+            for root in (exe_dir.parent / "Resources", exe_dir / "_internal", exe_dir)
+        )
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        candidates.append(Path(meipass) / "studio" / "presentations")
+    candidates.extend(root / "studio" / "presentations" for root in iter_studio_data_roots())
+    return next((path.resolve() for path in candidates if (path / "index.html").is_file()), None)

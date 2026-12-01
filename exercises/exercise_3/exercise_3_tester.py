@@ -16,6 +16,17 @@ import matplotlib.pyplot as plt
 import traceback
 
 
+MEAN_PENALTIES = ((5, 1.0), (1, 0.75), (0.5, 0.5))
+PEAK_PENALTIES = ((10, 1.0), (5, 0.5), (2, 0.25))
+
+
+def score_trial(mean_error: float, peak_error: float) -> float:
+    """Score one trial from its mean absolute and peak errors in degrees."""
+    mean_penalty = next((loss for threshold, loss in MEAN_PENALTIES if mean_error >= threshold), 0.0)
+    peak_penalty = next((loss for threshold, loss in PEAK_PENALTIES if peak_error >= threshold), 0.0)
+    return max(0.0, 1.0 - mean_penalty - peak_penalty)
+
+
 class Controller:
     def __init__(self, client: pyCub):
         """
@@ -177,11 +188,11 @@ def write_results(upl_dir: str , msg: str) -> None:
                 f"  </body>\n"
                 f"</html>")
 
-def main(rep_count: Optional[int] = 15, time_to_run: Optional[float] = 10, max_k: Optional[float] = 7) -> int:
+def main(rep_count: int = 10, time_to_run: float = 10, max_k: float = 7) -> int:
     """
     Main function to test the gaze function
 
-    :param rep_count: number of repetitions; default is 15
+    :param rep_count: number of repetitions; default is 10
     :type rep_count: int
     :param time_to_run: time to run the simulation; default is 10
     :type time_to_run: float
@@ -200,18 +211,11 @@ def main(rep_count: Optional[int] = 15, time_to_run: Optional[float] = 10, max_k
     except Exception as e:
         tr = str(traceback.format_exc())
         print("\x1b[31;20m" + "Cannot load function gaze from exercise_3.py")
-        msg = (f"<p style='color:red'>Cannot load function move from exercise_3.py</p>"
+        msg = (f"<p style='color:red'>Cannot load function gaze from exercise_3.py</p>"
                f"<p style='color:red'>{tr}</p>")
 
         write_results(results_path, msg)
         return 1
-
-    # define penalties and max score
-    max_score = 10
-    mean_ths = [5, 1, 0.55]
-    mean_ths_pen = [1, 0.75, 0.5]
-    max_ths = [10, 5, 1.25]
-    max_ths_pen = [1, 0.5, 0.25]
 
     scores = []
     msg = ""
@@ -260,42 +264,29 @@ def main(rep_count: Optional[int] = 15, time_to_run: Optional[float] = 10, max_k
             write_results(results_path, msg)
             return 3
 
-        # compute score using predefined thresholds
-        mean_pen = np.where(np.mean(np.rad2deg(np.abs(errors))) > mean_ths)[0]
-        if len(mean_pen) > 0:
-            mean_pen = mean_ths_pen[mean_pen[0]] * max_score
-        else:
-            mean_pen = 0
-
-        max_pen = np.where(np.max(np.rad2deg(np.abs(errors) )) > max_ths)[0]
-        if len(max_pen) > 0:
-            max_pen = max_ths_pen[max_pen[0]] * max_score
-        else:
-            max_pen = 0
-
-        # score is temp_score / max_score to be normalized from 0 to 1
-        temp_score = max(0, max_score - mean_pen - max_pen)
+        error_degrees = np.rad2deg(np.abs(errors))
+        mean_error = np.mean(error_degrees)
+        peak_error = np.max(error_degrees)
+        trial_score = score_trial(mean_error, peak_error)
         msg += f"<h2>Test {rep + 1}</h2>"
         msg += f'<p><img src="errors_{rep}.png"></p>'
-        msg += f"<p>Mean error: {np.mean(np.rad2deg(np.abs(errors)))} deg</p>"
-        msg += f"<p>Max error: {np.max(np.rad2deg(np.abs(errors)))} deg</p>"
-        msg += f"<p>Score: {temp_score / max_score}</p>\n"
-        scores.append(temp_score / max_score)
+        msg += f"<p>Mean error: {mean_error} deg</p>"
+        msg += f"<p>Max error: {peak_error} deg</p>"
+        msg += f"<p>Score: {trial_score} out of 1</p>\n"
+        scores.append(trial_score)
 
         del client, c
 
     score = np.sum(scores)
 
     # print final results
-    msg += f"<h2>Final score: {score}</h2>"
+    msg += f"<h2>Final score: {score} out of {rep_count}</h2>"
     print('\x1b[97;10m' + f"Your score is {score} out of {rep_count}")
     write_results(results_path, msg)
     return 0
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
-        reps = int(sys.argv[1])
+        main(int(sys.argv[1]))
     else:
-        reps = 10
-
-    main(reps)
+        main()

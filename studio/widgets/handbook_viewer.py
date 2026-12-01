@@ -26,10 +26,10 @@ from PySide6.QtWidgets import (
 
 from studio.widgets.flow_layout import FlowLayout
 from studio.i18n import I18nManager
-from studio.resource_paths import iter_studio_data_roots
+from studio.resource_paths import iter_studio_data_roots, locate_presentations_dir
 
 try:
-    from PySide6.QtWebEngineCore import QWebEnginePage
+    from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineScript
     from PySide6.QtWebEngineWidgets import QWebEngineView
 
     HAS_WEBENGINE = True
@@ -64,6 +64,7 @@ def locate_handbook_dir() -> Optional[Path]:
     if meipass:
         candidates.append(Path(meipass) / "docs" / "handbook")
     for data_root in iter_studio_data_roots():
+        candidates.append(data_root / "docs" / "handbook")
         candidates.append(data_root / "handbook")
 
     for cand in candidates:
@@ -101,6 +102,7 @@ class HandbookViewer(QWidget):
 
     backRequested = Signal()
     popoutRequested = Signal()
+    locationChanged = Signal()
 
     def __init__(
         self,
@@ -114,6 +116,8 @@ class HandbookViewer(QWidget):
         self.i18n = i18n
         self._is_popout = is_popout
         self._handbook_dir = locate_handbook_dir()
+        self._presentations_dir = locate_presentations_dir()
+        self._presentation_theme_script = None
         self._loaded = False
         self._zoom = 1.0
         self._current_rel_path: str = "index.html"
@@ -163,6 +167,11 @@ class HandbookViewer(QWidget):
         self.section_combo.activated.connect(self._on_section_selected)
         bar.addWidget(self.section_combo)
 
+        self.presentations_btn = QPushButton()
+        self.presentations_btn.setVisible(self.has_presentations)
+        self.presentations_btn.clicked.connect(self.open_presentations)
+        bar.addWidget(self.presentations_btn)
+
         self.zoom_out_btn = QPushButton("−")
         self.zoom_out_btn.setFixedWidth(32)
         self.zoom_out_btn.clicked.connect(lambda: self._adjust_zoom(-0.1))
@@ -199,19 +208,22 @@ class HandbookViewer(QWidget):
             page = _HandbookWebPage(self.web_view)
             page.setBackgroundColor(QColor("#ffffff"))
             self.web_view.setPage(page)
+            self.web_view.urlChanged.connect(lambda _url: self.locationChanged.emit())
             self.text_browser = None
             lay.addWidget(self.web_view, 1)
         else:
             self.web_view = None
             self.text_browser = QTextBrowser(self)
             self.text_browser.setOpenExternalLinks(False)
+            self.text_browser.sourceChanged.connect(lambda _url: self.locationChanged.emit())
             lay.addWidget(self.text_browser, 1)
 
     def apply_theme(self, theme: Optional[str] = None) -> None:
         """Apply ``theme`` colors to handbook toolbar navigation buttons."""
-        from studio.theme import get_active_theme, get_theme_tokens
+        from studio.theme import get_active_theme, get_theme_tokens, normalize_theme
 
-        t = get_theme_tokens(theme if theme is not None else get_active_theme())
+        theme = normalize_theme(theme if theme is not None else get_active_theme())
+        t = get_theme_tokens(theme)
         btn_style = (
             f"QPushButton {{ background: {t.button_bg}; color: {t.text_primary}; font-weight: 700; "
             f"padding: 5px 10px; border-radius: 6px; border: 1px solid {t.button_border}; }}"
@@ -221,12 +233,30 @@ class HandbookViewer(QWidget):
             self.back_btn,
             self.fwd_btn,
             self.home_btn,
+            self.presentations_btn,
             self.zoom_out_btn,
             self.zoom_in_btn,
             self.popout_btn,
             self.open_ext_btn,
         ):
             b.setStyleSheet(btn_style)
+
+        if self.web_view is not None and self._presentations_dir is not None:
+            page = self.web_view.page()
+            scripts = page.scripts()
+            if self._presentation_theme_script is not None:
+                scripts.remove(self._presentation_theme_script)
+            script = QWebEngineScript()
+            script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+            script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+            source = (
+                f"window.pycubStudioTheme = '{theme}';"
+                "window.dispatchEvent(new Event('pycub-studio-theme'));"
+            )
+            script.setSourceCode(source)
+            scripts.insert(script)
+            self._presentation_theme_script = script
+            page.runJavaScript(source)
 
     def _active_handbook_dir(self) -> Optional[Path]:
         """Return the handbook directory matching the current UI language."""
@@ -323,10 +353,39 @@ class HandbookViewer(QWidget):
         if self.section_combo.count() > 0:
             self.section_combo.setCurrentIndex(0)
 
+    @property
+    def has_presentations(self) -> bool:
+        return self._presentations_dir is not None
+
+    def is_showing_presentations(self) -> bool:
+        """Return whether the current page is in the presentation library."""
+        url = self.current_url()
+        return (
+            self._presentations_dir is not None
+            and url is not None
+            and url.isLocalFile()
+            and Path(url.toLocalFile()).resolve().is_relative_to(self._presentations_dir)
+        )
+
+    def open_presentations(self) -> bool:
+        """Open the presentation index, returning whether it opened in this viewer."""
+        if self._presentations_dir is None:
+            return False
+        url = QUrl.fromLocalFile(str(self._presentations_dir / "index.html"))
+        url.setQuery(f"lang={self.i18n.lang}")
+        if self.web_view is not None:
+            self.load_url(url)
+            return True
+        QDesktopServices.openUrl(url)
+        return False
+
     def _on_language_changed(self, _lang: str) -> None:
         """Retranslate UI controls and reload the current page in the new language."""
         self.retranslate_ui()
         if self._loaded:
+            if self.is_showing_presentations():
+                self.open_presentations()
+                return
             rel = self._relative_page_from_url(self.current_url())
             self.navigate_to(rel)
 
@@ -374,6 +433,7 @@ class HandbookViewer(QWidget):
     def retranslate_ui(self) -> None:
         """Update toolbar button labels, tooltips, and section titles for the active language."""
         self.back_studio_btn.setText(self.i18n.t("handbook_back"))
+        self.presentations_btn.setText(self.i18n.t("presentations"))
         self.lang_btn.setText(self.i18n.t("lang_toggle"))
         self.popout_btn.setText(
             self.i18n.t("handbook_dock_back") if self._is_popout else self.i18n.t("handbook_popout")

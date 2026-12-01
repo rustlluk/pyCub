@@ -218,6 +218,7 @@ class KidScratchMode(QWidget):
 
         self.ball_lbl = QLabel()
         self.ball_lbl.setWordWrap(True)
+        self.ball_lbl.hide()
         right_lay.addWidget(self.ball_lbl)
 
         self.viewer_frame = QFrame()
@@ -446,8 +447,7 @@ class KidScratchMode(QWidget):
             return
         self.viewer.load_scene_manifest(manifest)
         self.viewer.set_overlay_status("")
-        has_ball = any("ball" in os.path.basename(m.get("path", "")).lower() for m in manifest.get("meshes", []))
-        self.ball_lbl.setVisible(has_ball)
+        self.ball_lbl.setVisible(bool(manifest.get("show_ball_counter")))
 
     def _on_frame(self, frame: Dict) -> None:
         """Update the 3D viewer with a newly rendered simulator frame."""
@@ -460,6 +460,7 @@ class KidScratchMode(QWidget):
             return
         state = st.get("state", "ready")
         if state == "loading":
+            self.ball_lbl.hide()
             txt = f"{self.i18n.t('status_loading')} {st.get('detail', '')}".strip()
             self.status_lbl.setText(txt)
             self.viewer.set_overlay_status(txt)
@@ -490,7 +491,7 @@ class KidScratchMode(QWidget):
 
     def _on_ball(self, ball: Dict) -> None:
         """Update ball telemetry text and trigger confetti when hit count increases."""
-        if not self._active or not ball:
+        if not self._active or not ball or self.ball_lbl.isHidden():
             return
         hits = int(ball.get("hits", 0))
         if hits > self._last_hits:

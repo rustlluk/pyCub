@@ -24,8 +24,7 @@ kůže použijte vždy jeden kontakt — najděte největší shluk (klastr) akt
 na dané části kůže.
 
 Testovací skript [exercise_4_tester.py](https://github.com/rustlluk/pycub/blob/master/exercises/exercise_4/exercise_4_tester.py)
-spustí všechny čtyři testy postupně od nejjednoduššího. Po každém testu zavřete okno
-vizualizace (případně ukončete běh ve Studiu).
+spustí všechny čtyři scénáře postupně. Ve Studiu se scénář automaticky posune dál po 2 sekundách simulovaného času. V samostatném testeru přejdete dál zavřením okna vizualizace.
 
 ## Bodování
 Pro tuto úlohu není automatické číselné hodnocení. Úloha je splněna tehdy, když robot

@@ -15,6 +15,7 @@ from setuptools.command.sdist import sdist as _sdist
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
 SDIST_DATA_DIR = HERE / "_sdist_data"
+PRESENTATION_SUFFIXES = (".html", ".css", ".js", ".png", ".jpg", ".mp4", ".webm")
 
 
 def _read_version(path: Path, *env_vars: str, fallback: str = "1.4.0") -> str:
@@ -121,7 +122,9 @@ class _StudioEggInfo(_egg_info):
             os.remove(manifest_filename)
         orig_data_files = self.distribution.data_files
         self.distribution.data_files = [
-            (dest, [f for f in files if not f.startswith("../")])
+            (dest, [f for f in files if not f.startswith((
+                "../", "presentations/", "_sdist_data/studio/presentations/",
+            ))])
             for dest, files in (orig_data_files or ())
         ]
         try:
@@ -144,6 +147,11 @@ class _StudioSdist(_sdist):
 
         stage_root.mkdir(parents=True, exist_ok=True)
         _copy_tree_filtered(REPO_ROOT / "docs" / "handbook", stage_root / "handbook")
+        _copy_tree_filtered(
+            HERE / "presentations",
+            stage_root / "studio" / "presentations",
+            only_suffixes=PRESENTATION_SUFFIXES,
+        )
         _copy_tree_filtered(
             REPO_ROOT / "exercises",
             stage_root / "exercises",
@@ -200,6 +208,7 @@ if "sdist" in sys.argv:
 else:
     data_base = SDIST_DATA_DIR if SDIST_DATA_DIR.is_dir() else None
     handbook_src = (data_base / "handbook") if data_base is not None else (REPO_ROOT / "docs" / "handbook")
+    presentations_src = (data_base / "studio" / "presentations") if data_base is not None else (HERE / "presentations")
     exercises_src = (data_base / "exercises") if data_base is not None else (REPO_ROOT / "exercises")
     examples_src = (data_base / "examples") if data_base is not None else (REPO_ROOT / "icub_pybullet" / "examples")
     licenses_src = (data_base / "licenses") if data_base is not None else (REPO_ROOT / "licenses")
@@ -209,7 +218,10 @@ else:
         if cand.is_file():
             top_license_files.append(os.path.relpath(cand, HERE).replace(os.sep, "/"))
     data_files = [
-        *_collect_data_files(handbook_src, "share/pycub-studio/handbook"),
+        *_collect_data_files(handbook_src, "share/pycub-studio/docs/handbook"),
+        *_collect_data_files(
+            presentations_src, "share/pycub-studio/studio/presentations", only_suffixes=PRESENTATION_SUFFIXES,
+        ),
         *_collect_data_files(exercises_src, "share/pycub-studio/exercises", exclude_filenames=("exercises.zip",)),
         *_collect_data_files(examples_src, "share/pycub-studio/examples", only_suffixes=(".py",)),
         *_collect_data_files(licenses_src, "share/pycub-studio/licenses"),

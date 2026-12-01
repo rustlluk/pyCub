@@ -3,7 +3,7 @@ The goal is to hit the ball to push it as far as possible from **any part** of t
 The ball will always spawn at the same place. The robot can be moved with position or cartesian control.
 The trajectories should be collision free and max allowed velocity is 10 (rad/s).  
 
-The resulting distance is checked after 2 seconds.
+After `push_the_ball()` returns, the tester advances the simulation by 2 seconds and measures the shortest gap from the ball to any part of the table.
 
 ![Push the Ball!](exercise_1.gif)
 
@@ -26,4 +26,4 @@ Implement `push_the_ball` function in [exercise_1.py](https://github.com/rustllu
 **Those apply so that you fulfill the exercise as intended:**
   - Trajectories must be collision free with the table (self-collisions of the robot are allowed)
   - Max allowed velocity is 10 (rad/s)
-  - **Do not** turn of gravity
+  - **Do not** turn off gravity

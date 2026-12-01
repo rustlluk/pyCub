@@ -1,0 +1,150 @@
+# pyCub presentations
+
+Open [the presentation library](index.html) in a browser and choose a lesson and audience. Use the language switch to show the library in English or Czech. The slides, interactive diagrams, and videos load directly from disk.
+
+Use **Dark mode** to change the theme in the library or a deck. Use **Fullscreen** for presenting. In fullscreen, select **pyCub Studio** in a deck to return to the library and choose another lesson. Press **Esc** to exit. Open **Terms and notation** wherever it appears for definitions of the slide’s vocabulary and symbols.
+
+On the Studio website, open **Presentations** and select **Download ZIP** in the **Offline presentations** card. Extract the archive and open its `index.html`. The archive contains all editions, local media, interactive diagrams, and the exercise files linked from the slides. Handbook and research links open their public pages.
+
+The website assembles the ZIP from the generated decks using the `zip` command. It runs when `npm run dev` starts and near the end of `npm run build`. The production ZIP is written to `studio/website/dist/presentations/pycub-presentations.zip`. Preview and download requests serve the archive already on disk.
+
+In the desktop app, choose **Presentations** next to **Handbook** in the main window. The same button is available inside the Handbook viewer. The presentations use the Studio app’s language and theme when they open. The handbook assignments and exercise files also open from the bundled course materials. Use the main window’s **Fullscreen** button or **F11** to fill the screen. Press **Esc** or **F11** to return to the previous window size.
+
+## Which files to edit
+
+| What you want to change | File to edit |
+| --- | --- |
+| A slide's title, text, question, answer, or visual | The lesson's `build.mjs`. For Presentation 1, check `control-slides.mjs` for the student and children's joint-control practice and `kid-programming.mjs` for the Scratch and Python activities. |
+| An interactive diagram, its labels, or its controls | The lesson's `labs.js`. Look for the name passed to the slide's `lab(...)` helper. |
+| A lesson-specific layout, such as a plot's size | The lesson's stylesheet where it has one. The `stylesheet` option in its `build.mjs` names the file. |
+| Inline code, questions, typography, or layout across all lessons | [Shared deck.css](01-push-the-ball/deck.css), used by all five lessons. |
+| Slide navigation, keyboard shortcuts, or video pause on slide change | [Shared deck.js](01-push-the-ball/deck.js). |
+| Theme switching in the library and decks, or the palette shared with the Studio website | [theme.js](theme.js) and [theme.css](theme.css). |
+| Fullscreen in the library and decks | [fullscreen.js](fullscreen.js). |
+| The HTML shell, edition links, or shared question and definition markup | [build-deck.mjs](build-deck.mjs), called by every lesson's generator. |
+| Lesson cards, thumbnails, and links in the library | [studio/presentations/index.html](index.html), which is edited by hand. |
+| Screenshots, recordings, or poster frames | The capture source listed under [Media](#media) and the lesson's `assets/` directory. Edit the caption and accessible description in the slide source. |
+
+Inside a lesson folder, `index.html`, `index-cs.html`, `kids.html`, and `kids-cs.html` are **generated**. The first pair is for older learners and the second for younger learners. Generate them again after editing the source.
+
+## Edit, generate, and check a lesson
+
+1. Open the lesson's `build.mjs` and search for the heading you see on the slide. In Presentation 1, look in the two activity modules if the heading is missing from the main file.
+2. Edit the English and Czech slides for that audience. Keep their order and number aligned so switching languages opens the matching slide. The student and children's decks can have different lengths and teach the same idea in different ways.
+3. Generate the HTML from the repository root with Node.js. The generators use Node's built-in modules.
+4. Open the generated deck from disk. Check the slide in both languages at projector and phone widths. Try the diagrams, videos, and answer reveals on the slides you changed.
+5. Run the lesson's smoke check with the project's Studio Python environment. If you added or removed slides, update the expected edition counts in `check.py`. Some checks also count media or questions or assert the behavior of particular labs.
+
+For example, to work on Smooth Movements:
+
+```sh
+node studio/presentations/02-smooth-movements/build.mjs
+python studio/presentations/02-smooth-movements/check.py
+```
+
+A slide source entry contains the topic, the heading, an array of body blocks, and one visual. Here is a small example using helpers available in Smooth Movements:
+
+```js
+[
+  'Cartesian path',
+  'How do you draw a diagonal?',
+  [
+    paragraph('Move the same fraction of each offset at every point.'),
+    question('Why move both axes together?', 'Moving one axis at a time draws an L.'),
+  ],
+  lab('line'),
+]
+```
+
+Use a `<code>` element for a command or API name in a sentence and `<pre><code>` for a multi-line snippet. Use `inlineMath('q₁ + q₂')` for short expressions, `axis('x')` for axes, and `equation(...)` for display math. Explain terms and symbols in the text or use `definitions(lang, [[label, explanation], ...])` on the same slide. The shared `question(text, answer)` helper displays the question and reveals its answer when clicked or activated with the keyboard. Use a short activity instruction for an open-ended task, such as inventing a Scratch program. See [AGENTS.md](AGENTS.md) for teaching, layout, and capture guidance.
+
+If you change `build-deck.mjs`, regenerate all five lessons. If you change the shared browser CSS or JavaScript, the existing HTML loads the change directly. Preview the decks that use it.
+
+```sh
+for builder in studio/presentations/[0-9][0-9]-*/build.mjs; do
+  node "$builder" || exit
+done
+```
+
+The Python checks open decks in offscreen Qt WebEngine and need the Studio Qt dependencies and access to local browser process sockets. They check navigation and layout at desktop and mobile widths and exercise representative controls. For a changed video, also play through the event itself and check that motion, plot, captions, and playback speed agree.
+
+## How the files are organized
+
+| Lesson | Slide sources | What belongs with this lesson |
+| --- | --- | --- |
+| [01 · Push the Ball](01-push-the-ball/index.html) | `build.mjs`, `control-slides.mjs`, `kid-programming.mjs` | Arm motion and feedback labs, a top-down ball push, Studio captures, and simulator footage |
+| [02 · Smooth Movements](02-smooth-movements/index.html) | `build.mjs` | Playback and scrubbing for Cartesian paths, timing, and preemption, with measured simulator comparisons |
+| [03 · Gaze Control](03-gaze-control/index.html) | `build.mjs` | Aiming and camera field-of-view labs, Head panel captures, and the gaze demo |
+| [04 · Reactive Control](04-reactive-control/index.html) | `build.mjs` | Taxel, simultaneous retreat, and Jacobian labs, with the reactive-control demo |
+| [05 · Grasping](05-grasping/index.html) | `build.mjs` | Friction, wrench space, hand posture, and lift labs, with the grasping demo and eye-view crop |
+
+Presentation 1 has separate activity modules because its joint-control and programming sections can be edited as units. In the other lessons, keeping both languages and both audiences in one source makes it easy to compare nearby sections and find the corresponding slide. Split out a section when it becomes a coherent block you often edit on its own. Creating a file for every slide or audience would add more places to look.
+
+The HTML shell used to be repeated in all five generators. They now call `build-deck.mjs`, so a change to navigation markup, locale links, or slide structure only needs one edit. Each lesson still chooses its own content, labs, extra stylesheet, and media. These differ in purpose and tend to change independently. The repeated Qt startup and navigation assertions are a reasonable next candidate for reuse if the checks need to change together. Keep assertions about specific lab behavior with the lesson.
+
+## Media
+
+Run capture commands from the repository root with the Studio Python environment active. Simulator recordings use pyCub and Pillow, and the measured elbow chart uses Matplotlib. The examples below use FFmpeg for encoding or extracting frames.
+
+### Push the Ball
+
+```sh
+python studio/presentations/01-push-the-ball/capture.py scene
+python studio/presentations/01-push-the-ball/capture.py studio
+python studio/presentations/01-push-the-ball/controls.py buttons
+python studio/presentations/01-push-the-ball/controls.py plot
+python studio/presentations/01-push-the-ball/record.py
+```
+
+`scene` renders simulator photos and `studio` captures the launcher in both languages. `buttons` captures the Kid GUI, Scratch, and Kid Programming panels. `plot` measures two elbow moves. `record.py` runs the Cartesian ball push, verifies contact and displacement, and saves an MP4 and poster. The clip plays at half speed.
+
+### Smooth Movements
+
+```sh
+python studio/presentations/02-smooth-movements/record.py
+python studio/presentations/02-smooth-movements/compare.py endpoint-vs-waypoints
+python studio/presentations/02-smooth-movements/compare.py waypoint-stops
+python studio/presentations/02-smooth-movements/compare.py circle-waypoints
+```
+
+`record.py` captures the diagonal line with its speed plot, the circle, and the mid-motion goal change. Use `--clip cartesian-line`, `--clip cartesian-circle`, or `--clip preemption` to refresh just one. `compare.py` captures the two measured runs in each comparison. These scripts generate a 1440 × 960 MP4, WebM, and JPEG poster for each clip. Both audiences use the same half-speed footage.
+
+The library thumbnail comes from the original exercise animation:
+
+```sh
+ffmpeg -y -i exercises/exercise_2/exercise_2.gif -frames:v 1 -q:v 3 studio/presentations/02-smooth-movements/assets/exercise-2.jpg
+```
+
+### Gaze Control, Reactive Control, and Grasping
+
+```sh
+python studio/presentations/03-gaze-control/capture.py
+```
+
+This updates the English and Czech Head panel images. The three lessons use existing simulator demos from `docs/static/videos/`. For each row, copy the source MP4 to the lesson's `assets/` directory under the published name, encode a WebM version, and take a JPEG poster at the listed timestamp.
+
+| Source in `docs/static/videos/` | Lesson | Published MP4 | Poster timestamp |
+| --- | --- | --- | --- |
+| `exercise_3.mp4` | `03-gaze-control` | `exercise-3.mp4` | 3 s |
+| `exercise_4.mp4` | `04-reactive-control` | `exercise-4.mp4` | 1 s |
+| `exercise_5.mp4` | `05-grasping` | `exercise-5.mp4` | 38 s |
+
+For example, to refresh the gaze clip:
+
+```sh
+assets=studio/presentations/03-gaze-control/assets
+cp docs/static/videos/exercise_3.mp4 "$assets/exercise-3.mp4"
+ffmpeg -y -i "$assets/exercise-3.mp4" -an -c:v libvpx-vp9 -b:v 0 -crf 30 -pix_fmt yuv420p "$assets/exercise-3.webm"
+ffmpeg -y -ss 3 -i "$assets/exercise-3.mp4" -frames:v 1 -q:v 3 "$assets/exercise-3.jpg"
+```
+
+Grasping also uses a crop from the left-eye view:
+
+```sh
+assets=studio/presentations/05-grasping/assets
+ffmpeg -y -ss 2 -i "$assets/exercise-5.mp4" -vf "crop=312:224:140:44" -frames:v 1 -q:v 2 "$assets/eye-view.jpg"
+```
+
+## Add a lesson
+
+Create a numbered sibling folder with a `build.mjs` that calls `buildDeck` and supplies the student and children's slides for both languages. Use Smooth Movements as an example. Keep the lesson's local diagrams in `labs.js` and its images, posters, and videos in `assets/`. Add the four edition links to the hand-edited [presentation library](index.html). Generate the pages and verify each edition from disk.
