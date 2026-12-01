@@ -42,7 +42,7 @@
         </article>
         <figure class="photo">
           <img src="assets/robot.png" alt="Blue and white iCub facing a red ball on a table">
-          <figcaption>pyCub simulator · exercise_1.yaml</figcaption>
+          <figcaption>pyCub simulator · View on the robot and a ball</figcaption>
         </figure>
       </section>
 
@@ -59,7 +59,7 @@
         </article>
         <figure class="photo">
           <img src="assets/table.png" alt="Side view of the simulated robot with bent elbows and a ball on the table">
-          <figcaption>pyCub simulator · view across the table</figcaption>
+          <figcaption>pyCub simulator · View on the robot arm</figcaption>
         </figure>
       </section>
 
@@ -109,10 +109,10 @@
           <span class="topic">Look and fix</span>
           <h1 id="title-5">A little closer each time</h1>
           <p>The robot wants its arm to point at the flag. Press “Take a step.” See how the hand gets closer?</p>
-          <p>Now press “Give it a nudge.” The robot checks where its arm is and tries again.</p>
+          <p>Now press “Give it a nudge” to throw the robot off course! Then try another step.</p>
           <details class="question">
-            <summary>How does the robot get back toward the flag after a nudge?</summary>
-            <p>It checks where its arm is now and adjusts its next move. That is called feedback.</p>
+            <summary>Did the robot still get closer to the flag after the nudge? Do you know why?</summary>
+            <p>Yes! It checks where its hand is now and adjusts its next move. That is called feedback.</p>
           </details>
         </article>
         <div class="lab" data-lab="control"></div>
@@ -120,11 +120,20 @@
 
       <section class="slide" id="slide-7" aria-labelledby="title-6">
         <article>
-          <span class="topic">Your turn</span>
-          <h1 id="title-6">Play robot and guide</h1>
-          <p>One friend is the robot. The other points to an imaginary ball. Pick the bends, reach slowly, then look and adjust.</p>
-          <p>Swap jobs. This time the guide chooses the bends first. Can you guess where the hand will land?</p>
-          <aside><b>Try Studio.</b> Open Kid GUI (Buttons) with a grown-up and look for the arm controls.</aside>
+          <span class="topic">Kid GUI · Buttons</span>
+          <h1 id="title-6">Stop the hand in the ring</h1>
+          <p>Move the white dot (the hand) into the blue ring. That’s where you want the hand to wait before pushing the ball.</p>
+          <p><b>Step</b> sets how many degrees (°) the elbow turns with each press. Choose 15° and press <b>Bend</b>. Try the smaller 5° step when you’re close to the ring. If you go past it, try <b>Straighten</b>.</p>
+          <aside>Once you land in the ring, point to where the ball would need to be for the next move to hit it.</aside>
+        </article>
+        <div class="lab" data-lab="jog"></div>
+      </section>
+
+      <section class="slide" id="slide-8" aria-labelledby="title-7">
+        <article>
+          <span class="topic">Kid GUI · Buttons</span>
+          <h1 id="title-7">Try pyCub Studio</h1>
+          <p>Switch to Studio. On the home screen, open <b>Kid GUI (Buttons)</b> and find the arm controls.</p>
         </article>
         <figure class="photo">
           <img src="assets/studio.png" alt="Studio launcher showing Kid GUI (Buttons) at upper left and Normal Mode at lower left">
@@ -132,11 +141,10 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-8" aria-labelledby="title-7">
+      <section class="slide" id="slide-9" aria-labelledby="title-8">
         <article>
           <span class="topic">Kid GUI · Buttons</span>
-          <h1 id="title-7">Which button bends the elbow?</h1>
-          <p><b>Try it now in pyCub Studio.</b> Switch from the slides to Studio. On the home screen, open <b>Kid GUI (Buttons)</b>.</p>
+          <h1 id="title-8">Which button bends the elbow?</h1>
           <p>Find the <b>Elbow</b> row on the <b>Right arm</b> panel. In Studio, press <b>Bend</b> once and watch where the robot’s hand goes.</p>
           <details class="question">
             <summary>Which button sends the hand back the other way?</summary>
@@ -149,15 +157,14 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-9" aria-labelledby="title-8">
+      <section class="slide" id="slide-10" aria-labelledby="title-9">
         <article>
           <span class="topic">Kid GUI · Buttons</span>
-          <h1 id="title-8">A little bend or a big bend?</h1>
-          <p>Set <b>Step</b> to <b>5°</b> and choose <b>Slow</b>. Press Bend, watch it finish, then press Straighten to go back.</p>
-          <p>Now choose <b>15°</b> and press Bend once more. The ° sign means degrees. More degrees means a bigger turn.</p>
+          <h1 id="title-9">A little bend or a big bend?</h1>
+          <p><b>Step</b> tells the joint how far to turn with one press of a button. The ° sign means degrees. Speed tells the joint how quickly to turn.</p>
           <details class="question">
-            <summary>Which tap took the hand farther?</summary>
-            <p>The 15° step. Step tells the joint how far to turn, and speed tells it how quickly to turn.</p>
+            <summary>Which step will move the hand farther, 5° or 15°?</summary>
+            <p>The 15° step. More degrees means a bigger turn.</p>
           </details>
         </article>
         <figure class="photo">
@@ -166,63 +173,10 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-10" aria-labelledby="title-9">
-        <article>
-          <span class="topic">Kid GUI · Buttons</span>
-          <h1 id="title-9">Stop the hand in the ring</h1>
-          <p>Try the buttons here on the slide. The white dot is the hand. The blue ring is where you want it to wait before a push.</p>
-          <p>Choose a step, then press <b>Bend</b>. Look where the hand lands. If it goes past the ring, try <b>Straighten</b> or a smaller step.</p>
-          <aside>Once you land in the ring, point to where the ball would need to be for the next move to hit it.</aside>
-        </article>
-        <div class="lab" data-lab="jog"></div>
-      </section>
-
       <section class="slide" id="slide-11" aria-labelledby="title-10">
         <article>
-          <span class="topic">Scratch · Blocks</span>
-          <h1 id="title-10">Invent a robot greeting</h1>
-          <p>Open <b>Kid “Scratch” (Blocks)</b> in pyCub Studio. How could the robot say hello? Act out your idea first.</p>
-          <p>Explore <b>Robot Actions</b>. Pick a move, drag it onto the workspace and snap it onto the starter blocks. Press <b>Run Program</b>.</p>
-          <aside>Can you change the greeting so a friend can spot the move you added?</aside>
-        </article>
-        <figure class="photo">
-          <img src="assets/scratch-en.png" alt="The Robot Actions toolbox open in the block editor.">
-          <figcaption>Studio · block toolbox · <a href="assets/scratch-en.png" target="_blank" rel="noopener">Enlarge image</a></figcaption>
-        </figure>
-      </section>
-
-      <section class="slide" id="slide-12" aria-labelledby="title-11">
-        <article>
-          <span class="topic">Kid API · Python</span>
-          <h1 id="title-11">Can you spot your move in Python?</h1>
-          <p>Keep your greeting on the Studio workspace. Press <b>Open as Python in Kid Programming</b>. Studio shows how your blocks look as written commands.</p>
-          <p>Find the line for the move you added. Pick one thing to change, such as which hand waves. Make your change and press <b>Run Program</b>.</p>
-          <aside>Before you run it, act out your prediction. Did the robot do what you expected?</aside>
-        </article>
-        <figure class="photo">
-          <img src="assets/scratch-python-en.png" alt="Button for opening your own blocks in Kid Programming.">
-          <figcaption>Studio · from blocks to Python · <a href="assets/scratch-python-en.png" target="_blank" rel="noopener">Enlarge image</a></figcaption>
-        </figure>
-      </section>
-
-      <section class="slide" id="slide-13" aria-labelledby="title-12">
-        <article>
-          <span class="topic">Kid API · Ball</span>
-          <h1 id="title-12">Try pushing the ball in Studio</h1>
-          <p>In <b>Kid Programming (Python)</b>, choose the <b>Table with a ball</b> world. Open the menu beside Stop and select the built-in <b>Wave &amp; Push the Ball</b> example.</p>
-          <p>Press <b>Run Program</b>. Watch the right hand, then check <b>Output &amp; Messages</b>. How many hits did the robot record?</p>
-          <aside>Could a different elbow movement change the result? Restart the world, change the size of one move and compare your two runs.</aside>
-        </article>
-        <figure class="photo">
-          <img src="assets/kid-python-en.png" alt="The built-in ball example selected beside Run Program and Stop.">
-          <figcaption>Studio · choose the built-in example · <a href="assets/kid-python-en.png" target="_blank" rel="noopener">Enlarge image</a></figcaption>
-        </figure>
-      </section>
-
-      <section class="slide" id="slide-14" aria-labelledby="title-13">
-        <article>
           <span class="topic">Simulator example</span>
-          <h1 id="title-13">Which way will the ball roll?</h1>
+          <h1 id="title-10">Which way will the ball roll?</h1>
           <p>Point to the edge you think the ball will roll over. Play the clip and watch where iCub puts its hand before the push.</p>
           <aside>Could you move the right arm into a similar position with the buttons?</aside>
         </article>
@@ -235,26 +189,27 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-15" aria-labelledby="title-14">
+      <section class="slide" id="slide-12" aria-labelledby="title-11">
         <article>
           <span class="topic">Try a push</span>
-          <h1 id="title-14">Which edge is easiest to reach?</h1>
+          <h1 id="title-11">Which edge is easiest to reach?</h1>
           <p>Aim at an edge of the table. The blue hand moves behind the ball, ready to push.</p>
           <aside>Press <b>Try the push</b>. Can the same push send the ball over one edge and leave it on the table when you aim at another?</aside>
         </article>
         <div class="lab" data-lab="push"></div>
       </section>
 
-      <section class="slide" id="slide-16" aria-labelledby="title-15">
+      <section class="slide" id="slide-13" aria-labelledby="title-12">
         <article>
           <span class="topic">Exercise 1 · Click-only challenge</span>
-          <h1 id="title-15">Push the ball with buttons</h1>
+          <h1 id="title-12">Push the ball with buttons</h1>
           <p>You can push the ball in the simplest pyCub Studio mode, <b>Kid GUI (Buttons)</b>, just by clicking. Switch to Studio, choose <b>Table with a ball</b> and click <b>Restart World</b>.</p>
           <aside>Try your own moves first. Which buttons bring the right hand behind the ball? Let each move finish before trying the next. Check <b>Hits</b> and <b>After 2 s</b>, measured two simulated seconds after the last touch.</aside>
           <details class="question">
             <summary>What counts as a hit?</summary>
             <p>The robot touched the ball. Watch where the ball goes and try for a clean push with the arm clear of the table.</p>
           </details>
+          <p>Finished, or was this too easy? Go to the next slide and try moving the robot with Scratch blocks.</p>
         </article>
         <details class="question">
           <summary>Show one way to push the ball</summary>
@@ -268,6 +223,49 @@
           <figcaption>Restart the world before trying these moves.</figcaption>
         </figure>
         </details>
+      </section>
+
+      <section class="slide" id="slide-14" aria-labelledby="title-13">
+        <article>
+          <span class="topic">Scratch · Blocks</span>
+          <h1 id="title-13">Invent a robot greeting</h1>
+          <p>Open <b>Kid “Scratch” (Blocks)</b> in pyCub Studio. How could the robot say hello? Act out your idea first.</p>
+          <p>Explore <b>Robot Actions</b>. Pick a move, drag it onto the workspace and snap it onto the starter blocks. Press <b>Run Program</b>.</p>
+          <aside>Can you change the greeting so a friend can spot the move you added?</aside>
+          <p>Then try a robot “kick” with its hand. Choose <b>Table with a ball</b> and use blocks from <b>Arms</b> and <b>Head &amp; Body</b> to knock the ball away.</p>
+        </article>
+        <figure class="photo">
+          <img src="assets/scratch-en.png" alt="The Robot Actions toolbox open in the block editor.">
+          <figcaption>Studio · block toolbox · <a href="assets/scratch-en.png" target="_blank" rel="noopener">Enlarge image</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-15" aria-labelledby="title-14">
+        <article>
+          <span class="topic">Kid API · Python</span>
+          <h1 id="title-14">Can you spot your move in Python?</h1>
+          <p>Keep your greeting on the Studio workspace. Press <b>Open as Python in Kid Programming</b>. Studio shows how your blocks look as written commands.</p>
+          <p>Find the line for the move you added. Pick one thing to change, such as which hand waves. Make your change and press <b>Run Program</b>.</p>
+          <aside>Before you run it, act out your prediction. Did the robot do what you expected?</aside>
+        </article>
+        <figure class="photo">
+          <img src="assets/scratch-python-en.png" alt="Button for opening your own blocks in Kid Programming.">
+          <figcaption>Studio · from blocks to Python · <a href="assets/scratch-python-en.png" target="_blank" rel="noopener">Enlarge image</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-16" aria-labelledby="title-15">
+        <article>
+          <span class="topic">Kid API · Ball</span>
+          <h1 id="title-15">Try pushing the ball in Studio</h1>
+          <p>In <b>Kid Programming (Python)</b>, choose the <b>Table with a ball</b> world. Open the menu beside Stop and select the built-in <b>Wave &amp; Push the Ball</b> example.</p>
+          <p>Press <b>Run Program</b>. Watch the right hand, then check <b>Output &amp; Messages</b>. How many hits did the robot record?</p>
+          <aside>Could a different elbow movement change the result? Restart the world, change the size of one move and compare your two runs.</aside>
+        </article>
+        <figure class="photo">
+          <img src="assets/kid-python-en.png" alt="The built-in ball example selected beside Run Program and Stop.">
+          <figcaption>Studio · choose the built-in example · <a href="assets/kid-python-en.png" target="_blank" rel="noopener">Enlarge image</a></figcaption>
+        </figure>
       </section>
     </main>
 

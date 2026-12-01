@@ -62,7 +62,7 @@
     });
 
     document.addEventListener('click', event => {
-      const link = event.target.closest(library ? '.audience-links a' : 'a.brand');
+      const link = event.target.closest(library ? '.audience-links a' : 'a.brand, a.language');
       if (!link || frame || !document.fullscreenElement || event.defaultPrevented || event.button !== 0 ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 

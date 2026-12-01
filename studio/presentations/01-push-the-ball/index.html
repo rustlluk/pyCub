@@ -53,7 +53,7 @@
         </article>
         <figure class="photo">
           <img src="assets/robot.png" alt="Blue and white iCub facing a red ball on a table">
-          <figcaption>pyCub simulator · exercise_1.yaml</figcaption>
+          <figcaption>pyCub simulator · View on the robot and a ball</figcaption>
         </figure>
       </section>
 
@@ -100,11 +100,17 @@
             </dl>
           </details>
           <details class="question">
-            <summary>Where does the hand land at (0°, 90°)?</summary>
-            <p>Each link is 10 cm. The first takes you 10 cm across and the second 10 cm up. The hand lands at <b>(10, 10) cm</b>.</p>
+            <summary>Both links are 10 cm long. Where does the hand land at (0°, 90°)?</summary>
+            <p>The first link takes you 10 cm across and the second 10 cm up. The hand lands at <b>(10, 10) cm</b>.</p>
+          </details>
+          <details class="derivation question">
+            <summary>How do the triangles give these equations?</summary>
+            <p>Turn on <b>Show triangles and measurements</b>. Each coloured link is the longest side of a right triangle. The dashed sides give its horizontal and vertical displacements, <var>Δx</var> and <var>Δy</var>. Left and down count as negative.</p>
+            <p>Let <var>θ</var> be the angle from the positive x direction and <var>L</var> the link length. The ratios are <span class="inline-math">cos θ = Δx / L</span> and <span class="inline-math">sin θ = Δy / L</span>. Multiply by <var>L</var> to get <span class="inline-math">Δx = L cos θ</span> and <span class="inline-math">Δy = L sin θ</span>.</p>
+            <p>Use <span class="inline-math">θ = q₁</span> for link 1 and <span class="inline-math">θ = q₁ + q₂</span> for link 2. Add the blue and orange horizontal terms for <var class="axis">x</var>, and the vertical terms for <var class="axis">y</var>.</p>
           </details>
         </article>
-        <div class="lab" data-lab="fk"></div>
+        <div class="lab" data-lab="fk-triangles"></div>
       </section>
 
       <section class="slide" id="slide-4" aria-labelledby="title-3">
@@ -124,16 +130,24 @@
               <dd>Lengths of the upper arm and forearm. Each is 10 cm here.</dd>
               <dt>c, arccos, ±</dt>
               <dd>The formula gives c = cos q₂. Arccos recovers the angle magnitude. The two signs give the two elbow bends where both are possible.</dd>
+              <dt>α, β</dt>
+              <dd>On the left, α points from the shoulder to the target. On the right, β points from the shoulder to the hand with the upper arm pointing straight right and the elbow still bent by the same amount. Measure both angles from horizontal right. Counterclockwise angles are positive.</dd>
               <dt>atan2(y, x)</dt>
-              <dd>Angle of the vector (x, y) measured from the x-axis, using both signs to select its quadrant.</dd>
+              <dd>Signed angle from the positive x-axis for a point (x, y). The vertical coordinate goes first and the horizontal coordinate goes second.</dd>
             </dl>
           </details>
           <details class="question">
             <summary>Can two different poses reach the same point?</summary>
             <p>Yes. Both (0°, 90°) and (90°, −90°) put the hand at (10, 10) cm. On the robot, check which configuration stays within the joint limits.</p>
           </details>
+          <details class="derivation question">
+            <summary>How do we work out the two joint angles?</summary>
+            <p>Turn on <b>Show triangles</b>. On the left, the dashed side from shoulder to target has length <var>r</var>, with <span class="inline-math">r² = x² + y²</span>. The angle inside the triangle at the elbow is <span class="inline-math">180° − |q₂|</span>. The bars give the magnitude of the bend. The law of cosines gives <span class="inline-math">x² + y² = L₁² + L₂² + 2 L₁ L₂ cos q₂</span>.</p>
+            <p>Isolate <span class="inline-math">cos q₂</span> to get <var>c</var>. Taking <span class="inline-math">arccos(c)</span> gives the size of the bend, and both signs give the same cosine. With 10 cm links and a target at (10, 10) cm, <span class="inline-math">c = 0</span>, so <span class="inline-math">q₂ = ±90°</span>.</p>
+            <p>The target direction on the left is <span class="inline-math">α = atan2(y, x)</span>. The hand direction on the right is <span class="inline-math">β = atan2(y₀, x₀)</span>, where <span class="inline-math">x₀</span> and <span class="inline-math">y₀</span> are the hand coordinates in the right diagram. Rotate the shoulder by the angle difference <span class="inline-math">q₁ = α − β</span>.</p>
+          </details>
         </article>
-        <div class="lab" data-lab="ik"></div>
+        <div class="lab" data-lab="ik-triangles"></div>
       </section>
 
       <section class="slide" id="slide-5" aria-labelledby="title-4">
@@ -157,6 +171,11 @@
           <details class="question">
             <summary>What happens at the 20 cm limit?</summary>
             <p>The two 10 cm links line up. At this <b>singularity</b>, the hand loses one direction of instantaneous motion. The far target lies beyond that limit.</p>
+          </details>
+          <details class="derivation question">
+            <summary>Where do the reach limits come from?</summary>
+            <p>Straighten the elbow and both links point in the same direction. Their lengths add to give the farthest reach, <span class="inline-math">L₁ + L₂</span>. Fold the elbow all the way and the links point in opposite directions. The nearest reach is their absolute difference, <span class="inline-math">|L₁ − L₂|</span>.</p>
+            <p>As the elbow bends, the distance changes continuously between these two limits. In the ideal arm, turning the shoulder lets you reach any direction at that distance. With two 10 cm links, <span class="inline-math">0 cm ≤ r ≤ 20 cm</span>, so the 25 cm target is 5 cm beyond reach.</p>
           </details>
         </article>
         <div class="lab" data-lab="ik"></div>
@@ -188,7 +207,7 @@
         </article>
         <figure class="photo">
           <img src="assets/table.png" alt="Side view of the simulated robot with bent elbows and a ball on the table">
-          <figcaption>pyCub simulator · view across the table</figcaption>
+          <figcaption>pyCub simulator · View on the robot arm</figcaption>
         </figure>
       </section>
 
@@ -256,7 +275,7 @@ print(goal[2] - end.pos[2])</code></pre>
         </article>
         <figure class="photo">
           <img src="assets/robot.png" alt="Blue and white iCub facing a red ball on a table">
-          <figcaption>pyCub simulator · exercise_1.yaml</figcaption>
+          <figcaption>pyCub simulator · View on the robot and a ball</figcaption>
         </figure>
       </section>
 
@@ -288,23 +307,33 @@ print(target - actual)</code></pre>
           <span class="topic">Normal Mode · Joint control</span>
           <h1 id="title-10">How far in half a second?</h1>
           <p>Run this second snippet from the same starting pose. This time the command asks for 0.5 rad/s. How far the elbow turns depends on how long that command runs.</p>
-          <p>The exercise world takes 240 physics steps per second. After 120 steps, command zero speed. With perfect tracking, the turn would be <span class="inline-math">0.5 rad/s × 0.5 s = 0.25 rad</span>.</p>
+          <p><code>fixedTimeStep</code> is the number of simulated seconds per physics step. Take its reciprocal to get steps per second. Multiply by the desired duration and round to whole steps. In the exercise world, 240 steps per second gives 120 steps for 0.5 s.</p>
+          <p>Elapsed simulation time is the step count times <code>dt</code>. With perfect velocity tracking, the turn would be <span class="inline-math">0.5 rad/s × 0.5 s = 0.25 rad</span>.</p>
           <details class="question">
             <summary>What happened in a test run?</summary>
             <p>The measured change was about −0.20 rad. pyCub limits motor effort in velocity mode. With gravity acting on the arm, the elbow turned opposite to the command.</p>
           </details>
         </article>
         <figure class="photo snippet">
-          <pre><code>joint = "r_elbow"
+          <pre><code>engine = client.getPhysicsEngineParameters()
+dt = engine["fixedTimeStep"]
+steps_per_second = 1 / dt
+duration = 0.5
+steps = round(duration * steps_per_second)
+
+joint = "r_elbow"
 start = client.get_joint_state(joint)[0]
 client.move_velocity(joint, 0.5)
 try:
-    for _ in range(120):
+    for _ in range(steps):
         client.update_simulation(None)
 finally:
     client.move_velocity(joint, 0)
 
-print(client.get_joint_state(joint)[0] - start)</code></pre>
+end = client.get_joint_state(joint)[0]
+print("Steps/s:", steps_per_second)
+print("Simulated time (s):", steps * dt)
+print("Angle change (rad):", end - start)</code></pre>
           <figcaption>Velocity control · each loop iteration advances one physics step</figcaption>
         </figure>
       </section>
@@ -313,15 +342,15 @@ print(client.get_joint_state(joint)[0] - start)</code></pre>
         <article>
           <span class="topic">Normal Mode · Joint control</span>
           <h1 id="title-11">Same target, two speeds</h1>
-          <p>These are two simulator runs. Both ask for 0.25 rad of extra elbow bend. Blue limits the speed to 0.25 rad/s. Orange allows 1 rad/s.</p>
-          <p>Read off the time each trace takes to reach 0.20 rad.</p>
+          <p>These two position-control runs both ask for 0.25 rad of extra elbow bend. The blue run limits speed to 0.25 rad/s and the orange run allows 1 rad/s.</p>
+          <p>Start at 0.20 rad on the vertical axis and follow the dotted line to the two dots. Follow each dotted guide down to read the time on the horizontal axis.</p>
           <details class="question">
-            <summary>How do the two traces show the same target?</summary>
-            <p>Orange gets to 0.20 rad sooner. Both traces settle at 0.25 rad. For the ball push, try varying the speed limit and measure how far the ball goes.</p>
+            <summary>When does each run reach an elbow angle change of 0.20 rad?</summary>
+            <p>The orange run reaches it at about <b>0.20 s</b> and the blue run at <b>0.80 s</b>. Both settle at the same target change of 0.25 rad.</p>
           </details>
         </article>
         <figure class="photo">
-          <img src="assets/elbow-response-en.png" alt="Both elbow traces settle at a change of 0.25 rad. The trace with the higher speed limit arrives first.">
+          <img src="assets/elbow-response-en.png" alt="Dotted guides mark an angle change of 0.20 rad. The orange trace reaches it at 0.20 s and the blue trace at 0.80 s. Both settle at a change of 0.25 rad.">
           <figcaption>Measured in pyCub · right elbow · exercise_1.yaml</figcaption>
         </figure>
       </section>

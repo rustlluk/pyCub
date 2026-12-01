@@ -15,11 +15,15 @@ function controlPhoto(file, alt, caption) {
   <figcaption>${caption} · <a href="${path}" target="_blank" rel="noopener">${zoom}</a></figcaption>
 </figure>`;
 }
-const scene = photo('robot', 'Blue and white iCub facing a red ball on a table', 'pyCub simulator · exercise_1.yaml');
-const table = photo('table', 'Side view of the simulated robot with bent elbows and a ball on the table', 'pyCub simulator · view across the table');
+const scene = photo('robot', 'Blue and white iCub facing a red ball on a table', 'pyCub simulator · View on the robot and a ball');
+const table = photo('table', 'Side view of the simulated robot with bent elbows and a ball on the table', 'pyCub simulator · View on the robot arm');
 const studio = photo('studio', 'Studio launcher showing Kid GUI (Buttons) at upper left and Normal Mode at lower left', 'pyCub Studio · English launcher');
 const lab = (type) => `<div class="lab" data-lab="${type}"></div>`;
 const prompt = (title, text) => `<aside><b>${title}</b> ${text}</aside>`;
+const derivation = (label, paragraphs) => `<details class="derivation question">
+  <summary>${label}</summary>
+${paragraphs.map(text => `  <p>${text}</p>`).join('\n')}
+</details>`;
 const movementSolution = (label, moves, caption) => `<details class="question">
   <summary>${label}</summary>
   ${steps(moves, caption)}
@@ -65,9 +69,14 @@ const university = [
         ["L₁, L₂", "Lengths of the upper arm and forearm. Each is 10 cm here."],
         ["cos, sin", "Cosine gives the horizontal fraction of a link’s length and sine the vertical fraction, for an angle measured from the x-axis."],
       ]),
-      question('Where does the hand land at (0°, 90°)?', 'Each link is 10 cm. The first takes you 10 cm across and the second 10 cm up. The hand lands at <b>(10, 10) cm</b>.'),
+      question('Both links are 10 cm long. Where does the hand land at (0°, 90°)?', 'The first link takes you 10 cm across and the second 10 cm up. The hand lands at <b>(10, 10) cm</b>.'),
+      derivation('How do the triangles give these equations?', [
+        'Turn on <b>Show triangles and measurements</b>. Each coloured link is the longest side of a right triangle. The dashed sides give its horizontal and vertical displacements, <var>Δx</var> and <var>Δy</var>. Left and down count as negative.',
+        `Let <var>θ</var> be the angle from the positive x direction and <var>L</var> the link length. The ratios are ${inlineMath('cos θ = Δx / L')} and ${inlineMath('sin θ = Δy / L')}. Multiply by <var>L</var> to get ${inlineMath('Δx = L cos θ')} and ${inlineMath('Δy = L sin θ')}.`,
+        `Use ${inlineMath('θ = q₁')} for link 1 and ${inlineMath('θ = q₁ + q₂')} for link 2. Add the blue and orange horizontal terms for ${axis('x')}, and the vertical terms for ${axis('y')}.`,
+      ]),
     ],
-    lab('fk'),
+    lab('fk-triangles'),
   ],
   [
     'Inverse kinematics',
@@ -80,11 +89,17 @@ const university = [
         ["q₁, q₂", "Shoulder angle from the horizontal and forearm angle relative to the upper arm, respectively."],
         ["L₁, L₂", "Lengths of the upper arm and forearm. Each is 10 cm here."],
         ["c, arccos, ±", "The formula gives c = cos q₂. Arccos recovers the angle magnitude. The two signs give the two elbow bends where both are possible."],
-        ["atan2(y, x)", "Angle of the vector (x, y) measured from the x-axis, using both signs to select its quadrant."],
+        ["α, β", "On the left, α points from the shoulder to the target. On the right, β points from the shoulder to the hand with the upper arm pointing straight right and the elbow still bent by the same amount. Measure both angles from horizontal right. Counterclockwise angles are positive."],
+        ["atan2(y, x)", "Signed angle from the positive x-axis for a point (x, y). The vertical coordinate goes first and the horizontal coordinate goes second."],
       ]),
       question('Can two different poses reach the same point?', 'Yes. Both (0°, 90°) and (90°, −90°) put the hand at (10, 10) cm. On the robot, check which configuration stays within the joint limits.'),
+      derivation('How do we work out the two joint angles?', [
+        `Turn on <b>Show triangles</b>. On the left, the dashed side from shoulder to target has length <var>r</var>, with ${inlineMath('r² = x² + y²')}. The angle inside the triangle at the elbow is ${inlineMath('180° − |q₂|')}. The bars give the magnitude of the bend. The law of cosines gives ${inlineMath('x² + y² = L₁² + L₂² + 2 L₁ L₂ cos q₂')}.`,
+        `Isolate ${inlineMath('cos q₂')} to get <var>c</var>. Taking ${inlineMath('arccos(c)')} gives the size of the bend, and both signs give the same cosine. With 10 cm links and a target at (10, 10) cm, ${inlineMath('c = 0')}, so ${inlineMath('q₂ = ±90°')}.`,
+        `The target direction on the left is ${inlineMath('α = atan2(y, x)')}. The hand direction on the right is ${inlineMath('β = atan2(y₀, x₀)')}, where ${inlineMath('x₀')} and ${inlineMath('y₀')} are the hand coordinates in the right diagram. Rotate the shoulder by the angle difference ${inlineMath('q₁ = α − β')}.`,
+      ]),
     ],
-    lab('ik'),
+    lab('ik-triangles'),
   ],
   [
     'Workspace',
@@ -99,6 +114,10 @@ const university = [
         ["Workspace", "The set of points the hand can reach."],
       ]),
       question('What happens at the 20 cm limit?', 'The two 10 cm links line up. At this <b>singularity</b>, the hand loses one direction of instantaneous motion. The far target lies beyond that limit.'),
+      derivation('Where do the reach limits come from?', [
+        `Straighten the elbow and both links point in the same direction. Their lengths add to give the farthest reach, ${inlineMath('L₁ + L₂')}. Fold the elbow all the way and the links point in opposite directions. The nearest reach is their absolute difference, ${inlineMath('|L₁ − L₂|')}.`,
+        `As the elbow bends, the distance changes continuously between these two limits. In the ideal arm, turning the shoulder lets you reach any direction at that distance. With two 10 cm links, ${inlineMath('0 cm ≤ r ≤ 20 cm')}, so the 25 cm target is 5 cm beyond reach.`,
+      ]),
     ],
     lab('ik'),
   ],
@@ -209,20 +228,10 @@ const children = [
     'A little closer each time',
     [
       '<p>The robot wants its arm to point at the flag. Press “Take a step.” See how the hand gets closer?</p>',
-      '<p>Now press “Give it a nudge.” The robot checks where its arm is and tries again.</p>',
-      question('How does the robot get back toward the flag after a nudge?', 'It checks where its arm is now and adjusts its next move. That is called feedback.'),
+      '<p>Now press “Give it a nudge” to throw the robot off course! Then try another step.</p>',
+      question('Did the robot still get closer to the flag after the nudge? Do you know why?', 'Yes! It checks where its hand is now and adjusts its next move. That is called feedback.'),
     ],
     lab('control'),
-  ],
-  [
-    'Your turn',
-    'Play robot and guide',
-    [
-      '<p>One friend is the robot. The other points to an imaginary ball. Pick the bends, reach slowly, then look and adjust.</p>',
-      '<p>Swap jobs. This time the guide chooses the bends first. Can you guess where the hand will land?</p>',
-      prompt('Try Studio.', 'Open Kid GUI (Buttons) with a grown-up and look for the arm controls.'),
-    ],
-    studio,
   ],
 ];
 const clip = (cs) => `<figure class="photo">
@@ -273,8 +282,7 @@ university.push(
   ]
 );
 children.push(
-  ...kidControls(false, controlPhoto, lab),
-  ...kidProgramming(false, controlPhoto),
+  ...kidControls(false, controlPhoto, lab, studio),
   [
     'Simulator example',
     'Which way will the ball roll?',
@@ -300,6 +308,7 @@ children.push(
       '<p>You can push the ball in the simplest pyCub Studio mode, <b>Kid GUI (Buttons)</b>, just by clicking. Switch to Studio, choose <b>Table with a ball</b> and click <b>Restart World</b>.</p>',
       '<aside>Try your own moves first. Which buttons bring the right hand behind the ball? Let each move finish before trying the next. Check <b>Hits</b> and <b>After 2 s</b>, measured two simulated seconds after the last touch.</aside>',
       question('What counts as a hit?', 'The robot touched the ball. Watch where the ball goes and try for a clean push with the arm clear of the table.'),
+      '<p>Finished, or was this too easy? Go to the next slide and try moving the robot with Scratch blocks.</p>',
     ],
     movementSolution('Show one way to push the ball', [
       'Choose <b>Medium</b> speed and a <b>30°</b> step. In <b>Right arm → Shoulder out / in</b>, click <b>In</b>.',
@@ -308,10 +317,11 @@ children.push(
       'Choose <b>30°</b> again and click <b>Right</b> in <b>Body → Turn body</b> to sweep the ball sideways.',
     ], 'Restart the world before trying these moves.'),
   ],
+  ...kidProgramming(false, controlPhoto),
 );
 
-const csScene = photo('robot', 'Modrobílý iCub před stolem s červeným míčkem', 'Simulátor pyCub · exercise_1.yaml');
-const csTable = photo('table', 'Pohled přes stůl na míček a paže robota', 'Simulátor pyCub · pohled přes stůl');
+const csScene = photo('robot', 'Modrobílý iCub před stolem s červeným míčkem', 'Simulátor pyCub · Pohled na robota a míček');
+const csTable = photo('table', 'Pohled přes stůl na míček a paže robota', 'Simulátor pyCub · Pohled na ruku');
 const csStudio = photo('studio-cs', 'Úvodní obrazovka Studia s dětským ovládáním vlevo nahoře a normálním režimem vlevo dole', 'pyCub Studio · výběr režimu');
 const universityCs = [
   [
@@ -354,9 +364,14 @@ const universityCs = [
         ["L₁, L₂", "Délky nadloktí a předloktí. V modelu mají obě 10 cm."],
         ["cos, sin", "Kosinus udává vodorovný a sinus svislý podíl délky článku při úhlu měřeném od osy x."],
       ]),
-      question('Kde skončí ruka při úhlech (0°, 90°)?', 'Oba články měří 10 cm. První vede 10 cm vodorovně, druhý 10 cm nahoru. Ruka skončí v bodě <b>(10, 10) cm</b>.'),
+      question('Oba články měří 10 cm. Kde skončí ruka při úhlech (0°, 90°)?', 'První článek vede 10 cm vodorovně, druhý 10 cm nahoru. Ruka skončí v bodě <b>(10, 10) cm</b>.'),
+      derivation('Jak odvodíme rovnice z trojúhelníků?', [
+        'Zapněte <b>Zobrazit trojúhelníky a hodnoty</b>. Každý barevný článek je přepona pravoúhlého trojúhelníku. Čárkované strany ukazují vodorovný posun <var>Δx</var> a svislý posun <var>Δy</var>. Vlevo a dolů jsou posuny záporné.',
+        `Označme <var>θ</var> úhel od kladného směru osy x a <var>L</var> délku článku. Platí ${inlineMath('cos θ = Δx / L')} a ${inlineMath('sin θ = Δy / L')}. Vynásobením délkou <var>L</var> dostaneme ${inlineMath('Δx = L cos θ')} a ${inlineMath('Δy = L sin θ')}.`,
+        `Pro první článek použijeme ${inlineMath('θ = q₁')} a pro druhý ${inlineMath('θ = q₁ + q₂')}. Sečtením modrého a oranžového vodorovného posunu dostaneme ${axis('x')}, sečtením svislých posunů dostaneme ${axis('y')}.`,
+      ]),
     ],
-    lab('fk'),
+    lab('fk-triangles'),
   ],
   [
     'Inverzní kinematika',
@@ -369,11 +384,17 @@ const universityCs = [
         ["q₁, q₂", "Úhel nadloktí vůči vodorovné ose a úhel předloktí vůči nadloktí."],
         ["L₁, L₂", "Délky nadloktí a předloktí. V modelu mají obě 10 cm."],
         ["c, arccos, ±", "Vzorec vypočte c = cos q₂. Arkuskosinus určí velikost úhlu. Obě znaménka dávají dvě polohy lokte, pokud jsou obě možné."],
-        ["atan2(y, x)", "Úhel vektoru (x, y) od osy x. Funkce určí kvadrant podle znamének obou souřadnic."],
+        ["α, β", "Vlevo ukazuje α směr od ramene k cíli. Vpravo ukazuje β směr od ramene k ruce, když nadloktí míří vodorovně doprava a loket zůstává stejně ohnutý. Výchozí směr pro oba úhly je vodorovně doprava. Otočení proti směru hodinových ručiček je kladné."],
+        ["atan2(y, x)", "Úhel se znaménkem od kladného směru osy x k bodu (x, y). Prvním argumentem je svislá souřadnice, druhým vodorovná."],
       ]),
       question('Lze do stejného bodu dosáhnout dvěma způsoby?', 'Ano. Při úhlech (0°, 90°) i (90°, −90°) je ruka v bodě (10, 10) cm. U robota ověřte, které úhly se vejdou do rozsahů kloubů.'),
+      derivation('Jak vypočítáme oba kloubové úhly?', [
+        `Zapněte <b>Zobrazit trojúhelníky</b>. Vlevo značí čárkovaná strana vzdálenost <var>r</var> od ramene k cíli. Platí ${inlineMath('r² = x² + y²')}. Vnitřní úhel u lokte je ${inlineMath('180° − |q₂|')}, kde svislé čáry značí velikost ohnutí bez znaménka. Z kosinové věty dostaneme ${inlineMath('x² + y² = L₁² + L₂² + 2 L₁ L₂ cos q₂')}.`,
+        `Z rovnice vyjádříme ${inlineMath('cos q₂')} jako <var>c</var>. Funkce ${inlineMath('arccos(c)')} udává velikost ohnutí. Kosinus má stejnou hodnotu pro obě znaménka úhlu. Pro články délky 10 cm a cíl (10, 10) cm vyjde ${inlineMath('c = 0')}, takže ${inlineMath('q₂ = ±90°')}.`,
+        `Směr k cíli vlevo je ${inlineMath('α = atan2(y, x)')}. Směr k ruce vpravo je ${inlineMath('β = atan2(y₀, x₀)')}, kde ${inlineMath('x₀')} a ${inlineMath('y₀')} jsou souřadnice ruky v pravém nákresu. Rameno otočíme o rozdíl úhlů ${inlineMath('q₁ = α − β')}.`,
+      ]),
     ],
-    lab('ik'),
+    lab('ik-triangles'),
   ],
   [
     'Pracovní prostor',
@@ -388,6 +409,10 @@ const universityCs = [
         ["Pracovní prostor", "Množina bodů, do kterých ruka dosáhne."],
       ]),
       question('Co se stane na hranici dosahu 20 cm?', 'Oba deseticentimetrové články leží v jedné přímce. V této <b>singularitě</b> ztrácí ruka jeden směr okamžitého pohybu. Vzdálený cíl leží až za touto hranicí.'),
+      derivation('Jak odvodíme hranice dosahu?', [
+        `Při nataženém lokti míří oba články stejným směrem. Součet jejich délek dává největší dosah ${inlineMath('L₁ + L₂')}. Při úplném ohnutí lokte míří články proti sobě. Nejmenší dosah je absolutní hodnota rozdílu délek ${inlineMath('|L₁ − L₂|')}.`,
+        `Při ohýbání lokte se vzdálenost plynule mění mezi oběma mezemi. Otočením ramene může ideální paže dosáhnout do této vzdálenosti v libovolném směru. Pro dva články délky 10 cm platí ${inlineMath('0 cm ≤ r ≤ 20 cm')}, takže cíl ve vzdálenosti 25 cm leží 5 cm mimo dosah.`,
+      ]),
     ],
     lab('ik'),
   ],
@@ -533,23 +558,12 @@ const childrenCs = [
     'Kousek po kousku k vlajce',
     [
       '<p>Robot chce rukou ukázat na vlajku. Stiskni „Udělat krok“. Vidíš, jak se ruka přiblížila?</p>',
-      '<p>Teď stiskni „Šťouchnout“. Robot zjistí, kde ruku právě má. Zkus další krok!</p>',
-      question('Jak se robot po šťouchnutí vrátí směrem k vlajce?', 'Zjistí, kde má ruku teď, a podle toho opraví další pohyb. Tomu se říká zpětná vazba.'),
+      '<p>Teď stiskni „Šťouchnout“ a rozhoď robota! Potom zkus další krok.</p>',
+      question('Uměl se robot i po šťouchnutí přiblížit k vlajce? A víš proč?', 'Uměl! Zjistí, kde má ruku teď, a podle toho opraví další pohyb. Tomu se říká zpětná vazba.'),
     ],
     lab('control'),
   ],
-  [
-    'Teď jste na řadě vy',
-    'Zahrajte si na robota',
-    [
-      '<p>Jeden z vás bude robot. Druhý ukáže, kde si představuje míček. Pomalu k němu natáhni robotí ruku, podívej se, kam dosáhla, a oprav pohyb.</p>',
-      '<p>Vyměňte si role. Tentokrát průvodce řekne, jak ohnout loket. Uhádnete, kde ruka skončí?</p>',
-      prompt('Vyzkoušej Studio.', 'S dospělým otevři „Dětské ovládání (Tlačítka)“ a najdi tlačítka pro pohyb rukou.'),
-    ],
-    csStudio,
-  ],
-  ...kidControls(true, controlPhoto, lab),
-  ...kidProgramming(true, controlPhoto),
+  ...kidControls(true, controlPhoto, lab, csStudio),
   [
     'Ukázka ze simulátoru',
     'Kam se míček skutálí?',
@@ -575,6 +589,7 @@ const childrenCs = [
       '<p>Míček můžeš odstrčit i v nejjednodušším režimu pyCub Studia, <b>Dětské ovládání (Tlačítka)</b>. Stačí klikat. Přepni do Studia, vyber <b>Stůl s míčkem</b> a klikni na <b>Restartovat svět</b>.</p>',
       '<aside>Nejdřív vymysli vlastní pohyby. Kterými tlačítky dostaneš pravou ruku za míček? Před dalším kliknutím počkej, až pohyb skončí. Sleduj <b>Zásahy</b> a údaj <b>Po 2 s</b>, který ukazuje vzdálenost po dvou sekundách simulace od posledního dotyku.</aside>',
       question('Co se počítá jako zásah?', 'Robot se dotkl míčku. Sleduj, kam se míček kutálí, a zkus ho odstrčit, aniž by ruka narazila do stolu.'),
+      '<p>Máš hotovo nebo je to moc snadné? Přejdi na další snímek a zkus robota rozhýbat pomocí bloků ve Scratchi.</p>',
     ],
     movementSolution('Ukaž postup pro odstrčení míčku', [
       'Zvol rychlost <b>Středně</b> a krok <b>30°</b>. V panelu <b>Pravá ruka → Rameno do strany / k tělu</b> klikni na <b>K tělu</b>.',
@@ -583,6 +598,7 @@ const childrenCs = [
       'Vrať krok na <b>30°</b> a v panelu <b>Tělo → Otáčení těla</b> klikni na <b>Doprava</b>. Ruka odstrčí míček do strany.',
     ], 'Před vyzkoušením těchto pohybů restartuj svět.'),
   ],
+  ...kidProgramming(true, controlPhoto),
 ];
 
 buildDeck(import.meta.url, {

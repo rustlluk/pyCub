@@ -105,6 +105,7 @@ def plot_tracking(work):
     config.write_text(f"parent: {scene.as_posix()}\ngui:\n  standard: false\n  web: false\n")
     traces = []
     joint = "r_elbow"
+    threshold = 0.20
     for limit in (0.25, 1.0):
         client = pyCub(config=str(config))
         try:
@@ -115,16 +116,30 @@ def plot_tracking(work):
             for _ in range(round(1.4 / dt)):
                 client.update_simulation(None)
                 values.append(client.get_joint_state(joint)[0] - q0)
-            traces.append(values)
+            index = next(i for i, value in enumerate(values) if value >= threshold)
+            before, after = values[index - 1:index + 1]
+            fraction = (threshold - before) / (after - before)
+            crossing_time = (index - 1 + fraction) * dt
+            traces.append((limit, dt, values, crossing_time))
+            print(f"{limit:g} rad/s reaches {threshold:.2f} rad at {crossing_time:.2f} s")
         finally:
             client.disconnect()
     for lang in ("en", "cs"):
         cs = lang == "cs"
         fig, ax = plt.subplots(figsize=(6.3, 4.0), layout="constrained")
         ax.axhline(0.25, linestyle="--", color="#425466", label="Cíl" if cs else "Target")
-        for values, color, label in zip(traces, ["#0065bd", "#aa5017"],
-                                        ["0,25 rad/s" if cs else "0.25 rad/s", "1 rad/s"]):
+        ax.axhline(threshold, linestyle=":", color="#6e7c89", lw=1.5)
+        for (limit, dt, values, crossing_time), color in zip(traces, ("#0065bd", "#aa5017")):
+            label = f"{limit:g} rad/s"
+            time_label = f"{crossing_time:.2f} s"
+            if cs:
+                label = label.replace(".", ",")
+                time_label = time_label.replace(".", ",")
             ax.plot([i * dt for i in range(len(values))], values, lw=3, color=color, label=label)
+            ax.vlines(crossing_time, 0, threshold, colors=color, linestyles=":", lw=1.7)
+            ax.scatter(crossing_time, threshold, s=44, color=color, edgecolor="white", zorder=4)
+            ax.annotate(time_label, (crossing_time, 0.025), xytext=(5, 0), textcoords="offset points",
+                        color=color, va="center", fontweight="bold")
         ax.set(xlabel="Čas simulace (s)" if cs else "Simulation time (s)",
                ylabel="Změna úhlu v lokti (rad)" if cs else "Change in elbow angle (rad)",
                ylim=(-0.01, 0.28), xlim=(0, 1.4))

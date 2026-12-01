@@ -8,8 +8,10 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu")
 os.environ.setdefault("QTWEBENGINE_DISABLE_SANDBOX", "1")
 
-from PySide6.QtCore import QEventLoop, QTimer, QUrl
+from PySide6.QtCore import QEventLoop, Qt, QTimer, QUrl
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
+from PySide6.QtWebEngineCore import QWebEngineSettings
 from PySide6.QtWebEngineWidgets import QWebEngineView
 
 folder = Path(__file__).resolve().parent
@@ -25,14 +27,18 @@ def evaluate(page, script):
     return result[0]
 
 
-def check(view, filename, count):
-    print(f"Checking {filename} at width {view.width()}", flush=True)
+def load(view, filename):
     loop = QEventLoop()
     view.loadFinished.connect(loop.quit)
     view.load(QUrl.fromLocalFile(str(folder / filename)))
     QTimer.singleShot(10000, loop.quit)
     loop.exec()
     view.loadFinished.disconnect(loop.quit)
+
+
+def check(view, filename, count):
+    print(f"Checking {filename} at width {view.width()}", flush=True)
+    load(view, filename)
     page = view.page()
     assert evaluate(page, "slides.length") == count
     for i in range(count):
@@ -53,7 +59,7 @@ def check(view, filename, count):
           if (!document.querySelector('video').canPlayType('video/mp4')) return false;
           if (!document.querySelector('.counter').textContent.startsWith(cs ? 'Snímek' : 'Slide')) return false;
           const questions = [...document.querySelectorAll('details.question')];
-          if (questions.length !== (kids ? 9 : 13)) return false;
+          if (questions.length !== (kids ? 9 : 16)) return false;
           for (const question of questions) {
             const summary = question.querySelector('summary');
             const answer = question.querySelector('p, ol');
@@ -63,11 +69,42 @@ def check(view, filename, count):
             summary.click();
             if (question.open) return false;
           }
-          if (kids && slides.at(-1).querySelector('details.question ol')?.children.length !== 4) return false;
+          if (kids && document.querySelector('.slide > details.question ol')?.children.length !== 4) return false;
           if (!kids) {
             const inline = document.querySelector('article :not(pre) > code');
             const block = document.querySelector('pre > code');
             if (getComputedStyle(inline).backgroundColor === getComputedStyle(block).backgroundColor) return false;
+            const construction = slides[2].querySelector('[data-lab=fk-triangles]');
+            const toggle = construction.querySelector('button');
+            const svg = construction.querySelector('svg');
+            if (toggle.getAttribute('aria-pressed') !== 'false' || svg.querySelector('polygon')) return false;
+            toggle.click();
+            if (toggle.getAttribute('aria-pressed') !== 'true' || svg.querySelectorAll('polygon').length !== 2) return false;
+            const componentLabels = [...svg.querySelectorAll('.fk-component')].map(label => label.textContent);
+            if (componentLabels.join(' ') !== 'Δx₁ Δy₁ Δx₂ Δy₂') return false;
+            const elbow = construction.querySelectorAll('input')[1];
+            elbow.value = -90; elbow.dispatchEvent(new Event('input'));
+            if (!svg.textContent.includes('q₁ + q₂ = -60°') ||
+                !svg.textContent.includes(cs ? '(5,0; -8,7) cm' : '(5.0, -8.7) cm')) return false;
+            toggle.click();
+            if (toggle.getAttribute('aria-pressed') !== 'false' || svg.querySelector('polygon') || elbow.value !== '-90') return false;
+            const inverse = slides[3].querySelector('[data-lab=ik-triangles]');
+            const [, across, far, flip, triangles] = inverse.querySelectorAll('button');
+            const inversePlot = inverse.querySelector('svg');
+            if (triangles.getAttribute('aria-pressed') !== 'false' || inversePlot.querySelector('polygon')) return false;
+            triangles.click();
+            if (inversePlot.querySelectorAll('polygon').length !== 2 ||
+                !inversePlot.textContent.includes('β = 45° · q₁ = α − β = 0°')) return false;
+            const directions = [...inversePlot.querySelectorAll('text')].map(label => label.textContent);
+            if (!directions.includes('α') || !directions.includes('β')) return false;
+            flip.click();
+            if (!inversePlot.textContent.includes('β = -45° · q₁ = α − β = 90°')) return false;
+            far.click();
+            if (!flip.disabled || inversePlot.querySelector('polygon')) return false;
+            across.click();
+            if (flip.disabled || inversePlot.querySelectorAll('polygon').length !== 2) return false;
+            triangles.click();
+            if (inversePlot.querySelector('polygon') || across.getAttribute('aria-pressed') !== 'true') return false;
           }
           const jog = document.querySelector("[data-lab=jog]");
           if (jog) {
@@ -104,6 +141,42 @@ def check(view, filename, count):
     """), filename
 
 
+def wait_for(page, script):
+    for _ in range(100):
+        if evaluate(page, script):
+            return
+        QTest.qWait(50)
+    raise AssertionError(f"Timed out waiting for {script}")
+
+
+def check_fullscreen_language(view):
+    page = view.page()
+    page.settings().setAttribute(QWebEngineSettings.WebAttribute.FullScreenSupportEnabled, True)
+    page.fullScreenRequested.connect(lambda request: request.accept())
+    for filename, translated in [
+        ("index.html", "index-cs.html"),
+        ("kids-cs.html", "kids.html"),
+    ]:
+        print(f"Checking fullscreen language switch from {filename}", flush=True)
+        load(view, filename)
+        wait_for(page, f"location.pathname.endsWith('/{filename}') && document.readyState === 'complete'")
+        evaluate(page, "location.hash = 'slide-3'; show(); document.querySelector('#fullscreen').focus()")
+        QTest.keyClick(view.focusProxy(), Qt.Key.Key_Return)
+        wait_for(page, "document.fullscreenElement === document.documentElement")
+
+        evaluate(page, "window.addEventListener('message', event => { window.deckLocation = event.data.href })")
+        evaluate(page, "document.querySelector('.language').click()")
+        wait_for(page, f"window.deckLocation?.endsWith('/{translated}#slide-3')")
+        assert evaluate(page, "document.fullscreenElement === document.documentElement")
+
+        evaluate(page, "void document.exitFullscreen()")
+        wait_for(page, f"""
+            location.href.endsWith('/{translated}#slide-3') && document.readyState === 'complete' &&
+            !document.fullscreenElement &&
+            document.querySelector('.slide:not([hidden])')?.id === 'slide-3'
+        """)
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as work:
         for key in ("XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_CONFIG_HOME"):
@@ -116,4 +189,6 @@ if __name__ == "__main__":
             for suffix in ["", "-cs"]:
                 check(view, f"index{suffix}.html", 15)
                 check(view, f"kids{suffix}.html", 16)
-        print("All four editions passed at desktop and mobile sizes.")
+        view.resize(1366, 768)
+        check_fullscreen_language(view)
+        print("All four editions passed at desktop and mobile sizes, including fullscreen language switching.")

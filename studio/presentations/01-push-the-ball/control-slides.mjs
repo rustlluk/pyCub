@@ -9,16 +9,25 @@ client.move_position(joint, target, velocity=0.5)
 actual = client.get_joint_state(joint)[0]
 print(target - actual)`;
 
-const velocityCode = `joint = "r_elbow"
+const velocityCode = `engine = client.getPhysicsEngineParameters()
+dt = engine["fixedTimeStep"]
+steps_per_second = 1 / dt
+duration = 0.5
+steps = round(duration * steps_per_second)
+
+joint = "r_elbow"
 start = client.get_joint_state(joint)[0]
 client.move_velocity(joint, 0.5)
 try:
-    for _ in range(120):
+    for _ in range(steps):
         client.update_simulation(None)
 finally:
     client.move_velocity(joint, 0)
 
-print(client.get_joint_state(joint)[0] - start)`;
+end = client.get_joint_state(joint)[0]
+print("Steps/s:", steps_per_second)
+print("Simulated time (s):", steps * dt)
+print("Angle change (rad):", end - start)`;
 
 function example(code, caption) {
   return `<figure class="photo snippet">
@@ -30,8 +39,8 @@ function example(code, caption) {
 export function studentControls(cs, photo) {
   const topic = cs ? 'Normální režim · Řízení kloubu' : 'Normal Mode · Joint control';
   const chart = photo(cs ? 'elbow-response-cs' : 'elbow-response-en',
-    cs ? 'Při obou rychlostních limitech se úhel změní o 0,25 rad. S vyšším limitem dosáhne loket cíle dříve.'
-       : 'Both elbow traces settle at a change of 0.25 rad. The trace with the higher speed limit arrives first.',
+    cs ? 'Tečkované čáry vyznačují průsečíky se změnou úhlu 0,20 rad. Oranžová křivka jí dosáhne za 0,20 s, modrá za 0,80 s. Obě se ustálí na změně 0,25 rad.'
+       : 'Dotted guides mark an angle change of 0.20 rad. The orange trace reaches it at 0.20 s and the blue trace at 0.80 s. Both settle at a change of 0.25 rad.',
     cs ? 'Měření v pyCub · pravý loket · exercise_1.yaml' : 'Measured in pyCub · right elbow · exercise_1.yaml');
   if (cs) return [
     [
@@ -49,7 +58,8 @@ export function studentControls(cs, photo) {
       'Jak daleko se dostane za půl sekundy?',
       [
         '<p>Spusťte druhou ukázku ze stejné výchozí polohy. Tentokrát zadáte rychlost 0,5 rad/s. O délce pohybu rozhodne doba, po kterou příkaz působí.</p>',
-        `<p>Ve světě cvičení připadá na jednu sekundu 240 fyzikálních kroků. Po 120 krocích zadáme nulovou rychlost. Pokud kloub sleduje příkaz přesně, natočí se o ${inlineMath('0,5 rad/s × 0,5 s = 0,25 rad')}.</p>`,
+        '<p><code>fixedTimeStep</code> udává, o kolik sekund simulace postoupí za jeden krok. Převrácená hodnota je počet kroků za sekundu. Vynásobte ho požadovanou dobou a zaokrouhlete na celé kroky. Ve světě cvičení je to 120 kroků za 0,5 s při 240 krocích za sekundu.</p>',
+        `<p>Uplynulý čas simulace je počet kroků krát <code>dt</code>. Při přesném sledování rychlosti by změna úhlu byla ${inlineMath('0,5 rad/s × 0,5 s = 0,25 rad')}.</p>`,
         question('Jak dopadl zkušební běh?', 'Ve světě s míčkem jsme naměřili změnu přibližně −0,20 rad. V rychlostním režimu pyCub omezuje moment motoru. Při zatížení gravitací se tak skutečná rychlost může od požadované lišit i znaménkem.'),
       ],
       example(velocityCode, 'Řízení rychlosti · každý průchod smyčkou posune simulaci o jeden krok'),
@@ -58,9 +68,9 @@ export function studentControls(cs, photo) {
       topic,
       'Stejný cíl, dvě rychlosti',
       [
-        '<p>Graf ukazuje dvě měření v simulátoru. V obou bězích dostal loket příkaz změnit úhel o 0,25 rad. Modrá křivka má limit 0,25 rad/s, oranžová 1 rad/s.</p>',
-        '<p>Odečtěte čas, kdy každý pohyb dosáhl změny 0,20 rad.</p>',
-        question('Jak graf ukazuje stejný cíl při dvou rychlostech?', 'Oranžová křivka dosáhne 0,20 rad dřív. Obě se ustálí na změně 0,25 rad. Při odstrčení míčku zkuste změnit jen rychlost a pak změřte vzdálenost míčku od stolu.'),
+        '<p>Graf porovnává dva běhy s řízením polohy. V obou se má úhel lokte zvětšit o 0,25 rad. Modrá křivka má rychlostní limit 0,25 rad/s, oranžová 1 rad/s.</p>',
+        '<p>Na svislé ose najděte 0,20 rad a sledujte tečkovanou čáru ke dvěma bodům. Od každého bodu se po svislé tečkované čáře dostanete k času na vodorovné ose.</p>',
+        question('Za jak dlouho dosáhne modrá a oranžová křivka změny o 0,20 rad?', 'Oranžová za přibližně <b>0,20 s</b>, modrá za <b>0,80 s</b>. Obě se nakonec ustálí na stejné cílové změně 0,25 rad.'),
       ],
       chart,
     ],
@@ -81,7 +91,8 @@ export function studentControls(cs, photo) {
       'How far in half a second?',
       [
         '<p>Run this second snippet from the same starting pose. This time the command asks for 0.5 rad/s. How far the elbow turns depends on how long that command runs.</p>',
-        `<p>The exercise world takes 240 physics steps per second. After 120 steps, command zero speed. With perfect tracking, the turn would be ${inlineMath('0.5 rad/s × 0.5 s = 0.25 rad')}.</p>`,
+        '<p><code>fixedTimeStep</code> is the number of simulated seconds per physics step. Take its reciprocal to get steps per second. Multiply by the desired duration and round to whole steps. In the exercise world, 240 steps per second gives 120 steps for 0.5 s.</p>',
+        `<p>Elapsed simulation time is the step count times <code>dt</code>. With perfect velocity tracking, the turn would be ${inlineMath('0.5 rad/s × 0.5 s = 0.25 rad')}.</p>`,
         question('What happened in a test run?', 'The measured change was about −0.20 rad. pyCub limits motor effort in velocity mode. With gravity acting on the arm, the elbow turned opposite to the command.'),
       ],
       example(velocityCode, 'Velocity control · each loop iteration advances one physics step'),
@@ -90,16 +101,16 @@ export function studentControls(cs, photo) {
       topic,
       'Same target, two speeds',
       [
-        '<p>These are two simulator runs. Both ask for 0.25 rad of extra elbow bend. Blue limits the speed to 0.25 rad/s. Orange allows 1 rad/s.</p>',
-        '<p>Read off the time each trace takes to reach 0.20 rad.</p>',
-        question('How do the two traces show the same target?', 'Orange gets to 0.20 rad sooner. Both traces settle at 0.25 rad. For the ball push, try varying the speed limit and measure how far the ball goes.'),
+        '<p>These two position-control runs both ask for 0.25 rad of extra elbow bend. The blue run limits speed to 0.25 rad/s and the orange run allows 1 rad/s.</p>',
+        '<p>Start at 0.20 rad on the vertical axis and follow the dotted line to the two dots. Follow each dotted guide down to read the time on the horizontal axis.</p>',
+        question('When does each run reach an elbow angle change of 0.20 rad?', 'The orange run reaches it at about <b>0.20 s</b> and the blue run at <b>0.80 s</b>. Both settle at the same target change of 0.25 rad.'),
       ],
       chart,
     ],
   ];
 }
 
-export function kidControls(cs, photo, lab) {
+export function kidControls(cs, photo, lab, studio) {
   const lang = cs ? 'cs' : 'en';
   const topic = cs ? 'Dětské ovládání · Tlačítka' : 'Kid GUI · Buttons';
   const arm = photo('right-arm-' + lang,
@@ -111,9 +122,26 @@ export function kidControls(cs, photo, lab) {
   if (cs) return [
     [
       topic,
+      'Zastav ruku v kroužku',
+      [
+        '<p>Dostaň bílou tečku (ruku) do modrého kroužku. Tam má ruka čekat před odstrčením míčku.</p>',
+        '<p><b>Krok</b> určuje, o kolik stupňů (°) se loket otočí po jednom stisknutí. Zvol krok 15° a stiskni <b>Ohnout</b>. Zkus menší krok 5°, když jsi blízko kroužku. Pokud ho přejedeš, zkus <b>Natáhnout</b>.</p>',
+        '<aside>Až se trefíš, ukaž, kde by měl ležet míček, aby ho další pohyb ruky zasáhl.</aside>',
+      ],
+      lab('jog'),
+    ],
+    [
+      topic,
+      'Vyzkoušej pyCub Studio',
+      [
+        '<p>Přepni se do Studia. Na úvodní obrazovce otevři <b>Dětské ovládání (Tlačítka)</b> a najdi tlačítka pro pohyb rukou.</p>',
+      ],
+      studio,
+    ],
+    [
+      topic,
       'Které tlačítko ohne loket?',
       [
-        '<p><b>Teď si to vyzkoušej v pyCub Studiu.</b> Přepni se z prezentace do Studia a na úvodní obrazovce otevři <b>Dětské ovládání (Tlačítka)</b>.</p>',
         '<p>Na panelu <b>Pravá ruka</b> najdi řádek <b>Loket</b>. Ve Studiu jednou stiskni <b>Ohnout</b> a sleduj, kam se pohne robotova dlaň.</p>',
         question('Kterým tlačítkem pošleš ruku zase zpátky?', 'Tlačítkem <b>Natáhnout</b>. Vyzkoušej ho a sleduj ruku.'),
       ],
@@ -123,29 +151,35 @@ export function kidControls(cs, photo, lab) {
       topic,
       'Malý pohyb, nebo velký?',
       [
-        '<p>Nastav <b>Krok</b> na <b>5°</b> a rychlost na <b>Pomalu</b>. Stiskni Ohnout, počkej a vrať loket tlačítkem Natáhnout.</p>',
-        '<p>Teď vyber <b>15°</b> a stiskni Ohnout ještě jednou. Značka ° znamená stupně. Větší počet stupňů znamená větší otočení.</p>',
-        question('Kdy ruka urazila delší cestu?', 'Při kroku 15°. Krok říká, o kolik se kloub otočí, a rychlost říká, jak rychle se otočí.'),
+        '<p><b>Krok</b> říká, o kolik se kloub otočí po jednom stisknutí tlačítka. Značka ° znamená stupně. Rychlost říká, jak rychle se kloub otočí.</p>',
+        question('Při kterém kroku se ruka posune dál, při 5° nebo 15°?', 'Při kroku 15°. Větší počet stupňů znamená větší otočení.'),
       ],
       settings,
-    ],
-    [
-      topic,
-      'Zastav ruku v kroužku',
-      [
-        '<p>Vyzkoušej si ovládání tady na snímku. Bílá tečka je ruka a modrý kroužek je místo, kde má před odstrčením čekat.</p>',
-        '<p>Vyber krok a stiskni <b>Ohnout</b>. Podívej se, kde ruka skončila. Pokud kroužek přejedeš, zkus <b>Natáhnout</b> nebo menší krok.</p>',
-        '<aside>Až se trefíš, ukaž, kde by měl ležet míček, aby ho další pohyb ruky zasáhl.</aside>',
-      ],
-      lab('jog'),
     ],
   ];
   return [
     [
       topic,
+      'Stop the hand in the ring',
+      [
+        '<p>Move the white dot (the hand) into the blue ring. That’s where you want the hand to wait before pushing the ball.</p>',
+        '<p><b>Step</b> sets how many degrees (°) the elbow turns with each press. Choose 15° and press <b>Bend</b>. Try the smaller 5° step when you’re close to the ring. If you go past it, try <b>Straighten</b>.</p>',
+        '<aside>Once you land in the ring, point to where the ball would need to be for the next move to hit it.</aside>',
+      ],
+      lab('jog'),
+    ],
+    [
+      topic,
+      'Try pyCub Studio',
+      [
+        '<p>Switch to Studio. On the home screen, open <b>Kid GUI (Buttons)</b> and find the arm controls.</p>',
+      ],
+      studio,
+    ],
+    [
+      topic,
       'Which button bends the elbow?',
       [
-        '<p><b>Try it now in pyCub Studio.</b> Switch from the slides to Studio. On the home screen, open <b>Kid GUI (Buttons)</b>.</p>',
         '<p>Find the <b>Elbow</b> row on the <b>Right arm</b> panel. In Studio, press <b>Bend</b> once and watch where the robot’s hand goes.</p>',
         question('Which button sends the hand back the other way?', '<b>Straighten</b>. Try it and watch the hand.'),
       ],
@@ -155,21 +189,10 @@ export function kidControls(cs, photo, lab) {
       topic,
       'A little bend or a big bend?',
       [
-        '<p>Set <b>Step</b> to <b>5°</b> and choose <b>Slow</b>. Press Bend, watch it finish, then press Straighten to go back.</p>',
-        '<p>Now choose <b>15°</b> and press Bend once more. The ° sign means degrees. More degrees means a bigger turn.</p>',
-        question('Which tap took the hand farther?', 'The 15° step. Step tells the joint how far to turn, and speed tells it how quickly to turn.'),
+        '<p><b>Step</b> tells the joint how far to turn with one press of a button. The ° sign means degrees. Speed tells the joint how quickly to turn.</p>',
+        question('Which step will move the hand farther, 5° or 15°?', 'The 15° step. More degrees means a bigger turn.'),
       ],
       settings,
-    ],
-    [
-      topic,
-      'Stop the hand in the ring',
-      [
-        '<p>Try the buttons here on the slide. The white dot is the hand. The blue ring is where you want it to wait before a push.</p>',
-        '<p>Choose a step, then press <b>Bend</b>. Look where the hand lands. If it goes past the ring, try <b>Straighten</b> or a smaller step.</p>',
-        '<aside>Once you land in the ring, point to where the ball would need to be for the next move to hit it.</aside>',
-      ],
-      lab('jog'),
     ],
   ];
 }

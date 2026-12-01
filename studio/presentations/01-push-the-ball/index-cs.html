@@ -53,7 +53,7 @@
         </article>
         <figure class="photo">
           <img src="assets/robot.png" alt="Modrobílý iCub před stolem s červeným míčkem">
-          <figcaption>Simulátor pyCub · exercise_1.yaml</figcaption>
+          <figcaption>Simulátor pyCub · Pohled na robota a míček</figcaption>
         </figure>
       </section>
 
@@ -100,11 +100,17 @@
             </dl>
           </details>
           <details class="question">
-            <summary>Kde skončí ruka při úhlech (0°, 90°)?</summary>
-            <p>Oba články měří 10 cm. První vede 10 cm vodorovně, druhý 10 cm nahoru. Ruka skončí v bodě <b>(10, 10) cm</b>.</p>
+            <summary>Oba články měří 10 cm. Kde skončí ruka při úhlech (0°, 90°)?</summary>
+            <p>První článek vede 10 cm vodorovně, druhý 10 cm nahoru. Ruka skončí v bodě <b>(10, 10) cm</b>.</p>
+          </details>
+          <details class="derivation question">
+            <summary>Jak odvodíme rovnice z trojúhelníků?</summary>
+            <p>Zapněte <b>Zobrazit trojúhelníky a hodnoty</b>. Každý barevný článek je přepona pravoúhlého trojúhelníku. Čárkované strany ukazují vodorovný posun <var>Δx</var> a svislý posun <var>Δy</var>. Vlevo a dolů jsou posuny záporné.</p>
+            <p>Označme <var>θ</var> úhel od kladného směru osy x a <var>L</var> délku článku. Platí <span class="inline-math">cos θ = Δx / L</span> a <span class="inline-math">sin θ = Δy / L</span>. Vynásobením délkou <var>L</var> dostaneme <span class="inline-math">Δx = L cos θ</span> a <span class="inline-math">Δy = L sin θ</span>.</p>
+            <p>Pro první článek použijeme <span class="inline-math">θ = q₁</span> a pro druhý <span class="inline-math">θ = q₁ + q₂</span>. Sečtením modrého a oranžového vodorovného posunu dostaneme <var class="axis">x</var>, sečtením svislých posunů dostaneme <var class="axis">y</var>.</p>
           </details>
         </article>
-        <div class="lab" data-lab="fk"></div>
+        <div class="lab" data-lab="fk-triangles"></div>
       </section>
 
       <section class="slide" id="slide-4" aria-labelledby="title-3">
@@ -124,16 +130,24 @@
               <dd>Délky nadloktí a předloktí. V modelu mají obě 10 cm.</dd>
               <dt>c, arccos, ±</dt>
               <dd>Vzorec vypočte c = cos q₂. Arkuskosinus určí velikost úhlu. Obě znaménka dávají dvě polohy lokte, pokud jsou obě možné.</dd>
+              <dt>α, β</dt>
+              <dd>Vlevo ukazuje α směr od ramene k cíli. Vpravo ukazuje β směr od ramene k ruce, když nadloktí míří vodorovně doprava a loket zůstává stejně ohnutý. Výchozí směr pro oba úhly je vodorovně doprava. Otočení proti směru hodinových ručiček je kladné.</dd>
               <dt>atan2(y, x)</dt>
-              <dd>Úhel vektoru (x, y) od osy x. Funkce určí kvadrant podle znamének obou souřadnic.</dd>
+              <dd>Úhel se znaménkem od kladného směru osy x k bodu (x, y). Prvním argumentem je svislá souřadnice, druhým vodorovná.</dd>
             </dl>
           </details>
           <details class="question">
             <summary>Lze do stejného bodu dosáhnout dvěma způsoby?</summary>
             <p>Ano. Při úhlech (0°, 90°) i (90°, −90°) je ruka v bodě (10, 10) cm. U robota ověřte, které úhly se vejdou do rozsahů kloubů.</p>
           </details>
+          <details class="derivation question">
+            <summary>Jak vypočítáme oba kloubové úhly?</summary>
+            <p>Zapněte <b>Zobrazit trojúhelníky</b>. Vlevo značí čárkovaná strana vzdálenost <var>r</var> od ramene k cíli. Platí <span class="inline-math">r² = x² + y²</span>. Vnitřní úhel u lokte je <span class="inline-math">180° − |q₂|</span>, kde svislé čáry značí velikost ohnutí bez znaménka. Z kosinové věty dostaneme <span class="inline-math">x² + y² = L₁² + L₂² + 2 L₁ L₂ cos q₂</span>.</p>
+            <p>Z rovnice vyjádříme <span class="inline-math">cos q₂</span> jako <var>c</var>. Funkce <span class="inline-math">arccos(c)</span> udává velikost ohnutí. Kosinus má stejnou hodnotu pro obě znaménka úhlu. Pro články délky 10 cm a cíl (10, 10) cm vyjde <span class="inline-math">c = 0</span>, takže <span class="inline-math">q₂ = ±90°</span>.</p>
+            <p>Směr k cíli vlevo je <span class="inline-math">α = atan2(y, x)</span>. Směr k ruce vpravo je <span class="inline-math">β = atan2(y₀, x₀)</span>, kde <span class="inline-math">x₀</span> a <span class="inline-math">y₀</span> jsou souřadnice ruky v pravém nákresu. Rameno otočíme o rozdíl úhlů <span class="inline-math">q₁ = α − β</span>.</p>
+          </details>
         </article>
-        <div class="lab" data-lab="ik"></div>
+        <div class="lab" data-lab="ik-triangles"></div>
       </section>
 
       <section class="slide" id="slide-5" aria-labelledby="title-4">
@@ -157,6 +171,11 @@
           <details class="question">
             <summary>Co se stane na hranici dosahu 20 cm?</summary>
             <p>Oba deseticentimetrové články leží v jedné přímce. V této <b>singularitě</b> ztrácí ruka jeden směr okamžitého pohybu. Vzdálený cíl leží až za touto hranicí.</p>
+          </details>
+          <details class="derivation question">
+            <summary>Jak odvodíme hranice dosahu?</summary>
+            <p>Při nataženém lokti míří oba články stejným směrem. Součet jejich délek dává největší dosah <span class="inline-math">L₁ + L₂</span>. Při úplném ohnutí lokte míří články proti sobě. Nejmenší dosah je absolutní hodnota rozdílu délek <span class="inline-math">|L₁ − L₂|</span>.</p>
+            <p>Při ohýbání lokte se vzdálenost plynule mění mezi oběma mezemi. Otočením ramene může ideální paže dosáhnout do této vzdálenosti v libovolném směru. Pro dva články délky 10 cm platí <span class="inline-math">0 cm ≤ r ≤ 20 cm</span>, takže cíl ve vzdálenosti 25 cm leží 5 cm mimo dosah.</p>
           </details>
         </article>
         <div class="lab" data-lab="ik"></div>
@@ -186,7 +205,7 @@
         </article>
         <figure class="photo">
           <img src="assets/table.png" alt="Pohled přes stůl na míček a paže robota">
-          <figcaption>Simulátor pyCub · pohled přes stůl</figcaption>
+          <figcaption>Simulátor pyCub · Pohled na ruku</figcaption>
         </figure>
       </section>
 
@@ -254,7 +273,7 @@ print(goal[2] - end.pos[2])</code></pre>
         </article>
         <figure class="photo">
           <img src="assets/robot.png" alt="Modrobílý iCub před stolem s červeným míčkem">
-          <figcaption>Simulátor pyCub · exercise_1.yaml</figcaption>
+          <figcaption>Simulátor pyCub · Pohled na robota a míček</figcaption>
         </figure>
       </section>
 
@@ -286,23 +305,33 @@ print(target - actual)</code></pre>
           <span class="topic">Normální režim · Řízení kloubu</span>
           <h1 id="title-10">Jak daleko se dostane za půl sekundy?</h1>
           <p>Spusťte druhou ukázku ze stejné výchozí polohy. Tentokrát zadáte rychlost 0,5 rad/s. O délce pohybu rozhodne doba, po kterou příkaz působí.</p>
-          <p>Ve světě cvičení připadá na jednu sekundu 240 fyzikálních kroků. Po 120 krocích zadáme nulovou rychlost. Pokud kloub sleduje příkaz přesně, natočí se o <span class="inline-math">0,5 rad/s × 0,5 s = 0,25 rad</span>.</p>
+          <p><code>fixedTimeStep</code> udává, o kolik sekund simulace postoupí za jeden krok. Převrácená hodnota je počet kroků za sekundu. Vynásobte ho požadovanou dobou a zaokrouhlete na celé kroky. Ve světě cvičení je to 120 kroků za 0,5 s při 240 krocích za sekundu.</p>
+          <p>Uplynulý čas simulace je počet kroků krát <code>dt</code>. Při přesném sledování rychlosti by změna úhlu byla <span class="inline-math">0,5 rad/s × 0,5 s = 0,25 rad</span>.</p>
           <details class="question">
             <summary>Jak dopadl zkušební běh?</summary>
             <p>Ve světě s míčkem jsme naměřili změnu přibližně −0,20 rad. V rychlostním režimu pyCub omezuje moment motoru. Při zatížení gravitací se tak skutečná rychlost může od požadované lišit i znaménkem.</p>
           </details>
         </article>
         <figure class="photo snippet">
-          <pre><code>joint = "r_elbow"
+          <pre><code>engine = client.getPhysicsEngineParameters()
+dt = engine["fixedTimeStep"]
+steps_per_second = 1 / dt
+duration = 0.5
+steps = round(duration * steps_per_second)
+
+joint = "r_elbow"
 start = client.get_joint_state(joint)[0]
 client.move_velocity(joint, 0.5)
 try:
-    for _ in range(120):
+    for _ in range(steps):
         client.update_simulation(None)
 finally:
     client.move_velocity(joint, 0)
 
-print(client.get_joint_state(joint)[0] - start)</code></pre>
+end = client.get_joint_state(joint)[0]
+print("Steps/s:", steps_per_second)
+print("Simulated time (s):", steps * dt)
+print("Angle change (rad):", end - start)</code></pre>
           <figcaption>Řízení rychlosti · každý průchod smyčkou posune simulaci o jeden krok</figcaption>
         </figure>
       </section>
@@ -311,15 +340,15 @@ print(client.get_joint_state(joint)[0] - start)</code></pre>
         <article>
           <span class="topic">Normální režim · Řízení kloubu</span>
           <h1 id="title-11">Stejný cíl, dvě rychlosti</h1>
-          <p>Graf ukazuje dvě měření v simulátoru. V obou bězích dostal loket příkaz změnit úhel o 0,25 rad. Modrá křivka má limit 0,25 rad/s, oranžová 1 rad/s.</p>
-          <p>Odečtěte čas, kdy každý pohyb dosáhl změny 0,20 rad.</p>
+          <p>Graf porovnává dva běhy s řízením polohy. V obou se má úhel lokte zvětšit o 0,25 rad. Modrá křivka má rychlostní limit 0,25 rad/s, oranžová 1 rad/s.</p>
+          <p>Na svislé ose najděte 0,20 rad a sledujte tečkovanou čáru ke dvěma bodům. Od každého bodu se po svislé tečkované čáře dostanete k času na vodorovné ose.</p>
           <details class="question">
-            <summary>Jak graf ukazuje stejný cíl při dvou rychlostech?</summary>
-            <p>Oranžová křivka dosáhne 0,20 rad dřív. Obě se ustálí na změně 0,25 rad. Při odstrčení míčku zkuste změnit jen rychlost a pak změřte vzdálenost míčku od stolu.</p>
+            <summary>Za jak dlouho dosáhne modrá a oranžová křivka změny o 0,20 rad?</summary>
+            <p>Oranžová za přibližně <b>0,20 s</b>, modrá za <b>0,80 s</b>. Obě se nakonec ustálí na stejné cílové změně 0,25 rad.</p>
           </details>
         </article>
         <figure class="photo">
-          <img src="assets/elbow-response-cs.png" alt="Při obou rychlostních limitech se úhel změní o 0,25 rad. S vyšším limitem dosáhne loket cíle dříve.">
+          <img src="assets/elbow-response-cs.png" alt="Tečkované čáry vyznačují průsečíky se změnou úhlu 0,20 rad. Oranžová křivka jí dosáhne za 0,20 s, modrá za 0,80 s. Obě se ustálí na změně 0,25 rad.">
           <figcaption>Měření v pyCub · pravý loket · exercise_1.yaml</figcaption>
         </figure>
       </section>
