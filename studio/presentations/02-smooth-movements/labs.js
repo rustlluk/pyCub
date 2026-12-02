@@ -72,8 +72,8 @@
     update();
   }
 
-  function range(name, title, value = 0, max = 100, step = 1) {
-    return `<label>${title}<input type="range" name="${name}" min="0" max="${max}" step="${step}" value="${value}"></label>`;
+  function range(name, title, max = 100, step = 1) {
+    return `<label>${title}<input type="range" name="${name}" min="0" max="${max}" step="${step}" value="0"></label>`;
   }
 
   function select(name, title, options) {
@@ -121,7 +121,7 @@
     ]);
     setup(panel, kids ? tr('Hand path', 'Dráha ruky') : tr('Cartesian reference', 'Kartézská reference'),
       tr('Waypoints and the line segments between them', 'Body dráhy a úsečky mezi nimi'),
-      (kids ? shapePicker : '') + countPicker + range('progress', tr('Progress', 'Průběh'), 27),
+      (kids ? shapePicker : '') + countPicker + range('progress', tr('Progress', 'Průběh')),
       (ctx, { shape, count, progress }) => {
         const circle = kids ? shape === 1 : kind === 'circle';
         const start = circle ? [349, 150] : [166, 69];
@@ -186,7 +186,7 @@
     ]);
     setup(panel, tr('Same line · Different timing', 'Stejná úsečka · Jiný průběh'),
       tr('Hand position with equal-time sample markers and a speed-over-time plot', 'Poloha ruky se vzorky po stejném čase a graf rychlosti'),
-      modes + range('time', timedLabel, 0, 2, 0.01), (ctx, { ease, time }) => {
+      modes + range('time', timedLabel, 2, 0.01), (ctx, { ease, time }) => {
         const position = ease ? smooth : s => s;
         const speed = ease ? s => 2.5 * smoothRate(s) : () => 2.5;
         const x = s => 62 + 412 * s;
@@ -215,17 +215,20 @@
   const oldPosition = t => 10 * smooth(t / finishTime);
   const oldVelocity = t => 5 * smoothRate(t / finishTime);
   const switchPosition = oldPosition(switchTime);
+  const switchVelocity = oldVelocity(switchTime);
   const newGoal = 1;
+  const duration = finishTime - switchTime;
+  const delta = newGoal - switchPosition;
+  // The carried velocity first reaches zero when the linear factor of v(u) is zero.
+  const carriedTurnTime = switchTime + duration * switchVelocity / (3 * switchVelocity - 6 * delta / duration);
 
   function replacement(t, carry) {
     if (t >= finishTime) return { position: newGoal, velocity: 0 };
-    const duration = finishTime - switchTime;
     const u = (t - switchTime) / duration;
-    const v0 = carry ? oldVelocity(switchTime) : 0;
-    const delta = newGoal - switchPosition;
+    const v0 = carry ? switchVelocity : 0;
     // Cubic Hermite segment with prescribed initial velocity and zero final velocity.
     const position = switchPosition + delta * u ** 2 * (3 - 2 * u) + v0 * duration * u * (1 - u) ** 2;
-    const velocity = delta * 6 * u * (1 - u) / duration + v0 * (1 - u) * (1 - 3 * u);
+    const velocity = (1 - u) * (v0 + u * (6 * delta / duration - 3 * v0));
     return { position, velocity };
   }
 
@@ -237,12 +240,13 @@
     ]);
     setup(panel, tr('New goal at 0.8 s', 'Nový cíl v 0,8 s'),
       tr('Moving hand and new goal, with velocity before and after the switch', 'Pohyb ruky a nový cíl s rychlostí před přepnutím a po něm'),
-      modes + range('time', timedLabel, 0.8, 2, 0.01), (ctx, { carry, time }) => {
+      modes + range('time', timedLabel, finishTime, 0.01), (ctx, { carry, time }) => {
         const before = time < switchTime;
         const state = before ? { position: oldPosition(time), velocity: oldVelocity(time) } : replacement(time, carry);
         const x = t => 62 + 412 * t / finishTime;
         const xHand = s => 62 + 412 * s;
         const y = velocity => 204 - 5.5 * velocity;
+        const turnTime = carry ? carriedTurnTime : switchTime;
 
         track(ctx, xHand, state.position / 10, [], 72);
         dot(ctx, [xHand(newGoal / 10), 72], 5, amber);
@@ -258,6 +262,12 @@
           path(ctx, [[hand, 46], [tip, 46], [tip - direction * 6, 40]], blue, 2);
           path(ctx, [[tip, 46], [tip - direction * 6, 52]], blue, 2);
         }
+        if (kids) {
+          const turnX = xHand(replacement(turnTime, carry).position / 10);
+          label(ctx, tr('End of forward motion', 'Konec pohybu vpřed'), turnX, 26, amber, 'center');
+          path(ctx, [[turnX, 34], [turnX, 60]], amber, 2, true);
+          dot(ctx, [turnX, 60], 4, amber);
+        }
 
         label(ctx, kids ? tr('Direction and speed', 'Směr a rychlost') : tr('Signed velocity (cm/s)', 'Rychlost se znaménkem (cm/s)'), x(0), 136);
         for (const tick of [-8, 0, 8]) {
@@ -272,9 +282,13 @@
           dot(ctx, [x(switchTime), y(oldVelocity(switchTime))], 2, blue);
         }
         path(ctx, samples(60, s => {
-          const t = switchTime + s * (finishTime - switchTime);
+          const t = switchTime + s * duration;
           return [x(t), y(replacement(t, carry).velocity)];
         }), amber);
+        if (kids) {
+          dot(ctx, [x(turnTime), y(0)], 7, amber);
+          dot(ctx, [x(turnTime), y(0)], 4, 'white');
+        }
         dot(ctx, [x(time), y(state.velocity)], 6, before ? blue : amber);
         label(ctx, '0 s', x(0), 282, ink, 'center');
         label(ctx, `${number.format(switchTime)} s`, x(switchTime), 282, ink, 'center');
@@ -282,7 +296,7 @@
         const direction = state.velocity > 0.025
           ? tr('Right', 'Doprava')
           : state.velocity < -0.025 ? tr('Left', 'Doleva') : tr('Still', 'V klidu');
-        return kids ? `t = ${number.format(time)} s · ${direction}`
+        return kids ? `t = ${number.format(time)} s · ${tr('Turn at', 'Otočka v')} ${number.format(turnTime)} s · ${direction}`
           : `t = ${number.format(time)} s · p = ${number.format(state.position)} cm · v = ${number.format(state.velocity)} cm/s`;
       }, 'time');
   }

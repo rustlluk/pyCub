@@ -61,7 +61,11 @@
           <p>Obě ruce míří na stejné místo. Ruka v A dostane jen cíl. Ruka v B dostává spoustu malých cílů podél čárkované čáry.</p>
           <details class="question">
             <summary>Která ruka se drží blíž čárkované čáry?</summary>
-            <p>Modrá ruka v B. Malé cíle ji vedou po čáře. Oranžová ruka se nejdřív zvedne a potom klesne.</p>
+            <p>Modrá ruka v B. Oranžová ruka se nejdřív zvedne a potom klesne.</p>
+          </details>
+          <details class="question">
+            <summary>Věděl bys proč?</summary>
+            <p>Malé cíle vedou modrou ruku po čáře až do cíle.</p>
           </details>
         </article>
         <figure class="photo">
@@ -129,6 +133,10 @@
             <summary>Jak se liší oranžový a modrý pokus?</summary>
             <p>Oranžová ruka se cestou dvakrát zastaví. V grafu jsou to propady mezi kopečky. Modrá ruka mezitím pokračuje. Zkus oba pohyby napodobit rukou.</p>
           </details>
+          <details class="question">
+            <summary>Co si myslíš, že je lepší?</summary>
+            <p>Modrý pohyb se hodí ke kreslení jedním tahem. Oranžový se hodí, když se chceš na některých místech zastavit.</p>
+          </details>
         </article>
         <figure class="photo">
           <video controls playsinline preload="metadata" poster="assets/waypoint-stops.jpg" aria-label="Dvě ruce robota míří ke stejnému cíli a dole je graf jejich rychlosti">
@@ -143,10 +151,10 @@
         <article>
           <span class="topic">Nový cíl</span>
           <h1 id="title-6">Rozmysli si to za pohybu</h1>
-          <p>Tečka míří doprava, ale dostane nový cíl vlevo. Vyber „Navázat rychlostí“ a posuň čas za okamžik přepnutí.</p>
+          <p>Tečka míří doprava, ale dostane nový cíl vlevo. Vyzkoušej <b>Začít z klidu</b> a <b>Navázat rychlostí</b>. V obou případech najdi značku, která ukazuje, kde se tečka přestane pohybovat doprava.</p>
           <details class="question">
             <summary>Kam se tečka pohne hned po změně cíle?</summary>
-            <p>Ještě chvilku jede doprava, pak se otočí doleva. Zkus to prstem.</p>
+            <p>Při volbě <b>Začít z klidu</b> se vrací hned z místa přepnutí. Při volbě <b>Navázat rychlostí</b> jede ještě kousek doprava a pak se otočí doleva.</p>
           </details>
         </article>
         <div class="lab" data-lab="turn"></div>
@@ -156,10 +164,14 @@
         <article>
           <span class="topic">Nový cíl</span>
           <h1 id="title-7">Sleduj, jak se ruka vrací</h1>
-          <p>iCub rozjede ruku jedním směrem a pak dostane cíl na opačné straně. Sleduj ruku, když se modrá čára v grafu ohne zpátky.</p>
+          <p>iCub rozjede ruku jedním směrem a pak dostane cíl na opačné straně. Sleduj ruku, když se modrá čára v grafu ohne zpátky. Kterou možnost z minulého snímku ti to připomíná?</p>
           <details class="question">
             <summary>Otočí se ruka hned?</summary>
-            <p>Nejdřív se ještě kousek posune původním směrem. Pak zpomalí, otočí se a zamíří k novému cíli.</p>
+            <p>Ruka nejdřív zpomaluje, ale pořád se pohybuje původním směrem. Pak se otočí a zamíří k novému cíli.</p>
+          </details>
+          <details class="question">
+            <summary>Co si myslíš, že je lepší?</summary>
+            <p>Vzpomeň si na obě možnosti z minulého snímku. Když má ruka dost místa, může se otočit plynule. Aby zastavila na určitém místě, musí začít brzdit včas.</p>
           </details>
         </article>
         <figure class="photo">
@@ -175,13 +187,13 @@
         <article>
           <span class="topic">Úkol ve Studiu</span>
           <h1 id="title-8">Vyzkoušej pohyb se zastávkou</h1>
-          <p>Přepni do <b>Dětského programování (Python)</b> v pyCub Studiu. Pohyby z ukázky nahraď jedním ohnutím o 20° příkazem <code>ohni_loket</code>. Pak zvol <b>Restartovat svět</b> a zkus dvě ohnutí o 10° s krátkým <code>počkej</code> mezi nimi.</p>
-          <aside>Tipni si, kde ruka skončí. U každého pokusu stiskni <b>Spustit program</b>. Kreslí ruka úsečku, nebo oblouk?</aside>
-          <p>Dětské příkazy otáčejí klouby. Celé cvičení 2 s přesnou dráhou ruky a automatickým testem otevřeš v <b>Normálním režimu</b>.</p>
+          <p>Přepni do pyCub Studia. Zkus ohnout pravý loket jednou o 20° a pak dvakrát o 10° s krátkou pauzou uprostřed. U každého pokusu stiskni <b>Spustit program</b>. Mezi pokusy zvol <b>Restartovat svět</b>.</p>
+          <p>V režimu <b>Dětské „Scratch“ (Bloky)</b> najdi v nabídce <b>Ruce</b> blok pro pravou ruku a vyber <b>ohnout loket</b>. Na pauzu použij blok <b>počkat</b> z nabídky <b>Hotové pohyby</b>. V režimu <b>Dětské programování (Python)</b> nahraď pohyby z ukázky příkazem <code>ohni_loket</code> a na pauzu použij <code>počkej</code>.</p>
+          <aside>Tipni si, kde ruka skončí. Kreslí při obou pokusech úsečku, nebo oblouk?</aside>
         </article>
         <figure class="photo">
-          <img src="../01-push-the-ball/assets/kid-python-cs.png" alt="Tlačítka Spustit program a Zastavit v Dětském programování">
-          <figcaption>pyCub Studio · Dětské programování</figcaption>
+          <img src="../01-push-the-ball/assets/scratch-cs.png" alt="Nabídky Ruce a Hotové pohyby v blokovém editoru">
+          <figcaption>pyCub Studio · Nabídka bloků ve Scratchi</figcaption>
         </figure>
       </section>
 
@@ -189,9 +201,9 @@
         <article>
           <span class="topic">Cvičení 2 · Tvůj úkol</span>
           <h1 id="title-9">Nakresli úsečku a kružnici</h1>
-          <p>Vyber <b>Úsečka</b>, vrať <b>Průběh</b> na začátek a stiskni <b>Přehrát</b>. Pak vyber <b>Kružnice</b> a přehraj ji taky.</p>
-          <aside>Zkus kružnici s malým a pak s větším počtem teček. Která je kulatější? Nakresli oba tvary rukou ve vzduchu. Pomalu se rozjeď a na konci zpomal.</aside>
-          <p>V celém cvičení ve Studiu vede ruku robota po obou drahách program v Pythonu. Tady si dráhu navrhneš a vyzkoušíš, jak se má ruka pohybovat.</p>
+          <p>Přehraj si <b>Úsečku</b> i <b>Kružnici</b>. Podle teček si naplánuj, kudy má ruka iCuba projet.</p>
+          <aside>Přepni do pyCub Studia. Sestav program v režimu <b>Dětské „Scratch“ (Bloky)</b> nebo ho napiš v režimu <b>Dětské programování (Python)</b>. Ať iCub nakreslí do vzduchu úsečku a kružnici.</aside>
+          <p>Malými pohyby ramene a lokte se přibliž co nejvíc ke každé tečce. U kružnice se vrať k první. Stiskni <b>Spustit program</b> a porovnej dráhy s obrázky.</p>
         </article>
         <div class="lab" data-lab="shapes"></div>
       </section>

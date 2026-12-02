@@ -61,7 +61,7 @@ def check(view, filename, count):
             video.videoWidth !== 1440 || video.videoHeight !== 960 || video.duration < 4)) return false;
 
           const questions = [...document.querySelectorAll('details.question')];
-          if (questions.length !== (kids ? 8 : 13)) return false;
+          if (questions.length !== (kids ? 11 : 15)) return false;
           for (const question of questions) {
             if (question.open || !question.querySelector('p')?.textContent.trim()) return false;
             const summary = question.querySelector('summary');
@@ -79,12 +79,15 @@ def check(view, filename, count):
           }
 
           const path = document.querySelector(kids ? '[data-lab=shapes]' : '[data-lab=circle]');
+          if ([...document.querySelectorAll('[data-lab] input[type=range]')]
+              .some(slider => slider.valueAsNumber !== 0)) return false;
           const canvas = path.querySelector('canvas');
           const before = canvas.toDataURL();
           change(path, 'count', 12);
           if (canvas.toDataURL() === before) return false;
-          change(path, 'progress', 100);
-          if (canvas.toDataURL() === before) return false;
+          const withMorePoints = canvas.toDataURL();
+          change(path, 'progress', 50);
+          if (canvas.toDataURL() === withMorePoints) return false;
           if (!kids) {
             const line = document.querySelector('[data-lab=line]');
             const half = change(line, 'progress', 50);
@@ -103,8 +106,8 @@ def check(view, filename, count):
           change(turn, 'time', 0.8);
           const restart = change(turn, 'carry', 0);
           const carry = change(turn, 'carry', 1);
-          if (kids) return restart.endsWith(cs ? 'V klidu' : 'Still') &&
-            carry.endsWith(cs ? 'Doprava' : 'Right') &&
+          if (kids) return restart.endsWith(cs ? 'Otočka v 0,8 s · V klidu' : 'Turn at 0.8 s · Still') &&
+            carry.endsWith(cs ? 'Otočka v 1,08 s · Doprava' : 'Turn at 1.08 s · Right') &&
             change(turn, 'time', 1.4).endsWith(cs ? 'Doleva' : 'Left');
           return restart.endsWith('v = 0 cm/s') &&
             carry.endsWith(cs ? 'v = 8,64 cm/s' : 'v = 8.64 cm/s') &&

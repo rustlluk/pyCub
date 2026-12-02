@@ -18,8 +18,8 @@ const clip = (label, caption) => `<figure class="photo">
   <figcaption>${caption}</figcaption>
 </figure>`;
 
-const clipEn = clip('iCub tracking a red ball on a table', 'Exercise 3 simulator · The blue line shows where iCub is looking. The red line shows the direction from its head to the ball.');
-const clipCs = clip('iCub sleduje červený míček na stole', 'Simulátor cvičení 3 · Modrá čára ukazuje, kam se iCub dívá. Červená čára míří od hlavy k míčku.');
+const clipEn = clip('iCub tracking a red ball on a table', 'Studio viewport · The blue line shows where iCub is looking. The red line shows the direction from its head to the ball.');
+const clipCs = clip('iCub sleduje červený míček na stole', 'Záběr ze Studia · Modrá čára ukazuje, kam se iCub dívá. Červená čára míří od hlavy k míčku.');
 
 const university = [
   [

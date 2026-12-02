@@ -138,6 +138,7 @@ article img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: var(--preview-position, center);
   border-bottom: 1px solid var(--edge);
 }
 

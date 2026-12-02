@@ -17,9 +17,9 @@ const clip = (label, caption) => `<figure class="photo">
   <figcaption>${caption}</figcaption>
 </figure>`;
 const clipEn = clip('Four simulator runs in which iCub moves away from falling balls',
-  'Exercise 4 simulator · Top left shows a ball falling toward a leg, top right toward an arm. The bottom views show balls falling toward several limbs.');
+  'Studio viewport · Four runs in order. A ball falls toward the leg, then the arm. The last two runs combine the leg with one arm and then both arms.');
 const clipCs = clip('Čtyři běhy simulátoru, ve kterých iCub uhýbá padajícím míčkům',
-  'Simulátor cvičení 4 · Vlevo nahoře padá míček k noze, vpravo nahoře k paži. Ve spodních záběrech padají míčky k několika končetinám.');
+  'Záběr ze Studia · Čtyři pokusy za sebou. Míček padá nejdřív k noze, potom k paži. V posledních dvou pokusech padají míčky k noze a jedné paži, potom k noze a oběma pažím.');
 const reading = (label, url) => `<a href="${url}">${label}</a>`;
 const whitney = reading('Whitney (1969)', 'https://doi.org/10.1109/TMMS.1969.299896');
 const buss = reading('Buss (2009)', 'https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf');

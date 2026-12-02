@@ -109,40 +109,51 @@ python studio/presentations/02-smooth-movements/compare.py circle-waypoints
 
 `record.py` captures the diagonal line with its speed plot, the circle, and the mid-motion goal change. Use `--clip cartesian-line`, `--clip cartesian-circle`, or `--clip preemption` to refresh just one. `compare.py` captures the two measured runs in each comparison. These scripts generate a 1440 × 960 MP4, WebM, and JPEG poster for each clip. Both audiences use the same half-speed footage.
 
-The library thumbnail comes from the original exercise animation:
-
-```sh
-ffmpeg -y -i exercises/exercise_2/exercise_2.gif -frames:v 1 -q:v 3 studio/presentations/02-smooth-movements/assets/exercise-2.jpg
-```
-
-### Gaze Control, Reactive Control, and Grasping
+### Gaze Control and Grasping
 
 ```sh
 python studio/presentations/03-gaze-control/capture.py
+python studio/presentations/03-gaze-control/record.py
 ```
 
-This updates the English and Czech Head panel images. The three lessons use existing simulator demos from `docs/static/videos/`. For each row, copy the source MP4 to the lesson's `assets/` directory under the published name, encode a WebM version, and take a JPEG poster at the listed timestamp.
+The gaze capture script updates the English and Czech Head panel images. The recorder rolls the ball sideways and checks how closely the head follows it. It captures the Studio OpenGL viewport and saves an MP4, WebM, and JPEG poster. Use a graphical session, or prefix the recording command with `xvfb-run -a` on Linux.
 
-| Source in `docs/static/videos/` | Lesson | Published MP4 | Poster timestamp |
-| --- | --- | --- | --- |
-| `exercise_3.mp4` | `03-gaze-control` | `exercise-3.mp4` | 3 s |
-| `exercise_4.mp4` | `04-reactive-control` | `exercise-4.mp4` | 1 s |
-| `exercise_5.mp4` | `05-grasping` | `exercise-5.mp4` | 38 s |
-
-For example, to refresh the gaze clip:
-
-```sh
-assets=studio/presentations/03-gaze-control/assets
-cp docs/static/videos/exercise_3.mp4 "$assets/exercise-3.mp4"
-ffmpeg -y -i "$assets/exercise-3.mp4" -an -c:v libvpx-vp9 -b:v 0 -crf 30 -pix_fmt yuv420p "$assets/exercise-3.webm"
-ffmpeg -y -ss 3 -i "$assets/exercise-3.mp4" -frames:v 1 -q:v 3 "$assets/exercise-3.jpg"
-```
-
-Grasping also uses a crop from the left-eye view:
+Grasping uses the existing simulator demo and a crop of its left-eye view.
 
 ```sh
 assets=studio/presentations/05-grasping/assets
+cp docs/static/videos/exercise_5.mp4 "$assets/exercise-5.mp4"
+ffmpeg -y -i "$assets/exercise-5.mp4" -an -c:v libvpx-vp9 -b:v 0 -crf 30 -pix_fmt yuv420p "$assets/exercise-5.webm"
+ffmpeg -y -ss 38 -i "$assets/exercise-5.mp4" -frames:v 1 -q:v 3 "$assets/exercise-5.jpg"
 ffmpeg -y -ss 2 -i "$assets/exercise-5.mp4" -vf "crop=312:224:140:44" -frames:v 1 -q:v 2 "$assets/eye-view.jpg"
+```
+
+### Reactive Control
+
+```sh
+python studio/presentations/04-reactive-control/record.py
+```
+
+The recorder runs all four exercise worlds with a short, skin-triggered retreat for each ball and captures the Studio OpenGL viewport. It checks that each ball is sensed and that each limb visibly retreats before replacing the MP4, WebM, and poster. Use a graphical session, or prefix the command with `xvfb-run -a` on Linux.
+
+### Library previews
+
+The library loops four-second excerpts from the simulator clips. It uses the corresponding posters when reduced motion is enabled. Run from the repository root to regenerate the GIFs.
+
+```sh
+while read -r lesson clip start crop_position; do
+  assets="studio/presentations/$lesson/assets"
+  ffmpeg -nostdin -y -ss "$start" -t 4 -i "$assets/$clip.mp4" \
+    -filter_complex_threads 1 \
+    -filter_complex "fps=10,scale=448:-2:flags=lanczos,crop=448:252:0:(ih-oh)*$crop_position,split[frames][colors];[colors]palettegen=max_colors=96[palette];[frames][palette]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" \
+    -loop 0 "$assets/library-preview.gif" || break
+done <<'EOF'
+01-push-the-ball exercise-1 0 0.5
+02-smooth-movements cartesian-circle 1 0.5
+03-gaze-control exercise-3 0 0.5
+04-reactive-control exercise-4 0.35 0.5
+05-grasping exercise-5 36.5 0.2
+EOF
 ```
 
 ## Add a lesson

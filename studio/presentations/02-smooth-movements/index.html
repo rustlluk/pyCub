@@ -146,8 +146,8 @@
           <h1 id="title-5">Too few points cut the circle</h1>
           <p>Both runs use a 3 cm radius and the same timing. A follows straight segments joining 4 points. B follows segments joining 24.</p>
           <details class="question">
-            <summary>Where does the four-point run cut in the most?</summary>
-            <p>Near the middle of each chord, where the path is closest to the centre. The measured radius drops to about 2.1 cm with 4 points and 2.9 cm with 24.</p>
+            <summary>Which path is better?</summary>
+            <p>B follows the circle more closely. The measured distance from the centre drops to about 2.1 cm in A and 2.9 cm in B, compared with the target radius of 3 cm.</p>
           </details>
         </article>
         <figure class="photo">
@@ -163,22 +163,15 @@
         <article>
           <span class="topic">Time law</span>
           <h1 id="title-6">Give every waypoint a time</h1>
-          <p>A trajectory assigns a time to each pose. The hand travels 5 cm in 2 s. Press <b>Play</b> to compare the two speed profiles.</p>
-          <div class="equation">τ = t/T, &nbsp; s(τ) = 10τ³ − 15τ⁴ + 6τ⁵</div>
-          <details class="definitions">
-            <summary>Terms and notation</summary>
-            <dl>
-              <dt>t, T</dt>
-              <dd>Elapsed time and total move duration, both in seconds.</dd>
-              <dt>τ</dt>
-              <dd>Fraction of time elapsed, from 0 to 1.</dd>
-              <dt>s(τ)</dt>
-              <dd>Fraction of the path covered at that time. The highest power of τ is 5, so this is a quintic.</dd>
-            </dl>
+          <p>Reach for a mug and notice how your hand speeds up, then slows before it touches the mug. Minimum jerk is a model of that smooth speed pattern in human reaching.</p>
+          <p>The <b>Ease in and out</b> profile uses a minimum-jerk trajectory. This profile can be scaled to any line length and duration. Press <b>Play</b> to compare both profiles for a 5 cm move in 2 s.</p>
+          <details class="question">
+            <summary>Why are the dots closer together at the ends?</summary>
+            <p>The dots mark equal time intervals. In the minimum-jerk example, the hand starts and ends with zero speed and acceleration, so it travels less between dots near the ends.</p>
           </details>
           <details class="question">
-            <summary>Why are the dots closer together at the ends with quintic timing?</summary>
-            <p>The dots are equally spaced in time. The quintic starts and ends at zero speed and acceleration, so the hand covers less distance per sample near the ends.</p>
+            <summary>What does “minimum jerk” mean?</summary>
+            <p>Jerk is the rate of change of acceleration. The trajectory minimizes the integral of squared jerk over the move.</p>
           </details>
         </article>
         <div class="lab" data-lab="timing"></div>
@@ -186,8 +179,31 @@
 
       <section class="slide" id="slide-8" aria-labelledby="title-7">
         <article>
+          <span class="topic">Simulator comparison</span>
+          <h1 id="title-7">Stop at each point or pass through?</h1>
+          <p>Both runs target the same line. A finishes each command and pauses at the intermediate points. B sends new targets while the hand is still moving.</p>
+          <details class="question">
+            <summary>How do the stops show up in the speed plot?</summary>
+            <p>A has three bursts separated by two dips to near zero. B has small speed fluctuations during one broad rise and fall. The hand keeps moving through the intermediate points.</p>
+          </details>
+          <details class="question">
+            <summary>Which is better?</summary>
+            <p>B is better for tracing a line in one smooth stroke. A is useful when the task calls for stopping at intermediate points.</p>
+          </details>
+        </article>
+        <figure class="photo">
+          <video controls playsinline preload="metadata" poster="assets/waypoint-stops.jpg" aria-label="Side-by-side simulator runs comparing waypoint stops with continuous target streaming">
+            <source src="assets/waypoint-stops.webm" type="video/webm">
+            <source src="assets/waypoint-stops.mp4" type="video/mp4">
+          </video>
+          <figcaption>½× playback · Measured hand speed (cm/s) over simulation time (s). Orange waits for each move to finish. Blue updates the target while moving.</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-9" aria-labelledby="title-8">
+        <article>
           <span class="topic">Setpoints</span>
-          <h1 id="title-7">Keep the hand moving between samples</h1>
+          <h1 id="title-8">Keep the hand moving between samples</h1>
           <p><code>move_cartesian</code> solves inverse kinematics for one pose and sends joint setpoints.</p>
           <p>With <code>wait=True</code>, pyCub steps the simulation while waiting for completion. Applying this to each waypoint can produce a stop-and-go motion.</p>
           <p>With <code>wait=False</code>, send the next target on schedule and let the motors track it between updates. Check that the poses are reachable and that the joints can keep up.</p>
@@ -200,25 +216,6 @@
             <li>Issue the next target on schedule.</li>
           </ol>
           <figcaption>One cycle of a waypoint stream</figcaption>
-        </figure>
-      </section>
-
-      <section class="slide" id="slide-9" aria-labelledby="title-8">
-        <article>
-          <span class="topic">Simulator comparison</span>
-          <h1 id="title-8">Stop at each point or pass through?</h1>
-          <p>Both runs target the same line. A finishes each command and pauses at the intermediate points. B sends new targets while the hand is still moving.</p>
-          <details class="question">
-            <summary>How do the stops show up in the speed plot?</summary>
-            <p>A has three bursts separated by two dips to near zero. B has small speed fluctuations during one broad rise and fall. The hand keeps moving through the intermediate points.</p>
-          </details>
-        </article>
-        <figure class="photo">
-          <video controls playsinline preload="metadata" poster="assets/waypoint-stops.jpg" aria-label="Side-by-side simulator runs comparing waypoint stops with continuous target streaming">
-            <source src="assets/waypoint-stops.webm" type="video/webm">
-            <source src="assets/waypoint-stops.mp4" type="video/mp4">
-          </video>
-          <figcaption>½× playback · Measured hand speed (cm/s) over simulation time (s). Orange waits for each move to finish. Blue updates the target while moving.</figcaption>
         </figure>
       </section>
 

@@ -146,8 +146,8 @@
           <h1 id="title-5">Příliš málo bodů zkrátí oblouk</h1>
           <p>Obě ukázky mají poloměr 3 cm a stejný časový průběh. V A spojujeme úsečkami 4 body, v B 24 bodů.</p>
           <details class="question">
-            <summary>Kde se dráha se čtyřmi body nejvíc přiblíží ke středu?</summary>
-            <p>Zhruba uprostřed každé tětivy. Změřený poloměr klesne přibližně na 2,1 cm se 4 body a na 2,9 cm s 24 body.</p>
+            <summary>Která dráha je lepší?</summary>
+            <p>Dráha B se víc blíží kružnici. Nejmenší naměřená vzdálenost od středu je přibližně 2,1 cm v A a 2,9 cm v B. Cílový poloměr je 3 cm.</p>
           </details>
         </article>
         <figure class="photo">
@@ -163,22 +163,15 @@
         <article>
           <span class="topic">Časový průběh</span>
           <h1 id="title-6">Každý bod má svůj čas</h1>
-          <p>Trajektorie přiřazuje každé poloze čas. Ruka urazí 5 cm za 2 s. Tlačítkem <b>Přehrát</b> porovnejte oba průběhy rychlosti.</p>
-          <div class="equation">τ = t/T, &nbsp; s(τ) = 10τ³ − 15τ⁴ + 6τ⁵</div>
-          <details class="definitions">
-            <summary>Pojmy a značení</summary>
-            <dl>
-              <dt>t, T</dt>
-              <dd>Uplynulý čas a celková doba pohybu, obojí v sekundách.</dd>
-              <dt>τ</dt>
-              <dd>Uplynulý podíl času od 0 do 1.</dd>
-              <dt>s(τ)</dt>
-              <dd>Část dráhy uražená v daném čase. Nejvyšší mocnina τ je 5, proto jde o polynom pátého stupně.</dd>
-            </dl>
-          </details>
+          <p>Sáhněte po hrnku a všimněte si, jak ruka nejdřív zrychlí a před dotykem zase zpomalí. Model minimum jerk popisuje podobný průběh rychlosti při pohybu lidské ruky k cíli.</p>
+          <p>Volba <b>Plynulý rozjezd a zastavení</b> používá trajektorii typu minimum jerk. Tento průběh lze přizpůsobit libovolné délce úsečky a době pohybu. Tlačítkem <b>Přehrát</b> porovnejte oba průběhy při pohybu o 5 cm za 2 s.</p>
           <details class="question">
             <summary>Proč jsou při plynulém rozjezdu krajní tečky blíž u sebe?</summary>
-            <p>Vzorky dělí stejný čas. U polynomu pátého stupně jsou na začátku i na konci rychlost a zrychlení nulové, takže tam ruka mezi vzorky urazí kratší vzdálenost.</p>
+            <p>Mezi tečkami uplyne vždy stejně času. Ruka začíná i končí s nulovou rychlostí a zrychlením, takže mezi krajními tečkami urazí kratší vzdálenost.</p>
+          </details>
+          <details class="question">
+            <summary>Co znamená „minimum jerk“?</summary>
+            <p>Jerk vyjadřuje, jak rychle se mění zrychlení. Trajektorie minimalizuje integrál druhé mocniny této veličiny za celou dobu pohybu.</p>
           </details>
         </article>
         <div class="lab" data-lab="timing"></div>
@@ -186,8 +179,31 @@
 
       <section class="slide" id="slide-8" aria-labelledby="title-7">
         <article>
+          <span class="topic">Srovnání v simulátoru</span>
+          <h1 id="title-7">Zastavit v bodě, nebo projet?</h1>
+          <p>Obě ruce míří po stejné úsečce. V A se ruka v mezilehlých bodech zastaví. V B posíláme nové cíle ještě za pohybu.</p>
+          <details class="question">
+            <summary>Jak poznáte zastávky z grafu rychlosti?</summary>
+            <p>V A jsou tři špičky a mezi nimi dva propady téměř k nule. V B rychlost celkově vzroste a zase klesne. Mírně kolísá, ale ruka v mezilehlých bodech nezastaví.</p>
+          </details>
+          <details class="question">
+            <summary>Co je lepší?</summary>
+            <p>Pro plynulý pohyb po úsečce je lepší B. Pokud se ruka má v mezilehlých bodech zastavit, hodí se postup A.</p>
+          </details>
+        </article>
+        <figure class="photo">
+          <video controls playsinline preload="metadata" poster="assets/waypoint-stops.jpg" aria-label="Srovnání pohybu se zastávkami a plynulého průjezdu v simulátoru">
+            <source src="assets/waypoint-stops.webm" type="video/webm">
+            <source src="assets/waypoint-stops.mp4" type="video/mp4">
+          </video>
+          <figcaption>Poloviční rychlost · Naměřená rychlost ruky (cm/s) v čase simulace (s). Oranžová ukázka čeká na dokončení každého pohybu. Modrá mění cíl za pohybu.</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-9" aria-labelledby="title-8">
+        <article>
           <span class="topic">Cílové hodnoty</span>
-          <h1 id="title-7">Ruka pokračuje přes mezilehlé body</h1>
+          <h1 id="title-8">Ruka pokračuje přes mezilehlé body</h1>
           <p><code>move_cartesian</code> řeší inverzní kinematiku pro jednu polohu a orientaci ruky a nastaví cíle kloubů.</p>
           <p>S <code>wait=True</code> pyCub krokuje simulaci a čeká na dokončení pohybu. Pokud takto čekáte v každém bodě, může se ruka opakovaně zastavovat.</p>
           <p>S <code>wait=False</code> zadávejte cíle v určených časech a mezi nimi nechte pracovat motory. Ověřte, že všechny cíle leží v dosahu a klouby stíhají pohyb.</p>
@@ -200,25 +216,6 @@
             <li>V určeném čase zadejte další cíl.</li>
           </ol>
           <figcaption>Jeden průchod smyčkou pro odesílání bodů</figcaption>
-        </figure>
-      </section>
-
-      <section class="slide" id="slide-9" aria-labelledby="title-8">
-        <article>
-          <span class="topic">Srovnání v simulátoru</span>
-          <h1 id="title-8">Zastavit v bodě, nebo projet?</h1>
-          <p>Obě ruce míří po stejné úsečce. V A se ruka v mezilehlých bodech zastaví. V B posíláme nové cíle ještě za pohybu.</p>
-          <details class="question">
-            <summary>Jak poznáte zastávky z grafu rychlosti?</summary>
-            <p>V A jsou tři špičky a mezi nimi dva propady téměř k nule. V B rychlost celkově vzroste a zase klesne. Mírně kolísá, ale ruka v mezilehlých bodech nezastaví.</p>
-          </details>
-        </article>
-        <figure class="photo">
-          <video controls playsinline preload="metadata" poster="assets/waypoint-stops.jpg" aria-label="Srovnání pohybu se zastávkami a plynulého průjezdu v simulátoru">
-            <source src="assets/waypoint-stops.webm" type="video/webm">
-            <source src="assets/waypoint-stops.mp4" type="video/mp4">
-          </video>
-          <figcaption>Poloviční rychlost · Naměřená rychlost ruky (cm/s) v čase simulace (s). Oranžová ukázka čeká na dokončení každého pohybu. Modrá mění cíl za pohybu.</figcaption>
         </figure>
       </section>
 

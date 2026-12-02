@@ -61,7 +61,11 @@
           <p>Both hands aim for the same spot. A gets only the finish point. B gets lots of little targets along the dotted line.</p>
           <details class="question">
             <summary>Which hand stays closer to the dotted line?</summary>
-            <p>B, the blue one. Its little targets guide it along the line. The orange hand moves up before coming back down.</p>
+            <p>B, the blue one. The orange hand moves up before coming back down.</p>
+          </details>
+          <details class="question">
+            <summary>Can you tell why?</summary>
+            <p>The little targets guide the blue hand along the whole line, all the way to the finish.</p>
           </details>
         </article>
         <figure class="photo">
@@ -129,6 +133,10 @@
             <summary>What changes between the orange and blue runs?</summary>
             <p>The orange hand pauses twice along the way. Those pauses are the low spots between the bumps. The blue hand keeps going. Try copying both moves with your hand.</p>
           </details>
+          <details class="question">
+            <summary>Which do you think is better?</summary>
+            <p>The blue motion is better for drawing one smooth stroke. The orange motion is useful if you want to stop at particular spots.</p>
+          </details>
         </article>
         <figure class="photo">
           <video controls playsinline preload="metadata" poster="assets/waypoint-stops.jpg" aria-label="Two iCub hands moving toward the same goal with their speeds plotted below">
@@ -143,10 +151,10 @@
         <article>
           <span class="topic">New goal</span>
           <h1 id="title-6">Change your mind halfway</h1>
-          <p>The dot is heading right when it gets a new goal on the left. Choose “Carry velocity” and move the time slider past the switch.</p>
+          <p>The dot is heading right when it gets a new goal on the left. Try <b>Restart from rest</b> and <b>Carry velocity</b>. In each mode, look for the mark that shows where the dot stops going right.</p>
           <details class="question">
             <summary>Which way does the dot move just after it gets the new goal?</summary>
-            <p>It keeps going right for a moment, then turns left. Try it with your finger.</p>
+            <p>With <b>Restart from rest</b>, it starts back from the switch point. With <b>Carry velocity</b>, it goes a little farther right before turning left.</p>
           </details>
         </article>
         <div class="lab" data-lab="turn"></div>
@@ -156,10 +164,14 @@
         <article>
           <span class="topic">New goal</span>
           <h1 id="title-7">Watch iCub turn back</h1>
-          <p>iCub starts moving one way, then gets a new target in the other direction. Watch its hand as the blue line in the graph bends back.</p>
+          <p>iCub starts moving one way, then gets a new target in the other direction. Watch its hand as the blue line in the graph bends back. Which mode from the previous slide does this look like?</p>
           <details class="question">
             <summary>Does the hand turn around right away?</summary>
-            <p>It keeps going a little farther first. Then it slows down, turns around, and moves toward the new target.</p>
+            <p>It slows down while still moving forward, then turns around and moves toward the new target.</p>
+          </details>
+          <details class="question">
+            <summary>Which do you think is better?</summary>
+            <p>Think back to the two modes on the previous slide. A gradual turn keeps the move smooth when there’s room. To stop at a particular spot, iCub needs to start slowing down early.</p>
           </details>
         </article>
         <figure class="photo">
@@ -175,13 +187,13 @@
         <article>
           <span class="topic">Studio activity</span>
           <h1 id="title-8">Try your own stop and go</h1>
-          <p>Switch to <b>Kid Programming (Python)</b> in pyCub Studio. Replace the example moves with one 20° <code>bend_elbow</code>. Then select <b>Restart World</b> and try two 10° bends with a short <code>wait</code> between them.</p>
-          <aside>Predict where the hand will end up. Press <b>Run Program</b> for each trial. Does the hand draw a line or an arc?</aside>
-          <p>The Kid API turns joints. To do the full Exercise 2 challenge with exact hand paths and the tester, open <b>Normal Mode</b>.</p>
+          <p>Switch to pyCub Studio. Try bending the right elbow by 20° in one move, then by 10° twice with a short pause in between. Press <b>Run Program</b> for each trial and use <b>Restart World</b> between trials.</p>
+          <p>In <b>Kid “Scratch” (Blocks)</b>, choose <b>bend elbow</b> in the right-arm block from <b>Arms</b>. For the pause, use <b>wait</b> from <b>Robot Actions</b>. In <b>Kid Programming (Python)</b>, replace the example moves with <code>bend_elbow</code> and use <code>wait</code> for the pause.</p>
+          <aside>Predict where the hand will end up. Does it draw a line or an arc in each trial?</aside>
         </article>
         <figure class="photo">
-          <img src="../01-push-the-ball/assets/kid-python-en.png" alt="The Run Program and Stop buttons in Kid Programming">
-          <figcaption>pyCub Studio · Kid Programming</figcaption>
+          <img src="../01-push-the-ball/assets/scratch-en.png" alt="The Arms and Robot Actions categories in the block toolbox">
+          <figcaption>pyCub Studio · Scratch toolbox</figcaption>
         </figure>
       </section>
 
@@ -189,9 +201,9 @@
         <article>
           <span class="topic">Exercise 2 · Your challenge</span>
           <h1 id="title-9">Draw a line and a circle</h1>
-          <p>Pick <b>Line</b>, move <b>Progress</b> back to the start, and press <b>Play</b>. Then pick <b>Circle</b> and play it too.</p>
-          <aside>Try the circle with few dots and then with more. Which looks rounder? Trace both shapes with your hand, starting gently and slowing down at the end.</aside>
-          <p>In the full Studio exercise, a Python program makes iCub’s hand follow both shapes. Here you plan the route and practise how the hand should move.</p>
+          <p>Play <b>Line</b> and <b>Circle</b>. Use the dots to plan where iCub’s hand should go.</p>
+          <aside>Switch to pyCub Studio. Build a program in <b>Kid “Scratch” (Blocks)</b> or write one in <b>Kid Programming (Python)</b>. Make iCub draw a line and a circle in the air.</aside>
+          <p>Use small shoulder and elbow moves to get as close as you can to each dot. For the circle, end at the first dot. Press <b>Run Program</b> and compare the paths with the drawings.</p>
         </article>
         <div class="lab" data-lab="shapes"></div>
       </section>
