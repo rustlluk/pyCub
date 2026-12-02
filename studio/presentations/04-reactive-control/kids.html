@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Presentation 4 · Reactive Control | pyCub Studio</title>
+    <title>Presentation 4 · Reactive Control and Robotic Skins | pyCub Studio</title>
     <script src="../theme.js"></script>
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="../01-push-the-ball/deck.css">
@@ -65,42 +65,119 @@
 
       <section class="slide" id="slide-3" aria-labelledby="title-2">
         <article>
-          <span class="topic">Studio activity</span>
-          <h1 id="title-2">Make iCub bend its arm</h1>
-          <p>Switch to pyCub Studio and open <b>Kid GUI (Buttons)</b>. Find the <b>Right arm</b> panel.</p>
-          <aside>Press <b>Bend</b> in the <b>Elbow</b> row. Watch the hand move. Press <b>Straighten</b> and see where it goes next.</aside>
+          <span class="topic">Skin in the simulator</span>
+          <h1 id="title-2">Where does iCub feel the ball?</h1>
+          <p>Each dot is one tiny skin sensor. When a sensor detects the ball, its dot turns red.</p>
+          <aside>Select <b>Show contact</b>. Where did the dots turn red? Point to the same spot on your own arm.</aside>
         </article>
-        <figure class="photo">
-          <img src="../01-push-the-ball/assets/right-arm-en.png" alt="Right arm panel with the Bend and Straighten buttons">
-          <figcaption>pyCub Studio · Elbow row in the Right arm panel</figcaption>
+        <figure class="photo" data-skin-compare>
+          <img src="assets/skin-r_forearm-before.jpg" alt="Ball above the right forearm, with blue sensors on the arm">
+          <img src="assets/skin-r_forearm-active.jpg" alt="Red sensors just below the ball on the right forearm" hidden>
+          <figcaption>
+            <span aria-live="polite">Before the drop</span>
+            <button type="button">Show contact</button>
+          </figcaption>
         </figure>
       </section>
 
       <section class="slide" id="slide-4" aria-labelledby="title-3">
         <article>
-          <span class="topic">React to several balls</span>
-          <h1 id="title-3">Can two limbs dodge at once?</h1>
-          <p>Click a body part to put a ball near it. Watch the robot from behind as that part moves out of the way.</p>
-          <aside>Put one ball by an arm and one by a leg. Click the arm again to take its ball away. Which body part is still dodging?</aside>
+          <span class="topic">Skin in the simulator</span>
+          <h1 id="title-3">Can iCub feel a ball with its leg?</h1>
+          <p>This time the ball lands on iCub’s raised leg. The red dots show where the leg felt the ball.</p>
+          <aside>Select <b>Show contact</b> and find the red dots. Which part of the leg would you move if the ball landed there?</aside>
         </article>
-        <div class="lab" data-lab="retreat"></div>
+        <figure class="photo" data-skin-compare>
+          <img src="assets/skin-l_lower_leg-before.jpg" alt="Ball above the raised left shin, with blue sensors on the leg">
+          <img src="assets/skin-l_lower_leg-active.jpg" alt="Red sensors where the ball touches the left shin" hidden>
+          <figcaption>
+            <span aria-live="polite">Before the drop</span>
+            <button type="button">Show contact</button>
+          </figcaption>
+        </figure>
       </section>
 
       <section class="slide" id="slide-5" aria-labelledby="title-4">
         <article>
-          <span class="topic">Exercise 4 · Your challenge</span>
-          <h1 id="title-4">Decide what should move away</h1>
-          <p>Watch the four video runs. Pause as a ball gets close. Point to the body part that should move and show which way it should go.</p>
-          <aside>Check your guess. When two or three balls approach, can you name every limb that should move? Then play iCub with a partner calling out which limbs a pretend ball is near.</aside>
-          <p>In <b>Normal Mode</b>, the full assignment uses a Python program to read the robot’s skin and choose each move. Here, you decide which limb should move.</p>
+          <span class="topic">Why robots use skin</span>
+          <h1 id="title-4">What if the robot can’t see the bump?</h1>
+          <p>Just like you, a robot can touch something that it can’t see. Sensors on its arms or body can tell it where it bumped into something.</p>
+          <aside>Look at the shelf example. Where would you put a sensor to help the robot notice the bump?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li>The robot reaches for a cup on a shelf.</li>
+            <li>Its forearm touches the shelf edge outside the camera’s view.</li>
+            <li>The forearm sensors report where it touched. The robot can stop and try a different path.</li>
+          </ol>
+          <figcaption>Reaching into a shelf</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-6" aria-labelledby="title-5">
+        <article>
+          <span class="topic">Why robots use skin</span>
+          <h1 id="title-5">How tightly should a robot hold on?</h1>
+          <p>Sensors on a robot’s fingertips can tell when they touch an object. Some can also tell when it starts slipping out of the robot’s grip.</p>
+          <aside>Imagine holding a ripe strawberry. What could happen if you squeezed too hard? What if you held it too loosely?</aside>
         </article>
         <figure class="photo">
-          <video controls playsinline preload="metadata" poster="assets/exercise-4.jpg" aria-label="Four simulator runs in which iCub moves away from falling balls">
-            <source src="assets/exercise-4.webm" type="video/webm">
-            <source src="assets/exercise-4.mp4" type="video/mp4">
-          </video>
-          <figcaption>Studio viewport · Four runs in order. A ball falls toward the leg, then the arm. The last two runs combine the leg with one arm and then both arms.</figcaption>
+          <img src="assets/grasp-approach.jpg" alt="Close-up of iCub’s open hand reaching for a green ball on a table">
+          <figcaption>pyCub Studio · iCub reaches for the ball</figcaption>
         </figure>
+      </section>
+
+      <section class="slide" id="slide-7" aria-labelledby="title-6">
+        <article>
+          <span class="topic">People and robots</span>
+          <h1 id="title-6">Can you guide a robot by touch?</h1>
+          <p>If a robot is set up to follow your touch, its skin tells it where you are pressing. It can use that signal to move its arm while you work together.</p>
+          <aside>Imagine the robot is helping you hang a poster. How could you show it where to put its hand?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li>A person touches the robot’s arm to guide its hand to the right spot.</li>
+            <li>The robot keeps its hand against the poster while the person fastens it.</li>
+          </ol>
+          <figcaption>Helping a person hang a poster</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-8" aria-labelledby="title-7">
+        <article>
+          <span class="topic">Partner activity</span>
+          <h1 id="title-7">Take turns being iCub</h1>
+          <p>Your skin tells you where you feel a touch. Pretend you’re iCub and use that feeling to decide what to move.</p>
+          <aside>Can you move just the part your partner touched?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li>One of you plays iCub. The other gently taps iCub’s hand, elbow, or knee.</li>
+            <li>When you feel the tap, move that part away from your partner’s hand.</li>
+            <li>Switch roles and try a different spot.</li>
+          </ol>
+          <figcaption>Play with a partner</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-9" aria-labelledby="title-8">
+        <article>
+          <span class="topic">React to several balls</span>
+          <h1 id="title-8">Can two limbs dodge at once?</h1>
+          <p>Choose an example to place the balls. Select <b>Drop balls</b> and watch where iCub moves when the balls touch it.</p>
+          <aside>Try <b>Leg and arm</b>. Before you drop the balls, point to the parts you think will move. Will both move at once?</aside>
+        </article>
+        <div class="lab" data-lab="ball-drop"></div>
+      </section>
+
+      <section class="slide" id="slide-10" aria-labelledby="title-9">
+        <article>
+          <span class="topic">Exercise 4</span>
+          <h1 id="title-9">Can two limbs dodge at once?</h1>
+          <p>Choose an example to see where the balls start. Select <b>Drop balls</b> to play the simulator recording.</p>
+          <aside>Try <b>Leg and arm</b>. Before you play the clip, point to the parts you think will move. Which one moves first?</aside>
+        </article>
+        <div class="lab" data-lab="simulator-drop"></div>
       </section>
     </main>
 

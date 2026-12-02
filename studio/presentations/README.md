@@ -75,7 +75,7 @@ The Python checks open decks in offscreen Qt WebEngine and need the Studio Qt de
 | [01 · Push the Ball](01-push-the-ball/index.html) | `build.mjs`, `control-slides.mjs`, `kid-programming.mjs` | Arm motion and feedback labs, a top-down ball push, Studio captures, and simulator footage |
 | [02 · Smooth Movements](02-smooth-movements/index.html) | `build.mjs` | Playback and scrubbing for Cartesian paths, timing, and preemption, with measured simulator comparisons |
 | [03 · Gaze Control](03-gaze-control/index.html) | `build.mjs` | Aiming and camera field-of-view labs, a shared-attention illustration, left-eye view, simulator challenge, and gaze demo |
-| [04 · Reactive Control](04-reactive-control/index.html) | `build.mjs` | Taxel, simultaneous retreat, and Jacobian labs, with the reactive-control demo |
+| [04 · Reactive Control and Robotic Skins](04-reactive-control/index.html) | `build.mjs` | Skin activation stills, simultaneous retreat and Jacobian labs, and simulator demos |
 | [05 · Grasping](05-grasping/index.html) | `build.mjs` | Friction, wrench space, hand posture, and lift labs, with the grasping demo and eye-view crop |
 
 Presentation 1 has separate activity modules because its joint-control and programming sections can be edited as units. In the other lessons, keeping both languages and both audiences in one source makes it easy to compare nearby sections and find the corresponding slide. Split out a section when it becomes a coherent block you often edit on its own. Creating a file for every slide or audience would add more places to look.
@@ -128,10 +128,12 @@ ffmpeg -y -ss 38 -i "$assets/exercise-5.mp4" -frames:v 1 -q:v 3 "$assets/exercis
 ffmpeg -y -ss 2 -i "$assets/exercise-5.mp4" -vf "crop=312:224:140:44" -frames:v 1 -q:v 2 "$assets/eye-view.jpg"
 ```
 
-### Reactive Control
+### Reactive Control and Robotic Skins
 
 ```sh
 python studio/presentations/04-reactive-control/record.py
+python studio/presentations/04-reactive-control/record.py --skin-activation
+python studio/presentations/04-reactive-control/record.py --grasp-still
 ```
 
 The recorder runs all four exercise worlds with a short, skin-triggered retreat for each ball and captures the Studio OpenGL viewport. It checks that each ball is sensed and that each limb visibly retreats before replacing the MP4, WebM, and poster. Use a graphical session, or prefix the command with `xvfb-run -a` on Linux.

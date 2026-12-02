@@ -1,14 +1,9 @@
 import { buildDeck, definitions, equation as eq, exerciseBrief, inlineMath, question, steps as sequence } from '../build-deck.mjs';
 
-const shared = '../01-push-the-ball';
 const exercise = '../../../exercises/exercise_4';
 const p = text => `<p>${text}</p>`;
 const ask = text => `<aside>${text}</aside>`;
 const lab = name => `<div class="lab" data-lab="${name}"></div>`;
-const photo = (path, alt, caption) => `<figure class="photo">
-  <img src="${path}" alt="${alt}">
-  <figcaption>${caption}</figcaption>
-</figure>`;
 const clip = (label, caption) => `<figure class="photo">
   <video controls playsinline preload="metadata" poster="assets/exercise-4.jpg" aria-label="${label}">
     <source src="assets/exercise-4.webm" type="video/webm">
@@ -20,13 +15,58 @@ const clipEn = clip('Four simulator runs in which iCub moves away from falling b
   'Studio viewport · Four runs in order. A ball falls toward the leg, then the arm. The last two runs combine the leg with one arm and then both arms.');
 const clipCs = clip('Čtyři běhy simulátoru, ve kterých iCub uhýbá padajícím míčkům',
   'Záběr ze Studia · Čtyři pokusy za sebou. Míček padá nejdřív k noze, potom k paži. V posledních dvou pokusech padají míčky k noze a jedné paži, potom k noze a oběma pažím.');
+const photo = (path, alt, caption) => `<figure class="photo">
+  <img src="${path}" alt="${alt}">
+  <figcaption>${caption}</figcaption>
+</figure>`;
+const skinPair = (part, lang, before, active) => `<figure class="photo" data-skin-compare>
+  <img src="assets/skin-${part}-before.jpg" alt="${before}">
+  <img src="assets/skin-${part}-active.jpg" alt="${active}" hidden>
+  <figcaption>
+    <span aria-live="polite">${lang === 'cs' ? 'Před pádem míčku' : 'Before the drop'}</span>
+    <button type="button">${lang === 'cs' ? 'Ukázat dotyk' : 'Show contact'}</button>
+  </figcaption>
+</figure>`;
+const armEn = skinPair('r_forearm', 'en', 'Ball above the right forearm, with blue sensors on the arm',
+  'Red sensors just below the ball on the right forearm');
+const armCs = skinPair('r_forearm', 'cs', 'Míček nad pravým předloktím, čidla na předloktí jsou modrá',
+  'Červená čidla přímo pod míčkem na pravém předloktí');
+const legEn = skinPair('l_lower_leg', 'en', 'Ball above the raised left shin, with blue sensors on the leg',
+  'Red sensors where the ball touches the left shin');
+const legCs = skinPair('l_lower_leg', 'cs', 'Míček nad zvednutou levou holení, čidla na noze jsou modrá',
+  'Červená čidla na levé holeni v místě dotyku s míčkem');
+const shelfEn = sequence([
+  'The robot reaches for a cup on a shelf.',
+  'Its forearm touches the shelf edge outside the camera’s view.',
+  'The forearm sensors report where it touched. The robot can stop and try a different path.',
+], 'Reaching into a shelf');
+const shelfCs = sequence([
+  'Robot sahá po hrnku na polici.',
+  'Předloktím zavadí o hranu police mimo záběr kamery.',
+  'Čidla na předloktí zaznamenají místo dotyku. Robot může zastavit a zkusit jiný pohyb.',
+], 'Sahání pro hrnek na polici');
+const graspEn = photo('assets/grasp-approach.jpg', 'Close-up of iCub’s open hand reaching for a green ball on a table',
+  'pyCub Studio · iCub reaches for the ball');
+const graspCs = photo('assets/grasp-approach.jpg', 'Detail otevřené ruky iCuba nad zeleným míčkem na stole',
+  'pyCub Studio · iCub sahá po míčku');
+const posterEn = sequence([
+  'A person touches the robot’s arm to guide its hand to the right spot.',
+  'The robot keeps its hand against the poster while the person fastens it.',
+], 'Helping a person hang a poster');
+const posterCs = sequence([
+  'Člověk dotykem na paži navede ruku robota na správné místo.',
+  'Robot přidrží plakát u stěny, zatímco ho člověk připevní.',
+], 'Společné věšení plakátu');
 const reading = (label, url) => `<a href="${url}">${label}</a>`;
+const icubSkin = reading('Del Prete', 'https://www.iit.it/documents/175012/591433/delprete.pdf/ea0f6af6-1f12-f649-430f-b2d04565add1#page=24');
+const gelSight = reading('Yuan et al.', 'https://people.csail.mit.edu/yuan_wz/GelSight1/ICRA15_2740_FI.pdf');
+const touchGuidance = reading('Armleder et al.', 'https://doi.org/10.1002/aisy.202100047');
 const whitney = reading('Whitney (1969)', 'https://doi.org/10.1109/TMMS.1969.299896');
 const buss = reading('Buss (2009)', 'https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf');
 const wampler = reading('Wampler (1986)', 'https://doi.org/10.1109/TSMC.1986.289285');
 
 const university = [
-  ['Exercise 4', 'Reactive <em>control</em>', [
+  ['Exercise 4', 'Reactive control and <em>robotic skins</em>', [
     p('iCub uses its artificial skin to decide which limb should move and in which direction. Exercise 4 turns that decision into joint velocities with resolved-rate motion control (RRMC).'),
     ask('Watch the four runs. Which limb moves when the first ball reaches it? What changes when several balls fall?'),
   ], clipEn],
@@ -38,6 +78,28 @@ const university = [
     'Choose a retreat velocity and convert it into joint rates.',
     'Send the command. The tester advances physics and the skin is sampled again.',
   ], `One cycle of reactive control · ${whitney}`)],
+  ['Skin in the simulator', 'Which taxels detect the ball?', [
+    p('Each dot is one simulated skin sensor, or taxel. Select <b>Show contact</b> to see which taxels turned red when the ball reached iCub’s right forearm.'),
+    question('Where do the active taxels appear?', 'They form a patch just below the ball. The controller can use their positions to estimate where the ball was detected.'),
+  ], armEn],
+  ['Skin in the simulator', 'A different link detects the ball', [
+    p('In a separate run, the ball lands on the raised left shin. Select <b>Show contact</b> to see where the red patch appears this time.'),
+    question('Which link should the controller respond to in this run?', 'The left lower leg. Its taxels give the controller a local measurement on that link.'),
+  ], legEn],
+  ['Why robots use skin', 'Locate contact outside the camera’s view', [
+    p('Skin on the forearm, torso, and other surfaces measures contact at the body part that was touched. A controller can use this location to decide whether to stop, retreat, or change its path.'),
+    p(`Whole-body tactile sensing on iCub · ${icubSkin}`),
+  ], shelfEn],
+  ['Why robots use skin', 'Adjust a grasp while holding an object', [
+    p('A camera can guide the hand toward an object. Once the fingers enclose it, the contact surfaces may be hidden. Fingertip sensors can measure contact pressure, and some can detect the start of slip.'),
+    question('What can the controller do when an object begins to slip?', 'It can increase the grip force a little or change the grasp. For a fragile object, the force must also stay below what would damage it.'),
+    p(`Detecting early slip with GelSight · ${gelSight}`),
+  ], graspEn],
+  ['Human–robot interaction', 'Guide a robot through touch', [
+    p('In a guidance mode, pressure on an arm’s skin gives the controller an input. In the poster experiment, a person used that input to move the robot’s hand along the wall to the desired position.'),
+    question('Why does the robot need to know what task it is doing?', 'During guidance, the controller can follow a touch. During an automatic motion, an unexpected touch could instead prompt it to pause.'),
+    p(`Tactile guidance during a shared task · ${touchGuidance}`),
+  ], posterEn],
   ['Skin processing', 'Find one contact per touched link', [
     p('A taxel is a skin sensing point. In pyCub, rays extend outward from each taxel, perpendicular to the skin. This direction is its normal. For each link, <code>activated_skin_points</code> and <code>activated_skin_normals</code> contain matching world-frame entries at the same indices.'),
     p('Group nearby active points <b>on each link</b>, for example by connecting points within a distance threshold suited to taxel spacing. Keep the largest connected group by taxel count.'),
@@ -146,7 +208,7 @@ const university = [
 ];
 
 const universityCs = [
-  ['Cvičení 4', 'Reaktivní <em>řízení</em>', [
+  ['Cvičení 4', 'Reaktivní řízení a <em>robotická kůže</em>', [
     p('iCub pomocí umělé kůže určuje, která končetina má uhnout a kam. Ve cvičení 4 převedete tento požadavek na rychlosti kloubů metodou RRMC (Resolved-Rate Motion Control).'),
     ask('Podívejte se na čtyři běhy. Která končetina se pohne, když k ní dopadne první míček? Co se změní, když padá více míčků?'),
   ], clipCs],
@@ -158,6 +220,28 @@ const universityCs = [
     'Zvolte rychlost úhybu a převeďte ji na rychlosti kloubů.',
     'Odešlete povel. Tester posune simulaci a kůže změří nový stav.',
   ], `Jeden cyklus reaktivního řízení · ${whitney}`)],
+  ['Kůže v simulátoru', 'Které taxely zaznamenají míček?', [
+    p('Každá tečka představuje jedno čidlo simulované kůže neboli taxel. Po kliknutí na <b>Ukázat dotyk</b> uvidíte, které taxely zčervenaly při dopadu míčku na pravé předloktí iCuba.'),
+    question('Kde se objeví aktivní taxely?', 'Tvoří skupinu těsně pod míčkem. Podle polohy těchto taxelů může regulátor odhadnout, kde kůže míček zaznamenala.'),
+  ], armCs],
+  ['Kůže v simulátoru', 'Míček zaznamená jiný článek', [
+    p('V dalším pokusu dopadne míček na zvednutou levou holeň. Klikněte na <b>Ukázat dotyk</b> a všimněte si, kde se tentokrát objeví červené taxely.'),
+    question('Který článek má v tomto pokusu uhnout?', 'Levý bérec. Jeho taxely dávají regulátoru informaci o dotyku přímo na tomto článku.'),
+  ], legCs],
+  ['Proč robot potřebuje kůži', 'Dotyk mimo záběr kamery', [
+    p('Čidla na předloktí, trupu a dalších částech těla zaznamenávají dotyk přímo v místě, kde nastal. Podle této informace může regulátor rozhodnout, zda pohyb zastavit, uhnout nebo změnit dráhu.'),
+    p(`Dotyková čidla na těle iCuba · ${icubSkin}`),
+  ], shelfCs],
+  ['Proč robot potřebuje kůži', 'Upravte stisk i během držení', [
+    p('Kamera pomáhá navést ruku k předmětu. Jakmile ho prsty obemknou, místo dotyku může být skryté. Čidla v konečcích prstů mohou měřit tlak a některá poznají i začínající prokluz.'),
+    question('Co může regulátor udělat, když předmět začne klouzat?', 'Může trochu zesílit stisk nebo změnit úchop. Křehký předmět přitom nesmí sevřít tak silně, aby ho poškodil.'),
+    p(`Rozpoznání začínajícího prokluzu čidlem GelSight · ${gelSight}`),
+  ], graspCs],
+  ['Spolupráce člověka s robotem', 'Vedení robota dotykem', [
+    p('V režimu vedení může regulátor využít tlak na čidla v kůži na paži jako pokyn k pohybu. Při věšení plakátu tak člověk navedl ruku robota podél stěny na správné místo.'),
+    question('Proč při reakci na dotyk záleží na tom, co robot právě dělá?', 'V režimu vedení může na dotyk reagovat pohybem podle pokynu. Při automatickém pohybu může po nečekaném dotyku zastavit.'),
+    p(`Vedení robota dotykem při společném úkolu · ${touchGuidance}`),
+  ], posterCs],
   ['Zpracování dat z kůže', 'Najděte jeden kontakt na každém zasaženém článku', [
     p('Taxel je snímací bod kůže. V pyCubu z taxelů vycházejí paprsky směrem ven, kolmo ke kůži. Tomuto směru říkáme normála. Pro každý článek jsou v <code>activated_skin_points</code> a <code>activated_skin_normals</code> na stejných indexech odpovídající body a normály ve světové soustavě.'),
     p('Seskupte blízké aktivní body <b>na každém článku zvlášť</b>. Můžete propojit body podle vzdálenosti s prahem odpovídajícím rozestupu taxelů. Vyberte souvislý shluk s největším počtem taxelů.'),
@@ -274,19 +358,42 @@ const kids = [
     p('The coloured dots show skin spots that sense something nearby. The robot can look for a group of neighbouring spots. Each sensing spot is called a taxel.'),
     question('Turn on both groups. Which has more spots?', 'Group A has six and Group B has three. The robot uses the larger group to decide which way to move.'),
   ], lab('skin')],
-  ['Studio activity', 'Make iCub bend its arm', [
-    p('Switch to pyCub Studio and open <b>Kid GUI (Buttons)</b>. Find the <b>Right arm</b> panel.'),
-    ask('Press <b>Bend</b> in the <b>Elbow</b> row. Watch the hand move. Press <b>Straighten</b> and see where it goes next.'),
-  ], photo(`${shared}/assets/right-arm-en.png`, 'Right arm panel with the Bend and Straighten buttons', 'pyCub Studio · Elbow row in the Right arm panel')],
+  ['Skin in the simulator', 'Where does iCub feel the ball?', [
+    p('Each dot is one tiny skin sensor. When a sensor detects the ball, its dot turns red.'),
+    ask('Select <b>Show contact</b>. Where did the dots turn red? Point to the same spot on your own arm.'),
+  ], armEn],
+  ['Skin in the simulator', 'Can iCub feel a ball with its leg?', [
+    p('This time the ball lands on iCub’s raised leg. The red dots show where the leg felt the ball.'),
+    ask('Select <b>Show contact</b> and find the red dots. Which part of the leg would you move if the ball landed there?'),
+  ], legEn],
+  ['Why robots use skin', 'What if the robot can’t see the bump?', [
+    p('Just like you, a robot can touch something that it can’t see. Sensors on its arms or body can tell it where it bumped into something.'),
+    ask('Look at the shelf example. Where would you put a sensor to help the robot notice the bump?'),
+  ], shelfEn],
+  ['Why robots use skin', 'How tightly should a robot hold on?', [
+    p('Sensors on a robot’s fingertips can tell when they touch an object. Some can also tell when it starts slipping out of the robot’s grip.'),
+    ask('Imagine holding a ripe strawberry. What could happen if you squeezed too hard? What if you held it too loosely?'),
+  ], graspEn],
+  ['People and robots', 'Can you guide a robot by touch?', [
+    p('If a robot is set up to follow your touch, its skin tells it where you are pressing. It can use that signal to move its arm while you work together.'),
+    ask('Imagine the robot is helping you hang a poster. How could you show it where to put its hand?'),
+  ], posterEn],
+  ['Partner activity', 'Take turns being iCub', [
+    p('Your skin tells you where you feel a touch. Pretend you’re iCub and use that feeling to decide what to move.'),
+    ask('Can you move just the part your partner touched?'),
+  ], sequence([
+    'One of you plays iCub. The other gently taps iCub’s hand, elbow, or knee.',
+    'When you feel the tap, move that part away from your partner’s hand.',
+    'Switch roles and try a different spot.',
+  ], 'Play with a partner')],
   ['React to several balls', 'Can two limbs dodge at once?', [
-    p('Click a body part to put a ball near it. Watch the robot from behind as that part moves out of the way.'),
-    ask('Put one ball by an arm and one by a leg. Click the arm again to take its ball away. Which body part is still dodging?'),
-  ], lab('retreat')],
-  ['Exercise 4 · Your challenge', 'Decide what should move away', [
-    p('Watch the four video runs. Pause as a ball gets close. Point to the body part that should move and show which way it should go.'),
-    ask('Check your guess. When two or three balls approach, can you name every limb that should move? Then play iCub with a partner calling out which limbs a pretend ball is near.'),
-    p('In <b>Normal Mode</b>, the full assignment uses a Python program to read the robot’s skin and choose each move. Here, you decide which limb should move.'),
-  ], clipEn],
+    p('Choose an example to place the balls. Select <b>Drop balls</b> and watch where iCub moves when the balls touch it.'),
+    ask('Try <b>Leg and arm</b>. Before you drop the balls, point to the parts you think will move. Will both move at once?'),
+  ], lab('ball-drop')],
+  ['Exercise 4', 'Can two limbs dodge at once?', [
+    p('Choose an example to see where the balls start. Select <b>Drop balls</b> to play the simulator recording.'),
+    ask('Try <b>Leg and arm</b>. Before you play the clip, point to the parts you think will move. Which one moves first?'),
+  ], lab('simulator-drop')],
 ];
 
 const kidsCs = [
@@ -295,27 +402,50 @@ const kidsCs = [
     ask('Pusť video. Ukaž na místo, kde míček přiměje robota uhnout. Bylo na noze, nebo na ruce?'),
   ], clipCs],
   ['Umělá kůže', 'Která čidla něco zaznamenala?', [
-    p('Barevné tečky označují čidla, která něco zaznamenala. Robot může hledat skupinu čidel, která leží blízko sebe. Takovému bodu na umělé kůži se říká taxel.'),
-    question('Zapni obě skupiny. Která má víc teček?', 'Skupina A má šest teček a skupina B tři. Podle větší skupiny robot pozná, kam má uhnout.'),
+    p('Každému malému čidlu na robotově kůži se říká <b>taxel</b>. Každé čidlo má na obrázku svou tečku. Když čidlo zaznamená míček, jeho tečka se zbarví.'),
+    question('Zapni obě skupiny. Která má víc barevných teček?', 'Skupina A má šest barevných teček a skupina B tři. Podle větší skupiny robot pozná, kam má uhnout.'),
   ], lab('skin')],
-  ['Úkol ve Studiu', 'Ohni robotovi ruku', [
-    p('Přepni do pyCub Studia a otevři <b>Dětské ovládání (Tlačítka)</b>. Najdi panel <b>Pravá ruka</b>.'),
-    ask('V řádku <b>Loket</b> stiskni <b>Ohnout</b>. Sleduj, kam se pohne dlaň. Stiskni <b>Natáhnout</b> a podívej se, kam se pohne teď.'),
-  ], photo(`${shared}/assets/right-arm-cs.png`, 'Panel Pravá ruka s tlačítky Ohnout a Natáhnout', 'pyCub Studio · Řádek Loket v panelu Pravá ruka')],
+  ['Kůže v simulátoru', 'Kde iCub ucítí míček?', [
+    p('Každá tečka je jedno malé čidlo. Když čidlo zaznamená míček, jeho tečka zčervená.'),
+    ask('Klikni na <b>Ukázat dotyk</b>. Kde tečky zčervenaly? Ukaž stejné místo na své ruce.'),
+  ], armCs],
+  ['Kůže v simulátoru', 'Ucítí iCub míček i na noze?', [
+    p('Tentokrát míček dopadl na zvednutou nohu. Červené tečky ukazují, kde ho iCub ucítil.'),
+    ask('Klikni na <b>Ukázat dotyk</b> a najdi červené tečky. Kterou částí nohy bys uhnul, kdyby tam míček dopadl tobě?'),
+  ], legCs],
+  ['Proč robot potřebuje kůži', 'Co když robot nevidí, do čeho narazil?', [
+    p('Stejně jako ty se robot může dotknout něčeho, co nevidí. Čidla na rukou a těle mu prozradí, kde do něčeho narazil.'),
+    ask('Podívej se na příklad s policí. Kam bys dal čidlo, aby robot náraz poznal?'),
+  ], shelfCs],
+  ['Proč robot potřebuje kůži', 'Jak pevně má robot držet?', [
+    p('Čidla na konečcích prstů robotovi řeknou, kdy se dotkl předmětu. Některá poznají i to, že mu předmět začíná klouzat z ruky.'),
+    ask('Představ si, že držíš zralou jahodu. Co se stane, když ji stiskneš moc silně? A co když ji budeš držet příliš volně?'),
+  ], graspCs],
+  ['Lidé a roboti', 'Dá se robot vést dotykem?', [
+    p('Robot se dá nastavit tak, aby se nechal vést dotykem. Čidla v kůži mu prozradí, kde na něj tlačíš. Podle toho může pohnout rukou a pomoct ti s úkolem.'),
+    ask('Představ si, že ti robot pomáhá pověsit plakát. Jak mu ukážeš, kam má položit ruku?'),
+  ], posterCs],
+  ['Hra ve dvojici', 'Zahrajte si na iCuba', [
+    p('Díky kůži poznáš, kde se tě někdo dotkl. Zkus podle doteku poznat, čím máš uhnout, jako to dělá iCub.'),
+    ask('Dokážeš uhnout jen tou částí těla, které se spoluhráč dotkl?'),
+  ], sequence([
+    'Jeden z vás hraje iCuba. Druhý se ho lehce dotkne na ruce, na lokti nebo na koleni.',
+    'Jakmile ucítíš dotek, uhni touto částí těla od spoluhráčovy ruky.',
+    'Vyměňte si role a zkuste se dotknout jiného místa.',
+  ], 'Jak se hraje')],
   ['Reakce na více míčků', 'Můžou uhnout dvě končetiny najednou?', [
-    p('Klikni na část těla a objeví se u ní míček. Dívej se na robota zezadu a sleduj, jak před míčkem uhne.'),
-    ask('Dej jeden míček k ruce a druhý k noze. Klikni znovu na ruku a míček zmizí. Která část těla ještě uhýbá?'),
-  ], lab('retreat')],
-  ['Cvičení 4 · Tvůj úkol', 'Rozhodni, co má uhnout', [
-    p('Podívej se na čtyři pokusy ve videu. Zastav ho, když se míček přiblíží. Ukaž, která část těla má uhnout a kterým směrem.'),
-    ask('Ověř si svůj tip. Poznáš všechny končetiny, které mají uhnout, když letí dva nebo tři míčky? Pak si zahraj na iCuba. Spolužák říká, ke kterým končetinám se blíží vymyšlený míček.'),
-    p('Celé cvičení v <b>Normálním režimu</b> používá program v Pythonu, který vybírá pohyby podle údajů z kůže. Tady rozhoduješ ty.'),
-  ], clipCs],
+    p('Vyber si pokus. Tlačítkem <b>Pustit míčky</b> je nech spadnout a sleduj, jak iCub uhne, když se ho dotknou.'),
+    ask('Podívej se, kde je míček, než začne padat. Která končetina podle tebe uhne a kterým směrem?'),
+  ], lab('ball-drop')],
+  ['Cvičení 4', 'Můžou uhnout dvě končetiny najednou?', [
+    p('Vyber si pokus a podívej se, kde jsou míčky na začátku. Tlačítkem <b>Pustit míčky</b> spustíš záznam ze simulátoru.'),
+    ask('Podívej se, kde je míček, než začne padat. Která končetina podle tebe uhne a kterým směrem?'),
+  ], lab('simulator-drop')],
 ];
 
 buildDeck(import.meta.url, {
   number: 4,
-  title: { en: 'Reactive Control', cs: 'Reaktivní řízení' },
+  title: { en: 'Reactive Control and Robotic Skins', cs: 'Reaktivní řízení a robotická kůže' },
   stylesheet: 'reactive.css',
   en: { university, kids: kids },
   cs: { university: universityCs, kids: kidsCs },

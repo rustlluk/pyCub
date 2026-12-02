@@ -132,46 +132,70 @@
     draw();
   }
 
+  function drawRobotBody(ctx) {
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    line(ctx, [[230, 120], [370, 120]], '#83a4b7', 27);
+    line(ctx, [[330, 188], [356, 249]], '#83a4b7', 22);
+    ctx.fillStyle = '#d9e7ee';
+    ctx.fillRect(244, 91, 112, 93);
+    ctx.strokeStyle = '#83a4b7';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(244, 91, 112, 93);
+    dot(ctx, 300, 58, 31, blue);
+    dot(ctx, 300, 58, 21, '#d9e7ee');
+  }
+
+  const leftArm = { name: label('Left arm', 'Levá ruka'), joint: [221, 130], tip: [155, 190], retreat: 28 };
+  const rightArm = { name: label('Right arm', 'Pravá ruka'), joint: [379, 130], tip: [445, 190], retreat: -28 };
+  const leftLeg = { name: label('Left leg', 'Levá noha'), joint: [270, 188], tip: [244, 249], retreat: 25 };
+  const limbs = [leftArm, rightArm, leftLeg];
+  const tipRadius = 10;
+  const ballRadius = 16;
+  const ballOffset = 22;
+  const ballColor = '#b83045';
+  const retreatLegend = [['target', label('Starting pose', 'Výchozí poloha')], ['retreat', label('Retreat', 'Úhyb')]];
+
+  function drawLimb(ctx, { joint, tip, retreat }, progress) {
+    const [x, y] = tip;
+    const endX = x + retreat * progress;
+    const color = progress > 0 ? teal : '#83a4b7';
+    if (progress > 0) {
+      ctx.save();
+      ctx.globalAlpha = 0.5;
+      line(ctx, [joint, tip], orange, 8, true);
+      ctx.beginPath();
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 2.5;
+      ctx.arc(x, y, tipRadius, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.restore();
+      arrow(ctx, [x, y + 22], [retreat * 1.5 * progress, 0], teal, 3);
+    }
+    line(ctx, [joint, [endX, y]], color, 18);
+    dot(ctx, ...joint, 10, blue);
+    dot(ctx, endX, y, tipRadius, color);
+  }
+
   function retreatLab(panel) {
-    const limbs = [
-      { name: label('Left arm', 'Levá ruka'), joint: [221, 130], tip: [155, 190], ball: [104, 190], retreat: 28 },
-      { name: label('Right arm', 'Pravá ruka'), joint: [379, 130], tip: [445, 190], ball: [496, 190], retreat: -28 },
-      { name: label('Left leg', 'Levá noha'), joint: [270, 188], tip: [244, 249], ball: [194, 249], retreat: 25 },
-    ];
     const { ctx, output } = diagram(panel,
       label('Robot from behind · Simplified model', 'Robot zezadu · Zjednodušený model'),
       label('A robot with a ball near each active limb. The selected limbs move away independently.',
         'U každé aktivní končetiny je míček. Vybrané končetiny uhýbají nezávisle.'),
-      [['target', label('Starting pose', 'Výchozí poloha')], ['retreat', label('Retreat', 'Úhyb')]],
+      retreatLegend,
       limbs.map(limb => `<button type="button" aria-pressed="false">${limb.name}</button>`).join(''));
     const buttons = [...panel.querySelectorAll('button')];
 
     function draw() {
-      ctx.clearRect(0, 0, 600, 276);
-      line(ctx, [[230, 120], [370, 120]], '#83a4b7', 27);
-      line(ctx, [[330, 188], [356, 249]], '#83a4b7', 22);
-      ctx.fillStyle = '#d9e7ee';
-      ctx.fillRect(244, 91, 112, 93);
-      ctx.strokeStyle = '#83a4b7';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(244, 91, 112, 93);
-      dot(ctx, 300, 58, 31, blue);
-      dot(ctx, 300, 58, 21, '#d9e7ee');
-
+      drawRobotBody(ctx);
       const active = [];
-      limbs.forEach(({ name, joint, tip, ball, retreat }, i) => {
+      limbs.forEach((limb, i) => {
         const contact = buttons[i].getAttribute('aria-pressed') === 'true';
-        const [x, y] = tip;
         if (contact) {
-          active.push(name);
-          line(ctx, [joint, tip], orange, 3, true);
-          dot(ctx, ...ball, 16, '#b83045');
-          arrow(ctx, [x, y + 22], [retreat * 1.5, 0], teal, 3);
+          const [x, y] = limb.tip;
+          active.push(limb.name);
+          dot(ctx, x - Math.sign(limb.retreat) * ballOffset, y, ballRadius, ballColor);
         }
-        const endX = x + (contact ? retreat : 0);
-        line(ctx, [joint, [endX, y]], contact ? teal : '#83a4b7', 18);
-        dot(ctx, ...joint, 10, blue);
-        dot(ctx, endX, y, 10, contact ? teal : blue);
+        drawLimb(ctx, limb, contact ? 1 : 0);
       });
       output.textContent = active.length
         ? `${label('Retreating', 'Uhýbá')} · ${active.join(' · ')}`
@@ -183,6 +207,128 @@
       draw();
     }));
     draw();
+  }
+
+  const dropExamples = [
+    { name: label('Leg', 'Noha'), targets: [leftLeg] },
+    { name: label('Arm', 'Ruka'), targets: [rightArm] },
+    { name: label('Leg and arm', 'Noha a ruka'), targets: [leftLeg, rightArm] },
+    { name: label('Leg and both arms', 'Noha a obě ruce'), targets: [leftLeg, leftArm, rightArm] },
+  ];
+  const dropControls = dropExamples.map(({ name }) =>
+    `<button type="button" aria-pressed="false">${name}</button>`).join('') +
+    `<button type="button" class="drop-balls" disabled>${label('Drop balls', 'Pustit míčky')}</button>`;
+
+  function connectDropControls(panel, output, select, drop) {
+    const options = [...panel.querySelectorAll('button[aria-pressed]')];
+    const dropButton = panel.querySelector('.drop-balls');
+    let active;
+    options.forEach((button, index) => button.addEventListener('click', () => {
+      active = index;
+      options.forEach(option => option.setAttribute('aria-pressed', option === button));
+      select(index);
+      dropButton.disabled = false;
+      output.textContent = label('Ready to drop', 'Míčky jsou připravené.');
+    }));
+    dropButton.addEventListener('click', () => drop(active));
+    output.textContent = label('Choose an example.', 'Vyber si pokus.');
+  }
+
+  function ballDropLab(panel) {
+    const { ctx, output } = diagram(panel,
+      label('Falling balls · Simplified model', 'Padající míčky · Zjednodušený model'),
+      label('A robot seen from behind. Balls fall onto the selected limbs, which then move away.',
+        'Robot zezadu. Míčky se dotknou vybraných částí těla a ty pak uhnou.'),
+      retreatLegend, dropControls);
+    const dropTime = 950;
+    const retreatStart = dropTime + 220;
+    const duration = retreatStart + 720;
+    // At first contact the edges of the ball and the hand or foot just meet.
+    const contactOffset = Math.sqrt((tipRadius + ballRadius) ** 2 - ballOffset ** 2);
+    let frame;
+
+    function draw(targets, elapsed) {
+      const afterContact = Math.max(0, elapsed - retreatStart);
+      const retreatProgress = Math.min(1, afterContact / 380);
+      const atContact = elapsed >= dropTime && elapsed < retreatStart;
+      const fallProgress = Math.min(1, elapsed / dropTime) ** 2;
+      drawRobotBody(ctx);
+      limbs.forEach(limb => {
+        const hit = targets.includes(limb);
+        if (hit && atContact) dot(ctx, ...limb.tip, 14, orange);
+        drawLimb(ctx, limb, hit ? retreatProgress : 0);
+      });
+      targets.forEach(limb => {
+        const [x, y] = limb.tip;
+        // Start the leg's ball below the robot's arm so it has a clear path to the foot.
+        const distance = limb === leftLeg ? 60 : 115;
+        const ballY = y - contactOffset - distance * (1 - fallProgress) +
+          0.23 * Math.max(0, afterContact - 140);
+        dot(ctx, x - Math.sign(limb.retreat) * ballOffset, ballY, ballRadius, ballColor);
+      });
+    }
+
+    connectDropControls(panel, output, index => {
+      cancelAnimationFrame(frame);
+      draw(dropExamples[index].targets, 0);
+    }, index => {
+      const { targets } = dropExamples[index];
+      const result = `${label('Moved away', 'Uhýbá')} · ${targets.map(limb => limb.name).join(' · ')}`;
+      cancelAnimationFrame(frame);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        draw(targets, duration);
+        output.textContent = result;
+        return;
+      }
+
+      const start = performance.now();
+      const falling = label('Balls falling…', 'Míčky padají…');
+      const contact = label('Contact', 'Dotek');
+      function animate(now) {
+        const elapsed = Math.min(duration, now - start);
+        const status = elapsed < dropTime ? falling : elapsed < retreatStart ? contact : result;
+        draw(targets, elapsed);
+        if (status !== output.textContent) output.textContent = status;
+        if (elapsed < duration) frame = requestAnimationFrame(animate);
+      }
+      animate(start);
+    });
+    draw([], 0);
+  }
+
+  function simulatorDropLab(panel) {
+    const caption = label('Simulator footage', 'Záznam ze simulátoru');
+    const playError = label('Could not play the clip.', 'Záznam se nepodařilo přehrát.');
+    panel.innerHTML = `
+      <div class="lab-title">${caption}</div>
+      <video muted playsinline preload="auto" poster="assets/drop-1.jpg" aria-label="${caption}"></video>
+      <div class="controls">${dropControls}</div>
+      <output aria-live="polite"></output>`;
+    const video = panel.querySelector('video');
+    const output = panel.querySelector('output');
+    connectDropControls(panel, output, index => {
+      const path = `assets/drop-${index + 1}`;
+      video.pause();
+      video.poster = `${path}.jpg`;
+      video.setAttribute('aria-label', `${caption} · ${dropExamples[index].name}`);
+      video.innerHTML = `<source src="${path}.webm" type="video/webm">
+        <source src="${path}.mp4" type="video/mp4">`;
+      video.load();
+    }, () => {
+      video.currentTime = 0;
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') output.textContent = playError;
+      });
+    });
+    video.addEventListener('playing', () => {
+      output.textContent = label('Playing…', 'Přehrává se…');
+    });
+    video.addEventListener('pause', () => {
+      if (video.currentTime > 0 && !video.ended) output.textContent = label('Paused', 'Pozastaveno');
+    });
+    video.addEventListener('ended', () => {
+      output.textContent = label('Ready to replay', 'Míčky můžeš pustit znovu.');
+    });
   }
 
   function armLab(panel) {
@@ -291,6 +437,23 @@
   document.querySelectorAll('[data-lab]').forEach(panel => {
     if (panel.dataset.lab === 'skin') skinLab(panel);
     else if (panel.dataset.lab === 'retreat') retreatLab(panel);
+    else if (panel.dataset.lab === 'ball-drop') ballDropLab(panel);
+    else if (panel.dataset.lab === 'simulator-drop') simulatorDropLab(panel);
     else armLab(panel);
+  });
+
+  document.querySelectorAll('[data-skin-compare]').forEach(figure => {
+    const [before, contact] = figure.querySelectorAll('img');
+    const caption = figure.querySelector('[aria-live]');
+    const button = figure.querySelector('button');
+    const beforeCaption = caption.textContent;
+    const showContact = button.textContent;
+    button.addEventListener('click', () => {
+      const atContact = contact.hidden;
+      before.hidden = atContact;
+      contact.hidden = !atContact;
+      caption.textContent = atContact ? label('At contact', 'Při dotyku') : beforeCaption;
+      button.textContent = atContact ? label('Show before drop', 'Ukázat stav před pádem') : showContact;
+    });
   });
 })();

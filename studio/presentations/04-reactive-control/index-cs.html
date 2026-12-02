@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Prezentace 4 · Reaktivní řízení | pyCub Studio</title>
+    <title>Prezentace 4 · Reaktivní řízení a robotická kůže | pyCub Studio</title>
     <script src="../theme.js"></script>
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="../01-push-the-ball/deck.css">
@@ -37,7 +37,7 @@
       <section class="slide cover" id="slide-1" aria-labelledby="title-0">
         <article>
           <span class="topic">Cvičení 4</span>
-          <h1 id="title-0">Reaktivní <em>řízení</em></h1>
+          <h1 id="title-0">Reaktivní řízení a <em>robotická kůže</em></h1>
           <p>iCub pomocí umělé kůže určuje, která končetina má uhnout a kam. Ve cvičení 4 převedete tento požadavek na rychlosti kloubů metodou RRMC (Resolved-Rate Motion Control).</p>
           <aside>Podívejte se na čtyři běhy. Která končetina se pohne, když k ní dopadne první míček? Co se změní, když padá více míčků?</aside>
         </article>
@@ -69,8 +69,102 @@
 
       <section class="slide" id="slide-3" aria-labelledby="title-2">
         <article>
+          <span class="topic">Kůže v simulátoru</span>
+          <h1 id="title-2">Které taxely zaznamenají míček?</h1>
+          <p>Každá tečka představuje jedno čidlo simulované kůže neboli taxel. Po kliknutí na <b>Ukázat dotyk</b> uvidíte, které taxely zčervenaly při dopadu míčku na pravé předloktí iCuba.</p>
+          <details class="question">
+            <summary>Kde se objeví aktivní taxely?</summary>
+            <p>Tvoří skupinu těsně pod míčkem. Podle polohy těchto taxelů může regulátor odhadnout, kde kůže míček zaznamenala.</p>
+          </details>
+        </article>
+        <figure class="photo" data-skin-compare>
+          <img src="assets/skin-r_forearm-before.jpg" alt="Míček nad pravým předloktím, čidla na předloktí jsou modrá">
+          <img src="assets/skin-r_forearm-active.jpg" alt="Červená čidla přímo pod míčkem na pravém předloktí" hidden>
+          <figcaption>
+            <span aria-live="polite">Před pádem míčku</span>
+            <button type="button">Ukázat dotyk</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-4" aria-labelledby="title-3">
+        <article>
+          <span class="topic">Kůže v simulátoru</span>
+          <h1 id="title-3">Míček zaznamená jiný článek</h1>
+          <p>V dalším pokusu dopadne míček na zvednutou levou holeň. Klikněte na <b>Ukázat dotyk</b> a všimněte si, kde se tentokrát objeví červené taxely.</p>
+          <details class="question">
+            <summary>Který článek má v tomto pokusu uhnout?</summary>
+            <p>Levý bérec. Jeho taxely dávají regulátoru informaci o dotyku přímo na tomto článku.</p>
+          </details>
+        </article>
+        <figure class="photo" data-skin-compare>
+          <img src="assets/skin-l_lower_leg-before.jpg" alt="Míček nad zvednutou levou holení, čidla na noze jsou modrá">
+          <img src="assets/skin-l_lower_leg-active.jpg" alt="Červená čidla na levé holeni v místě dotyku s míčkem" hidden>
+          <figcaption>
+            <span aria-live="polite">Před pádem míčku</span>
+            <button type="button">Ukázat dotyk</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-5" aria-labelledby="title-4">
+        <article>
+          <span class="topic">Proč robot potřebuje kůži</span>
+          <h1 id="title-4">Dotyk mimo záběr kamery</h1>
+          <p>Čidla na předloktí, trupu a dalších částech těla zaznamenávají dotyk přímo v místě, kde nastal. Podle této informace může regulátor rozhodnout, zda pohyb zastavit, uhnout nebo změnit dráhu.</p>
+          <p>Dotyková čidla na těle iCuba · <a href="https://www.iit.it/documents/175012/591433/delprete.pdf/ea0f6af6-1f12-f649-430f-b2d04565add1#page=24">Del Prete</a></p>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li>Robot sahá po hrnku na polici.</li>
+            <li>Předloktím zavadí o hranu police mimo záběr kamery.</li>
+            <li>Čidla na předloktí zaznamenají místo dotyku. Robot může zastavit a zkusit jiný pohyb.</li>
+          </ol>
+          <figcaption>Sahání pro hrnek na polici</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-6" aria-labelledby="title-5">
+        <article>
+          <span class="topic">Proč robot potřebuje kůži</span>
+          <h1 id="title-5">Upravte stisk i během držení</h1>
+          <p>Kamera pomáhá navést ruku k předmětu. Jakmile ho prsty obemknou, místo dotyku může být skryté. Čidla v konečcích prstů mohou měřit tlak a některá poznají i začínající prokluz.</p>
+          <details class="question">
+            <summary>Co může regulátor udělat, když předmět začne klouzat?</summary>
+            <p>Může trochu zesílit stisk nebo změnit úchop. Křehký předmět přitom nesmí sevřít tak silně, aby ho poškodil.</p>
+          </details>
+          <p>Rozpoznání začínajícího prokluzu čidlem GelSight · <a href="https://people.csail.mit.edu/yuan_wz/GelSight1/ICRA15_2740_FI.pdf">Yuan et al.</a></p>
+        </article>
+        <figure class="photo">
+          <img src="assets/grasp-approach.jpg" alt="Detail otevřené ruky iCuba nad zeleným míčkem na stole">
+          <figcaption>pyCub Studio · iCub sahá po míčku</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-7" aria-labelledby="title-6">
+        <article>
+          <span class="topic">Spolupráce člověka s robotem</span>
+          <h1 id="title-6">Vedení robota dotykem</h1>
+          <p>V režimu vedení může regulátor využít tlak na čidla v kůži na paži jako pokyn k pohybu. Při věšení plakátu tak člověk navedl ruku robota podél stěny na správné místo.</p>
+          <details class="question">
+            <summary>Proč při reakci na dotyk záleží na tom, co robot právě dělá?</summary>
+            <p>V režimu vedení může na dotyk reagovat pohybem podle pokynu. Při automatickém pohybu může po nečekaném dotyku zastavit.</p>
+          </details>
+          <p>Vedení robota dotykem při společném úkolu · <a href="https://doi.org/10.1002/aisy.202100047">Armleder et al.</a></p>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li>Člověk dotykem na paži navede ruku robota na správné místo.</li>
+            <li>Robot přidrží plakát u stěny, zatímco ho člověk připevní.</li>
+          </ol>
+          <figcaption>Společné věšení plakátu</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-8" aria-labelledby="title-7">
+        <article>
           <span class="topic">Zpracování dat z kůže</span>
-          <h1 id="title-2">Najděte jeden kontakt na každém zasaženém článku</h1>
+          <h1 id="title-7">Najděte jeden kontakt na každém zasaženém článku</h1>
           <p>Taxel je snímací bod kůže. V pyCubu z taxelů vycházejí paprsky směrem ven, kolmo ke kůži. Tomuto směru říkáme normála. Pro každý článek jsou v <code>activated_skin_points</code> a <code>activated_skin_normals</code> na stejných indexech odpovídající body a normály ve světové soustavě.</p>
           <p>Seskupte blízké aktivní body <b>na každém článku zvlášť</b>. Můžete propojit body podle vzdálenosti s prahem odpovídajícím rozestupu taxelů. Vyberte souvislý shluk s největším počtem taxelů.</p>
           <details class="question">
@@ -81,10 +175,10 @@
         <div class="lab" data-lab="skin"></div>
       </section>
 
-      <section class="slide" id="slide-4" aria-labelledby="title-3">
+      <section class="slide" id="slide-9" aria-labelledby="title-8">
         <article>
           <span class="topic">Rychlost úhybu</span>
-          <h1 id="title-3">Pohybujte se proti směru normály</h1>
+          <h1 id="title-8">Pohybujte se proti směru normály</h1>
           <p>Jako reprezentativní bod <i>p</i> použijte průměrnou polohu bodů vybraného shluku. Vypočtěte průměr jeho vnějších normál a normalizujte ho na jednotkový vektor <i>n̂</i>. Před dělením ověřte délku vektoru.</p>
           <div class="equation"><b>v</b><sub>d</sub> = −<i>s</i><b>n̂</b> &nbsp; (rychlost <i>s</i> v m/s)</div>
           <p>Vnější normála kůže míří k detekované překážce. Opačný směr udává požadovaný úhyb. Rychlost a jakobián vyjádřete ve stejné soustavě.</p>
@@ -107,10 +201,10 @@
         <div class="lab" data-lab="skin"></div>
       </section>
 
-      <section class="slide" id="slide-5" aria-labelledby="title-4">
+      <section class="slide" id="slide-10" aria-labelledby="title-9">
         <article>
           <span class="topic">Diferenciální kinematika</span>
-          <h1 id="title-4">Jakobián závisí na poloze kloubů</h1>
+          <h1 id="title-9">Jakobián závisí na poloze kloubů</h1>
           <div class="equation"><b>v</b> = J(<b>q</b>) <b>q̇</b> &nbsp; · &nbsp; J<sub>ij</sub> = ∂p<sub>i</sub>/∂q<sub>j</sub></div>
           <p>Každý sloupec udává lineární rychlost bodu při pohybu jednoho kloubu rychlostí 1 rad/s. V prostoru má polohový jakobián 3 řádky a jeden sloupec pro každý kloub. Geometrický jakobián má navíc 3 řádky pro úhlovou rychlost.</p>
           <details class="definitions">
@@ -132,10 +226,10 @@
         <div class="lab" data-lab="arm"></div>
       </section>
 
-      <section class="slide" id="slide-6" aria-labelledby="title-5">
+      <section class="slide" id="slide-11" aria-labelledby="title-10">
         <article>
           <span class="topic">Inverze a pseudoinverze</span>
-          <h1 id="title-5">Vypočtěte rychlosti kloubů</h1>
+          <h1 id="title-10">Vypočtěte rychlosti kloubů</h1>
           <div class="equation"><b>q̇</b> = J<sup>−1</sup><b>v</b><sub>d</sub> &nbsp; nebo &nbsp; <b>q̇</b> = J<sup>+</sup><b>v</b><sub>d</sub></div>
           <p>Čtvercový jakobián plné hodnosti dává jediné přesné řešení. Řešte soustavu lineárních rovnic. Mooreova–Penroseova pseudoinverze funguje i pro obdélníkové a singulární matice. Minimalizuje chybu rychlosti a při více řešeních vybírá nejmenší normu kloubových rychlostí.</p>
           <details class="definitions">
@@ -163,10 +257,10 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-7" aria-labelledby="title-6">
+      <section class="slide" id="slide-12" aria-labelledby="title-11">
         <article>
           <span class="topic">Transponovaný jakobián</span>
-          <h1 id="title-6">Najděte směr v prostoru kloubů</h1>
+          <h1 id="title-11">Najděte směr v prostoru kloubů</h1>
           <div class="equation"><b>q̇</b> = α J<sup>T</sup><b>v</b><sub>d</sub> &nbsp; (α &gt; 0)</div>
           <p>Transpozice převádí požadovanou rychlost na směr v prostoru kloubů. Výsledná rychlost je <span class="inline-math">αJJ<sup>T</sup><b>v</b><sub>d</sub></span>. Její velikost a směr závisí na konfiguraci a zesílení. Ve slabě ovladatelných směrech jsou povely malé.</p>
           <details class="definitions">
@@ -185,10 +279,10 @@
         <div class="lab" data-lab="arm"></div>
       </section>
 
-      <section class="slide" id="slide-8" aria-labelledby="title-7">
+      <section class="slide" id="slide-13" aria-labelledby="title-12">
         <article>
           <span class="topic">Tlumené nejmenší čtverce</span>
-          <h1 id="title-7">Omezte rychlosti kloubů za cenu větší chyby</h1>
+          <h1 id="title-12">Omezte rychlosti kloubů za cenu větší chyby</h1>
           <div class="equation">min<sub><b>q̇</b></sub> ‖J<b>q̇</b> − <b>v</b><sub>d</sub>‖² + λ²‖<b>q̇</b>‖²</div>
           <div class="equation"><b>q̇</b> = J<sup>T</sup>(JJ<sup>T</sup> + λ²I)<sup>−1</sup><b>v</b><sub>d</sub> &nbsp; (λ &gt; 0)</div>
           <p>Výraz v závorce použijte jako matici soustavy lineárních rovnic. Zesílení je <span class="inline-math">σ/(σ² + λ²)</span>. Větší λ může snížit rychlosti kloubů a zároveň zvětšit chybu rychlosti úhybu.</p>
@@ -210,10 +304,10 @@
         <div class="lab" data-lab="arm-damped"></div>
       </section>
 
-      <section class="slide" id="slide-9" aria-labelledby="title-8">
+      <section class="slide" id="slide-14" aria-labelledby="title-13">
         <article>
           <span class="topic">Rozhraní cvičení</span>
-          <h1 id="title-8">Použijte jakobián zasaženého článku</h1>
+          <h1 id="title-13">Použijte jakobián zasaženého článku</h1>
           <p>Pomocí <code>self.get_body_part_from_skin_part(skin_part)</code> najděte příslušný řetězec. Zavolejte <code>jac, joints = client.compute_jacobian(chain, end=skin_part)</code>.</p>
           <p>První tři řádky udávají lineární rychlost počátku článku. Pro těžiště shluku posunuté o <b>r</b> má každý sloupec tvar <span class="inline-math"><b>j</b><sub>v</sub> + <b>j</b><sub>ω</sub> × <b>r</b></span>, vše v soustavě jakobiánu. Rychlost počátku článku je aproximací rychlosti kontaktu.</p>
           <details class="definitions">
@@ -237,10 +331,10 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-10" aria-labelledby="title-9">
+      <section class="slide" id="slide-15" aria-labelledby="title-14">
         <article>
           <span class="topic">Souběžné kontakty</span>
-          <h1 id="title-9">Odešlete jeden povel pro každý kloub</h1>
+          <h1 id="title-14">Odešlete jeden povel pro každý kloub</h1>
           <p>Různé končetiny lze řídit nezávisle. Pokud dva zasažené články sdílejí klouby, sestavte společnou soustavu z řádků obou úloh. Ve sloupcích mimo daný řetězec použijte nuly. Tlumené řešení umožní kompromis mezi protichůdnými požadavky.</p>
           <p>Před odesláním povelů omezte rychlosti kloubů. Uložte si, které klouby jste řídili v minulém kroku. Klouby, jež už nejsou potřeba, zastavte pomocí <code>client.stop_robot(joints)</code>.</p>
         </article>
@@ -254,10 +348,10 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-11" aria-labelledby="title-10">
+      <section class="slide" id="slide-16" aria-labelledby="title-15">
         <article>
           <span class="topic">Porovnání metod</span>
-          <h1 id="title-10">Ověřte směr, rychlost a zastavení</h1>
+          <h1 id="title-15">Ověřte směr, rychlost a zastavení</h1>
           <p>Začněte s jedním kontaktem. Porovnejte počáteční naměřenou rychlost článku s požadovaným úhybem. Její složka ve směru <span class="inline-math">−n̂</span>, tedy proti vnější normále, má být kladná. Porovnejte dosaženou rychlost v m/s a nejvyšší kloubovou rychlost v rad/s.</p>
           <p>Pak spusťte scénář s více končetinami. Ověřte, že každá zasažená končetina reaguje i v okamžiku, kdy na jiné končetině kontakt zanikne.</p>
           <p>Metody práce s jakobiánem · <a href="https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf">Buss (2009)</a> · <a href="https://doi.org/10.1109/TSMC.1986.289285">Wampler (1986)</a></p>
@@ -271,10 +365,10 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-12" aria-labelledby="title-11">
+      <section class="slide" id="slide-17" aria-labelledby="title-16">
         <article>
           <span class="topic">Vznik a zánik kontaktu</span>
-          <h1 id="title-11">Zrušte jeden kontakt po druhém</h1>
+          <h1 id="title-16">Zrušte jeden kontakt po druhém</h1>
           <p>Každé tlačítko představuje míček zaznamenaný u jiného článku. Čárkovaná čára ukazuje, kde byla končetina před úhybem.</p>
           <aside>Zapněte obě ruce i nohu. Odstraňte míček u levé ruky. Které povely k úhybu mají zůstat aktivní?</aside>
           <p>Model ukazuje požadovaný pohyb nezávislých končetin. Regulátor musí počítat se společnými klouby a jejich mezemi.</p>
@@ -282,10 +376,10 @@
         <div class="lab" data-lab="retreat"></div>
       </section>
 
-      <section class="slide" id="slide-13" aria-labelledby="title-12">
+      <section class="slide" id="slide-18" aria-labelledby="title-17">
         <article>
           <span class="topic">Cvičení 4 · Zadání</span>
-          <h1 id="title-12">Nechte uhnout každou zasaženou končetinu</h1>
+          <h1 id="title-17">Nechte uhnout každou zasaženou končetinu</h1>
           <p>Přepněte do <b>Normálního režimu</b> Studia a zvolte <b>Příklady &amp; Cvičení → Course Exercises (1–5) → Exercise 4</b>. Doplňte metodu <code>process()</code> třídy <code>RRMC</code> v souboru <code>exercise_4.py</code> a zachovejte tyto názvy. Použijte objekt předaný do <code>RRMC(client)</code>, nechte zapnutou gravitaci a volání <code>update_simulation()</code> přenechte testeru.</p>
           <p>Na každé zasažené části kůže použijte jeden kontakt z největšího shluku aktivních taxelů (kožních čidel). Pomocí RRMC zadejte rychlosti kloubů tak, aby každá zasažená část uhnula proti normále dotyku.</p>
           <p>Klikněte na <b>Spustit tester cvičení</b>. Studio přejde mezi čtyřmi scénáři automaticky. Sledujte, zda uhne každá zasažená končetina.</p>

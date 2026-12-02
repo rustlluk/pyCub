@@ -1,3 +1,26 @@
+h1:lang(cs) {
+  font-family: "Noto Serif", Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+.university .cover h1 {
+  font-size: clamp(2.9rem, 5.2vw, 5.6rem);
+}
+
+[data-skin-compare] figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .65rem .85rem;
+}
+
+[data-skin-compare] button {
+  min-height: 2.75rem;
+  font-size: 1.15em;
+}
+
 .lab canvas {
   display: block;
   width: 100%;
@@ -31,6 +54,23 @@
 
 .legend .target {
   border-top-style: dashed;
+}
+
+:is([data-lab="retreat"], [data-lab="ball-drop"]) .legend .target {
+  opacity: .5;
+}
+
+[data-lab="simulator-drop"] video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #19222f;
+}
+
+.drop-balls {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-blue);
 }
 
 .legend .retreat {

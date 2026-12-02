@@ -63,9 +63,23 @@ def check(view, filename, count):
             """) == f"#slide-{i + 1}"
 
     assert evaluate(page, """
-        [...document.querySelectorAll('video')].every(video =>
+        [...document.querySelectorAll('video[controls]')].every(video =>
           video.readyState >= 1 && !video.error && video.duration > 4)
     """), (filename, "video metadata")
+
+    for i in (3, 4):
+        assert evaluate(page, f"""
+            (() => {{
+              const figure = document.querySelector('#slide-{i} [data-skin-compare]');
+              const [before, contact] = figure.querySelectorAll('img');
+              const button = figure.querySelector('button');
+              if (before.hidden || !contact.hidden) return false;
+              button.click();
+              if (!before.hidden || contact.hidden || !contact.naturalWidth) return false;
+              button.click();
+              return !before.hidden && contact.hidden;
+            }})()
+        """), (filename, i, "skin still comparison")
 
     assert evaluate(page, """
         (() => {
@@ -88,22 +102,58 @@ def check(view, filename, count):
         })()
     """), (filename, "skin lab")
 
-    assert evaluate(page, """
-        (() => {
-          const panel = document.querySelector('[data-lab=retreat]');
-          const [left, right, leg] = panel.querySelectorAll('button');
-          const output = panel.querySelector('output');
-          left.click();
-          right.click();
-          leg.click();
-          if (![left, right, leg].every(button => output.textContent.includes(button.textContent))) return false;
-          left.click();
-          return !output.textContent.includes(left.textContent) &&
-            [right, leg].every(button => output.textContent.includes(button.textContent));
-        })()
-    """), (filename, "simultaneous retreat")
+    if filename.startswith("kids"):
+        assert evaluate(page, """
+            (() => {
+              const panel = document.querySelector('[data-lab=ball-drop]');
+              const options = [...panel.querySelectorAll('[aria-pressed]')];
+              const canvas = panel.querySelector('canvas');
+              const drop = panel.querySelector('.drop-balls');
+              const output = panel.querySelector('output');
+              if (!drop.disabled || options.length !== 4) return false;
+              const initial = canvas.toDataURL();
+              options[2].click();
+              if (drop.disabled || initial === canvas.toDataURL() || options[2].getAttribute('aria-pressed') !== 'true') {
+                return false;
+              }
+              const ready = output.textContent;
+              drop.click();
+              return output.textContent !== ready;
+            })()
+        """), (filename, "animated ball drop")
+
+        assert evaluate(page, """
+            (() => {
+              const panel = document.querySelector('[data-lab=simulator-drop]');
+              const options = [...panel.querySelectorAll('[aria-pressed]')];
+              const drop = panel.querySelector('.drop-balls');
+              const video = panel.querySelector('video');
+              return options.length === 4 && drop.disabled && options.every((option, i) => {
+                option.click();
+                const path = '/drop-' + (i + 1);
+                return !drop.disabled && video.paused && video.currentTime === 0 &&
+                  video.poster.endsWith(path + '.jpg') &&
+                  video.querySelector('source').src.endsWith(path + '.webm');
+              });
+            })()
+        """), (filename, "simulator clip selection")
 
     if filename.startswith("index"):
+        assert evaluate(page, """
+            (() => {
+              const panel = document.querySelector('[data-lab=retreat]');
+              const [left, right, leg] = panel.querySelectorAll('button');
+              const output = panel.querySelector('output');
+              left.click();
+              right.click();
+              leg.click();
+              if (![left, right, leg].every(button => output.textContent.includes(button.textContent))) return false;
+              left.click();
+              return !output.textContent.includes(left.textContent) &&
+                [right, leg].every(button => output.textContent.includes(button.textContent));
+            })()
+        """), (filename, "simultaneous retreat")
+
         assert evaluate(page, """
             (() => {
               const panel = document.querySelector('[data-lab=arm-damped]');
@@ -149,6 +199,6 @@ if __name__ == "__main__":
         for width, height in [(1366, 768), (390, 844)]:
             view.resize(width, height)
             for suffix in ("", "-cs"):
-                check(view, f"index{suffix}.html", 13)
-                check(view, f"kids{suffix}.html", 5)
+                check(view, f"index{suffix}.html", 18)
+                check(view, f"kids{suffix}.html", 10)
         print("All four editions passed at desktop and mobile sizes.")
