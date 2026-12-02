@@ -10,6 +10,12 @@ const photo = (path, alt, caption) => `<figure class="photo">
   <img src="${path}" alt="${alt}">
   <figcaption>${caption}</figcaption>
 </figure>`;
+const practiceModes = modes => `<dl class="practice-modes">
+${modes.map(([mode, instruction]) => `  <div>
+    <dt>${mode}</dt>
+    <dd>${instruction}</dd>
+  </div>`).join('\n')}
+</dl>`;
 const clip = (label, caption) => `<figure class="photo">
   <video controls playsinline preload="metadata" poster="assets/exercise-3.jpg" aria-label="${label}">
     <source src="assets/exercise-3.webm" type="video/webm">
@@ -20,6 +26,8 @@ const clip = (label, caption) => `<figure class="photo">
 
 const clipEn = clip('iCub tracking a red ball on a table', 'Studio viewport · The blue line shows where iCub is looking. The red line shows the direction from its head to the ball.');
 const clipCs = clip('iCub sleduje červený míček na stole', 'Záběr ze Studia · Modrá čára ukazuje, kam se iCub dívá. Červená čára míří od hlavy k míčku.');
+const sharedAttentionEn = photo('assets/shared-attention.webp', 'Two friends look down at a red ball between them', 'Both friends are looking at the same target.');
+const sharedAttentionCs = photo('assets/shared-attention.webp', 'Dva kamarádi se dívají na červený míček na stole mezi nimi', 'Oba kamarádi zaměřili pohled na stejnou věc.');
 
 const university = [
   [
@@ -30,6 +38,16 @@ const university = [
       question('How can you tell when iCub is looking right at the ball?', 'The blue line from the head and the red line to the ball point in the same direction.'),
     ],
     clipEn,
+  ],
+  [
+    'Social gaze',
+    'How do we share attention?',
+    [
+      paragraph('Eye contact can signal that you’re paying attention to someone. If they follow your gaze to the ball and you both know you’re looking at it together, that’s <b>joint attention</b>.'),
+      paragraph('A robot can seem more human-like in conversation when it looks toward the face of the person it’s talking with.'),
+      question('iCub turns its head toward one of two objects before moving its hand. What might this tell a teammate?', 'The head turn gives the teammate a cue about which object iCub may reach for.'),
+    ],
+    sharedAttentionEn,
   ],
   [
     'Active vision',
@@ -62,18 +80,17 @@ const university = [
     'Neck joints',
     'Decide which way to turn',
     [
-      paragraph('An opening angle of 10° can mean the ball is on either side of the gaze ray. Use signed directional information to decide which way each joint should move.'),
-      paragraph(`The ball rolls in the table plane (${axis('x')}, ${axis('y')}). Even at constant height its direction from the head changes in 3D. <code>neck_yaw</code> turns left or right, and <code>neck_pitch</code> changes how far down the head looks.`),
-      paragraph(`Compare signed azimuth and elevation in a common frame. Wrap the azimuth difference to ${inlineMath('[−π, π]')} and check the joint signs with small test moves.`),
+      paragraph('An opening angle of 10° can mean the ball is on either side of the gaze ray. The sign of the correction tells you which way to turn.'),
+      paragraph(`The ball rolls in the table plane (${axis('x')}, ${axis('y')}). Even at constant height its direction from the head changes in 3D. <code>neck_yaw</code> turns the head sideways, and <code>neck_pitch</code> tilts it up or down.`),
+      prompt('Test it by yourself in the simulator'),
       definitions('en', [
-        ['[−π, π]', 'From −180° to +180°. Add or subtract full turns to get the shortest signed azimuth change.'],
         ['hypot(x, y)', 'Horizontal length of the direction vector, √(x² + y²).'],
       ]),
     ],
     steps([
       '<b>Azimuth</b> · <code>atan2(y, x)</code> gives the heading of a ray’s horizontal projection.',
       '<b>Elevation</b> · <code>atan2(z, hypot(x, y))</code> gives its angle above or below horizontal.',
-    ], 'Angles of a direction (x, y, z) in a frame with z up'),
+    ], 'Angles of a direction (x, y, z), with z pointing up'),
   ],
   [
     'Feedback',
@@ -126,6 +143,16 @@ const universityCs = [
     clipCs,
   ],
   [
+    'Pohled při komunikaci',
+    'Jak sdílíme pozornost?',
+    [
+      paragraph('Oční kontakt může dát druhému najevo, že mu věnujete pozornost. Když druhý sleduje váš pohled až k míčku a oba víte, že se díváte na totéž, jde o <b>sdílenou pozornost</b>.'),
+      paragraph('Robot může při rozhovoru působit lidštěji, když se dívá do tváře člověka, se kterým mluví.'),
+      question('iCub se podívá na jeden ze dvou předmětů a teprve potom pohne rukou. Co z toho může člověk vedle něj poznat?', 'Směr pohledu napovídá, po kterém předmětu asi iCub sáhne.'),
+    ],
+    sharedAttentionCs,
+  ],
+  [
     'Aktivní vidění',
     'Proč sledovat míček pohledem?',
     [
@@ -156,18 +183,17 @@ const universityCs = [
     'Klouby krku',
     'Určete směr otočení',
     [
-      paragraph('Při odchylce 10° může být míček na kterékoli straně od směru pohledu. K určení směru pohybu každého kloubu potřebujete také znaménko odchylky.'),
-      paragraph(`Míček se kutálí po stole v rovině (${axis('x')}, ${axis('y')}). I při stejné výšce míčku se směr od hlavy k míčku mění v prostoru. <code>neck_yaw</code> otáčí hlavou do stran, <code>neck_pitch</code> mění její sklon.`),
-      paragraph(`Porovnejte azimut a elevaci ve stejné soustavě. Rozdíl azimutů převeďte do intervalu ${inlineMath('[−π, π]')} a znaménka kloubů ověřte malými zkušebními pohyby.`),
+      paragraph('Při odchylce 10° může být míček na kterékoli straně od směru pohledu. Znaménko korekce určuje, kterým směrem hlavu otočit.'),
+      paragraph(`Míček se kutálí po stole v rovině (${axis('x')}, ${axis('y')}). I při stejné výšce míčku se směr od hlavy k míčku mění v prostoru. <code>neck_yaw</code> otáčí hlavou do stran, <code>neck_pitch</code> ji naklání nahoru nebo dolů.`),
+      prompt('Vyzkoušejte si to sami v simulátoru'),
       definitions('cs', [
-        ['[−π, π]', 'Od −180° do +180°. Přičtením nebo odečtením celých otáček získáte nejkratší změnu azimutu se znaménkem.'],
         ['hypot(x, y)', 'Délka vodorovného průmětu směrového vektoru, √(x² + y²).'],
       ]),
     ],
     steps([
       '<b>Azimut</b> · <code>atan2(y, x)</code> udává směr průmětu paprsku do vodorovné roviny.',
       '<b>Elevace</b> · <code>atan2(z, hypot(x, y))</code> udává úhel paprsku nad nebo pod vodorovnou rovinou.',
-    ], 'Úhly směru (x, y, z) v soustavě s osou z nahoru'),
+    ], 'Úhly směru (x, y, z), kde osa z míří nahoru'),
   ],
   [
     'Zpětná vazba',
@@ -220,13 +246,23 @@ const kids = [
     clipEn,
   ],
   [
+    'Looking together',
+    'Can you point with your eyes?',
+    [
+      paragraph('Your eyes can give a friend a clue. When your friend follows your gaze, you can both look at the same thing.'),
+      paragraph('When a robot talks with you and looks at your face, it can seem a little more like a person.'),
+      prompt('Pick something in the room and look at it. Keep your hands still and say nothing. Can your friend guess what you picked? Then swap roles.'),
+    ],
+    sharedAttentionEn,
+  ],
+  [
     'Where iCub looks',
     'Why turn your head?',
     [
       paragraph('Hold up a finger and watch it. Move it slowly to the side and turn your head to follow it. iCub can turn its head to keep a moving ball in its camera picture too.'),
       question('Why look at the ball before reaching for it?', 'The camera helps iCub find where the ball is. Then iCub can aim its hand there.'),
     ],
-    photo('../05-grasping/assets/eye-view.jpg', 'Green ball seen by iCub’s left eye', 'View from iCub’s left eye · Green ball on the table'),
+    photo('assets/eye-view.png', 'Red ball on the table seen by iCub’s left eye', 'View from iCub’s left eye · Red ball on the table'),
   ],
   [
     'Camera view',
@@ -242,28 +278,23 @@ const kids = [
     'Aim at the ball',
     [
       paragraph('The blue line shows where iCub is looking. The red line leads to the ball. The angle between them tells you how far to turn. A reading of 0° means the two lines point the same way.'),
-      prompt('Move the Ball slider. Now turn the Head until the blue line reaches the ball. Move the ball to the other side and do it again.'),
+      prompt('Take turns with a partner. One moves the <b>Ball</b> slider to three different spots. The other turns the <b>Head</b> to line up the two rays each time. Which move takes the biggest turn?'),
     ],
     lab,
   ],
   [
-    'Studio activity',
-    'Turn iCub’s head',
+    'Studio challenge',
+    'Can iCub find the ball?',
     [
-      paragraph('Switch to pyCub Studio and open <b>Kid GUI (Buttons)</b>. Find the <b>Head</b> panel.'),
-      prompt('Press <b>Left</b> in <b>Head left / right</b>. Then press <b>Down</b> in <b>Head up / down</b>. Watch the robot’s face. Which button helped it look toward the table?'),
+      paragraph('In pyCub Studio, pick a mode and set <b>World</b> to <b>Table with a ball</b>.'),
+      practiceModes([
+        ['Kid GUI (Buttons)', 'Click <b>Shuffle Ball</b>. Aim at the ball with the <b>Head</b> buttons.'],
+        ['Kid “Scratch” (Blocks)', 'Use <b>shuffle ball</b> in <b>Robot Actions</b>. Find the horizontal and vertical angles in <b>Sensors</b>.'],
+        ['Kid Programming (Python)', 'Call <code>randomize_ball()</code>. Find both angle readings in the palette under <b>Sensors &amp; Loops</b>.'],
+      ]),
+      prompt('Can you line up iCub’s gaze twice in a row? If you’re coding, get both angles close to 0°.'),
     ],
-    photo('assets/head-en.png', 'Head panel with Left, Right, Up and Down buttons', 'pyCub Studio · Head panel'),
-  ],
-  [
-    'Exercise 3 · Your challenge',
-    'Keep up with the ball',
-    [
-      paragraph('Take turns with a partner. One moves the <b>Ball</b> slider to three different spots. The other uses the <b>Head</b> slider to aim the blue line at the ball each time.'),
-      prompt('Can you line up the two rays three times in a row? Try one small move, then a bigger one. Which takes more correction?'),
-      paragraph('In Studio’s <b>Normal Mode</b>, the full assignment uses Python to keep following a rolling ball automatically. Here you decide how far to turn.'),
-    ],
-    lab,
+    photo('assets/simulator-challenge.png', 'iCub looks down at a red ball near the far edge of the table', 'Table with a ball · iCub has turned to look at the new spot.'),
   ],
 ];
 
@@ -278,13 +309,23 @@ const kidsCs = [
     clipCs,
   ],
   [
+    'Společný pohled',
+    'Umíš ukázat očima?',
+    [
+      paragraph('Pohledem můžeš kamarádovi něco ukázat. Když se podívá tam, kam se díváš ty, všímáte si oba stejné věci.'),
+      paragraph('Když si s tebou robot povídá a dívá se ti přitom do tváře, může působit víc jako člověk.'),
+      prompt('Vyber si věc v místnosti a podívej se na ni. Nemluv ani neukazuj prstem. Uhodne kamarád, co sis vybral? Pak se vystřídejte.'),
+    ],
+    sharedAttentionCs,
+  ],
+  [
     'Kam se iCub dívá',
     'Proč otáčet hlavou?',
     [
       paragraph('Zvedni prst a dívej se na něj. Pomalu ho posuň do strany a otoč za ním hlavu. I iCub může otáčet hlavou, aby mu míček nezmizel z obrazu kamery.'),
       question('Proč se podívat na míček, než pro něj sáhneš?', 'Kamera iCubovi pomůže zjistit, kde míček je. Pak k němu iCub může nasměrovat ruku.'),
     ],
-    photo('../05-grasping/assets/eye-view.jpg', 'Zelený míček z pohledu levého oka robota', 'Pohled z levého oka iCuba · Zelený míček na stole'),
+    photo('assets/eye-view.png', 'Červený míček na stole z pohledu levého oka robota', 'Pohled z levého oka iCuba · Červený míček na stole'),
   ],
   [
     'Obraz kamery',
@@ -300,28 +341,23 @@ const kidsCs = [
     'Zamiř na míček',
     [
       paragraph('Modrá čára ukazuje, kam se iCub dívá. Červená míří k míčku. Úhel mezi nimi říká, o kolik má iCub otočit hlavu. Hodnota 0° znamená, že obě čáry míří stejným směrem.'),
-      prompt('Posuň Míček. Potom otáčej Hlavou, až modrá čára dosáhne k míčku. Přesuň míček na druhou stranu a zkus to znovu.'),
+      prompt('Střídejte se ve dvojici. Jeden posune <b>Míček</b> postupně na tři různá místa. Druhý pokaždé otočí <b>Hlavu</b> tak, aby obě čáry mířily stejným směrem. Kdy musíš hlavu otočit nejvíc?'),
     ],
     lab,
   ],
   [
     'Úkol ve Studiu',
-    'Otoč robotovi hlavu',
+    'Najde iCub míček?',
     [
-      paragraph('Přepni do pyCub Studia a otevři <b>Dětské ovládání (Tlačítka)</b>. Najdi panel <b>Hlava</b>.'),
-      prompt('V řádku <b>Hlava vlevo / vpravo</b> stiskni <b>Doleva</b>. Potom v řádku <b>Hlava nahoru / dolů</b> stiskni <b>Dolů</b>. Sleduj robotův obličej. Které tlačítko mu pomohlo podívat se na stůl?'),
+      paragraph('V pyCub Studiu zvol režim a v nabídce <b>Svět</b> vyber <b>Stůl s míčkem</b>.'),
+      practiceModes([
+        ['Dětské ovládání (Tlačítka)', 'Klikni na <b>Přemístit míček</b>. Tlačítky v panelu <b>Hlava</b> zamiř na míček.'],
+        ['Dětské „Scratch“ (Bloky)', 'V části <b>Hotové pohyby</b> použij blok <b>přemístit míček</b>. Vodorovný a svislý úhel najdeš v části <b>Senzory</b>.'],
+        ['Dětské programování (Python)', 'Použij <code>přemísti_míček()</code>. Oba úhly najdeš v paletě příkazů v části <b>Senzory a cykly</b>.'],
+      ]),
+      prompt('Dokážeš na míček zamířit dvakrát za sebou? Při programování zkus oba úhly dostat co nejblíž k 0°.'),
     ],
-    photo('assets/head-cs.png', 'Panel Hlava s tlačítky Doleva, Doprava, Nahoru a Dolů', 'pyCub Studio · Panel Hlava'),
-  ],
-  [
-    'Cvičení 3 · Tvůj úkol',
-    'Udrž míček v dohledu',
-    [
-      paragraph('Střídejte se ve dvojici. Jeden pomocí posuvníku <b>Míček</b> vybere tři různá místa. Druhý pokaždé použije posuvník <b>Hlava</b>, aby modrá čára mířila na míček.'),
-      prompt('Dokážeš srovnat obě čáry třikrát za sebou? Zkus jeden malý a jeden větší posun. Kdy musíš hlavu otočit víc?'),
-      paragraph('V <b>Normálním režimu</b> Studia sleduje v celém cvičení kutálející se míček automaticky program v Pythonu. Tady rozhoduješ o otočení ty.'),
-    ],
-    lab,
+    photo('assets/simulator-challenge.png', 'iCub se dívá na červený míček u vzdáleného okraje stolu', 'Stůl s míčkem · iCub se otočil za míčkem na nové místo.'),
   ],
 ];
 buildDeck(import.meta.url, {

@@ -63,6 +63,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
     "world_section": {"cs": "🌍 Svět", "en": "🌍 World"},
     "custom_world_btn": {"cs": "📄 Vlastní svět (.yaml)…", "en": "📄 Custom World (.yaml)…"},
     "restart_world": {"cs": "🔄 Restartovat svět", "en": "🔄 Restart World"},
+    "randomize_ball": {"cs": "🎲 Přemístit míček", "en": "🎲 Shuffle Ball"},
     "stop_robot": {"cs": "🛑 Zastavit", "en": "🛑 Stop"},
     "reset_pose": {"cs": "🧍 Základní postoj", "en": "🧍 Reset Pose"},
     "reset_view": {"cs": "🎥 Vycentrovat kameru", "en": "🎥 Reset View"},

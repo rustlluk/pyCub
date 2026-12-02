@@ -18,6 +18,7 @@ import io
 import logging
 import math
 import multiprocessing as mp
+from concurrent.futures import Future
 from multiprocessing.connection import Client, Listener
 import os
 import queue
@@ -694,6 +695,15 @@ class _QueueLogHandler(logging.Handler):
 # Worker Entrypoints (top-level picklable functions for `spawn` multiprocessing)
 # =================================================================================================
 
+_EMPTY_BALL_TRACKER = {
+    "last_contact_step": None,
+    "after": math.nan,
+    "moving_time": math.nan,
+    "hits": 0,
+    "in_contact": False,
+}
+
+
 def _compute_ball_telemetry(
     client,
     ball_id: Optional[int],
@@ -824,15 +834,23 @@ def interactive_worker_main(
             ball_id = next((o[0] for o in client.other_objects if o[1] == "ball"), None)
             table_id = next((o[0] for o in client.other_objects if o[1] == "table"), None)
             dt = client.getPhysicsEngineParameters()["fixedTimeStep"]
-            ball_tracker: Dict[str, Any] = {
-                "last_contact_step": None,
-                "after": float("nan"),
-                "moving_time": float("nan"),
-                "hits": 0,
-                "in_contact": False,
-            }
+            ball_tracker = dict(_EMPTY_BALL_TRACKER)
             latest_ball_dict: Dict[str, Any] = {}
             last_ball_emit = 0.0
+
+            def _randomize_ball() -> bool:
+                """Shuffle on the physics thread and reset the trial's telemetry."""
+                nonlocal ball_tracker, latest_ball_dict, last_ball_emit
+                if not show_ball_counter or ball_id is None or table_id is None:
+                    return False
+                if not kid_api._shuffle_ball_on_table(client, ball_id, table_id):
+                    return False
+                client.performCollisionDetection()
+                ball_tracker = dict(_EMPTY_BALL_TRACKER)
+                latest_ball_dict = _compute_ball_telemetry(client, ball_id, table_id, dt, ball_tracker) or {}
+                last_ball_emit = time.time()
+                event_queue.put({"type": "ball", "ball": latest_ball_dict})
+                return True
 
             current_gen: Optional[Generator] = None
             current_name: Optional[str] = None
@@ -841,6 +859,19 @@ def interactive_worker_main(
             # Kid code background thread state (physics stays ticking on main loop!)
             kid_stop_event = threading.Event()
             kid_thread: Optional[threading.Thread] = None
+            shuffle_requests: queue.SimpleQueue[Future[bool]] = queue.SimpleQueue()
+
+            def _request_ball_shuffle() -> bool:
+                """Wait for a script's shuffle request to finish on the physics thread."""
+                result: Future[bool] = Future()
+                shuffle_requests.put(result)
+                try:
+                    while not result.done():
+                        if kid_stop_event.wait(0.01):
+                            raise kid_api.KidScriptStopped()
+                    return result.result()
+                finally:
+                    result.cancel()
 
             def _stop_kid_thread() -> None:
                 """Signal any running Kid script thread to stop and wait briefly for it to exit."""
@@ -867,6 +898,7 @@ def interactive_worker_main(
                         stop_event=kid_stop_event,
                         highlight_cb=lambda bid: event_queue.put({"type": "block_highlight", "block_id": bid}),
                         telemetry_getter=lambda: dict(latest_ball_dict),
+                        randomize_ball_fn=_request_ball_shuffle,
                     )
                     kid_api._bind_active_controller(controller)
                     ns: Dict[str, Any] = {"__name__": "__main__", "math": math, "random": __import__("random")}
@@ -936,6 +968,8 @@ def interactive_worker_main(
                             break
                         elif kind == "reset_view":
                             client.visualizer.reset_view()
+                        elif kind == "randomize_ball":
+                            _randomize_ball()
                         elif kind == "set_eyes":
                             runtime_cfg["enabled_eyes"] = set(msg.get("eyes", []))
                         elif kind == "stop":
@@ -991,6 +1025,11 @@ def interactive_worker_main(
 
                 if shutdown_all or next_world is not None:
                     break
+
+                if not shuffle_requests.empty():
+                    result = shuffle_requests.get_nowait()
+                    if result.set_running_or_notify_cancel():
+                        result.set_result(_randomize_ball())
 
                 if current_gen is not None:
                     try:
@@ -1415,6 +1454,11 @@ if HAS_QT:
             :param filename: Virtual filename used in tracebacks.
             """
             return self.send_command({"cmd": "run_kid_code", "code": code, "filename": filename})
+
+        def randomize_ball(self) -> None:
+            """Ask the interactive worker to place the ball at a random tabletop position."""
+            if self._mode == "interactive":
+                self.send_command({"cmd": "randomize_ball"})
 
         def stop_kid_code(self) -> bool:
             """Request cancellation of any currently running Kid script in the interactive worker."""

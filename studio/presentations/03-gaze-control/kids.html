@@ -52,8 +52,22 @@
 
       <section class="slide" id="slide-2" aria-labelledby="title-1">
         <article>
+          <span class="topic">Looking together</span>
+          <h1 id="title-1">Can you point with your eyes?</h1>
+          <p>Your eyes can give a friend a clue. When your friend follows your gaze, you can both look at the same thing.</p>
+          <p>When a robot talks with you and looks at your face, it can seem a little more like a person.</p>
+          <aside>Pick something in the room and look at it. Keep your hands still and say nothing. Can your friend guess what you picked? Then swap roles.</aside>
+        </article>
+        <figure class="photo">
+          <img src="assets/shared-attention.webp" alt="Two friends look down at a red ball between them">
+          <figcaption>Both friends are looking at the same target.</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-3" aria-labelledby="title-2">
+        <article>
           <span class="topic">Where iCub looks</span>
-          <h1 id="title-1">Why turn your head?</h1>
+          <h1 id="title-2">Why turn your head?</h1>
           <p>Hold up a finger and watch it. Move it slowly to the side and turn your head to follow it. iCub can turn its head to keep a moving ball in its camera picture too.</p>
           <details class="question">
             <summary>Why look at the ball before reaching for it?</summary>
@@ -61,53 +75,56 @@
           </details>
         </article>
         <figure class="photo">
-          <img src="../05-grasping/assets/eye-view.jpg" alt="Green ball seen by iCub’s left eye">
-          <figcaption>View from iCub’s left eye · Green ball on the table</figcaption>
+          <img src="assets/eye-view.png" alt="Red ball on the table seen by iCub’s left eye">
+          <figcaption>View from iCub’s left eye · Red ball on the table</figcaption>
         </figure>
       </section>
 
-      <section class="slide" id="slide-3" aria-labelledby="title-2">
+      <section class="slide" id="slide-4" aria-labelledby="title-3">
         <article>
           <span class="topic">Camera view</span>
-          <h1 id="title-2">Bring the ball back into view</h1>
+          <h1 id="title-3">Bring the ball back into view</h1>
           <p>The blue patch shows how much the camera can see. The little window shows what the camera sees.</p>
           <aside>Move the <b>Ball</b> until it disappears from the window. Press <b>Correct gaze</b> one click at a time. When does the ball come back? Can you bring it to the middle?</aside>
         </article>
         <div class="lab" data-lab="camera"></div>
       </section>
 
-      <section class="slide" id="slide-4" aria-labelledby="title-3">
-        <article>
-          <span class="topic">Two directions</span>
-          <h1 id="title-3">Aim at the ball</h1>
-          <p>The blue line shows where iCub is looking. The red line leads to the ball. The angle between them tells you how far to turn. A reading of 0° means the two lines point the same way.</p>
-          <aside>Move the Ball slider. Now turn the Head until the blue line reaches the ball. Move the ball to the other side and do it again.</aside>
-        </article>
-        <div class="lab" data-lab="aim"></div>
-      </section>
-
       <section class="slide" id="slide-5" aria-labelledby="title-4">
         <article>
-          <span class="topic">Studio activity</span>
-          <h1 id="title-4">Turn iCub’s head</h1>
-          <p>Switch to pyCub Studio and open <b>Kid GUI (Buttons)</b>. Find the <b>Head</b> panel.</p>
-          <aside>Press <b>Left</b> in <b>Head left / right</b>. Then press <b>Down</b> in <b>Head up / down</b>. Watch the robot’s face. Which button helped it look toward the table?</aside>
+          <span class="topic">Two directions</span>
+          <h1 id="title-4">Aim at the ball</h1>
+          <p>The blue line shows where iCub is looking. The red line leads to the ball. The angle between them tells you how far to turn. A reading of 0° means the two lines point the same way.</p>
+          <aside>Take turns with a partner. One moves the <b>Ball</b> slider to three different spots. The other turns the <b>Head</b> to line up the two rays each time. Which move takes the biggest turn?</aside>
         </article>
-        <figure class="photo">
-          <img src="assets/head-en.png" alt="Head panel with Left, Right, Up and Down buttons">
-          <figcaption>pyCub Studio · Head panel</figcaption>
-        </figure>
+        <div class="lab" data-lab="aim"></div>
       </section>
 
       <section class="slide" id="slide-6" aria-labelledby="title-5">
         <article>
-          <span class="topic">Exercise 3 · Your challenge</span>
-          <h1 id="title-5">Keep up with the ball</h1>
-          <p>Take turns with a partner. One moves the <b>Ball</b> slider to three different spots. The other uses the <b>Head</b> slider to aim the blue line at the ball each time.</p>
-          <aside>Can you line up the two rays three times in a row? Try one small move, then a bigger one. Which takes more correction?</aside>
-          <p>In Studio’s <b>Normal Mode</b>, the full assignment uses Python to keep following a rolling ball automatically. Here you decide how far to turn.</p>
+          <span class="topic">Studio challenge</span>
+          <h1 id="title-5">Can iCub find the ball?</h1>
+          <p>In pyCub Studio, pick a mode and set <b>World</b> to <b>Table with a ball</b>.</p>
+          <dl class="practice-modes">
+            <div>
+              <dt>Kid GUI (Buttons)</dt>
+              <dd>Click <b>Shuffle Ball</b>. Aim at the ball with the <b>Head</b> buttons.</dd>
+            </div>
+            <div>
+              <dt>Kid “Scratch” (Blocks)</dt>
+              <dd>Use <b>shuffle ball</b> in <b>Robot Actions</b>. Find the horizontal and vertical angles in <b>Sensors</b>.</dd>
+            </div>
+            <div>
+              <dt>Kid Programming (Python)</dt>
+              <dd>Call <code>randomize_ball()</code>. Find both angle readings in the palette under <b>Sensors &amp; Loops</b>.</dd>
+            </div>
+          </dl>
+          <aside>Can you line up iCub’s gaze twice in a row? If you’re coding, get both angles close to 0°.</aside>
         </article>
-        <div class="lab" data-lab="aim"></div>
+        <figure class="photo">
+          <img src="assets/simulator-challenge.png" alt="iCub looks down at a red ball near the far edge of the table">
+          <figcaption>Table with a ball · iCub has turned to look at the new spot.</figcaption>
+        </figure>
       </section>
     </main>
 

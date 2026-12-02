@@ -117,6 +117,6 @@ if __name__ == "__main__":
         for width, height in [(1366, 768), (390, 844)]:
             view.resize(width, height)
             for suffix in ("", "-cs"):
-                check(view, f"index{suffix}.html", 7)
+                check(view, f"index{suffix}.html", 8)
                 check(view, f"kids{suffix}.html", 6)
         print("All four editions passed at desktop and mobile sizes.")

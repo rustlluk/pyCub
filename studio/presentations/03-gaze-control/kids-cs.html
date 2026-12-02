@@ -52,8 +52,22 @@
 
       <section class="slide" id="slide-2" aria-labelledby="title-1">
         <article>
+          <span class="topic">Společný pohled</span>
+          <h1 id="title-1">Umíš ukázat očima?</h1>
+          <p>Pohledem můžeš kamarádovi něco ukázat. Když se podívá tam, kam se díváš ty, všímáte si oba stejné věci.</p>
+          <p>Když si s tebou robot povídá a dívá se ti přitom do tváře, může působit víc jako člověk.</p>
+          <aside>Vyber si věc v místnosti a podívej se na ni. Nemluv ani neukazuj prstem. Uhodne kamarád, co sis vybral? Pak se vystřídejte.</aside>
+        </article>
+        <figure class="photo">
+          <img src="assets/shared-attention.webp" alt="Dva kamarádi se dívají na červený míček na stole mezi nimi">
+          <figcaption>Oba kamarádi zaměřili pohled na stejnou věc.</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-3" aria-labelledby="title-2">
+        <article>
           <span class="topic">Kam se iCub dívá</span>
-          <h1 id="title-1">Proč otáčet hlavou?</h1>
+          <h1 id="title-2">Proč otáčet hlavou?</h1>
           <p>Zvedni prst a dívej se na něj. Pomalu ho posuň do strany a otoč za ním hlavu. I iCub může otáčet hlavou, aby mu míček nezmizel z obrazu kamery.</p>
           <details class="question">
             <summary>Proč se podívat na míček, než pro něj sáhneš?</summary>
@@ -61,53 +75,56 @@
           </details>
         </article>
         <figure class="photo">
-          <img src="../05-grasping/assets/eye-view.jpg" alt="Zelený míček z pohledu levého oka robota">
-          <figcaption>Pohled z levého oka iCuba · Zelený míček na stole</figcaption>
+          <img src="assets/eye-view.png" alt="Červený míček na stole z pohledu levého oka robota">
+          <figcaption>Pohled z levého oka iCuba · Červený míček na stole</figcaption>
         </figure>
       </section>
 
-      <section class="slide" id="slide-3" aria-labelledby="title-2">
+      <section class="slide" id="slide-4" aria-labelledby="title-3">
         <article>
           <span class="topic">Obraz kamery</span>
-          <h1 id="title-2">Vrať míček do záběru</h1>
+          <h1 id="title-3">Vrať míček do záběru</h1>
           <p>Modrá plocha ukazuje, kam až kamera dohlédne. V malém okně vidíš její obraz.</p>
           <aside>Posuň <b>Míček</b>, až v okně zmizí. Stiskni <b>Opravit pohled</b> a sleduj, co se stane po každém kliknutí. Kdy se míček vrátí do záběru? Dostaneš ho doprostřed?</aside>
         </article>
         <div class="lab" data-lab="camera"></div>
       </section>
 
-      <section class="slide" id="slide-4" aria-labelledby="title-3">
-        <article>
-          <span class="topic">Dva směry</span>
-          <h1 id="title-3">Zamiř na míček</h1>
-          <p>Modrá čára ukazuje, kam se iCub dívá. Červená míří k míčku. Úhel mezi nimi říká, o kolik má iCub otočit hlavu. Hodnota 0° znamená, že obě čáry míří stejným směrem.</p>
-          <aside>Posuň Míček. Potom otáčej Hlavou, až modrá čára dosáhne k míčku. Přesuň míček na druhou stranu a zkus to znovu.</aside>
-        </article>
-        <div class="lab" data-lab="aim"></div>
-      </section>
-
       <section class="slide" id="slide-5" aria-labelledby="title-4">
         <article>
-          <span class="topic">Úkol ve Studiu</span>
-          <h1 id="title-4">Otoč robotovi hlavu</h1>
-          <p>Přepni do pyCub Studia a otevři <b>Dětské ovládání (Tlačítka)</b>. Najdi panel <b>Hlava</b>.</p>
-          <aside>V řádku <b>Hlava vlevo / vpravo</b> stiskni <b>Doleva</b>. Potom v řádku <b>Hlava nahoru / dolů</b> stiskni <b>Dolů</b>. Sleduj robotův obličej. Které tlačítko mu pomohlo podívat se na stůl?</aside>
+          <span class="topic">Dva směry</span>
+          <h1 id="title-4">Zamiř na míček</h1>
+          <p>Modrá čára ukazuje, kam se iCub dívá. Červená míří k míčku. Úhel mezi nimi říká, o kolik má iCub otočit hlavu. Hodnota 0° znamená, že obě čáry míří stejným směrem.</p>
+          <aside>Střídejte se ve dvojici. Jeden posune <b>Míček</b> postupně na tři různá místa. Druhý pokaždé otočí <b>Hlavu</b> tak, aby obě čáry mířily stejným směrem. Kdy musíš hlavu otočit nejvíc?</aside>
         </article>
-        <figure class="photo">
-          <img src="assets/head-cs.png" alt="Panel Hlava s tlačítky Doleva, Doprava, Nahoru a Dolů">
-          <figcaption>pyCub Studio · Panel Hlava</figcaption>
-        </figure>
+        <div class="lab" data-lab="aim"></div>
       </section>
 
       <section class="slide" id="slide-6" aria-labelledby="title-5">
         <article>
-          <span class="topic">Cvičení 3 · Tvůj úkol</span>
-          <h1 id="title-5">Udrž míček v dohledu</h1>
-          <p>Střídejte se ve dvojici. Jeden pomocí posuvníku <b>Míček</b> vybere tři různá místa. Druhý pokaždé použije posuvník <b>Hlava</b>, aby modrá čára mířila na míček.</p>
-          <aside>Dokážeš srovnat obě čáry třikrát za sebou? Zkus jeden malý a jeden větší posun. Kdy musíš hlavu otočit víc?</aside>
-          <p>V <b>Normálním režimu</b> Studia sleduje v celém cvičení kutálející se míček automaticky program v Pythonu. Tady rozhoduješ o otočení ty.</p>
+          <span class="topic">Úkol ve Studiu</span>
+          <h1 id="title-5">Najde iCub míček?</h1>
+          <p>V pyCub Studiu zvol režim a v nabídce <b>Svět</b> vyber <b>Stůl s míčkem</b>.</p>
+          <dl class="practice-modes">
+            <div>
+              <dt>Dětské ovládání (Tlačítka)</dt>
+              <dd>Klikni na <b>Přemístit míček</b>. Tlačítky v panelu <b>Hlava</b> zamiř na míček.</dd>
+            </div>
+            <div>
+              <dt>Dětské „Scratch“ (Bloky)</dt>
+              <dd>V části <b>Hotové pohyby</b> použij blok <b>přemístit míček</b>. Vodorovný a svislý úhel najdeš v části <b>Senzory</b>.</dd>
+            </div>
+            <div>
+              <dt>Dětské programování (Python)</dt>
+              <dd>Použij <code>přemísti_míček()</code>. Oba úhly najdeš v paletě příkazů v části <b>Senzory a cykly</b>.</dd>
+            </div>
+          </dl>
+          <aside>Dokážeš na míček zamířit dvakrát za sebou? Při programování zkus oba úhly dostat co nejblíž k 0°.</aside>
         </article>
-        <div class="lab" data-lab="aim"></div>
+        <figure class="photo">
+          <img src="assets/simulator-challenge.png" alt="iCub se dívá na červený míček u vzdáleného okraje stolu">
+          <figcaption>Stůl s míčkem · iCub se otočil za míčkem na nové místo.</figcaption>
+        </figure>
       </section>
     </main>
 

@@ -160,6 +160,11 @@ class KidNativeMode(QWidget):
         self.restart_btn.clicked.connect(self._restart_world)
         w_row2.addWidget(self.restart_btn)
 
+        self.randomize_ball_btn = QPushButton()
+        self.randomize_ball_btn.setEnabled(False)
+        self.randomize_ball_btn.clicked.connect(self.sup.randomize_ball)
+        w_row2.addWidget(self.randomize_ball_btn)
+
         self.reset_pose_btn = QPushButton()
         self.reset_pose_btn.setStyleSheet(
             "background: #3b82f6; color: white; font-weight: 700; padding: 9px 12px; border-radius: 10px;"
@@ -526,6 +531,7 @@ class KidNativeMode(QWidget):
         self.viewer.set_overlay_status("")
         show_counter = bool(manifest.get("show_ball_counter"))
         self.ball_card.setVisible(show_counter)
+        self.randomize_ball_btn.setEnabled(show_counter)
         if show_counter:
             self.ball_label.setText(self.i18n.t("ball_waiting"))
 
@@ -542,6 +548,7 @@ class KidNativeMode(QWidget):
         detail = st.get("detail", "")
         if state == "loading":
             self.ball_card.hide()
+            self.randomize_ball_btn.setEnabled(False)
             txt = f"{self.i18n.t('status_loading')} {detail}".strip()
             self.status_label.setText(txt)
             self.viewer.set_overlay_status(txt)
@@ -561,8 +568,8 @@ class KidNativeMode(QWidget):
             return
         hits = int(ball.get("hits", 0))
         if hits > self._last_hits:
-            self._last_hits = hits
             self.confetti.burst()
+        self._last_hits = hits
         if not ball.get("touched"):
             self.ball_label.setText(self.i18n.t("ball_waiting"))
         else:
@@ -584,6 +591,7 @@ class KidNativeMode(QWidget):
         self.world_title_lbl.setText(self.i18n.t("world_section"))
         self.custom_world_btn.setText(self.i18n.t("custom_world_btn"))
         self.restart_btn.setText(self.i18n.t("restart_world"))
+        self.randomize_ball_btn.setText(self.i18n.t("randomize_ball"))
         self.reset_pose_btn.setText(self.i18n.t("reset_pose"))
         self.stop_btn.setText(self.i18n.t("stop_robot"))
         self.step_lbl.setText(self.i18n.t("step_label"))

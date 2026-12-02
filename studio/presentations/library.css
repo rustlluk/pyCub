@@ -151,8 +151,70 @@ article img {
 }
 
 .audience-links {
+  gap: .5rem;
   margin: auto 0 0;
   font-size: .85rem;
+}
+
+.audience-links a {
+  --pill-accent: var(--action);
+  --pill-ink: var(--blue);
+  --pill-hover-ink: var(--on-blue);
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35em;
+  padding: .52em .85em;
+  border: 1px solid color-mix(in srgb, var(--pill-accent) 28%, var(--edge));
+  border-radius: .75rem;
+  background: color-mix(in srgb, var(--pill-accent) 8%, var(--surface));
+  color: var(--pill-ink);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+
+.audience-links a[href*="kids"] {
+  --pill-accent: #dd9a19;
+  --pill-ink: #8a5200;
+  --pill-hover-ink: #fff;
+}
+
+@media screen {
+  :root[data-theme="dark"] .audience-links a[href*="kids"] {
+    --pill-accent: #e5a93b;
+    --pill-ink: #fcd37d;
+    --pill-hover-ink: var(--studio-paper-dark);
+  }
+}
+
+.audience-links a::after {
+  content: "→" / "";
+  font-size: .95em;
+  opacity: .72;
+  transition: transform .15s ease, opacity .15s ease;
+}
+
+.audience-links a:hover,
+.audience-links a:focus-visible {
+  background: var(--pill-accent);
+  border-color: var(--pill-accent);
+  color: var(--pill-hover-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--pill-accent) 55%, transparent);
+}
+
+.audience-links a:hover::after,
+.audience-links a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.audience-links a:active {
+  transform: translateY(0);
 }
 
 .download-card {

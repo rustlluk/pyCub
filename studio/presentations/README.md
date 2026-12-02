@@ -74,7 +74,7 @@ The Python checks open decks in offscreen Qt WebEngine and need the Studio Qt de
 | --- | --- | --- |
 | [01 · Push the Ball](01-push-the-ball/index.html) | `build.mjs`, `control-slides.mjs`, `kid-programming.mjs` | Arm motion and feedback labs, a top-down ball push, Studio captures, and simulator footage |
 | [02 · Smooth Movements](02-smooth-movements/index.html) | `build.mjs` | Playback and scrubbing for Cartesian paths, timing, and preemption, with measured simulator comparisons |
-| [03 · Gaze Control](03-gaze-control/index.html) | `build.mjs` | Aiming and camera field-of-view labs, Head panel captures, and the gaze demo |
+| [03 · Gaze Control](03-gaze-control/index.html) | `build.mjs` | Aiming and camera field-of-view labs, a shared-attention illustration, left-eye view, simulator challenge, and gaze demo |
 | [04 · Reactive Control](04-reactive-control/index.html) | `build.mjs` | Taxel, simultaneous retreat, and Jacobian labs, with the reactive-control demo |
 | [05 · Grasping](05-grasping/index.html) | `build.mjs` | Friction, wrench space, hand posture, and lift labs, with the grasping demo and eye-view crop |
 
@@ -116,7 +116,7 @@ python studio/presentations/03-gaze-control/capture.py
 python studio/presentations/03-gaze-control/record.py
 ```
 
-The gaze capture script updates the English and Czech Head panel images. The recorder rolls the ball sideways and checks how closely the head follows it. It captures the Studio OpenGL viewport and saves an MP4, WebM, and JPEG poster. Use a graphical session, or prefix the recording command with `xvfb-run -a` on Linux.
+The gaze capture script updates the English and Czech Head panel images and the Exercise 3 left-eye view. The recorder rolls the ball sideways and checks how closely the head follows it. It captures the Studio OpenGL viewport and saves an MP4, WebM, and JPEG poster. Use a graphical session, or prefix the recording command with `xvfb-run -a` on Linux.
 
 Grasping uses the existing simulator demo and a crop of its left-eye view.
 

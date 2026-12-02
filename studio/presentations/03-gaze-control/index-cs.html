@@ -55,8 +55,25 @@
 
       <section class="slide" id="slide-2" aria-labelledby="title-1">
         <article>
+          <span class="topic">Pohled při komunikaci</span>
+          <h1 id="title-1">Jak sdílíme pozornost?</h1>
+          <p>Oční kontakt může dát druhému najevo, že mu věnujete pozornost. Když druhý sleduje váš pohled až k míčku a oba víte, že se díváte na totéž, jde o <b>sdílenou pozornost</b>.</p>
+          <p>Robot může při rozhovoru působit lidštěji, když se dívá do tváře člověka, se kterým mluví.</p>
+          <details class="question">
+            <summary>iCub se podívá na jeden ze dvou předmětů a teprve potom pohne rukou. Co z toho může člověk vedle něj poznat?</summary>
+            <p>Směr pohledu napovídá, po kterém předmětu asi iCub sáhne.</p>
+          </details>
+        </article>
+        <figure class="photo">
+          <img src="assets/shared-attention.webp" alt="Dva kamarádi se dívají na červený míček na stole mezi nimi">
+          <figcaption>Oba kamarádi zaměřili pohled na stejnou věc.</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-3" aria-labelledby="title-2">
+        <article>
           <span class="topic">Aktivní vidění</span>
-          <h1 id="title-1">Proč sledovat míček pohledem?</h1>
+          <h1 id="title-2">Proč sledovat míček pohledem?</h1>
           <p>Kamera vidí jen omezený výřez scény. Model ukazuje vodorovný zorný úhel 50°, tedy úhel mezi levým a pravým okrajem záběru kamery. Každé kliknutí na <b>Opravit pohled</b> zmenší odchylku asi na polovinu. Směr k míčku dodává simulátor.</p>
           <details class="question">
             <summary>Může kamera dál měřit polohu míčku, když zmizí ze záběru?</summary>
@@ -66,10 +83,10 @@
         <div class="lab" data-lab="camera"></div>
       </section>
 
-      <section class="slide" id="slide-3" aria-labelledby="title-2">
+      <section class="slide" id="slide-4" aria-labelledby="title-3">
         <article>
           <span class="topic">Aktuální a cílový směr</span>
-          <h1 id="title-2">Změřte úhel mezi dvěma paprsky</h1>
+          <h1 id="title-3">Změřte úhel mezi dvěma paprsky</h1>
           <p>Oba vstupy jsou vektory délky 1 ve společné pevné soustavě simulátoru. <code>head_direction</code> (<var>g</var>) je lokální osa <var class="axis">z</var> hlavy převedená do souřadnic světa. <code>head_ball_direction</code> (<var>b</var>) míří od hlavy k míčku.</p>
           <div class="equation">θ = atan2(‖<b>g</b> × <b>b</b>‖, <b>g</b> · <b>b</b>)</div>
           <p>Velikost vektorového součinu dává <span class="inline-math">sin θ</span>, skalární součin dává <span class="inline-math">cos θ</span>. Z nich dostanete úhel v radiánech.</p>
@@ -96,18 +113,16 @@
         <div class="lab" data-lab="aim"></div>
       </section>
 
-      <section class="slide" id="slide-4" aria-labelledby="title-3">
+      <section class="slide" id="slide-5" aria-labelledby="title-4">
         <article>
           <span class="topic">Klouby krku</span>
-          <h1 id="title-3">Určete směr otočení</h1>
-          <p>Při odchylce 10° může být míček na kterékoli straně od směru pohledu. K určení směru pohybu každého kloubu potřebujete také znaménko odchylky.</p>
-          <p>Míček se kutálí po stole v rovině (<var class="axis">x</var>, <var class="axis">y</var>). I při stejné výšce míčku se směr od hlavy k míčku mění v prostoru. <code>neck_yaw</code> otáčí hlavou do stran, <code>neck_pitch</code> mění její sklon.</p>
-          <p>Porovnejte azimut a elevaci ve stejné soustavě. Rozdíl azimutů převeďte do intervalu <span class="inline-math">[−π, π]</span> a znaménka kloubů ověřte malými zkušebními pohyby.</p>
+          <h1 id="title-4">Určete směr otočení</h1>
+          <p>Při odchylce 10° může být míček na kterékoli straně od směru pohledu. Znaménko korekce určuje, kterým směrem hlavu otočit.</p>
+          <p>Míček se kutálí po stole v rovině (<var class="axis">x</var>, <var class="axis">y</var>). I při stejné výšce míčku se směr od hlavy k míčku mění v prostoru. <code>neck_yaw</code> otáčí hlavou do stran, <code>neck_pitch</code> ji naklání nahoru nebo dolů.</p>
+          <aside>Vyzkoušejte si to sami v simulátoru</aside>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>[−π, π]</dt>
-              <dd>Od −180° do +180°. Přičtením nebo odečtením celých otáček získáte nejkratší změnu azimutu se znaménkem.</dd>
               <dt>hypot(x, y)</dt>
               <dd>Délka vodorovného průmětu směrového vektoru, √(x² + y²).</dd>
             </dl>
@@ -118,14 +133,14 @@
             <li><b>Azimut</b> · <code>atan2(y, x)</code> udává směr průmětu paprsku do vodorovné roviny.</li>
             <li><b>Elevace</b> · <code>atan2(z, hypot(x, y))</code> udává úhel paprsku nad nebo pod vodorovnou rovinou.</li>
           </ol>
-          <figcaption>Úhly směru (x, y, z) v soustavě s osou z nahoru</figcaption>
+          <figcaption>Úhly směru (x, y, z), kde osa z míří nahoru</figcaption>
         </figure>
       </section>
 
-      <section class="slide" id="slide-5" aria-labelledby="title-4">
+      <section class="slide" id="slide-6" aria-labelledby="title-5">
         <article>
           <span class="topic">Zpětná vazba</span>
-          <h1 id="title-4">Změřte, opravte, opakujte</h1>
+          <h1 id="title-5">Změřte, opravte, opakujte</h1>
           <p>Po každém novém kroku simulace tester předá dva aktuální vektory funkci <code>gaze(...)</code>. Regulátor podle aktuální odchylky určí další korekci.</p>
           <p>Začněte malou korekcí úměrnou odchylce se znaménkem. Jak se paprsky přibližují, korekce se zmenšuje. Další měření ukáže, zda pohyb pomohl.</p>
           <p>Simulaci krokuje tester. Pošlete neblokující příkaz, aby mohl během pohybu hlavy dál krokovat a měřit.</p>
@@ -140,10 +155,10 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-6" aria-labelledby="title-5">
+      <section class="slide" id="slide-7" aria-labelledby="title-6">
         <article>
           <span class="topic">Cvičení 3 · Zadání</span>
-          <h1 id="title-5">Doplňte funkci gaze()</h1>
+          <h1 id="title-6">Doplňte funkci gaze()</h1>
           <p>Přepněte do pyCub Studia a otevřete <b>Normální režim (Plné IDE &amp; .py)</b>. Zvolte <b>Příklady &amp; Cvičení → Course Exercises (1–5) → Exercise 3</b>.</p>
           <p>V souboru <code>exercise_3.py</code> doplňte <code>gaze(client, head_direction, head_ball_direction)</code>. Oba vektory mají jednotkovou délku. První popisuje aktuální směr pohledu, druhý míří z hlavy k míčku, který se pohybuje v osách x a y.</p>
           <p>Použijte předaný objekt <code>client</code>, zachovejte název funkce i souboru a nechte zapnutou gravitaci. Krční klouby ovládejte neblokujícími povely pomocí <code>wait=False</code> u polohového řízení nebo použijte rychlostní řízení. Volání <code>update_simulation()</code> přenechte testeru.</p>
@@ -155,10 +170,10 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-7" aria-labelledby="title-6">
+      <section class="slide" id="slide-8" aria-labelledby="title-7">
         <article>
           <span class="topic">Cvičení 3 · Kontrola zadání</span>
-          <h1 id="title-6">Sledujte kutálející se míček</h1>
+          <h1 id="title-7">Sledujte kutálející se míček</h1>
           <p>Klikněte na <b>Spustit tester cvičení</b> a otevřete <code>results.html</code>. Studio spustí 3 běhy, samostatný tester ve výchozím nastavení 10. Každý běh trvá 10 sekund a je za 1 bod.</p>
           <p>Tester v každém kroku měří úhlovou chybu ve stupních. Sečtěte ztráty za průměrnou absolutní a maximální chybu. Výsledek za každý běh je nejméně 0 bodů.</p>
           <details class="question">

@@ -43,3 +43,31 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+.practice-modes {
+  display: grid;
+  gap: .4em;
+  margin: .85em 0;
+  font-size: .92em;
+  line-height: 1.4;
+}
+
+.practice-modes > div {
+  padding: .45em .8em;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--subtle);
+}
+
+.practice-modes dt {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.practice-modes dd {
+  margin: .16em 0 0;
+}
+
+.practice-modes + aside {
+  margin-top: .75em;
+}

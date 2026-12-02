@@ -33,6 +33,47 @@ ARM_UP = dict(shoulder_pitch=-1.6, shoulder_roll=0.3, shoulder_yaw=0.0, elbow=0.
 ARM_DOWN = dict(shoulder_pitch=-0.6, shoulder_roll=0.5, shoulder_yaw=0.0, elbow=0.9)
 
 
+def _shuffle_ball_on_table(client, ball_id: int, table_id: int) -> bool:
+    """Move the ball to a clear spot on the built-in tabletop and stop its motion."""
+    position, orientation = client.getBasePositionAndOrientation(ball_id)
+    linear, angular = client.getBaseVelocity(ball_id)
+    ball_min, ball_max = np.asarray(client.getAABB(ball_id))
+    # The table's base link has no geometry. Include its fixed collision links.
+    table_bounds = np.asarray([
+        client.getAABB(table_id, link) for link in range(-1, client.getNumJoints(table_id))
+    ])
+    table_min = table_bounds[:, 0].min(axis=0)
+    table_max = table_bounds[:, 1].max(axis=0)
+    ball_width = (ball_max - ball_min)[:2]
+    # Keep the ball away from the side edges and within the range of neck yaw.
+    inset = np.maximum(0.2 * (table_max - table_min)[:2], ball_width / 2)
+    lower = table_min[:2] + inset
+    upper = table_max[:2] - inset
+    # The iCub faces -X. On this table the far strip is within the neck's
+    # downward reach from the starting pose, with the ball supported by the top.
+    lower[0] = table_min[0] + 0.020
+    upper[0] = min(upper[0], table_min[0] + 0.025)
+    if np.any(lower >= upper):
+        return False
+    height = table_max[2] + (position[2] - ball_min[2]) + 0.001
+
+    moved = False
+    for _ in range(24):
+        xy = np.random.uniform(lower, upper)
+        if np.linalg.norm(xy - position[:2]) < max(ball_width):
+            continue
+        client.resetBasePositionAndOrientation(ball_id, [*xy, height], orientation)
+        moved = True
+        if not client.getClosestPoints(client.robot, ball_id, 0.01):
+            client.resetBaseVelocity(ball_id, (0, 0, 0), (0, 0, 0))
+            return True
+
+    if moved:
+        client.resetBasePositionAndOrientation(ball_id, position, orientation)
+        client.resetBaseVelocity(ball_id, linear, angular)
+    return False
+
+
 class KidRobot:
     """
     Controller binding `kid_api` functions either to a managed step-callback (inside the
@@ -46,6 +87,7 @@ class KidRobot:
         stop_event: Optional[threading.Event] = None,
         highlight_cb: Optional[Callable[[str], None]] = None,
         telemetry_getter: Optional[Callable[[], Dict[str, object]]] = None,
+        randomize_ball_fn: Optional[Callable[[], bool]] = None,
     ):
         """Initialize a KidRobot controller bound to ``client`` and optional UI callbacks."""
         self.client = client
@@ -53,6 +95,7 @@ class KidRobot:
         self._stop_event = stop_event
         self._highlight_cb = highlight_cb
         self._telemetry_getter = telemetry_getter
+        self._randomize_ball_fn = randomize_ball_fn
 
     def check_stop(self) -> None:
         """Raise ``KidScriptStopped`` when cancellation is requested or the simulator closes."""
@@ -62,7 +105,7 @@ class KidRobot:
             raise KidScriptStopped()
 
     def _tick(self) -> None:
-        """Advance one simulation step while honoring stop requests."""
+        """Let the simulation advance while honoring stop requests."""
         self.check_stop()
         if self._step_fn is not None:
             self._step_fn()
@@ -246,9 +289,11 @@ class KidRobot:
         self.jog_joint("torso_roll", float(degrees), speed=speed)
 
     def wait(self, seconds: float = 1.0) -> None:
-        """Pause script execution for `seconds` while keeping physics running."""
-        end_t = time.time() + max(0.0, float(seconds))
-        while time.time() < end_t:
+        """Pause script execution for the given number of simulation seconds."""
+        duration = max(0.0, float(seconds))
+        start_step = self.client.steps_done
+        step_duration = self.client.config.simulation_step
+        while (self.client.steps_done - start_step) * step_duration < duration:
             self._tick()
 
     # --- Sensors / Ball Telemetry ---
@@ -276,6 +321,63 @@ class KidRobot:
         self.check_stop()
         val = self._ball_telemetry().get("distance")
         return float(val) if val is not None else 0.0
+
+    def randomize_ball(self) -> bool:
+        """Shuffle the ball on the table and return whether it moved."""
+        self.check_stop()
+        if self._randomize_ball_fn is not None:
+            return self._randomize_ball_fn()
+        ball_id = next((obj[0] for obj in self.client.other_objects if obj[1] == "ball"), None)
+        table_id = next((obj[0] for obj in self.client.other_objects if obj[1] == "table"), None)
+        return ball_id is not None and table_id is not None and _shuffle_ball_on_table(self.client, ball_id, table_id)
+
+    def _ball_gaze_vectors(self) -> Optional[tuple[np.ndarray, np.ndarray]]:
+        """Read the gaze and eye-to-ball directions in world coordinates."""
+        self.check_stop()
+        ball_id = next((obj[0] for obj in self.client.other_objects if obj[1] == "ball"), None)
+        eye_ids = [
+            link_id for eye in ("l_eye_pupil", "r_eye_pupil")
+            if (link_id := self.client.precomputed_link_ids.get(eye)) is not None
+        ]
+        if ball_id is None or not eye_ids:
+            return None
+
+        eyes = self.client.getLinkStates(self.client.robot, eye_ids, computeForwardKinematics=True)
+        position_index = self.client.linkInfo["URDFPOS"]
+        orientation_index = self.client.linkInfo["URDFORI"]
+        eye_center = np.mean([state[position_index] for state in eyes], axis=0)
+        # The eye cameras look along each pupil link's local +Z axis.
+        directions = [
+            self.client.getMatrixFromQuaternion(state[orientation_index])[2::3] for state in eyes
+        ]
+        ball_position, _ = self.client.getBasePositionAndOrientation(ball_id)
+        forward = np.mean(directions, axis=0)
+        target = np.asarray(ball_position) - eye_center
+        if np.linalg.norm(forward) < 1e-8 or np.linalg.norm(target) < 1e-8:
+            return None
+        return forward, target
+
+    def ball_gaze_error(self) -> Optional[float]:
+        """Return the horizontal angle to the ball in degrees, positive to the robot's left."""
+        vectors = self._ball_gaze_vectors()
+        if vectors is None:
+            return None
+        forward, target = (vector[:2] for vector in vectors)
+        if np.linalg.norm(forward) < 1e-8 or np.linalg.norm(target) < 1e-8:
+            return None
+
+        cross = forward[0] * target[1] - forward[1] * target[0]
+        return round(math.degrees(math.atan2(cross, np.dot(forward, target))), 1) or 0.0
+
+    def ball_gaze_pitch_error(self) -> Optional[float]:
+        """Return the vertical angle to the ball in degrees, positive upward."""
+        vectors = self._ball_gaze_vectors()
+        if vectors is None:
+            return None
+        forward, target = vectors
+        gaze_pitch = math.atan2(forward[2], np.linalg.norm(forward[:2]))
+        ball_pitch = math.atan2(target[2], np.linalg.norm(target[:2]))
+        return round(math.degrees(ball_pitch - gaze_pitch), 1) or 0.0
 
     def ball_touched(self) -> bool:
         """True if the robot has touched the ball in the current run."""
@@ -551,13 +653,31 @@ def get_joint(joint_name: str) -> float:
 
 
 def wait(seconds: float = 1.0) -> None:
-    """Pause the program for the given number of seconds while the simulation runs."""
+    """Pause the program for the given number of simulation seconds."""
     get_robot().wait(seconds=seconds)
 
 
 def ball_distance() -> float:
     """Read the distance between the ball and the table in centimetres."""
     return get_robot().ball_distance()
+
+
+def randomize_ball() -> bool:
+    """Move the ball to a random tabletop spot and return True if it moved."""
+    return get_robot().randomize_ball()
+
+
+def ball_gaze_error() -> Optional[float]:
+    """Return the horizontal angle to the ball in degrees, or None if unavailable.
+
+    Positive is left, negative is right, and near zero is horizontally aligned.
+    """
+    return get_robot().ball_gaze_error()
+
+
+def ball_gaze_pitch_error() -> Optional[float]:
+    """Return vertical gaze error in degrees (+up, -down), or None if unavailable."""
+    return get_robot().ball_gaze_pitch_error()
 
 
 def ball_touched() -> bool:
@@ -609,6 +729,9 @@ __all__ = [
     "get_joint",
     "wait",
     "ball_distance",
+    "randomize_ball",
+    "ball_gaze_error",
+    "ball_gaze_pitch_error",
     "ball_touched",
     "ball_hits",
     "skin_touched",
@@ -646,6 +769,9 @@ CZECH_COMMANDS = {
     "get_joint": "zjisti_úhel_kloubu",
     "wait": "počkej",
     "ball_distance": "vzdálenost_míčku",
+    "randomize_ball": "přemísti_míček",
+    "ball_gaze_error": "úhel_k_míčku",
+    "ball_gaze_pitch_error": "svislý_úhel_k_míčku",
     "ball_touched": "dotkl_se_míčku",
     "ball_hits": "počet_zásahů",
     "skin_touched": "dotyk_kůže",

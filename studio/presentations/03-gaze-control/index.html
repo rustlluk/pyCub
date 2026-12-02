@@ -55,8 +55,25 @@
 
       <section class="slide" id="slide-2" aria-labelledby="title-1">
         <article>
+          <span class="topic">Social gaze</span>
+          <h1 id="title-1">How do we share attention?</h1>
+          <p>Eye contact can signal that you’re paying attention to someone. If they follow your gaze to the ball and you both know you’re looking at it together, that’s <b>joint attention</b>.</p>
+          <p>A robot can seem more human-like in conversation when it looks toward the face of the person it’s talking with.</p>
+          <details class="question">
+            <summary>iCub turns its head toward one of two objects before moving its hand. What might this tell a teammate?</summary>
+            <p>The head turn gives the teammate a cue about which object iCub may reach for.</p>
+          </details>
+        </article>
+        <figure class="photo">
+          <img src="assets/shared-attention.webp" alt="Two friends look down at a red ball between them">
+          <figcaption>Both friends are looking at the same target.</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-3" aria-labelledby="title-2">
+        <article>
           <span class="topic">Active vision</span>
-          <h1 id="title-1">Why keep looking at the ball?</h1>
+          <h1 id="title-2">Why keep looking at the ball?</h1>
           <p>A camera sees only a limited part of the scene. This model shows a 50° horizontal field of view, the angle between the left and right edges of what the camera can see. Each <b>Correct gaze</b> click removes about half the signed error using the target direction supplied by the simulator.</p>
           <details class="question">
             <summary>Can a camera keep measuring the ball after it leaves the frame?</summary>
@@ -66,10 +83,10 @@
         <div class="lab" data-lab="camera"></div>
       </section>
 
-      <section class="slide" id="slide-3" aria-labelledby="title-2">
+      <section class="slide" id="slide-4" aria-labelledby="title-3">
         <article>
           <span class="topic">Current and desired directions</span>
-          <h1 id="title-2">Measure the gap between two rays</h1>
+          <h1 id="title-3">Measure the gap between two rays</h1>
           <p>Both inputs are vectors of length 1 in the simulator’s fixed coordinate frame. <code>head_direction</code> (<var>g</var>) is the head’s local <var class="axis">z</var>-axis rotated into the world. <code>head_ball_direction</code> (<var>b</var>) points from the head to the ball.</p>
           <div class="equation">θ = atan2(‖<b>g</b> × <b>b</b>‖, <b>g</b> · <b>b</b>)</div>
           <p>The cross-product norm gives <span class="inline-math">sin θ</span> and the dot product gives <span class="inline-math">cos θ</span>. Together they give the opening angle in radians.</p>
@@ -96,18 +113,16 @@
         <div class="lab" data-lab="aim"></div>
       </section>
 
-      <section class="slide" id="slide-4" aria-labelledby="title-3">
+      <section class="slide" id="slide-5" aria-labelledby="title-4">
         <article>
           <span class="topic">Neck joints</span>
-          <h1 id="title-3">Decide which way to turn</h1>
-          <p>An opening angle of 10° can mean the ball is on either side of the gaze ray. Use signed directional information to decide which way each joint should move.</p>
-          <p>The ball rolls in the table plane (<var class="axis">x</var>, <var class="axis">y</var>). Even at constant height its direction from the head changes in 3D. <code>neck_yaw</code> turns left or right, and <code>neck_pitch</code> changes how far down the head looks.</p>
-          <p>Compare signed azimuth and elevation in a common frame. Wrap the azimuth difference to <span class="inline-math">[−π, π]</span> and check the joint signs with small test moves.</p>
+          <h1 id="title-4">Decide which way to turn</h1>
+          <p>An opening angle of 10° can mean the ball is on either side of the gaze ray. The sign of the correction tells you which way to turn.</p>
+          <p>The ball rolls in the table plane (<var class="axis">x</var>, <var class="axis">y</var>). Even at constant height its direction from the head changes in 3D. <code>neck_yaw</code> turns the head sideways, and <code>neck_pitch</code> tilts it up or down.</p>
+          <aside>Test it by yourself in the simulator</aside>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>[−π, π]</dt>
-              <dd>From −180° to +180°. Add or subtract full turns to get the shortest signed azimuth change.</dd>
               <dt>hypot(x, y)</dt>
               <dd>Horizontal length of the direction vector, √(x² + y²).</dd>
             </dl>
@@ -118,14 +133,14 @@
             <li><b>Azimuth</b> · <code>atan2(y, x)</code> gives the heading of a ray’s horizontal projection.</li>
             <li><b>Elevation</b> · <code>atan2(z, hypot(x, y))</code> gives its angle above or below horizontal.</li>
           </ol>
-          <figcaption>Angles of a direction (x, y, z) in a frame with z up</figcaption>
+          <figcaption>Angles of a direction (x, y, z), with z pointing up</figcaption>
         </figure>
       </section>
 
-      <section class="slide" id="slide-5" aria-labelledby="title-4">
+      <section class="slide" id="slide-6" aria-labelledby="title-5">
         <article>
           <span class="topic">Feedback</span>
-          <h1 id="title-4">Measure, correct, repeat</h1>
+          <h1 id="title-5">Measure, correct, repeat</h1>
           <p>The tester supplies the latest two vectors and calls <code>gaze(...)</code> after each new simulation step. A controller uses the current error to choose its next correction.</p>
           <p>Start with a small correction proportional to the signed error. As the rays align, the correction shrinks. The next measurement tells you whether the move helped.</p>
           <p>The tester advances the simulation. Send a non-blocking joint command so it can keep stepping and measuring while the head moves.</p>
@@ -140,10 +155,10 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-6" aria-labelledby="title-5">
+      <section class="slide" id="slide-7" aria-labelledby="title-6">
         <article>
           <span class="topic">Exercise 3 · Assignment</span>
-          <h1 id="title-5">Implement gaze()</h1>
+          <h1 id="title-6">Implement gaze()</h1>
           <p>Switch to pyCub Studio and open <b>Normal Mode (Full IDE &amp; .py)</b>. Choose <b>Examples &amp; Exercises → Course Exercises (1–5) → Exercise 3</b>.</p>
           <p>Fill in <code>gaze(client, head_direction, head_ball_direction)</code> in <code>exercise_3.py</code>. Both vectors have unit length. The first is the current gaze and the second points from the head to the ball as it moves in x and y.</p>
           <p>Use the supplied client, keep the function and file names, and leave gravity on. Control the neck with non-blocking commands, using <code>wait=False</code> for position moves or using velocity control. Leave all <code>update_simulation()</code> calls to the tester.</p>
@@ -155,10 +170,10 @@
         </figure>
       </section>
 
-      <section class="slide" id="slide-7" aria-labelledby="title-6">
+      <section class="slide" id="slide-8" aria-labelledby="title-7">
         <article>
           <span class="topic">Exercise 3 · Assignment check</span>
-          <h1 id="title-6">Track a rolling ball</h1>
+          <h1 id="title-7">Track a rolling ball</h1>
           <p>Select <b>Run Exercise Tester</b> and open <code>results.html</code>. Studio runs 3 trials and the standalone tester defaults to 10. Each trial lasts 10 seconds and starts at 1 point.</p>
           <p>The tester measures angular error in degrees at each step. Add the penalties for the mean absolute error and the peak error. The minimum score per trial is 0.</p>
           <details class="question">
