@@ -53,7 +53,7 @@
         </article>
         <figure class="photo">
           <img src="assets/robot.png" alt="Modrobílý iCub před stolem s červeným míčkem">
-          <figcaption>Simulátor pyCub · Pohled na robota a míček</figcaption>
+          <figcaption>Simulátor pyCub · Červený míček na stole před iCubem</figcaption>
         </figure>
       </section>
 
@@ -205,7 +205,7 @@
         </article>
         <figure class="photo">
           <img src="assets/table.png" alt="Pohled přes stůl na míček a paže robota">
-          <figcaption>Simulátor pyCub · Pohled na ruku</figcaption>
+          <figcaption>Simulátor pyCub · Pohled zboku na ohnutou paži</figcaption>
         </figure>
       </section>
 
@@ -240,12 +240,12 @@
           <span class="topic">Vyzkoušejte ve Studiu</span>
           <h1 id="title-7">Změřte zdvih ruky</h1>
           <p>Ve Studiu otevřete <b>Normální režim</b> a příklad s míčkem řízeným v kartézských souřadnicích. S připraveným objektem <code>client</code> zvedněte ruku o 2 cm podél světové osy&nbsp;<var class="axis">z</var>.</p>
-          <pre><code>start = client.end_effector.get_position()
-goal = start.pos.copy()
-goal[2] += 0.02
-client.move_cartesian(Pose(goal, start.ori))
-end = client.end_effector.get_position()
-print(goal[2] - end.pos[2])</code></pre>
+          <pre class="python"><code>start = client.end_effector.<span class="function">get_position</span>()
+goal = start.pos.<span class="function">copy</span>()
+goal[<span class="number">2</span>] += <span class="number">0.02</span>
+client.<span class="function">move_cartesian</span>(<span class="function">Pose</span>(goal, start.ori))
+end = client.end_effector.<span class="function">get_position</span>()
+<span class="function">print</span>(goal[<span class="number">2</span>] - end.pos[<span class="number">2</span>])</code></pre>
           <details class="question">
             <summary>Co říká vypsané číslo?</summary>
             <p>Udává odchylku podél osy&nbsp;<var class="axis">z</var> v metrech včetně znaménka. Příklad importuje třídu <code>Pose</code>. Pro kontrolu celé polohy porovnejte také <var class="axis">x</var>, <var class="axis">y</var> a orientaci ruky.</p>
@@ -253,7 +253,7 @@ print(goal[2] - end.pos[2])</code></pre>
         </article>
         <figure class="photo">
           <img src="assets/studio-cs.png" alt="Úvodní obrazovka Studia s dětským ovládáním vlevo nahoře a normálním režimem vlevo dole">
-          <figcaption>pyCub Studio · výběr režimu</figcaption>
+          <figcaption>pyCub Studio · Výběr režimu</figcaption>
         </figure>
       </section>
 
@@ -273,7 +273,7 @@ print(goal[2] - end.pos[2])</code></pre>
         </article>
         <figure class="photo">
           <img src="assets/robot.png" alt="Modrobílý iCub před stolem s červeným míčkem">
-          <figcaption>Simulátor pyCub · Pohled na robota a míček</figcaption>
+          <figcaption>Simulátor pyCub · Červený míček na stole před iCubem</figcaption>
         </figure>
       </section>
 
@@ -289,14 +289,14 @@ print(goal[2] - end.pos[2])</code></pre>
           </details>
         </article>
         <figure class="photo snippet">
-          <pre><code>joint = "r_elbow"
-start = client.get_joint_state(joint)[0]
-target = start + 0.25
+          <pre class="python"><code>joint = <span class="string">"r_elbow"</span>
+start = client.<span class="function">get_joint_state</span>(joint)[<span class="number">0</span>]
+target = start + <span class="number">0.25</span>
 
-client.move_position(joint, target, velocity=0.5)
-actual = client.get_joint_state(joint)[0]
-print(target - actual)</code></pre>
-          <figcaption>Řízení polohy · výstupem je odchylka v radiánech</figcaption>
+client.<span class="function">move_position</span>(joint, target, velocity=<span class="number">0.5</span>)
+actual = client.<span class="function">get_joint_state</span>(joint)[<span class="number">0</span>]
+<span class="function">print</span>(target - actual)</code></pre>
+          <figcaption>Řízení polohy · Rozdíl mezi cílovým a naměřeným úhlem (rad)</figcaption>
         </figure>
       </section>
 
@@ -313,26 +313,26 @@ print(target - actual)</code></pre>
           </details>
         </article>
         <figure class="photo snippet">
-          <pre><code>engine = client.getPhysicsEngineParameters()
-dt = engine["fixedTimeStep"]
-steps_per_second = 1 / dt
-duration = 0.5
-steps = round(duration * steps_per_second)
+          <pre class="python"><code>engine = client.<span class="function">getPhysicsEngineParameters</span>()
+dt = engine[<span class="string">"fixedTimeStep"</span>]
+steps_per_second = <span class="number">1</span> / dt
+duration = <span class="number">0.5</span>
+steps = <span class="function">round</span>(duration * steps_per_second)
 
-joint = "r_elbow"
-start = client.get_joint_state(joint)[0]
-client.move_velocity(joint, 0.5)
-try:
-    for _ in range(steps):
-        client.update_simulation(None)
-finally:
-    client.move_velocity(joint, 0)
+joint = <span class="string">"r_elbow"</span>
+start = client.<span class="function">get_joint_state</span>(joint)[<span class="number">0</span>]
+client.<span class="function">move_velocity</span>(joint, <span class="number">0.5</span>)
+<span class="keyword">try</span>:
+    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(steps):
+        client.<span class="function">update_simulation</span>(<span class="keyword">None</span>)
+<span class="keyword">finally</span>:
+    client.<span class="function">move_velocity</span>(joint, <span class="number">0</span>)
 
-end = client.get_joint_state(joint)[0]
-print("Steps/s:", steps_per_second)
-print("Simulated time (s):", steps * dt)
-print("Angle change (rad):", end - start)</code></pre>
-          <figcaption>Řízení rychlosti · každý průchod smyčkou posune simulaci o jeden krok</figcaption>
+end = client.<span class="function">get_joint_state</span>(joint)[<span class="number">0</span>]
+<span class="function">print</span>(<span class="string">"Steps/s:"</span>, steps_per_second)
+<span class="function">print</span>(<span class="string">"Simulated time (s):"</span>, steps * dt)
+<span class="function">print</span>(<span class="string">"Angle change (rad):"</span>, end - start)</code></pre>
+          <figcaption>Řízení rychlosti · Kroky simulace za sekundu, uplynulý čas (s) a změna úhlu (rad)</figcaption>
         </figure>
       </section>
 
@@ -349,7 +349,7 @@ print("Angle change (rad):", end - start)</code></pre>
         </article>
         <figure class="photo">
           <img src="assets/elbow-response-cs.png" alt="Tečkované čáry vyznačují průsečíky se změnou úhlu 0,20 rad. Oranžová křivka jí dosáhne za 0,20 s, modrá za 0,80 s. Obě se ustálí na změně 0,25 rad.">
-          <figcaption>Měření v pyCub · pravý loket · exercise_1.yaml</figcaption>
+          <figcaption>Změna úhlu pravého lokte (rad) v čase simulace (s) · Rychlostní limity 0,25 a 1 rad/s</figcaption>
         </figure>
       </section>
 
@@ -369,7 +369,7 @@ print("Angle change (rad):", end - start)</code></pre>
             aria-label="Ukázka odstrčení míčku">
             <source src="assets/exercise-1.mp4" type="video/mp4">
           </video>
-          <figcaption>Cvičení 1 · záznam ze simulátoru pyCub · poloviční rychlost</figcaption>
+          <figcaption>Cvičení 1 · Záznam ze simulátoru pyCub · Poloviční rychlost</figcaption>
         </figure>
       </section>
 

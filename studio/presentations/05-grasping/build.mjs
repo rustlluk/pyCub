@@ -17,13 +17,13 @@ const clip = (label, caption) => `<figure class="photo">
   <figcaption>${caption}</figcaption>
 </figure>`;
 const clipEn = clip('iCub picks up a green ball from a table',
-  'Exercise 5 simulator · Watch the left-eye view in the inset and the right hand in the main view.');
+  'Exercise 5 simulator · The main view shows the right hand lifting the green ball. The small window shows what the left eye sees.');
 const clipCs = clip('iCub zvedá zelený míček ze stolu',
-  'Simulátor cvičení 5 · Výřez ukazuje pohled levého oka, hlavní záběr pohyb pravé ruky.');
+  'Simulátor cvičení 5 · V hlavním záběru zvedá pravá ruka zelený míček. Malé okno ukazuje, co vidí levé oko.');
 const eyeEn = photo('assets/eye-view.jpg', 'Green ball on the tan tabletop in the left-eye camera',
-  'Left-eye image cropped from the Exercise 5 demo');
+  'Left-eye camera image · Green ball against the tabletop');
 const eyeCs = photo('assets/eye-view.jpg', 'Zelený míček na hnědé desce stolu v obraze levého oka',
-  'Výřez obrazu levého oka z ukázky cvičení 5');
+  'Snímek z kamery v levém oku · Zelený míček na pozadí desky stolu');
 const ferrari = '<a href="https://doi.org/10.1109/ROBOT.1992.219918">Ferrari &amp; Canny (1992)</a>';
 const ciocarlie = '<a href="https://doi.org/10.1177/0278364909105606">Ciocarlie &amp; Allen (2009)</a>';
 const closure = '<a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/">Modern Robotics §12.2.3</a>';
@@ -267,7 +267,7 @@ const kids = [
   ['Studio activity', 'Watch where the hand goes', [
     p('Switch to pyCub Studio and open <b>Kid GUI (Buttons)</b>. Find the <b>Right arm</b> panel and the <b>Elbow</b> row.'),
     ask('Press <b>Bend</b> and watch where the hand goes. Then press <b>Straighten</b>. Which move brought the hand closer to the robot?'),
-  ], photo(`${shared}/assets/right-arm-en.png`, 'Right arm panel with the Bend and Straighten buttons', 'pyCub Studio · Right arm')],
+  ], photo(`${shared}/assets/right-arm-en.png`, 'Right arm panel with the Bend and Straighten buttons', 'pyCub Studio · Elbow row in the Right arm panel')],
   ['Try a grasp', 'Lift the ball to the dashed line',
     [
       p('Slide the open hand around the ball. Press <b>Close fingers</b> and try lifting. Watch the bottom of the ball.'),
@@ -292,7 +292,7 @@ const kidsCs = [
   ['Úkol ve Studiu', 'Sleduj robotovu ruku', [
     p('Přepni do pyCub Studia a otevři <b>Dětské ovládání (Tlačítka)</b>. V panelu <b>Pravá ruka</b> najdi řádek <b>Loket</b>.'),
     ask('Stiskni <b>Ohnout</b> a sleduj, kam ruka jde. Potom stiskni <b>Natáhnout</b>. Který pohyb přiblížil ruku k tělu robota?'),
-  ], photo(`${shared}/assets/right-arm-cs.png`, 'Panel Pravá ruka s tlačítky Ohnout a Natáhnout', 'pyCub Studio · Pravá ruka')],
+  ], photo(`${shared}/assets/right-arm-cs.png`, 'Panel Pravá ruka s tlačítky Ohnout a Natáhnout', 'pyCub Studio · Řádek Loket v panelu Pravá ruka')],
   ['Vyzkoušej úchop', 'Zvedni míček k čárkované čáře',
     [
       p('Posuň otevřenou ruku kolem míčku. Stiskni <b>Sevři prsty</b> a zkus ruku zvednout. Sleduj spodní okraj míčku.'),

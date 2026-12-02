@@ -1,5 +1,5 @@
 // Studio practice immediately before the ball-pushing exercise.
-import { inlineMath, question } from '../build-deck.mjs';
+import { inlineMath, pythonBlock, question } from '../build-deck.mjs';
 
 const positionCode = `joint = "r_elbow"
 start = client.get_joint_state(joint)[0]
@@ -31,7 +31,7 @@ print("Angle change (rad):", end - start)`;
 
 function example(code, caption) {
   return `<figure class="photo snippet">
-  <pre><code>${code}</code></pre>
+  ${pythonBlock(code)}
   <figcaption>${caption}</figcaption>
 </figure>`;
 }
@@ -41,7 +41,8 @@ export function studentControls(cs, photo) {
   const chart = photo(cs ? 'elbow-response-cs' : 'elbow-response-en',
     cs ? 'Tečkované čáry vyznačují průsečíky se změnou úhlu 0,20 rad. Oranžová křivka jí dosáhne za 0,20 s, modrá za 0,80 s. Obě se ustálí na změně 0,25 rad.'
        : 'Dotted guides mark an angle change of 0.20 rad. The orange trace reaches it at 0.20 s and the blue trace at 0.80 s. Both settle at a change of 0.25 rad.',
-    cs ? 'Měření v pyCub · pravý loket · exercise_1.yaml' : 'Measured in pyCub · right elbow · exercise_1.yaml');
+    cs ? 'Změna úhlu pravého lokte (rad) v čase simulace (s) · Rychlostní limity 0,25 a 1 rad/s'
+       : 'Right elbow angle change (rad) over simulation time (s) · Speed limits of 0.25 and 1 rad/s');
   if (cs) return [
     [
       topic,
@@ -51,7 +52,7 @@ export function studentControls(cs, photo) {
         '<p>Chceme ohnout loket ještě o 0,25 rad (asi 14°). Příkaz očekává absolutní úhel, proto přírůstek přičteme k naměřené poloze. Parametr <code>velocity</code> omezuje rychlost v rad/s.</p>',
         question('Co se vypíše, pokud loket dosáhne cíle?', 'Rozdíl mezi <code>target</code> a <code>actual</code> bude blízko nule. Obě hodnoty jsou úhly v radiánech.'),
       ],
-      example(positionCode, 'Řízení polohy · výstupem je odchylka v radiánech'),
+      example(positionCode, 'Řízení polohy · Rozdíl mezi cílovým a naměřeným úhlem (rad)'),
     ],
     [
       topic,
@@ -62,7 +63,7 @@ export function studentControls(cs, photo) {
         `<p>Uplynulý čas simulace je počet kroků krát <code>dt</code>. Při přesném sledování rychlosti by změna úhlu byla ${inlineMath('0,5 rad/s × 0,5 s = 0,25 rad')}.</p>`,
         question('Jak dopadl zkušební běh?', 'Ve světě s míčkem jsme naměřili změnu přibližně −0,20 rad. V rychlostním režimu pyCub omezuje moment motoru. Při zatížení gravitací se tak skutečná rychlost může od požadované lišit i znaménkem.'),
       ],
-      example(velocityCode, 'Řízení rychlosti · každý průchod smyčkou posune simulaci o jeden krok'),
+      example(velocityCode, 'Řízení rychlosti · Kroky simulace za sekundu, uplynulý čas (s) a změna úhlu (rad)'),
     ],
     [
       topic,
@@ -84,7 +85,7 @@ export function studentControls(cs, photo) {
         '<p>We want another 0.25 rad of bend (about 14°). The command takes an absolute angle, so add the increment to the measured starting position. The <code>velocity</code> argument caps the speed in rad/s.</p>',
         question('What should the console print if the elbow reaches its target?', 'The difference between <code>target</code> and <code>actual</code> should be close to zero. Both angles are in radians.'),
       ],
-      example(positionCode, 'Position control · the printed value is the error in radians'),
+      example(positionCode, 'Position control · Difference between target and measured angle (rad)'),
     ],
     [
       topic,
@@ -95,7 +96,7 @@ export function studentControls(cs, photo) {
         `<p>Elapsed simulation time is the step count times <code>dt</code>. With perfect velocity tracking, the turn would be ${inlineMath('0.5 rad/s × 0.5 s = 0.25 rad')}.</p>`,
         question('What happened in a test run?', 'The measured change was about −0.20 rad. pyCub limits motor effort in velocity mode. With gravity acting on the arm, the elbow turned opposite to the command.'),
       ],
-      example(velocityCode, 'Velocity control · each loop iteration advances one physics step'),
+      example(velocityCode, 'Velocity control · Simulation steps per second, elapsed time (s) and angle change (rad)'),
     ],
     [
       topic,
@@ -115,10 +116,12 @@ export function kidControls(cs, photo, lab, studio) {
   const topic = cs ? 'Dětské ovládání · Tlačítka' : 'Kid GUI · Buttons';
   const arm = photo('right-arm-' + lang,
     cs ? 'Tlačítka pravé ruky. V řádku Loket jsou tlačítka Ohnout a Natáhnout.'
-       : 'Right arm panel. The Elbow row has Bend and Straighten buttons.', topic);
+       : 'Right arm panel. The Elbow row has Bend and Straighten buttons.',
+    cs ? 'Dětské ovládání · Řádek Loket v panelu Pravá ruka' : 'Kid GUI · Elbow row in the Right arm panel');
   const settings = photo('step-speed-' + lang,
     cs ? 'Panel s nastaveným krokem 5° a rychlostí Pomalu.'
-       : 'Step and speed panel with 5° and Slow selected.', topic);
+       : 'Step and speed panel with 5° and Slow selected.',
+    cs ? 'Dětské ovládání · Krok 5° a rychlost Pomalu' : 'Kid GUI · Step set to 5° and speed set to Slow');
   if (cs) return [
     [
       topic,

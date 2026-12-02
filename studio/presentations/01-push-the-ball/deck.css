@@ -30,6 +30,15 @@ aside{margin:1.15em 0 0;border-left:4px solid var(--blue);padding:.6em 1em;backg
 .equation,pre{padding:.9em 1em;background:var(--math-paper);border-radius:8px;font-size:.92em;overflow:auto}
 .equation{font-family:Georgia,serif;line-height:1.7}
 pre{background:#142d43;color:#ecf6ff;font-size:.78em;line-height:1.65}
+.python {
+  background: var(--python-paper, #eef3f8);
+  color: var(--python-ink, #19222f);
+}
+.python .keyword { color: var(--python-keyword, #7133a1); }
+.python .function { color: var(--python-function, #07558c); }
+.python .string { color: var(--python-string, #226437); }
+.python .number { color: var(--python-number, #914007); }
+.python .comment { color: var(--python-comment, #4b5c6e); }
 summary{cursor:pointer;color:var(--blue);font-weight:650}
 .lab svg{width:100%;height:clamp(210px,38vh,440px);display:block;background-color:#f6fafb;background-image:radial-gradient(#c7d9e1 1px,transparent 1px);background-size:16px 16px}
 svg text{font:16px var(--sans);fill:#455e70}
@@ -141,6 +150,13 @@ article code{overflow-wrap:anywhere}
     --activity: #382919;
     --amber: #c28f42;
     --focus: #ffc270;
+    --python-paper: #142d43;
+    --python-ink: #ecf6ff;
+    --python-keyword: #e2b9ff;
+    --python-function: #93caff;
+    --python-string: #9de0ac;
+    --python-number: #ffc387;
+    --python-comment: #aabecf;
   }
 }
 

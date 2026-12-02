@@ -49,7 +49,7 @@
             <source src="assets/cartesian-line.webm" type="video/webm">
             <source src="assets/cartesian-line.mp4" type="video/mp4">
           </video>
-          <figcaption>Poloviční rychlost · Nahoře je modře plánovaná dráha a oranžově změřená dráha. Dole je oranžově změřená rychlost ruky.</figcaption>
+          <figcaption>Poloviční rychlost · Nahoře je plánovaná (modrá) a naměřená (oranžová) dráha ruky v rovině&nbsp;<var class="axis">xy</var> (cm). Dole je naměřená rychlost ruky (cm/s) v čase simulace (s).</figcaption>
         </figure>
       </section>
 
@@ -83,7 +83,7 @@
             <source src="assets/endpoint-vs-waypoints.webm" type="video/webm">
             <source src="assets/endpoint-vs-waypoints.mp4" type="video/mp4">
           </video>
-          <figcaption>Poloviční rychlost · Šedá přerušovaná čára značí zamýšlenou úsečku, kroužek cíl. Oranžová a modrá ukazují změřenou dráhu v rovině&nbsp;<var class="axis">yz</var>.</figcaption>
+          <figcaption>Poloviční rychlost · Naměřené dráhy ruky v rovině&nbsp;<var class="axis">yz</var> (cm) pro jeden cíl (oranžově) a průběžně zadávané body (modře). Přerušovaná čára značí plánovanou dráhu, kroužek cíl.</figcaption>
         </figure>
       </section>
 
@@ -136,7 +136,7 @@
             <source src="assets/cartesian-circle.webm" type="video/webm">
             <source src="assets/cartesian-circle.mp4" type="video/mp4">
           </video>
-          <figcaption>Poloviční rychlost · Modře je reference, oranžově změřená poloha ruky vzhledem ke startu.</figcaption>
+          <figcaption>Poloviční rychlost · Plánovaná kružnice (modře) a naměřená dráha ruky (oranžově) v rovině&nbsp;<var class="axis">yz</var>. Souřadnice jsou v centimetrech od výchozí polohy.</figcaption>
         </figure>
       </section>
 
@@ -155,7 +155,7 @@
             <source src="assets/circle-waypoints.webm" type="video/webm">
             <source src="assets/circle-waypoints.mp4" type="video/mp4">
           </video>
-          <figcaption>Poloviční rychlost · Přerušovaná kružnice je požadovaný tvar. Oranžová a modrá křivka jsou změřené dráhy ruky v rovině&nbsp;<var class="axis">yz</var>.</figcaption>
+          <figcaption>Poloviční rychlost · Naměřené dráhy ruky v rovině&nbsp;<var class="axis">yz</var> (cm) pro 4 body (oranžově) a 24 bodů (modře). Přerušovaná kružnice má poloměr 3 cm.</figcaption>
         </figure>
       </section>
 
@@ -218,7 +218,7 @@
             <source src="assets/waypoint-stops.webm" type="video/webm">
             <source src="assets/waypoint-stops.mp4" type="video/mp4">
           </video>
-          <figcaption>Poloviční rychlost · Oranžová A čeká na dokončení každého příkazu. Modrá B přepisuje cíle za pohybu. Graf ukazuje změřenou rychlost ruky.</figcaption>
+          <figcaption>Poloviční rychlost · Naměřená rychlost ruky (cm/s) v čase simulace (s). Oranžová ukázka čeká na dokončení každého pohybu. Modrá mění cíl za pohybu.</figcaption>
         </figure>
       </section>
 
@@ -233,12 +233,12 @@
           </details>
         </article>
         <figure class="photo snippet">
-          <pre><code>for pose in waypoint_poses:
-    client.move_cartesian(pose, wait=False)
-    for _ in range(steps_per_target):
-        client.update_simulation(None)
+          <pre class="python"><code><span class="keyword">for</span> pose <span class="keyword">in</span> waypoint_poses:
+    client.<span class="function">move_cartesian</span>(pose, wait=<span class="keyword">False</span>)
+    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(steps_per_target):
+        client.<span class="function">update_simulation</span>(<span class="keyword">None</span>)
 
-client.wait_motion_done()</code></pre>
+client.<span class="function">wait_motion_done</span>()</code></pre>
           <figcaption>Zadávání cílů a krokování simulace</figcaption>
         </figure>
       </section>
@@ -293,7 +293,7 @@ client.wait_motion_done()</code></pre>
             <source src="assets/preemption.webm" type="video/webm">
             <source src="assets/preemption.mp4" type="video/mp4">
           </video>
-          <figcaption>Poloviční rychlost · Modře je aktuální reference, oranžově změřený posun podél osy&nbsp;<var class="axis">y</var> od startu. Šedá přerušovaná křivka ukazuje zrušený plán.</figcaption>
+          <figcaption>Poloviční rychlost · Posun ruky od startu podél osy&nbsp;<var class="axis">y</var> (cm) v čase simulace (s). Modrá křivka ukazuje aktuální plán, oranžová měření a šedá přerušovaná zrušený plán.</figcaption>
         </figure>
       </section>
 

@@ -1,11 +1,11 @@
-import { axis, buildDeck, definitions, equation, exerciseBrief, inlineMath, question, steps } from '../build-deck.mjs';
+import { axis, buildDeck, definitions, equation, exerciseBrief, inlineMath, pythonBlock, question, steps } from '../build-deck.mjs';
 
 const shared = '../01-push-the-ball';
 const paragraph = text => `<p>${text}</p>`;
 const prompt = text => `<aside>${text}</aside>`;
 const lab = type => `<div class="lab" data-lab="${type}"></div>`;
 const code = (source, caption) => `<figure class="photo snippet">
-  <pre><code>${source}</code></pre>
+  ${pythonBlock(source)}
   <figcaption>${caption}</figcaption>
 </figure>`;
 const photo = (file, alt, caption) => `<figure class="photo">
@@ -49,7 +49,7 @@ const university = [
       paragraph(`Watch iCub move its right hand by +5 cm along the ${axis('x')}-axis and −5 cm along the ${axis('y')}-axis. The upper plot shows the hand’s path in Cartesian coordinates, which measure position along perpendicular axes. The lower plot shows how fast it moves at each moment.`),
       question('When is the hand moving fastest?', 'Near the middle of the move. The hand starts slowly, speeds up, then slows to a stop. A different trajectory could follow the same line with a different speed profile.'),
     ],
-    slowClip('cartesian-line', 'iCub traces a diagonal with synchronized path and speed plots', 'Above, blue is the planned path and orange is the measured path. Below, orange is the measured hand speed.'),
+    slowClip('cartesian-line', 'iCub traces a diagonal with synchronized path and speed plots', `The upper plot shows planned (blue) and measured (orange) hand paths in the ${axis('xy')} plane (cm). The lower plot shows measured hand speed (cm/s) over simulation time (s).`),
   ],
   [
     'Cartesian path',
@@ -69,7 +69,7 @@ const university = [
       paragraph('Both runs aim for the same final pose in two simulated seconds. A sends one <code>move_cartesian</code> command with a lower joint-speed limit. B sends waypoints, intermediate targets along the straight line.'),
       question('Why does the hand rise in A?', 'A uses inverse kinematics once to find joint angles for the target pose. The joints move to their target angles, and their combined motion can curve the hand path. B supplies intermediate poses along the whole line.'),
     ],
-    slowClip('endpoint-vs-waypoints', 'iCub compares a single Cartesian target with streamed straight-line waypoints', `Dashed gray is the intended line and the ring marks the target. Orange and blue show measured positions in the ${axis('yz')} plane.`),
+    slowClip('endpoint-vs-waypoints', 'iCub compares a single Cartesian target with streamed straight-line waypoints', `Measured hand paths in the ${axis('yz')} plane (cm) for one target (orange) and streamed waypoints (blue). The dashed line is the planned path and the ring marks the target.`),
   ],
   [
     'Cartesian path',
@@ -93,7 +93,7 @@ const university = [
       paragraph('iCub follows a circle with a 3 cm radius and keeps its hand orientation fixed.'),
       question('What do the two dots show at the same time?', 'Blue is the requested position and orange is the measured one. A gap shows tracking error. When orange trails blue along the path, the hand is lagging.'),
     ],
-    slowClip('cartesian-circle', 'iCub traces a circle in the yz plane', 'Blue shows the reference and orange shows the measured hand position relative to the start.'),
+    slowClip('cartesian-circle', 'iCub traces a circle in the yz plane', `Planned circle (blue) and measured hand path (orange) in the ${axis('yz')} plane. Coordinates are in centimetres from the starting point.`),
   ],
   [
     'Simulator comparison',
@@ -102,7 +102,7 @@ const university = [
       paragraph('Both runs use a 3 cm radius and the same timing. A follows straight segments joining 4 points. B follows segments joining 24.'),
       question('Where does the four-point run cut in the most?', 'Near the middle of each chord, where the path is closest to the centre. The measured radius drops to about 2.1 cm with 4 points and 2.9 cm with 24.'),
     ],
-    slowClip('circle-waypoints', 'Side-by-side simulator runs with four and twenty-four circle waypoints', `The dashed circle is the intended shape. The orange and blue curves show the measured hand paths in the ${axis('yz')} plane.`),
+    slowClip('circle-waypoints', 'Side-by-side simulator runs with four and twenty-four circle waypoints', `Measured hand paths in the ${axis('yz')} plane (cm) for 4 waypoints (orange) and 24 (blue). The dashed circle has a radius of 3 cm.`),
   ],
   [
     'Time law',
@@ -141,7 +141,7 @@ const university = [
       paragraph('Both runs target the same line. A finishes each command and pauses at the intermediate points. B sends new targets while the hand is still moving.'),
       question('How do the stops show up in the speed plot?', 'A has three bursts separated by two dips to near zero. B has small speed fluctuations during one broad rise and fall. The hand keeps moving through the intermediate points.'),
     ],
-    slowClip('waypoint-stops', 'Side-by-side simulator runs comparing waypoint stops with continuous target streaming', 'A, orange, finishes each command before the next. B, blue, replaces targets while moving. The plot shows measured hand speed.'),
+    slowClip('waypoint-stops', 'Side-by-side simulator runs comparing waypoint stops with continuous target streaming', 'Measured hand speed (cm/s) over simulation time (s). Orange waits for each move to finish. Blue updates the target while moving.'),
   ],
   [
     'Simulation clock',
@@ -183,7 +183,7 @@ const university = [
       paragraph('At 0.80 s, the controller gets a new goal in the opposite direction. It drops the old targets and starts a cubic segment from the measured hand position and estimated velocity.'),
       question('Why does the hand keep going after the switch?', 'The replacement begins with the measured velocity. The hand slows before reversing. In the position plot, the turn is where the slope changes sign.'),
     ],
-    slowClip('preemption', 'iCub reverses direction after a mid-motion goal change', `Blue is the active reference, orange is measured ${axis('y')} relative to the start, and dashed gray is the discarded plan.`),
+    slowClip('preemption', 'iCub reverses direction after a mid-motion goal change', `Hand displacement along ${axis('y')} from the start (cm) over simulation time (s). Blue shows the active plan, orange the measurement and dashed gray the discarded plan.`),
   ],
   [
     'Exercise 2 · Assignment',
@@ -224,7 +224,7 @@ const universityCs = [
       paragraph(`Sledujte, jak iCub posune pravou ruku o +5 cm podél osy&nbsp;${axis('x')} a o −5 cm podél osy&nbsp;${axis('y')}. Horní graf ukazuje dráhu ruky v kartézských souřadnicích, které měří polohu podél navzájem kolmých os. Dolní graf ukazuje, jak rychle se v každém okamžiku pohybuje.`),
       question('Kdy se ruka pohybuje nejrychleji?', 'Přibližně uprostřed pohybu. Ruka se pomalu rozjede, zrychlí a pak zpomalí až do zastavení. Po stejné dráze může vést i trajektorie s jiným průběhem rychlosti.'),
     ],
-    slowClipCs('cartesian-line', 'iCub vede ruku po úhlopříčce s grafy dráhy a rychlosti', 'Nahoře je modře plánovaná dráha a oranžově změřená dráha. Dole je oranžově změřená rychlost ruky.'),
+    slowClipCs('cartesian-line', 'iCub vede ruku po úhlopříčce s grafy dráhy a rychlosti', `Nahoře je plánovaná (modrá) a naměřená (oranžová) dráha ruky v rovině&nbsp;${axis('xy')} (cm). Dole je naměřená rychlost ruky (cm/s) v čase simulace (s).`),
   ],
   [
     'Kartézská dráha',
@@ -244,7 +244,7 @@ const universityCs = [
       paragraph('V obou ukázkách míří ruka do stejného cíle za dvě sekundy simulace. V A pošleme jeden příkaz <code>move_cartesian</code> a omezíme rychlost kloubů. V B zadáváme mezilehlé body na úsečce.'),
       question('Proč se ruka v A zvedne?', 'V A inverzní kinematika jednou vypočte úhly kloubů pro cílovou polohu a orientaci ruky. Klouby míří k cílovým úhlům a jejich společný pohyb může dráhu ruky zakřivit. V B zadáváme mezilehlé cíle po celé úsečce.'),
     ],
-    slowClipCs('endpoint-vs-waypoints', 'iCub porovnává jeden kartézský cíl s průběžným zadáváním bodů úsečky', `Šedá přerušovaná čára značí zamýšlenou úsečku, kroužek cíl. Oranžová a modrá ukazují změřenou dráhu v rovině&nbsp;${axis('yz')}.`),
+    slowClipCs('endpoint-vs-waypoints', 'iCub porovnává jeden kartézský cíl s průběžným zadáváním bodů úsečky', `Naměřené dráhy ruky v rovině&nbsp;${axis('yz')} (cm) pro jeden cíl (oranžově) a průběžně zadávané body (modře). Přerušovaná čára značí plánovanou dráhu, kroužek cíl.`),
   ],
   [
     'Kartézská dráha',
@@ -268,7 +268,7 @@ const universityCs = [
       paragraph('iCub opisuje kružnici o poloměru 3 cm a zachovává orientaci ruky.'),
       question('Co ukazují obě tečky ve stejném čase?', 'Modrá označuje požadovanou polohu a oranžová změřenou. Jejich rozdíl ukazuje chybu sledování. Když je oranžová tečka na dráze za modrou, ruka se opožďuje.'),
     ],
-    slowClipCs('cartesian-circle', 'iCub opisuje rukou kružnici v rovině yz', 'Modře je reference, oranžově změřená poloha ruky vzhledem ke startu.'),
+    slowClipCs('cartesian-circle', 'iCub opisuje rukou kružnici v rovině yz', `Plánovaná kružnice (modře) a naměřená dráha ruky (oranžově) v rovině&nbsp;${axis('yz')}. Souřadnice jsou v centimetrech od výchozí polohy.`),
   ],
   [
     'Srovnání v simulátoru',
@@ -277,7 +277,7 @@ const universityCs = [
       paragraph('Obě ukázky mají poloměr 3 cm a stejný časový průběh. V A spojujeme úsečkami 4 body, v B 24 bodů.'),
       question('Kde se dráha se čtyřmi body nejvíc přiblíží ke středu?', 'Zhruba uprostřed každé tětivy. Změřený poloměr klesne přibližně na 2,1 cm se 4 body a na 2,9 cm s 24 body.'),
     ],
-    slowClipCs('circle-waypoints', 'Srovnání kruhových drah se čtyřmi a dvaceti čtyřmi body v simulátoru', `Přerušovaná kružnice je požadovaný tvar. Oranžová a modrá křivka jsou změřené dráhy ruky v rovině&nbsp;${axis('yz')}.`),
+    slowClipCs('circle-waypoints', 'Srovnání kruhových drah se čtyřmi a dvaceti čtyřmi body v simulátoru', `Naměřené dráhy ruky v rovině&nbsp;${axis('yz')} (cm) pro 4 body (oranžově) a 24 bodů (modře). Přerušovaná kružnice má poloměr 3 cm.`),
   ],
   [
     'Časový průběh',
@@ -316,7 +316,7 @@ const universityCs = [
       paragraph('Obě ruce míří po stejné úsečce. V A se ruka v mezilehlých bodech zastaví. V B posíláme nové cíle ještě za pohybu.'),
       question('Jak poznáte zastávky z grafu rychlosti?', 'V A jsou tři špičky a mezi nimi dva propady téměř k nule. V B rychlost celkově vzroste a zase klesne. Mírně kolísá, ale ruka v mezilehlých bodech nezastaví.'),
     ],
-    slowClipCs('waypoint-stops', 'Srovnání pohybu se zastávkami a plynulého průjezdu v simulátoru', 'Oranžová A čeká na dokončení každého příkazu. Modrá B přepisuje cíle za pohybu. Graf ukazuje změřenou rychlost ruky.'),
+    slowClipCs('waypoint-stops', 'Srovnání pohybu se zastávkami a plynulého průjezdu v simulátoru', 'Naměřená rychlost ruky (cm/s) v čase simulace (s). Oranžová ukázka čeká na dokončení každého pohybu. Modrá mění cíl za pohybu.'),
   ],
   [
     'Čas simulace',
@@ -358,7 +358,7 @@ const universityCs = [
       paragraph('V čase 0,80 s dostane řízení nový cíl v opačném směru. Zruší zbývající body původního plánu a začne posílat body kubického úseku, který navazuje na změřenou polohu a odhadnutou rychlost ruky.'),
       question('Proč ruka po změně cíle ještě chvíli pokračuje původním směrem?', 'Nový úsek navazuje na změřenou rychlost. Ruka nejdřív zpomalí a pak se vrátí. V okamžiku obratu se sklon grafu polohy změní z klesajícího na rostoucí.'),
     ],
-    slowClipCs('preemption', 'iCub po změně cíle za pohybu obrací směr', `Modře je aktuální reference, oranžově změřený posun podél osy&nbsp;${axis('y')} od startu. Šedá přerušovaná křivka ukazuje zrušený plán.`),
+    slowClipCs('preemption', 'iCub po změně cíle za pohybu obrací směr', `Posun ruky od startu podél osy&nbsp;${axis('y')} (cm) v čase simulace (s). Modrá křivka ukazuje aktuální plán, oranžová měření a šedá přerušovaná zrušený plán.`),
   ],
   [
     'Cvičení 2 · Zadání',
@@ -400,7 +400,7 @@ const kids = [
       prompt('Play the clip and follow the moving hand with your finger.'),
       question('What did iCub draw?', 'A straight line. The orange trace shows where the hand went.'),
     ],
-    slowClip('cartesian-line', 'iCub draws a straight line in the air', 'Follow the orange line in the top graph as the hand moves.'),
+    slowClip('cartesian-line', 'iCub draws a straight line in the air', 'The orange line shows where the hand goes in the top graph and how fast it moves in the bottom graph.'),
   ],
   [
     'Straight or curved',
@@ -409,7 +409,7 @@ const kids = [
       paragraph('Both hands aim for the same spot. A gets only the finish point. B gets lots of little targets along the dotted line.'),
       question('Which hand stays closer to the dotted line?', 'B, the blue one. Its little targets guide it along the line. The orange hand moves up before coming back down.'),
     ],
-    slowClip('endpoint-vs-waypoints', 'One iCub hand curves upward and the other follows a line', 'The colored traces show where each hand goes.'),
+    slowClip('endpoint-vs-waypoints', 'One iCub hand curves upward and the other follows a line', 'The dashed line is the planned path. The orange and blue lines show where the hands actually went.'),
   ],
   [
     'Line and circle',
@@ -465,7 +465,7 @@ const kids = [
       paragraph('iCub starts moving one way, then gets a new target in the other direction. Watch its hand as the blue line in the graph bends back.'),
       question('Does the hand turn around right away?', 'It keeps going a little farther first. Then it slows down, turns around, and moves toward the new target.'),
     ],
-    slowClip('preemption', 'iCub slows down and turns the hand back toward a new target', 'The orange line shows where the hand goes.'),
+    slowClip('preemption', 'iCub slows down and turns the hand back toward a new target', 'The orange line shows the hand’s sideways movement from its starting point, in centimetres.'),
   ],
   [
     'Studio activity',
@@ -498,7 +498,7 @@ const kidsCs = [
       prompt('Pusť si ukázku a sleduj prstem pohyb robotovy ruky.'),
       question('Co iCub nakreslil?', 'Rovnou čáru. Oranžová stopa ukazuje, kudy ruka projela.'),
     ],
-    slowClipCs('cartesian-line', 'iCub kreslí do vzduchu rovnou čáru', 'Při pohybu ruky sleduj oranžovou stopu v horním grafu.'),
+    slowClipCs('cartesian-line', 'iCub kreslí do vzduchu rovnou čáru', 'Oranžová čára nahoře ukazuje, kudy ruka jede. Dole ukazuje, jak rychle se hýbe.'),
   ],
   [
     'Rovně, nebo obloukem',
@@ -507,7 +507,7 @@ const kidsCs = [
       paragraph('Obě ruce míří na stejné místo. Ruka v A dostane jen cíl. Ruka v B dostává spoustu malých cílů podél čárkované čáry.'),
       question('Která ruka se drží blíž čárkované čáry?', 'Modrá ruka v B. Malé cíle ji vedou po čáře. Oranžová ruka se nejdřív zvedne a potom klesne.'),
     ],
-    slowClipCs('endpoint-vs-waypoints', 'Jedna ruka robota se zvedne obloukem a druhá jede rovně', 'Barevné stopy ukazují, kudy obě ruce projely.'),
+    slowClipCs('endpoint-vs-waypoints', 'Jedna ruka robota se zvedne obloukem a druhá jede rovně', 'Čárkovaná čára ukazuje plán. Oranžová a modrá čára ukazují, kudy ruce opravdu jely.'),
   ],
   [
     'Úsečka a kružnice',
@@ -563,7 +563,7 @@ const kidsCs = [
       paragraph('iCub rozjede ruku jedním směrem a pak dostane cíl na opačné straně. Sleduj ruku, když se modrá čára v grafu ohne zpátky.'),
       question('Otočí se ruka hned?', 'Nejdřív se ještě kousek posune původním směrem. Pak zpomalí, otočí se a zamíří k novému cíli.'),
     ],
-    slowClipCs('preemption', 'iCub zpomalí a otočí ruku k novému cíli', 'Oranžová čára ukazuje, kam se ruka pohybuje.'),
+    slowClipCs('preemption', 'iCub zpomalí a otočí ruku k novému cíli', 'Oranžová čára ukazuje, o kolik centimetrů se ruka posunula do strany od výchozí polohy.'),
   ],
   [
     'Úkol ve Studiu',

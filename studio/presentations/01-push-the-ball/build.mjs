@@ -1,5 +1,5 @@
 // Regenerate the offline HTML decks with "node studio/presentations/01-push-the-ball/build.mjs".
-import { axis, buildDeck, definitions, equation, exerciseBrief, inlineMath, question, steps } from '../build-deck.mjs';
+import { axis, buildDeck, definitions, equation, exerciseBrief, inlineMath, pythonBlock, question, steps } from '../build-deck.mjs';
 import { kidControls, studentControls } from "./control-slides.mjs";
 import { kidProgramming } from "./kid-programming.mjs";
 
@@ -15,9 +15,15 @@ function controlPhoto(file, alt, caption) {
   <figcaption>${caption} · <a href="${path}" target="_blank" rel="noopener">${zoom}</a></figcaption>
 </figure>`;
 }
-const scene = photo('robot', 'Blue and white iCub facing a red ball on a table', 'pyCub simulator · View on the robot and a ball');
-const table = photo('table', 'Side view of the simulated robot with bent elbows and a ball on the table', 'pyCub simulator · View on the robot arm');
-const studio = photo('studio', 'Studio launcher showing Kid GUI (Buttons) at upper left and Normal Mode at lower left', 'pyCub Studio · English launcher');
+const scene = photo('robot', 'Blue and white iCub facing a red ball on a table', 'pyCub simulator · Red ball on the table in front of iCub');
+const table = photo('table', 'Side view of the simulated robot with bent elbows and a ball on the table', 'pyCub simulator · Side view of the bent arm');
+const studio = photo('studio', 'Studio launcher showing Kid GUI (Buttons) at upper left and Normal Mode at lower left', 'pyCub Studio · Mode selection');
+const reachCode = pythonBlock(`start = client.end_effector.get_position()
+goal = start.pos.copy()
+goal[2] += 0.02
+client.move_cartesian(Pose(goal, start.ori))
+end = client.end_effector.get_position()
+print(goal[2] - end.pos[2])`);
 const lab = (type) => `<div class="lab" data-lab="${type}"></div>`;
 const prompt = (title, text) => `<aside><b>${title}</b> ${text}</aside>`;
 const derivation = (label, paragraphs) => `<details class="derivation question">
@@ -158,7 +164,7 @@ const university = [
     'Measure a reach in pyCub',
     [
       '<p>In Studio, open <b>Normal Mode</b> and start with the Cartesian ball example. With its initialized <code>client</code>, try a 2 cm lift in the world frame.</p>',
-      '<pre><code>start = client.end_effector.get_position()\ngoal = start.pos.copy()\ngoal[2] += 0.02\nclient.move_cartesian(Pose(goal, start.ori))\nend = client.end_effector.get_position()\nprint(goal[2] - end.pos[2])</code></pre>',
+      reachCode,
       question('What does the printed number tell you?', `The signed error along ${axis('z')} in metres. The example imports <code>Pose</code>. To check the entire reach, compare ${axis('x')}, ${axis('y')} and orientation as well.`),
     ],
     studio,
@@ -239,7 +245,7 @@ const clip = (cs) => `<figure class="photo">
     aria-label="${cs ? 'Ukázka odstrčení míčku' : 'Example ball push'}">
     <source src="assets/exercise-1.mp4" type="video/mp4">
   </video>
-  <figcaption>${cs ? 'Cvičení 1 · záznam ze simulátoru pyCub · poloviční rychlost' : 'Exercise 1 · pyCub simulation recording · half speed'}</figcaption>
+  <figcaption>${cs ? 'Cvičení 1 · Záznam ze simulátoru pyCub · Poloviční rychlost' : 'Exercise 1 · Simulator recording from pyCub · Half speed'}</figcaption>
 </figure>`;
 const exerciseDir = '../../../exercises/exercise_1/';
 const source = (file, label) => `<a href="${exerciseDir}${file}">${label}</a>`;
@@ -320,9 +326,9 @@ children.push(
   ...kidProgramming(false, controlPhoto),
 );
 
-const csScene = photo('robot', 'Modrobílý iCub před stolem s červeným míčkem', 'Simulátor pyCub · Pohled na robota a míček');
-const csTable = photo('table', 'Pohled přes stůl na míček a paže robota', 'Simulátor pyCub · Pohled na ruku');
-const csStudio = photo('studio-cs', 'Úvodní obrazovka Studia s dětským ovládáním vlevo nahoře a normálním režimem vlevo dole', 'pyCub Studio · výběr režimu');
+const csScene = photo('robot', 'Modrobílý iCub před stolem s červeným míčkem', 'Simulátor pyCub · Červený míček na stole před iCubem');
+const csTable = photo('table', 'Pohled přes stůl na míček a paže robota', 'Simulátor pyCub · Pohled zboku na ohnutou paži');
+const csStudio = photo('studio-cs', 'Úvodní obrazovka Studia s dětským ovládáním vlevo nahoře a normálním režimem vlevo dole', 'pyCub Studio · Výběr režimu');
 const universityCs = [
   [
     'Řízení robotů',
@@ -452,7 +458,7 @@ const universityCs = [
     'Změřte zdvih ruky',
     [
       `<p>Ve Studiu otevřete <b>Normální režim</b> a příklad s míčkem řízeným v kartézských souřadnicích. S připraveným objektem <code>client</code> zvedněte ruku o 2 cm podél světové osy&nbsp;${axis('z')}.</p>`,
-      '<pre><code>start = client.end_effector.get_position()\ngoal = start.pos.copy()\ngoal[2] += 0.02\nclient.move_cartesian(Pose(goal, start.ori))\nend = client.end_effector.get_position()\nprint(goal[2] - end.pos[2])</code></pre>',
+      reachCode,
       question('Co říká vypsané číslo?', `Udává odchylku podél osy&nbsp;${axis('z')} v metrech včetně znaménka. Příklad importuje třídu <code>Pose</code>. Pro kontrolu celé polohy porovnejte také ${axis('x')}, ${axis('y')} a orientaci ruky.`),
     ],
     csStudio,

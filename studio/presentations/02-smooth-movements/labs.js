@@ -163,7 +163,7 @@
         if (!circle) label(ctx, tr('End', 'Cíl'), 355, 251);
 
         if (kids) return `${tr('Along the drawing', 'Podél obrázku')} · ${progress} %`;
-        if (circle) return tr('yz projection · dashed circle, solid chords', 'Průmět do yz · čárkovaná kružnice, plné tětivy');
+        if (circle) return tr('Projection onto the yz plane · Dashed circle, solid chords', 'Průmět do roviny yz · Čárkovaná kružnice, plné tětivy');
         const fraction = progress / 100;
         const movement = number.format(5 * fraction);
         const x = fraction ? `+${movement}` : movement;
@@ -184,7 +184,7 @@
       [0, tr('Constant speed', 'Konstantní rychlost')],
       [1, tr('Ease in and out', 'Plynulý rozjezd a zastavení')],
     ]);
-    setup(panel, tr('Same line · different timing', 'Stejná úsečka · jiný průběh'),
+    setup(panel, tr('Same line · Different timing', 'Stejná úsečka · Jiný průběh'),
       tr('Hand position with equal-time sample markers and a speed-over-time plot', 'Poloha ruky se vzorky po stejném čase a graf rychlosti'),
       modes + range('time', timedLabel, 0, 2, 0.01), (ctx, { ease, time }) => {
         const position = ease ? smooth : s => s;

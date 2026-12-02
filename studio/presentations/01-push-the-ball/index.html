@@ -53,7 +53,7 @@
         </article>
         <figure class="photo">
           <img src="assets/robot.png" alt="Blue and white iCub facing a red ball on a table">
-          <figcaption>pyCub simulator · View on the robot and a ball</figcaption>
+          <figcaption>pyCub simulator · Red ball on the table in front of iCub</figcaption>
         </figure>
       </section>
 
@@ -207,7 +207,7 @@
         </article>
         <figure class="photo">
           <img src="assets/table.png" alt="Side view of the simulated robot with bent elbows and a ball on the table">
-          <figcaption>pyCub simulator · View on the robot arm</figcaption>
+          <figcaption>pyCub simulator · Side view of the bent arm</figcaption>
         </figure>
       </section>
 
@@ -242,12 +242,12 @@
           <span class="topic">Studio practical</span>
           <h1 id="title-7">Measure a reach in pyCub</h1>
           <p>In Studio, open <b>Normal Mode</b> and start with the Cartesian ball example. With its initialized <code>client</code>, try a 2 cm lift in the world frame.</p>
-          <pre><code>start = client.end_effector.get_position()
-goal = start.pos.copy()
-goal[2] += 0.02
-client.move_cartesian(Pose(goal, start.ori))
-end = client.end_effector.get_position()
-print(goal[2] - end.pos[2])</code></pre>
+          <pre class="python"><code>start = client.end_effector.<span class="function">get_position</span>()
+goal = start.pos.<span class="function">copy</span>()
+goal[<span class="number">2</span>] += <span class="number">0.02</span>
+client.<span class="function">move_cartesian</span>(<span class="function">Pose</span>(goal, start.ori))
+end = client.end_effector.<span class="function">get_position</span>()
+<span class="function">print</span>(goal[<span class="number">2</span>] - end.pos[<span class="number">2</span>])</code></pre>
           <details class="question">
             <summary>What does the printed number tell you?</summary>
             <p>The signed error along <var class="axis">z</var> in metres. The example imports <code>Pose</code>. To check the entire reach, compare <var class="axis">x</var>, <var class="axis">y</var> and orientation as well.</p>
@@ -255,7 +255,7 @@ print(goal[2] - end.pos[2])</code></pre>
         </article>
         <figure class="photo">
           <img src="assets/studio.png" alt="Studio launcher showing Kid GUI (Buttons) at upper left and Normal Mode at lower left">
-          <figcaption>pyCub Studio · English launcher</figcaption>
+          <figcaption>pyCub Studio · Mode selection</figcaption>
         </figure>
       </section>
 
@@ -275,7 +275,7 @@ print(goal[2] - end.pos[2])</code></pre>
         </article>
         <figure class="photo">
           <img src="assets/robot.png" alt="Blue and white iCub facing a red ball on a table">
-          <figcaption>pyCub simulator · View on the robot and a ball</figcaption>
+          <figcaption>pyCub simulator · Red ball on the table in front of iCub</figcaption>
         </figure>
       </section>
 
@@ -291,14 +291,14 @@ print(goal[2] - end.pos[2])</code></pre>
           </details>
         </article>
         <figure class="photo snippet">
-          <pre><code>joint = "r_elbow"
-start = client.get_joint_state(joint)[0]
-target = start + 0.25
+          <pre class="python"><code>joint = <span class="string">"r_elbow"</span>
+start = client.<span class="function">get_joint_state</span>(joint)[<span class="number">0</span>]
+target = start + <span class="number">0.25</span>
 
-client.move_position(joint, target, velocity=0.5)
-actual = client.get_joint_state(joint)[0]
-print(target - actual)</code></pre>
-          <figcaption>Position control · the printed value is the error in radians</figcaption>
+client.<span class="function">move_position</span>(joint, target, velocity=<span class="number">0.5</span>)
+actual = client.<span class="function">get_joint_state</span>(joint)[<span class="number">0</span>]
+<span class="function">print</span>(target - actual)</code></pre>
+          <figcaption>Position control · Difference between target and measured angle (rad)</figcaption>
         </figure>
       </section>
 
@@ -315,26 +315,26 @@ print(target - actual)</code></pre>
           </details>
         </article>
         <figure class="photo snippet">
-          <pre><code>engine = client.getPhysicsEngineParameters()
-dt = engine["fixedTimeStep"]
-steps_per_second = 1 / dt
-duration = 0.5
-steps = round(duration * steps_per_second)
+          <pre class="python"><code>engine = client.<span class="function">getPhysicsEngineParameters</span>()
+dt = engine[<span class="string">"fixedTimeStep"</span>]
+steps_per_second = <span class="number">1</span> / dt
+duration = <span class="number">0.5</span>
+steps = <span class="function">round</span>(duration * steps_per_second)
 
-joint = "r_elbow"
-start = client.get_joint_state(joint)[0]
-client.move_velocity(joint, 0.5)
-try:
-    for _ in range(steps):
-        client.update_simulation(None)
-finally:
-    client.move_velocity(joint, 0)
+joint = <span class="string">"r_elbow"</span>
+start = client.<span class="function">get_joint_state</span>(joint)[<span class="number">0</span>]
+client.<span class="function">move_velocity</span>(joint, <span class="number">0.5</span>)
+<span class="keyword">try</span>:
+    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(steps):
+        client.<span class="function">update_simulation</span>(<span class="keyword">None</span>)
+<span class="keyword">finally</span>:
+    client.<span class="function">move_velocity</span>(joint, <span class="number">0</span>)
 
-end = client.get_joint_state(joint)[0]
-print("Steps/s:", steps_per_second)
-print("Simulated time (s):", steps * dt)
-print("Angle change (rad):", end - start)</code></pre>
-          <figcaption>Velocity control · each loop iteration advances one physics step</figcaption>
+end = client.<span class="function">get_joint_state</span>(joint)[<span class="number">0</span>]
+<span class="function">print</span>(<span class="string">"Steps/s:"</span>, steps_per_second)
+<span class="function">print</span>(<span class="string">"Simulated time (s):"</span>, steps * dt)
+<span class="function">print</span>(<span class="string">"Angle change (rad):"</span>, end - start)</code></pre>
+          <figcaption>Velocity control · Simulation steps per second, elapsed time (s) and angle change (rad)</figcaption>
         </figure>
       </section>
 
@@ -351,7 +351,7 @@ print("Angle change (rad):", end - start)</code></pre>
         </article>
         <figure class="photo">
           <img src="assets/elbow-response-en.png" alt="Dotted guides mark an angle change of 0.20 rad. The orange trace reaches it at 0.20 s and the blue trace at 0.80 s. Both settle at a change of 0.25 rad.">
-          <figcaption>Measured in pyCub · right elbow · exercise_1.yaml</figcaption>
+          <figcaption>Right elbow angle change (rad) over simulation time (s) · Speed limits of 0.25 and 1 rad/s</figcaption>
         </figure>
       </section>
 
@@ -371,7 +371,7 @@ print("Angle change (rad):", end - start)</code></pre>
             aria-label="Example ball push">
             <source src="assets/exercise-1.mp4" type="video/mp4">
           </video>
-          <figcaption>Exercise 1 · pyCub simulation recording · half speed</figcaption>
+          <figcaption>Exercise 1 · Simulator recording from pyCub · Half speed</figcaption>
         </figure>
       </section>
 

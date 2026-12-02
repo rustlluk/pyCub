@@ -17,9 +17,9 @@ const clip = (label, caption) => `<figure class="photo">
   <figcaption>${caption}</figcaption>
 </figure>`;
 const clipEn = clip('Four simulator runs in which iCub moves away from falling balls',
-  'Exercise 4 simulator · Cases 0–3 in reading order. Black balls fall toward the robot.');
+  'Exercise 4 simulator · Top left shows a ball falling toward a leg, top right toward an arm. The bottom views show balls falling toward several limbs.');
 const clipCs = clip('Čtyři běhy simulátoru, ve kterých iCub uhýbá padajícím míčkům',
-  'Simulátor cvičení 4 · Scénáře 0 až 3 v pořadí čtení. Černé míčky padají směrem k robotovi.');
+  'Simulátor cvičení 4 · Vlevo nahoře padá míček k noze, vpravo nahoře k paži. Ve spodních záběrech padají míčky k několika končetinám.');
 const reading = (label, url) => `<a href="${url}">${label}</a>`;
 const whitney = reading('Whitney (1969)', 'https://doi.org/10.1109/TMMS.1969.299896');
 const buss = reading('Buss (2009)', 'https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf');
@@ -277,7 +277,7 @@ const kids = [
   ['Studio activity', 'Make iCub bend its arm', [
     p('Switch to pyCub Studio and open <b>Kid GUI (Buttons)</b>. Find the <b>Right arm</b> panel.'),
     ask('Press <b>Bend</b> in the <b>Elbow</b> row. Watch the hand move. Press <b>Straighten</b> and see where it goes next.'),
-  ], photo(`${shared}/assets/right-arm-en.png`, 'Right arm panel with the Bend and Straighten buttons', 'pyCub Studio · Right arm')],
+  ], photo(`${shared}/assets/right-arm-en.png`, 'Right arm panel with the Bend and Straighten buttons', 'pyCub Studio · Elbow row in the Right arm panel')],
   ['React to several balls', 'Can two limbs dodge at once?', [
     p('Click a body part to put a ball near it. Watch the robot from behind as that part moves out of the way.'),
     ask('Put one ball by an arm and one by a leg. Click the arm again to take its ball away. Which body part is still dodging?'),
@@ -301,7 +301,7 @@ const kidsCs = [
   ['Úkol ve Studiu', 'Ohni robotovi ruku', [
     p('Přepni do pyCub Studia a otevři <b>Dětské ovládání (Tlačítka)</b>. Najdi panel <b>Pravá ruka</b>.'),
     ask('V řádku <b>Loket</b> stiskni <b>Ohnout</b>. Sleduj, kam se pohne dlaň. Stiskni <b>Natáhnout</b> a podívej se, kam se pohne teď.'),
-  ], photo(`${shared}/assets/right-arm-cs.png`, 'Panel Pravá ruka s tlačítky Ohnout a Natáhnout', 'pyCub Studio · Pravá ruka')],
+  ], photo(`${shared}/assets/right-arm-cs.png`, 'Panel Pravá ruka s tlačítky Ohnout a Natáhnout', 'pyCub Studio · Řádek Loket v panelu Pravá ruka')],
   ['Reakce na více míčků', 'Můžou uhnout dvě končetiny najednou?', [
     p('Klikni na část těla a objeví se u ní míček. Dívej se na robota zezadu a sleduj, jak před míčkem uhne.'),
     ask('Dej jeden míček k ruce a druhý k noze. Klikni znovu na ruku a míček zmizí. Která část těla ještě uhýbá?'),

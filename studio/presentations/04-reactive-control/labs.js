@@ -139,7 +139,7 @@
       { name: label('Left leg', 'Levá noha'), joint: [270, 188], tip: [244, 249], ball: [194, 249], retreat: 25 },
     ];
     const { ctx, output } = diagram(panel,
-      label('Robot from behind · simplified model', 'Robot zezadu · zjednodušený model'),
+      label('Robot from behind · Simplified model', 'Robot zezadu · Zjednodušený model'),
       label('A robot with a ball near each active limb. The selected limbs move away independently.',
         'U každé aktivní končetiny je míček. Vybrané končetiny uhýbají nezávisle.'),
       [['target', label('Starting pose', 'Výchozí poloha')], ['retreat', label('Retreat', 'Úhyb')]],
@@ -188,7 +188,7 @@
   function armLab(panel) {
     const damped = panel.dataset.lab === 'arm-damped';
     const { ctx, output } = diagram(panel,
-      label('Planar arm · links 0.45 m and 0.38 m', 'Rovinné rameno · články 0,45 m a 0,38 m'),
+      label('Planar arm · Link lengths 0.45 m and 0.38 m', 'Rovinné rameno · Délky článků 0,45 m a 0,38 m'),
       label('A planar arm with arrows at the tip for the requested and achieved velocity.',
         'Rovinné rameno se šipkami požadované a výsledné rychlosti na jeho konci.'),
       [

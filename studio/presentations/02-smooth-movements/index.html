@@ -49,7 +49,7 @@
             <source src="assets/cartesian-line.webm" type="video/webm">
             <source src="assets/cartesian-line.mp4" type="video/mp4">
           </video>
-          <figcaption>½× playback · Above, blue is the planned path and orange is the measured path. Below, orange is the measured hand speed.</figcaption>
+          <figcaption>½× playback · The upper plot shows planned (blue) and measured (orange) hand paths in the <var class="axis">xy</var> plane (cm). The lower plot shows measured hand speed (cm/s) over simulation time (s).</figcaption>
         </figure>
       </section>
 
@@ -83,7 +83,7 @@
             <source src="assets/endpoint-vs-waypoints.webm" type="video/webm">
             <source src="assets/endpoint-vs-waypoints.mp4" type="video/mp4">
           </video>
-          <figcaption>½× playback · Dashed gray is the intended line and the ring marks the target. Orange and blue show measured positions in the <var class="axis">yz</var> plane.</figcaption>
+          <figcaption>½× playback · Measured hand paths in the <var class="axis">yz</var> plane (cm) for one target (orange) and streamed waypoints (blue). The dashed line is the planned path and the ring marks the target.</figcaption>
         </figure>
       </section>
 
@@ -136,7 +136,7 @@
             <source src="assets/cartesian-circle.webm" type="video/webm">
             <source src="assets/cartesian-circle.mp4" type="video/mp4">
           </video>
-          <figcaption>½× playback · Blue shows the reference and orange shows the measured hand position relative to the start.</figcaption>
+          <figcaption>½× playback · Planned circle (blue) and measured hand path (orange) in the <var class="axis">yz</var> plane. Coordinates are in centimetres from the starting point.</figcaption>
         </figure>
       </section>
 
@@ -155,7 +155,7 @@
             <source src="assets/circle-waypoints.webm" type="video/webm">
             <source src="assets/circle-waypoints.mp4" type="video/mp4">
           </video>
-          <figcaption>½× playback · The dashed circle is the intended shape. The orange and blue curves show the measured hand paths in the <var class="axis">yz</var> plane.</figcaption>
+          <figcaption>½× playback · Measured hand paths in the <var class="axis">yz</var> plane (cm) for 4 waypoints (orange) and 24 (blue). The dashed circle has a radius of 3 cm.</figcaption>
         </figure>
       </section>
 
@@ -218,7 +218,7 @@
             <source src="assets/waypoint-stops.webm" type="video/webm">
             <source src="assets/waypoint-stops.mp4" type="video/mp4">
           </video>
-          <figcaption>½× playback · A, orange, finishes each command before the next. B, blue, replaces targets while moving. The plot shows measured hand speed.</figcaption>
+          <figcaption>½× playback · Measured hand speed (cm/s) over simulation time (s). Orange waits for each move to finish. Blue updates the target while moving.</figcaption>
         </figure>
       </section>
 
@@ -233,12 +233,12 @@
           </details>
         </article>
         <figure class="photo snippet">
-          <pre><code>for pose in waypoint_poses:
-    client.move_cartesian(pose, wait=False)
-    for _ in range(steps_per_target):
-        client.update_simulation(None)
+          <pre class="python"><code><span class="keyword">for</span> pose <span class="keyword">in</span> waypoint_poses:
+    client.<span class="function">move_cartesian</span>(pose, wait=<span class="keyword">False</span>)
+    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(steps_per_target):
+        client.<span class="function">update_simulation</span>(<span class="keyword">None</span>)
 
-client.wait_motion_done()</code></pre>
+client.<span class="function">wait_motion_done</span>()</code></pre>
           <figcaption>Sending waypoints and stepping the simulation</figcaption>
         </figure>
       </section>
@@ -293,7 +293,7 @@ client.wait_motion_done()</code></pre>
             <source src="assets/preemption.webm" type="video/webm">
             <source src="assets/preemption.mp4" type="video/mp4">
           </video>
-          <figcaption>½× playback · Blue is the active reference, orange is measured <var class="axis">y</var> relative to the start, and dashed gray is the discarded plan.</figcaption>
+          <figcaption>½× playback · Hand displacement along <var class="axis">y</var> from the start (cm) over simulation time (s). Blue shows the active plan, orange the measurement and dashed gray the discarded plan.</figcaption>
         </figure>
       </section>
 

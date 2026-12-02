@@ -1,12 +1,12 @@
 const cs = document.documentElement.lang === 'cs';
 const kids = document.body.classList.contains('kids');
 const labels = cs ? {
-  model: 'Pohled shora · zjednodušený model',
+  model: 'Pohled shora · Zjednodušený model',
   head: 'Hlava', ball: 'Míček', gaze: 'Směr pohledu', target: 'Směr k míčku',
   aligned: 'iCub se dívá na míček!', left: 'Otoč hlavu doleva.', right: 'Otoč hlavu doprava.',
   angle: 'Úhel mezi paprsky', correction: 'Korekce v modelu',
 } : {
-  model: 'Top view · simplified model',
+  model: 'Top view · Simplified model',
   head: 'Head', ball: 'Ball', gaze: 'Gaze direction', target: 'Direction to the ball',
   aligned: 'iCub is looking at the ball!', left: 'Turn the head left.', right: 'Turn the head right.',
   angle: 'Opening angle', correction: 'Turn in the model',

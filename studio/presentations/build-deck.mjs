@@ -1,5 +1,43 @@
 import { writeFileSync } from 'node:fs';
 
+const pythonKeywords = new Set(
+  ('False None True and as assert async await break class continue def del elif else except finally for from ' +
+   'global if import in is lambda nonlocal not or pass raise return try while with yield').split(' '),
+);
+const pythonTokens = new RegExp([
+  /(?<comment>#[^\r\n]*)/,
+  /(?<string>[bBrRuUfF]{0,2}(?:"""(?:\\[\s\S]|(?!""")[^\\])*"""|'''(?:\\[\s\S]|(?!''')[^\\])*'''|"(?:\\[\s\S]|[^"\\\r\n])*"|'(?:\\[\s\S]|[^'\\\r\n])*'))/,
+  /(?<number>0(?:[bB][01_]+|[oO][0-7_]+|[xX][\da-fA-F_]+)|(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d[\d_]*)?[jJ]?)/,
+  /(?<name>[_\p{XID_Start}]\p{XID_Continue}*)/,
+].map(pattern => pattern.source).join('|'), 'gu');
+
+function escapeCode(source) {
+  return source.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+export function pythonBlock(source) {
+  let html = '';
+  let end = 0;
+  for (const match of source.matchAll(pythonTokens)) {
+    const [token] = match;
+    const { comment, string, number, name } = match.groups;
+    html += escapeCode(source.slice(end, match.index));
+    end = match.index + token.length;
+
+    let style;
+    if (comment) style = 'comment';
+    else if (string) style = 'string';
+    else if (number) style = 'number';
+    else if (pythonKeywords.has(name)) style = 'keyword';
+    else if (/^[ \t]*\(/.test(source.slice(end))) style = 'function';
+
+    const escaped = escapeCode(token);
+    html += style ? `<span class="${style}">${escaped}</span>` : escaped;
+  }
+  html += escapeCode(source.slice(end));
+  return `<pre class="python"><code>${html}</code></pre>`;
+}
+
 export const axis = name => `<var class="axis">${name}</var>`;
 export const inlineMath = expression => `<span class="inline-math">${expression}</span>`;
 export const equation = expression => `<div class="equation">${expression}</div>`;

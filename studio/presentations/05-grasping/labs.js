@@ -98,7 +98,7 @@
 
     diagram(panel,
       kids ? label('Two fingers and a ball', 'Dva prsty a míček')
-        : label('Static model · 0.10 kg object', 'Statický model · předmět o hmotnosti 0,10 kg'),
+        : label('Static model · Object mass 0.10 kg', 'Statický model · Hmotnost předmětu 0,10 kg'),
       label('Opposing fingers on a ball. Shaded wedges show the friction cones and arrows show the required forces.',
         'Prsty svírají míček z obou stran. Vybarvené oblasti ukazují třecí kužely, šipky požadované síly.'),
       [
@@ -134,7 +134,7 @@
   function wrenchLab(panel) {
     const showRadius = panel.dataset.lab === 'quality';
     diagram(panel,
-      label('Planar slice · Fₓ = 0 · total normal force ≤ 1 N', 'Rovinný řez · Fₓ = 0 · součet normálových sil ≤ 1 N'),
+      label('Planar slice · Fₓ = 0 · Total normal force ≤ 1 N', 'Rovinný řez · Fₓ = 0 · Součet normálových sil ≤ 1 N'),
       label('A diamond-shaped region of achievable upward force and scaled torque, with a marker for the requested wrench.',
         'Kosočtverec dosažitelné svislé síly a přepočteného momentu s bodem označujícím požadované zatížení.'),
       [
@@ -186,7 +186,7 @@
       label('Ring', 'Prsteník'), label('Little', 'Malík')];
 
     diagram(panel,
-      label('Illustrative hand model · four flexion angles', 'Ilustrační model ruky · čtyři úhly ohnutí'),
+      label('Illustrative hand model · Four flexion angles', 'Ilustrační model ruky · Čtyři úhly ohnutí'),
       label('Four bars show joint angles resulting from a shared flexion and an outer-finger bias.',
         'Čtyři pruhy ukazují kloubové úhly při společném ohnutí a přidaném ohnutí vnějších prstů.'),
       [
@@ -225,7 +225,7 @@
   function pickupLab(panel) {
     const gap = label('Clearance', 'Výška nad stolem');
     panel.innerHTML = `
-      <div class="lab-title">${label('Hand and table · side view', 'Ruka a stůl · pohled zboku')}</div>
+      <div class="lab-title">${label('Hand and table · Side view', 'Ruka a stůl · Pohled zboku')}</div>
       <canvas width="600" height="255" aria-hidden="true"></canvas>
       <div class="controls experiment-controls">
         <label>${label('Hand left / right', 'Ruka vlevo / vpravo')}

@@ -2,14 +2,14 @@ export function kidProgramming(cs, screenshot) {
   const lang = cs ? 'cs' : 'en';
   const scratch = screenshot('scratch-' + lang,
     cs ? 'Otevřená nabídka Hotové pohyby v blokovém editoru.' : 'The Robot Actions toolbox open in the block editor.',
-    cs ? 'Studio · nabídka bloků' : 'Studio · block toolbox');
+    cs ? 'Studio · Nabídka Hotové pohyby' : 'Studio · Robot Actions toolbox');
   const transfer = screenshot('scratch-python-' + lang,
     cs ? 'Tlačítko pro otevření vlastních bloků v dětském Pythonu.' : 'Button for opening your own blocks in Kid Programming.',
-    cs ? 'Studio · z bloků do Pythonu' : 'Studio · from blocks to Python');
+    cs ? 'Studio · Tlačítko pro otevření bloků v Pythonu' : 'Studio · Button for opening blocks as Python');
   const template = screenshot('kid-python-' + lang,
     cs ? 'Vedle tlačítek Spustit program a Zastavit je vybraná šablona s míčkem.'
        : 'The built-in ball example selected beside Run Program and Stop.',
-    cs ? 'Studio · výběr připraveného pokusu' : 'Studio · choose the built-in example');
+    cs ? 'Studio · Vybraný pokus Zamávat a strčit do míčku' : 'Studio · Wave &amp; Push the Ball example selected');
   if (cs) return [
     [
       'Scratch · Bloky',

@@ -18,8 +18,8 @@ const clip = (label, caption) => `<figure class="photo">
   <figcaption>${caption}</figcaption>
 </figure>`;
 
-const clipEn = clip('iCub tracking a red ball on a table', 'Exercise 3 simulator · Blue shows the gaze direction. Red points to the ball.');
-const clipCs = clip('iCub sleduje červený míček na stole', 'Simulátor cvičení 3 · Modrá čára ukazuje směr pohledu. Červená míří k míčku.');
+const clipEn = clip('iCub tracking a red ball on a table', 'Exercise 3 simulator · The blue line shows where iCub is looking. The red line shows the direction from its head to the ball.');
+const clipCs = clip('iCub sleduje červený míček na stole', 'Simulátor cvičení 3 · Modrá čára ukazuje, kam se iCub dívá. Červená čára míří od hlavy k míčku.');
 
 const university = [
   [
@@ -98,7 +98,7 @@ const university = [
       paragraph('Use the supplied client, keep the function and file names, and leave gravity on. Control the neck with non-blocking commands, using <code>wait=False</code> for position moves or using velocity control. Leave all <code>update_simulation()</code> calls to the tester.'),
       paragraph(`${exerciseBrief(3)} · <a href="${exercise}/exercise_3.py">Starter file</a>`),
     ],
-    photo(`${shared}/assets/studio.png`, 'pyCub Studio launcher with Normal Mode at lower left', 'pyCub Studio · English launcher'),
+    photo(`${shared}/assets/studio.png`, 'pyCub Studio launcher with Normal Mode at lower left', 'pyCub Studio · Normal Mode at the lower left'),
   ],
   [
     'Exercise 3 · Assignment check',
@@ -192,7 +192,7 @@ const universityCs = [
       paragraph('Použijte předaný objekt <code>client</code>, zachovejte název funkce i souboru a nechte zapnutou gravitaci. Krční klouby ovládejte neblokujícími povely pomocí <code>wait=False</code> u polohového řízení nebo použijte rychlostní řízení. Volání <code>update_simulation()</code> přenechte testeru.'),
       paragraph(`${exerciseBrief(3, 'cs')} · <a href="${exercise}/exercise_3.py">Šablona</a>`),
     ],
-    photo(`${shared}/assets/studio-cs.png`, 'Úvodní obrazovka pyCub Studia, vlevo dole je Normální režim', 'pyCub Studio · česká úvodní obrazovka'),
+    photo(`${shared}/assets/studio-cs.png`, 'Úvodní obrazovka pyCub Studia, vlevo dole je Normální režim', 'pyCub Studio · Normální režim vlevo dole'),
   ],
   [
     'Cvičení 3 · Kontrola zadání',
@@ -226,7 +226,7 @@ const kids = [
       paragraph('Hold up a finger and watch it. Move it slowly to the side and turn your head to follow it. iCub can turn its head to keep a moving ball in its camera picture too.'),
       question('Why look at the ball before reaching for it?', 'The camera helps iCub find where the ball is. Then iCub can aim its hand there.'),
     ],
-    photo('../05-grasping/assets/eye-view.jpg', 'Green ball seen by iCub’s left eye', 'iCub’s left-eye camera in Exercise 5'),
+    photo('../05-grasping/assets/eye-view.jpg', 'Green ball seen by iCub’s left eye', 'View from iCub’s left eye · Green ball on the table'),
   ],
   [
     'Camera view',
@@ -284,7 +284,7 @@ const kidsCs = [
       paragraph('Zvedni prst a dívej se na něj. Pomalu ho posuň do strany a otoč za ním hlavu. I iCub může otáčet hlavou, aby mu míček nezmizel z obrazu kamery.'),
       question('Proč se podívat na míček, než pro něj sáhneš?', 'Kamera iCubovi pomůže zjistit, kde míček je. Pak k němu iCub může nasměrovat ruku.'),
     ],
-    photo('../05-grasping/assets/eye-view.jpg', 'Zelený míček z pohledu levého oka robota', 'Kamera v levém oku iCuba ve cvičení 5'),
+    photo('../05-grasping/assets/eye-view.jpg', 'Zelený míček z pohledu levého oka robota', 'Pohled z levého oka iCuba · Zelený míček na stole'),
   ],
   [
     'Obraz kamery',
@@ -311,7 +311,7 @@ const kidsCs = [
       paragraph('Přepni do pyCub Studia a otevři <b>Dětské ovládání (Tlačítka)</b>. Najdi panel <b>Hlava</b>.'),
       prompt('V řádku <b>Hlava vlevo / vpravo</b> stiskni <b>Doleva</b>. Potom v řádku <b>Hlava nahoru / dolů</b> stiskni <b>Dolů</b>. Sleduj robotův obličej. Které tlačítko mu pomohlo podívat se na stůl?'),
     ],
-    photo('assets/head-cs.png', 'Panel Hlava s tlačítky Doleva, Doprava, Nahoru a Dolů', 'pyCub Studio · panel Hlava'),
+    photo('assets/head-cs.png', 'Panel Hlava s tlačítky Doleva, Doprava, Nahoru a Dolů', 'pyCub Studio · Panel Hlava'),
   ],
   [
     'Cvičení 3 · Tvůj úkol',
