@@ -150,7 +150,7 @@ python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </s
 
 <span class="c1"># From PyPI (installs icub_pybullet + Studio GUI + handbook + exercises + examples):</span>
 python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pycub-studio
-<span class="c1"># Equivalently: python3 -m pip install &quot;icub_pybullet[studio]&quot;</span>
+<span class="c1"># Equivalently: python3 -m pip install "icub_pybullet[studio]"</span>
 
 <span class="c1"># Or from a local repository clone:</span>
 python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>./icub_pybullet<span class="w"> </span>./studio
@@ -178,7 +178,7 @@ pycub-studio<span class="w"> </span>--run-script<span class="w"> </span>/path/to
 <li><p><code class="docutils literal notranslate"><span class="pre">extra_packages/</span></code> — Automatically added to <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> in simulation and script workers for third-party libraries not bundled in the installer.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scripts/</span></code>, <code class="docutils literal notranslate"><span class="pre">projects/</span></code>, <code class="docutils literal notranslate"><span class="pre">exercises/</span></code>, <code class="docutils literal notranslate"><span class="pre">examples/</span></code>, <code class="docutils literal notranslate"><span class="pre">images/</span></code> — Saved Python scripts, Scratch <code class="docutils literal notranslate"><span class="pre">.pycub_blocks</span></code> projects, unpacked course exercises, and exported RGB/Depth screenshots.</p></li>
 </ul>
-<p><strong>External scripts &amp; packages without system Python:</strong> Scripts in Mode 4 or <code class="docutils literal notranslate"><span class="pre">--run-script</span></code> run in an isolated worker using Studio’s bundled Python runtime (<code class="docutils literal notranslate"><span class="pre">pybullet</span></code>, <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>, <code class="docutils literal notranslate"><span class="pre">open3d</span></code>, <code class="docutils literal notranslate"><span class="pre">roboticstoolbox</span></code>, <code class="docutils literal notranslate"><span class="pre">spatialmath</span></code>, <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, etc.). Click <strong>Packages / Python</strong> in the top bar to install PyPI packages into <code class="docutils literal notranslate"><span class="pre">extra_packages/</span></code>, attach <code class="docutils literal notranslate"><span class="pre">site-packages</span></code> from an existing virtual environment, or select an external Python executable for Mode 4 scripts.</p>
+<p><strong>External scripts &amp; packages without system Python:</strong> Scripts in Mode 4 or <code class="docutils literal notranslate"><span class="pre">--run-script</span></code> run in an isolated worker using Studio’s bundled Python runtime (<code class="docutils literal notranslate"><span class="pre">pybullet</span></code>, <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy</span></code>, <code class="docutils literal notranslate"><span class="pre">open3d</span></code>, <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, etc.). Click <strong>Packages / Python</strong> in the top bar to install PyPI packages into <code class="docutils literal notranslate"><span class="pre">extra_packages/</span></code>, attach <code class="docutils literal notranslate"><span class="pre">site-packages</span></code> from an existing virtual environment, or select an external Python executable for Mode 4 scripts.</p>
 </section>
 </section>
 <hr class="docutils" />
@@ -238,13 +238,13 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w
 <div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-upgrade</span> <span class="n">pip</span> <span class="n">setuptools</span> <span class="n">wheel</span>
 <span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">.\</span><span class="n">icub_pybullet</span>
 <span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="p">.\</span><span class="n">studio</span><span class="p">\</span><span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
-<span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="s2">&quot;pyinstaller&gt;=6.10&quot;</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="s2">"pyinstaller&gt;=6.10"</span>
 </pre></div>
 </div>
 </li>
 <li><p>Install <a class="reference external" href="https://jrsoftware.org/isinfo.php">Inno Setup 6</a> (e.g. <code class="docutils literal notranslate"><span class="pre">choco</span> <span class="pre">install</span> <span class="pre">innosetup</span> <span class="pre">-y</span></code>) to generate the <code class="docutils literal notranslate"><span class="pre">Setup.exe</span></code> installer.</p></li>
 <li><p>Run the Windows build script:</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:PYCUB_VERSION</span> <span class="p">=</span> <span class="s2">&quot;1.4.0&quot;</span>   <span class="c"># optional</span>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:PYCUB_VERSION</span> <span class="p">=</span> <span class="s2">"1.4.0"</span>   <span class="c"># optional</span>
 <span class="n">powershell</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="o">-File</span> <span class="n">packaging</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">build_windows</span><span class="p">.</span><span class="n">ps1</span>
 </pre></div>
 </div>
@@ -262,10 +262,10 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w
 <li><p>Install dependencies in a Python 3.10–3.12 environment:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>wheel
 <span class="c1"># On Intel macOS (x86_64), pin Open3D 0.19.0 (last wheel supporting Intel macOS):</span>
-<span class="c1"># python3 -m pip install &quot;open3d==0.19.0&quot;</span>
+<span class="c1"># python3 -m pip install "open3d==0.19.0"</span>
 python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>./icub_pybullet
 python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>studio/requirements.txt
-python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;pyinstaller&gt;=6.10&quot;</span>
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pyinstaller&gt;=6.10"</span>
 </pre></div>
 </div>
 </li>
@@ -307,7 +307,7 @@ python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </s
 <ol class="arabic">
 <li><p><strong>Install from PyPI (recommended):</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>icub_pybullet<span class="w">          </span><span class="c1"># simulator library only</span>
-python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pycub-studio<span class="w">           </span><span class="c1"># or &quot;icub_pybullet[studio]&quot; for full Studio</span>
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pycub-studio<span class="w">           </span><span class="c1"># or "icub_pybullet[studio]" for full Studio</span>
 </pre></div>
 </div>
 </li>
@@ -377,6 +377,7 @@ python3<span class="w"> </span>docs/build.py<span class="w">          </span><sp
 <li><p>In standalone Open3D mode, visualization with tactile skin active can crash after ~65k steps (see <a class="reference external" href="https://github.com/isl-org/Open3D/issues/4992">Open3D#4992</a>). <code class="docutils literal notranslate"><span class="pre">pyCub</span> <span class="pre">Studio</span></code>’s embedded OpenGL viewport is not affected.</p></li>
 </ul>
 </li>
+<li><p><strong>What units do the eye depth images use?</strong> <code class="docutils literal notranslate"><span class="pre">get_camera_depth_images()</span></code> returns normalized depth from 0 (near) to 1 (far). Pass the pixel’s depth directly to the eye camera’s <code class="docutils literal notranslate"><span class="pre">unproject()</span></code> method. Open3D 0.19 supplies normalized depth directly. Starting with Open3D 0.20, the standalone visualizer converts linear camera-space depth to the same range. Studio gets its normalized depth from PyBullet.</p></li>
 </ol>
 </section>
 <hr class="docutils" />

@@ -18,6 +18,7 @@ import io
 import logging
 import math
 import multiprocessing as mp
+from concurrent.futures import Future
 from multiprocessing.connection import Client, Listener
 import os
 import queue
@@ -34,6 +35,7 @@ from typing import Any, Callable, Dict, Generator, List, Optional, Set, Tuple
 import numpy as np
 import yaml
 
+import icub_pybullet
 from icub_pybullet.runtime_paths import (
     ensure_user_workspace,
     get_user_workspace_dir,
@@ -61,6 +63,7 @@ BUILTIN_KID_WORLDS: Dict[str, Tuple[Tuple[str, str], str]] = {
     "empty": (("Prázdný pokoj", "Empty room"), "default.yaml"),
     "skin": (("Dotyková kůže", "Tactile skin"), "skin_test.yaml"),
 }
+ICUB_PKG_DIR = os.path.dirname(os.path.abspath(icub_pybullet.__file__))
 
 
 def discover_all_worlds() -> Dict[str, Tuple[Tuple[str, str], str]]:
@@ -76,24 +79,20 @@ def discover_all_worlds() -> Dict[str, Tuple[Tuple[str, str], str]]:
     return worlds
 
 
+def _resolve_world_yaml(world_or_path: str) -> str:
+    if os.path.isabs(world_or_path) and os.path.isfile(world_or_path):
+        return world_or_path
+    entry = discover_all_worlds().get(world_or_path)
+    return resolve_config_path(entry[1] if entry else world_or_path, ICUB_PKG_DIR)
+
+
 def prepare_world_config(world_or_path: str) -> str:
     """
     Resolve a world ID or custom `.yaml` path and write a temporary config prepared for embedded rendering,
     resolving relative robot/object mesh paths against the original config's directory.
     """
-    import icub_pybullet.pycub as pycub_mod
-
-    pkg_dir = os.path.dirname(os.path.abspath(pycub_mod.__file__))
-    worlds = discover_all_worlds()
-    if world_or_path in worlds:
-        target = worlds[world_or_path][1]
-        if os.path.isabs(target) and os.path.isfile(target):
-            src_yaml = target
-        else:
-            src_yaml = resolve_config_path(target, pkg_dir)
-    else:
-        src_yaml = resolve_config_path(world_or_path, pkg_dir)
-
+    src_yaml = _resolve_world_yaml(world_or_path)
+    pkg_dir = ICUB_PKG_DIR
     src_dir = os.path.dirname(os.path.abspath(src_yaml))
     with open(src_yaml, "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f) or {}
@@ -210,9 +209,30 @@ class EmbeddedEyeWindow:
         self.dir = np.array([-0.1, 0.0, 0.0], dtype=np.float64)
         self.img_counter = 0
         self.save_images_bool = False
-        self.last_image: np.ndarray = np.full((self.HEIGHT, self.WIDTH, 3), 255, dtype=np.uint8)
-        self.last_depth_image: np.ndarray = np.ones((self.HEIGHT, self.WIDTH), dtype=np.float32)
+        self._capture_pending = False
+        self._rgb = np.full((self.HEIGHT, self.WIDTH, 3), 255, dtype=np.uint8)
+        self._depth = np.ones((self.HEIGHT, self.WIDTH), dtype=np.float32)
         self._last_inv_vp: np.ndarray = np.eye(4, dtype=np.float64)
+
+    @property
+    def last_image(self) -> np.ndarray:
+        if self._capture_pending:
+            self.capture()
+        return self._rgb
+
+    @last_image.setter
+    def last_image(self, image: np.ndarray) -> None:
+        self._rgb = image
+
+    @property
+    def last_depth_image(self) -> np.ndarray:
+        if self._capture_pending:
+            self.capture()
+        return self._depth
+
+    @last_depth_image.setter
+    def last_depth_image(self, depth: np.ndarray) -> None:
+        self._depth = depth
 
     def capture(self) -> None:
         """Render an offscreen RGB and depth frame from the eye pose via PyBullet TinyRenderer."""
@@ -252,6 +272,7 @@ class EmbeddedEyeWindow:
         except np.linalg.LinAlgError:
             self._last_inv_vp = np.eye(4, dtype=np.float64)
 
+        self._capture_pending = False
         if self.save_images_bool:
             self.save_images()
 
@@ -313,6 +334,7 @@ class EmbeddedVisualizerProxy:
         self._mesh_scales: Dict[str, float] = {}
         self._fpath_to_skin: Dict[str, Optional[str]] = {}
         self.eye_windows: Dict[str, EmbeddedEyeWindow] = {}
+        self._all_visuals_are_meshes = True
 
         self._R = np.eye(4, dtype=np.float64)
         self._R_ori = self._R[:3, :3]
@@ -399,6 +421,7 @@ class EmbeddedVisualizerProxy:
                     skin_parts_manifest.append({"part": skin_map[stem], "pcd_path": pcd_p})
 
         # 4. Eye cameras enabled in YAML config or requested dynamically by UI
+        self._next_eye_capture_ts = 0.0
         if self.client.config.eyes.l_eye:
             self.enable_eye("l_eye", True)
         if self.client.config.eyes.r_eye:
@@ -407,7 +430,6 @@ class EmbeddedVisualizerProxy:
             self.enable_eye(req_eye, True)
 
         self.is_alive = True
-        self._last_eye_stream_ts = 0.0
 
         # Emit initial scene manifest to UI
         self._put_event(
@@ -417,13 +439,16 @@ class EmbeddedVisualizerProxy:
                 "floor_z": floor_z,
                 "meshes": manifest_meshes,
                 "skin_parts": skin_parts_manifest,
+                "configured_eyes": [eye for eye in self.eye_windows if getattr(client.config.eyes, eye, False)],
+                "show_ball_counter": self._runtime_cfg.get("show_ball_counter", False),
             },
             drop_if_full=False,
         )
 
         # Capture initial eye images immediately if eyes are enabled so `get_camera_images` is never None
         if self.eye_windows:
-            self._capture_eyes_and_emit(force_emit=True)
+            self._refresh_eye_poses()
+            self._capture_eyes_and_emit()
 
     def enable_eye(self, eye: str, enabled: bool = True) -> None:
         """Enable or disable offscreen rendering for ``eye`` (``'l_eye'`` or ``'r_eye'``).
@@ -434,8 +459,7 @@ class EmbeddedVisualizerProxy:
         if enabled:
             if eye not in self.eye_windows:
                 self.eye_windows[eye] = EmbeddedEyeWindow(eye, self)
-                self._refresh_eye_poses()
-                self.eye_windows[eye].capture()
+                self._next_eye_capture_ts = 0.0
         else:
             if not getattr(self.client.config.eyes, eye, False):
                 self.eye_windows.pop(eye, None)
@@ -528,6 +552,7 @@ class EmbeddedVisualizerProxy:
         for m in visual_data:
             f_path = m[self.client.visualShapeData["FILE"]].decode("utf-8")
             if not f_path:
+                self._all_visuals_are_meshes = False
                 continue
             col = m[self.client.visualShapeData["COLOR"]]
             link = m[self.client.visualShapeData["LINK"]]
@@ -578,18 +603,25 @@ class EmbeddedVisualizerProxy:
         self.read_info(self.client.robot)
         self._update_transforms_dict()
 
-    def _capture_eyes_and_emit(self, force_emit: bool = False) -> None:
-        """Capture active eye cameras and emit RGB/depth payloads at up to 10 Hz."""
+    def _capture_eyes_and_emit(self) -> None:
+        """Pace preview rendering by its measured cost, up to 10 Hz."""
+        started = time.monotonic()
+        preview_due = started >= self._next_eye_capture_ts
         for ew in self.eye_windows.values():
-            ew.capture()
-        now = time.time()
-        if force_emit or (now - self._last_eye_stream_ts >= 0.10):
-            self._last_eye_stream_ts = now
-            eyes_payload = {
-                eye: {"rgb": ew.last_image, "depth": ew.last_depth_image}
-                for eye, ew in self.eye_windows.items()
-            }
-            self._put_event({"type": "eyes", "eyes": eyes_payload}, drop_if_full=True)
+            if preview_due or ew.save_images_bool:
+                ew.capture()
+        if not preview_due:
+            return
+
+        # TinyRenderer shares the simulation thread. Budget at most a quarter
+        # of its time for previews, even when a stereo pair takes over 100 ms.
+        capture_duration = time.monotonic() - started
+        self._next_eye_capture_ts = started + max(0.10, 4 * capture_duration)
+        eyes_payload = {
+            eye: {"rgb": ew.last_image, "depth": ew.last_depth_image}
+            for eye, ew in self.eye_windows.items()
+        }
+        self._put_event({"type": "eyes", "eyes": eyes_payload}, drop_if_full=True)
 
     def render(self) -> None:
         """Sync eye toggles, update scene transforms/skin/lines, and stream frame and eye events."""
@@ -631,10 +663,21 @@ class EmbeddedVisualizerProxy:
             lines_payload = dict(self.vis.custom_lines)
             self.vis.lines_dirty = False
 
+        eye_poses = {}
+        # A script can add Bullet bodies outside the Studio scene manifest.
+        # Use the sensor feed when the viewport cannot draw the whole world.
+        if self.eye_windows and self._all_visuals_are_meshes and (
+            self.client.getNumBodies() == len(self.client.other_objects) + 1
+        ):
+            eye_poses = {
+                eye: (ew.center.tolist(), ew.dir.tolist())
+                for eye, ew in self.eye_windows.items()
+            }
         self._put_event(
             {
                 "type": "frame",
                 "transforms": all_tfs,
+                "eye_poses": eye_poses,
                 "skin_transforms": all_skin_tfs if all_skin_tfs else None,
                 "skin_active": skin_active,
                 "lines": lines_payload,
@@ -643,7 +686,14 @@ class EmbeddedVisualizerProxy:
         )
 
         if self.eye_windows:
-            self._capture_eyes_and_emit(force_emit=False)
+            if eye_poses and self._runtime_cfg.get("viewport_eye_preview"):
+                for ew in self.eye_windows.values():
+                    if ew.save_images_bool:
+                        ew.capture()
+                    else:
+                        ew._capture_pending = True
+            else:
+                self._capture_eyes_and_emit()
 
 
 # =================================================================================================
@@ -695,6 +745,15 @@ class _QueueLogHandler(logging.Handler):
 # Worker Entrypoints (top-level picklable functions for `spawn` multiprocessing)
 # =================================================================================================
 
+_EMPTY_BALL_TRACKER = {
+    "last_contact_step": None,
+    "after": math.nan,
+    "moving_time": math.nan,
+    "hits": 0,
+    "in_contact": False,
+}
+
+
 def _compute_ball_telemetry(
     client,
     ball_id: Optional[int],
@@ -717,13 +776,13 @@ def _compute_ball_telemetry(
                 tracker["hits"] += 1
             tracker["in_contact"] = True
             tracker["last_contact_step"] = steps
-            tracker["after_3s"] = float("nan")
+            tracker["after"] = float("nan")
             tracker["moving_time"] = 0.0
         else:
             tracker["in_contact"] = False
             last_cs = tracker["last_contact_step"]
-            if last_cs is not None and math.isnan(tracker["after_3s"]) and (steps - last_cs) * dt >= 3.0:
-                tracker["after_3s"] = dist
+            if last_cs is not None and math.isnan(tracker["after"]) and (steps - last_cs) * dt >= 2.0:
+                tracker["after"] = dist
             if last_cs is not None:
                 lin, ang = client.getBaseVelocity(ball_id)
                 if np.linalg.norm(lin) > 0.01 or np.linalg.norm(ang) > 0.1:
@@ -736,7 +795,7 @@ def _compute_ball_telemetry(
     mv = tracker["moving_time"]
     return {
         "distance": _cm(dist),
-        "after": _cm(tracker["after_3s"]),
+        "after": _cm(tracker["after"]),
         "touched": bool(tracker["last_contact_step"] is not None),
         "moving": None if math.isnan(mv) else round(mv, 2),
         "hits": int(tracker["hits"]),
@@ -793,7 +852,11 @@ def interactive_worker_main(
             runtime_cfg["stop_requested"] = False
 
             event_queue.put({"type": "status", "state": "loading", "world": world_to_load, "detail": ""})
-            cfg_path = prepare_world_config(world_to_load)
+            src_yaml = _resolve_world_yaml(world_to_load)
+            ball_config = os.path.join(ICUB_PKG_DIR, "configs", BUILTIN_KID_WORLDS["ball"][1])
+            show_ball_counter = os.path.realpath(src_yaml) == os.path.realpath(ball_config)
+            runtime_cfg["show_ball_counter"] = show_ball_counter
+            cfg_path = prepare_world_config(src_yaml)
             try:
                 client = pyCub(config=cfg_path)
             except Exception:
@@ -821,15 +884,23 @@ def interactive_worker_main(
             ball_id = next((o[0] for o in client.other_objects if o[1] == "ball"), None)
             table_id = next((o[0] for o in client.other_objects if o[1] == "table"), None)
             dt = client.getPhysicsEngineParameters()["fixedTimeStep"]
-            ball_tracker: Dict[str, Any] = {
-                "last_contact_step": None,
-                "after_3s": float("nan"),
-                "moving_time": float("nan"),
-                "hits": 0,
-                "in_contact": False,
-            }
+            ball_tracker = dict(_EMPTY_BALL_TRACKER)
             latest_ball_dict: Dict[str, Any] = {}
             last_ball_emit = 0.0
+
+            def _randomize_ball() -> bool:
+                """Shuffle on the physics thread and reset the trial's telemetry."""
+                nonlocal ball_tracker, latest_ball_dict, last_ball_emit
+                if not show_ball_counter or ball_id is None or table_id is None:
+                    return False
+                if not kid_api._shuffle_ball_on_table(client, ball_id, table_id):
+                    return False
+                client.performCollisionDetection()
+                ball_tracker = dict(_EMPTY_BALL_TRACKER)
+                latest_ball_dict = _compute_ball_telemetry(client, ball_id, table_id, dt, ball_tracker) or {}
+                last_ball_emit = time.time()
+                event_queue.put({"type": "ball", "ball": latest_ball_dict})
+                return True
 
             current_gen: Optional[Generator] = None
             current_name: Optional[str] = None
@@ -838,6 +909,19 @@ def interactive_worker_main(
             # Kid code background thread state (physics stays ticking on main loop!)
             kid_stop_event = threading.Event()
             kid_thread: Optional[threading.Thread] = None
+            shuffle_requests: queue.SimpleQueue[Future[bool]] = queue.SimpleQueue()
+
+            def _request_ball_shuffle() -> bool:
+                """Wait for a script's shuffle request to finish on the physics thread."""
+                result: Future[bool] = Future()
+                shuffle_requests.put(result)
+                try:
+                    while not result.done():
+                        if kid_stop_event.wait(0.01):
+                            raise kid_api.KidScriptStopped()
+                    return result.result()
+                finally:
+                    result.cancel()
 
             def _stop_kid_thread() -> None:
                 """Signal any running Kid script thread to stop and wait briefly for it to exit."""
@@ -864,6 +948,7 @@ def interactive_worker_main(
                         stop_event=kid_stop_event,
                         highlight_cb=lambda bid: event_queue.put({"type": "block_highlight", "block_id": bid}),
                         telemetry_getter=lambda: dict(latest_ball_dict),
+                        randomize_ball_fn=_request_ball_shuffle,
                     )
                     kid_api._bind_active_controller(controller)
                     ns: Dict[str, Any] = {"__name__": "__main__", "math": math, "random": __import__("random")}
@@ -933,8 +1018,12 @@ def interactive_worker_main(
                             break
                         elif kind == "reset_view":
                             client.visualizer.reset_view()
+                        elif kind == "randomize_ball":
+                            _randomize_ball()
                         elif kind == "set_eyes":
                             runtime_cfg["enabled_eyes"] = set(msg.get("eyes", []))
+                        elif kind == "viewport_eye_preview":
+                            runtime_cfg["viewport_eye_preview"] = msg["enabled"]
                         elif kind == "stop":
                             _stop_kid_thread()
                             client.stop_robot()
@@ -989,6 +1078,11 @@ def interactive_worker_main(
                 if shutdown_all or next_world is not None:
                     break
 
+                if not shuffle_requests.empty():
+                    result = shuffle_requests.get_nowait()
+                    if result.set_running_or_notify_cancel():
+                        result.set_result(_randomize_ball())
+
                 if current_gen is not None:
                     try:
                         next(current_gen)
@@ -996,16 +1090,17 @@ def interactive_worker_main(
                         current_gen, current_name = None, None
                         event_queue.put({"type": "status", "state": "ready", "world": world_to_load, "detail": ""})
 
+                previous_step = client.steps_done
                 client.update_simulation(0.01)
 
-                now = time.time()
-                if ball_id is not None and (now - last_ball_emit >= 0.08):
-                    last_ball_emit = now
+                if ball_id is not None and client.steps_done != previous_step:
                     b_info = _compute_ball_telemetry(client, ball_id, table_id, dt, ball_tracker)
                     if b_info is not None:
-                        latest_ball_dict.clear()
-                        latest_ball_dict.update(b_info)
-                        event_queue.put({"type": "ball", "ball": b_info})
+                        latest_ball_dict = b_info
+                        now = time.time()
+                        if show_ball_counter and now - last_ball_emit >= 0.08:
+                            last_ball_emit = now
+                            event_queue.put({"type": "ball", "ball": b_info})
 
                 time.sleep(0.002)
 
@@ -1057,6 +1152,8 @@ def script_worker_main(
                     runtime_cfg["stop_requested"] = True
                 elif msg.get("cmd") == "set_eyes":
                     runtime_cfg["enabled_eyes"] = set(msg.get("eyes", []))
+                elif msg.get("cmd") == "viewport_eye_preview":
+                    runtime_cfg["viewport_eye_preview"] = msg["enabled"]
 
     def _make_proxy(client):
         """Instantiate an :class:`EmbeddedVisualizerProxy` whose ``render`` polls commands."""
@@ -1091,11 +1188,14 @@ def script_worker_main(
         abs_script = os.path.abspath(script_path)
         cwd = os.path.abspath(working_dir) if working_dir else os.path.dirname(abs_script)
         os.chdir(cwd)
-        if cwd not in sys.path:
-            sys.path.insert(0, cwd)
         script_dir = os.path.dirname(abs_script)
         if script_dir not in sys.path:
             sys.path.insert(0, script_dir)
+        if cwd != script_dir:
+            # A bundled tester must import the learner's exercise from the workspace.
+            if cwd in sys.path:
+                sys.path.remove(cwd)
+            sys.path.insert(0, cwd)
 
         sys.argv = [abs_script] + list(script_args)
         event_queue.put({"type": "status", "state": "running_script", "detail": os.path.basename(abs_script)})
@@ -1408,6 +1508,11 @@ if HAS_QT:
             :param filename: Virtual filename used in tracebacks.
             """
             return self.send_command({"cmd": "run_kid_code", "code": code, "filename": filename})
+
+        def randomize_ball(self) -> None:
+            """Ask the interactive worker to place the ball at a random tabletop position."""
+            if self._mode == "interactive":
+                self.send_command({"cmd": "randomize_ball"})
 
         def stop_kid_code(self) -> bool:
             """Request cancellation of any currently running Kid script in the interactive worker."""

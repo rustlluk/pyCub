@@ -49,7 +49,7 @@ from typing import Any, Callable, Tuple, Optional, List
 
 
 def __getattr__(name: str) -> Any:
-    """Lazy module attributes for heavy optional dependencies (`open3d`, `roboticstoolbox`, `Visualizer`)."""
+    """Lazy module attributes for heavy optional dependencies (`open3d`, `Visualizer`)."""
     if name == "Visualizer":
         try:
             from icub_pybullet.visualizer import Visualizer
@@ -62,15 +62,6 @@ def __getattr__(name: str) -> Any:
     if name == "o3c":
         import open3d.core as o3c
         return o3c
-    if name == "rtb":
-        import roboticstoolbox as rtb
-        return rtb
-    if name == "URDFROBOT":
-        try:
-            from roboticstoolbox.models.URDF.URDFRobot import URDFRobot  # noqa: F401
-            return True
-        except Exception:
-            return False
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
@@ -166,12 +157,6 @@ class pyCub(BulletClient):
 
         self.file_dir = os.path.dirname(os.path.abspath(__file__))
 
-        # Ensure ROS_PACKAGE_PATH contains self.file_dir so roboticstoolbox / xacrodoc resolves package://iCub/...
-        existing_ros_path = os.environ.get("ROS_PACKAGE_PATH", "")
-        ros_parts = [pt for pt in existing_ros_path.split(os.pathsep) if pt]
-        if self.file_dir not in ros_parts:
-            os.environ["ROS_PACKAGE_PATH"] = os.pathsep.join([self.file_dir] + ros_parts)
-
         self.config_path = resolve_config_path(config, self.file_dir, caller_filename)
         self.config_dir = os.path.dirname(self.config_path)
         self.config = Config(self.config_path)
@@ -237,8 +222,8 @@ class pyCub(BulletClient):
         # prepare IK config so we can utilize null space
         self.IK_config = {
             "movable_joints": [_.joints_id for _ in self.joints if "_hand_" not in _.name],
-            "lower_limits": [_.lower_limit + 0.025 * _.lower_limit for _ in self.joints],
-            "upper_limits": [_.upper_limit - 0.025 * _.upper_limit for _ in self.joints],
+            "lower_limits": [_.lower_limit + 0.025 * np.abs(_.lower_limit) for _ in self.joints],
+            "upper_limits": [_.upper_limit - 0.025 * np.abs(_.upper_limit) for _ in self.joints],
             "joint_ranges": [np.abs(_.upper_limit - _.lower_limit) for _ in self.joints],
             "rest_poses": [
                 0 if not hasattr(self.config.initial_joint_angles, _.name)
@@ -316,8 +301,6 @@ class pyCub(BulletClient):
                 self.visualizer = Visualizer(self)
             self.last_render = time.time()
 
-        self._rtb_robot = None
-
         self.chains, self.chains_joints = self.get_chains()
 
         self.collision_during_motion = False
@@ -327,65 +310,6 @@ class pyCub(BulletClient):
         self.precomputed_link_ids = {}
         for link in self.links:
             self.precomputed_link_ids[link.name] = link.robot_link_id
-
-    @property
-    def rtb_robot(self):
-        """Lazily constructed Robotics Toolbox ``Robot`` model used for Jacobian queries."""
-        if self._rtb_robot is None:
-            self._rtb_robot = self._build_rtb_robot()
-        return self._rtb_robot
-
-    @rtb_robot.setter
-    def rtb_robot(self, value: Any) -> None:
-        """Override the cached Robotics Toolbox robot instance."""
-        self._rtb_robot = value
-
-    def _build_rtb_robot(self) -> Any:
-        """Parse the active robot URDF into a Robotics Toolbox ``Robot`` instance."""
-        import roboticstoolbox as rtb
-        try:
-            from roboticstoolbox.models.URDF.URDFRobot import URDFRobot, _links_from_urdf
-            from roboticstoolbox.tools.urdf import URDF as RTB_URDF
-            has_urdf_robot = True
-        except Exception:
-            try:
-                from roboticstoolbox.models.URDF.URDFRobot import URDFRobot
-                has_urdf_robot = True
-            except Exception:
-                has_urdf_robot = False
-            _links_from_urdf = None
-            RTB_URDF = None
-
-        if _links_from_urdf is not None and RTB_URDF is not None:
-            try:
-                with open(self.urdf_path, "r", encoding="utf-8") as f:
-                    urdf_str = f.read()
-                urdf_obj = RTB_URDF.loadstr(urdf_str, None)
-                rtb_links, rtb_name = _links_from_urdf(urdf_obj)
-                robot = rtb.robot.Robot(
-                    rtb_links,
-                    name=rtb_name.upper(),
-                    manufacturer="IIT",
-                )
-                robot._urdf_filepath = self.urdf_path
-                return robot
-            except Exception:
-                pass
-        if has_urdf_robot:
-            try:
-                robot = URDFRobot(self.urdf_path, manufacturer="IIT")
-                robot.name = robot.name.upper()
-                return robot
-            except Exception:
-                pass
-        rtb_links, rtb_name, rtb_urdf_string, rtb_urdf_file_path = rtb.robot.Robot.URDF_read(self.urdf_path)
-        return rtb.robot.Robot(
-            rtb_links,
-            name=rtb_name.upper(),
-            manufacturer="IIT",
-            urdf_string=rtb_urdf_string,
-            urdf_filepath=rtb_urdf_file_path,
-        )
 
     @staticmethod
     def get_chains() -> Tuple[dict, dict]:
@@ -427,12 +351,31 @@ class pyCub(BulletClient):
             start = self.chains[chain][0]
         if end is None:
             end = self.chains[chain][-1]
-            end_id = 0
+        start_id = self.chains[chain].index(start)
+        end_id = self.chains[chain].index(end)
+        if end_id < start_id:
+            raise ValueError("The Jacobian end link must follow the start link in the chain")
+        movable = {joint.name for joint in self.joints}
+        joints = np.array([name for name in self.chains_joints[chain][start_id:end_id] if name in movable])
+        indices = {joint.name: i for i, joint in enumerate(self.joints)}
+        q = self.get_joint_state()
+        zeros = [0.0] * len(q)
+        linear, angular = self.calculateJacobian(
+            self.robot, self.precomputed_link_ids[end], [0, 0, 0], q, zeros, zeros
+        )
+        base_orientation = self.getBasePositionAndOrientation(self.robot)[1]
+        if start == "root_link":
+            start_orientation = base_orientation
         else:
-            end_id = self.chains[chain].index(end)
-
-        q = self.get_joint_state(self.chains_joints[chain], allow_error=True)[:end_id]
-        return self.rtb_robot.jacob0(q, end, start), self.chains_joints[chain][:end_id][np.array(q) != 0]
+            start_orientation = self.getLinkState(
+                self.robot, self.precomputed_link_ids[start], computeForwardKinematics=True
+            )[self.linkInfo["URDFORI"]]
+        base_rotation = np.asarray(self.getMatrixFromQuaternion(base_orientation)).reshape(3, 3)
+        start_rotation = np.asarray(self.getMatrixFromQuaternion(start_orientation)).reshape(3, 3)
+        rotation = start_rotation.T @ base_rotation
+        columns = [indices[name] for name in joints]
+        jacobian = np.vstack((rotation @ np.asarray(linear)[:, columns], rotation @ np.asarray(angular)[:, columns]))
+        return jacobian, joints
 
     def get_camera_images(self, eyes: Optional[str | List[str]] = None) -> dict:
         """Return the latest RGB arrays keyed by eye name. Omit eyes for all open eye views."""

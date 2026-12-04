@@ -32,6 +32,7 @@ from studio.theme import get_active_theme, get_theme_tokens
 from studio.sim_bridge import SimProcessSupervisor, discover_all_worlds
 from studio.widgets.code_editor import PythonCodeEditor
 from studio.widgets.confetti import ConfettiOverlay
+from studio.widgets.eye_previews import EyePreviews
 from studio.widgets.flow_layout import FlowLayout
 from studio.widgets.viewport import EmbeddedGLViewer
 
@@ -48,6 +49,7 @@ _PALETTE_ITEMS = [
             ("🧍", ("narovnej_se()", "stand_straight()")),
             ("🔄", ("obnov_polohu()", "reset_pose()")),
             ("⏱️", ("počkej(1.0)", "wait(1.0)")),
+            ("🎲", ("přemísti_míček()", "randomize_ball()")),
         ],
     ),
     (
@@ -58,7 +60,7 @@ _PALETTE_ITEMS = [
             ("↔️", ('upaž("pravá", 20)', 'shoulder_out("right", 20)')),
             ("↩️", ('připaž("pravá", 20)', 'shoulder_in("right", 20)')),
             ("💪", ('ohni_loket("pravá", 25)', 'bend_elbow("right", 25)')),
-            ("📏", ('narovnej_loket("pravá", 25)', 'straighten_elbow("right", 25)')),
+            ("📏", ('narovnej_loket("pravá", 15)', 'straighten_elbow("right", 15)')),
             ("↻", ('otoč_paži("pravá", 20)', 'rotate_arm("right", 20)')),
             ("↻", ('otoč_zápěstí("pravá", 25)', 'rotate_wrist("right", 25)')),
         ],
@@ -77,71 +79,76 @@ _PALETTE_ITEMS = [
     (
         ("⚽ Senzory a cykly", "⚽ Sensors & Loops"),
         [
-            ("🔁", ("for i in range(3):\n    ohni_loket(\"pravá\", 20)\n    narovnej_loket(\"pravá\", 20)", "for i in range(3):\n    bend_elbow(\"right\", 20)\n    straighten_elbow(\"right\", 20)")),
+            ("🔁", ("for i in range(3):\n    ohni_loket(\"pravá\", 15)\n    narovnej_loket(\"pravá\", 15)", "for i in range(3):\n    bend_elbow(\"right\", 15)\n    straighten_elbow(\"right\", 15)")),
             ("⚽", ("if dotkl_se_míčku():\n    print(\"Zásah! Vzdálenost:\", vzdálenost_míčku())\n    zamávej(\"levá\")", "if ball_touched():\n    print(\"Hit! Distance:\", ball_distance())\n    wave(\"left\")")),
             ("📏", ('print("Vzdálenost míčku (cm):", vzdálenost_míčku())', 'print("Ball distance (cm):", ball_distance())')),
+            ("↔️", ('print("Vodorovný úhel k míčku (°):", úhel_k_míčku())', 'print("Horizontal angle to ball (°):", ball_gaze_error())')),
+            ("↕️", ('print("Svislý úhel k míčku (°):", svislý_úhel_k_míčku())', 'print("Vertical angle to ball (°):", ball_gaze_pitch_error())')),
         ],
     ),
 ]
 
-_STARTER_TEMPLATES = [
-    (
-        ("👋 Zamávat a strčit do míčku", "👋 Wave & Push the Ball"),
-        (
-            """from icub_pybullet.kid_api import *
+_PUSH_MOTION = (
+    """předkloň_se(9)
+narovnej_loket("pravá", 15)
+otoč_trup(-38)
+""",
+    """bend_forward(9)
+straighten_elbow("right", 15)
+turn_body(-38)
+""",
+)
+
+WAVE_AND_PUSH = (
+    f"""from icub_pybullet.kid_api import *
 
 # Podívej se na stůl a zamávej!
 podívej_se_dolů(20)
 zamávej("levá")
 
-# Natáhni pravou ruku směrem k míčku
-předkloň_se(18)
-zvedni_rameno("pravá", 25)
-narovnej_loket("pravá", 25)
-počkej(0.5)
+# Natáhni pravou ruku a otočením trupu ji přesuň přes míček
+{_PUSH_MOTION[0]}počkej(2)
 
-print("Zásahy:", počet_zásahů(), "Vzdálenost (cm):", vzdálenost_míčku())
+print("Zásahy:", počet_zásahů(), "Vzdálenost od stolu (cm):", vzdálenost_míčku())
 """,
-            """from icub_pybullet.kid_api import *
+    f"""from icub_pybullet.kid_api import *
 
 # Look at the table and wave!
 look_down(20)
 wave("left")
 
-# Reach forward with the right arm toward the ball
-bend_forward(18)
-shoulder_up("right", 25)
-straighten_elbow("right", 25)
-wait(0.5)
+# Extend the right arm and turn the torso to sweep the hand across the ball
+{_PUSH_MOTION[1]}wait(2)
 
-print("Hits:", ball_hits(), "Distance (cm):", ball_distance())
+print("Hits:", ball_hits(), "Distance from table (cm):", ball_distance())
 """,
-        ),
+)
+
+_STARTER_TEMPLATES = [
+    (
+        ("👋 Zamávat a strčit do míčku", "👋 Wave & Push the Ball"),
+        WAVE_AND_PUSH,
     ),
     (
         ("🎉 Oslava po zásahu míčku", "🎉 Celebrate When Ball Touched"),
         (
-            """from icub_pybullet.kid_api import *
+            f"""from icub_pybullet.kid_api import *
 
 podívej_se_dolů(20)
-for krok in range(4):
-    předkloň_se(8)
-    zvedni_rameno("pravá", 10)
-    if dotkl_se_míčku():
-        print("Trefili jsme míček!")
-        zvedni_obě_ruce()
-        break
+zásahy_před = počet_zásahů()
+{_PUSH_MOTION[0]}
+if počet_zásahů() > zásahy_před:
+    print("Trefili jsme míček!")
+    zvedni_obě_ruce()
 """,
-            """from icub_pybullet.kid_api import *
+            f"""from icub_pybullet.kid_api import *
 
 look_down(20)
-for step in range(4):
-    bend_forward(8)
-    shoulder_up("right", 10)
-    if ball_touched():
-        print("We hit the ball!")
-        both_arms_up()
-        break
+hits_before = ball_hits()
+{_PUSH_MOTION[1]}
+if ball_hits() > hits_before:
+    print("We hit the ball!")
+    both_arms_up()
 """,
         ),
     ),
@@ -369,11 +376,8 @@ class KidCodeMode(QWidget):
         self.reset_view_btn = QPushButton()
         self.reset_view_btn.clicked.connect(lambda: self.viewer.reset_view())
         r_top.addWidget(self.reset_view_btn)
+        self.eye_previews = EyePreviews(self.sup, r_top)
         r_lay.addLayout(r_top)
-
-        self.ball_lbl = QLabel()
-        self.ball_lbl.setWordWrap(True)
-        r_lay.addWidget(self.ball_lbl)
 
         self.viewer_frame = QFrame()
         self.viewer_frame.setObjectName("viewerFrame")
@@ -382,13 +386,17 @@ class KidCodeMode(QWidget):
         self.viewer = EmbeddedGLViewer(self.viewer_frame)
         vf_lay.addWidget(self.viewer, 1)
         self.confetti = ConfettiOverlay(self.viewer_frame)
-        r_lay.addWidget(self.viewer_frame, 1)
+        views = QSplitter(Qt.Orientation.Vertical)
+        views.addWidget(self.viewer_frame)
+        views.addWidget(self.eye_previews)
+        views.setSizes([520, 220])
+        r_lay.addWidget(views, 1)
 
         splitter.addWidget(right_panel)
         splitter.setSizes([235, 510, 460])
 
     def apply_theme(self, theme: str) -> None:
-        """Apply ``theme`` colors to the command palette, console, banners, and viewer frame."""
+        """Apply ``theme`` colors to the command palette, console, status label, and viewer frame."""
         t = get_theme_tokens(theme)
         self._palette_frame.setStyleSheet(
             f"QFrame#kidPalette {{ background: {t.surface_bg}; border: 1px solid {t.card_border}; border-radius: 12px; }}"
@@ -411,10 +419,7 @@ class KidCodeMode(QWidget):
             f"border: 1px solid {t.console_border}; border-radius: 8px;"
         )
         self.status_lbl.setStyleSheet(f"font-weight: 700; color: {t.heading_accent};")
-        self.ball_lbl.setStyleSheet(
-            f"background: {t.banner_warn_bg}; border: 1px solid {t.banner_warn_border}; border-radius: 8px; "
-            f"padding: 5px 10px; font-weight: 700; color: {t.banner_warn_fg};"
-        )
+        self.eye_previews.apply_theme(theme)
         self.viewer_frame.setStyleSheet(
             f"QFrame#viewerFrame {{ border: 2px solid {t.viewer_border}; border-radius: 12px; background: {t.surface_alt_bg}; }}"
         )
@@ -434,13 +439,14 @@ class KidCodeMode(QWidget):
         self._active = True
         self._populate_worlds()
         self.viewer.set_overlay_status(self.i18n.t("status_loading"))
-        self.sup.set_enabled_eyes(set())
+        self.eye_previews.activate()
         self.sup.start_interactive(self._selected_world())
 
     def deactivate_mode(self) -> None:
         """Stop any running kid script and mark the mode inactive."""
         if self._active:
             self.sup.stop_kid_code()
+            self.eye_previews.deactivate()
         self._active = False
 
     def load_code_from_scratch(self, code: str) -> None:
@@ -545,18 +551,19 @@ class KidCodeMode(QWidget):
     # --- Signals ---
 
     def _on_scene_init(self, manifest: Dict) -> None:
-        """Load scene meshes into the 3D viewer and toggle the ball telemetry banner."""
+        """Load scene meshes into the 3D viewer."""
         if not self._active:
             return
         self.viewer.load_scene_manifest(manifest)
+        self.eye_previews.scene_changed(manifest)
         self.viewer.set_overlay_status("")
-        has_ball = any("ball" in os.path.basename(m.get("path", "")).lower() for m in manifest.get("meshes", []))
-        self.ball_lbl.setVisible(has_ball)
+        self._last_hits = 0
 
     def _on_frame(self, frame: Dict) -> None:
         """Update the 3D viewer with a newly rendered simulator frame."""
         if self._active:
             self.viewer.update_frame(frame)
+            self.eye_previews.update_frame(self.viewer, frame)
 
     def _on_status(self, st: Dict) -> None:
         """Update status label, viewer overlay, and console from worker status updates."""
@@ -595,26 +602,13 @@ class KidCodeMode(QWidget):
             self.console.insertPlainText("\n" + friendly)
 
     def _on_ball(self, ball: Dict) -> None:
-        """Update ball telemetry text and trigger confetti when hit count increases."""
+        """Trigger confetti when the ball hit count increases."""
         if not self._active or not ball:
             return
         hits = int(ball.get("hits", 0))
         if hits > self._last_hits:
-            self._last_hits = hits
             self.confetti.burst()
-        if not ball.get("touched"):
-            self.ball_lbl.setText(self.i18n.t("ball_waiting"))
-        else:
-            d = ball.get("distance")
-            a = ball.get("after")
-            self.ball_lbl.setText(
-                self.i18n.t(
-                    "ball_stats",
-                    hits=hits,
-                    dist=f"{d:.1f}" if isinstance(d, (int, float)) else "—",
-                    after=f"{a:.1f}" if isinstance(a, (int, float)) else "…",
-                )
-            )
+        self._last_hits = hits
 
     def _on_console(self, _stream: str, text: str) -> None:
         """Append stdout/stderr text from the simulator worker to the console."""
@@ -649,8 +643,8 @@ class KidCodeMode(QWidget):
         self.clear_console_btn.setText(self.i18n.t("clear_console"))
         self.restart_btn.setText(self.i18n.t("restart_world"))
         self.reset_view_btn.setText(self.i18n.t("reset_view"))
+        self.eye_previews.retranslate_ui(self.i18n)
         self.status_lbl.setText(self.i18n.t("status_ready"))
-        self.ball_lbl.setText(self.i18n.t("ball_waiting"))
 
         self.template_combo.blockSignals(True)
         cur_t = max(0, self.template_combo.currentIndex())

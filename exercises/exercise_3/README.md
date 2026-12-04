@@ -1,7 +1,7 @@
 # Gaze control  
 The goal of this task is to implement gaze controller for the iCub robot that is able to follow a ball moving on a table.  
 The task is simplified to 2D case, i.e., the ball can move in _x_ and _y_. The user is given the vector from
-the head to a ball (the where the robot should look) and the vector where the robot is looking right now.
+the head to the ball (where the robot should look) and the vector where the robot is looking right now.
 
 ![Gaze](exercise_3.gif)
 
@@ -14,24 +14,22 @@ that will control the gaze of the robot to follow the ball.
      - head_direction - normalized vector representing the view of the robot, i.e., where the robot is looking
      - head_ball_direction - normalized vector representing the direction from the robot to the ball, i.e.,
        where the robot should be looking
-   - the function should control joints in the necks of the robot to follow the ball
-     - the move **must** non-blocking, i.e., parameter wait=False  
+   - the function should control the neck joints so the robot follows the ball
+     - movements **must be non-blocking**. Use `wait=False` for position commands or use velocity control.
    - you **should not** call `update_simulation()` in this function
 
 ## Scoring
- - the ball will be moving for 10 (default) seconds and each step the error in degrees will be calculated  
- - maximum number of points is 10 (default; 10 runs of the code) and you can **lose** points for individual runs based on the following:
-   - if the mean absolute error is:
-     - less than 0.5 degree - 0% of points
-     - more than 0.5 and less than 1 degree - 50% of points
-     - more than 1 and less than 5 degrees - 75% of points
-     - more than 5 - 100% of points
-   - if the max error is:
-     - less than 2 degrees - 0% of points
-     - more than 2 and less than 5 degrees - 25% of points
-     - more than 5 and less than 10 degrees - 50% of points
-     - more than 10 - 100% of points
-   - the loss is accumulated for both mean and max error, e.g., 75% loss in mean and 25% in max means 100% and 0 points 
+Each trial lasts 10 seconds. The tester measures the angular error in degrees at each step. The standalone tester runs 10 trials by default. **Run Exercise Tester** in Studio runs 3 trials for quicker feedback. Each trial starts at 1 point.
+
+| Loss per trial | Mean absolute error | Peak error |
+| --- | --- | --- |
+| 0% | Below 0.5° | Below 2° |
+| 25% | | 2° to below 5° |
+| 50% | 0.5° to below 1° | 5° to below 10° |
+| 75% | 1° to below 5° | |
+| 100% | 5° or more | 10° or more |
+
+Add the two penalties and subtract them from the trial's point. The minimum score per trial is 0.
 
 ## Requirements
 **Those apply mainly for** [exercise_3_tester.py](https://github.com/rustlluk/pycub/blob/master/exercises/exercise_3/exercise_3_tester.py) **to work correctly**:
@@ -41,4 +39,4 @@ that will control the gaze of the robot to follow the ball.
   - **do not call** `update_simulation()` in any of your code
 
 **Those apply so that you fulfill the exercise as intended:**
-  - **Do not** turn of gravity
+  - **Do not** turn off gravity

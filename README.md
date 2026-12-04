@@ -67,7 +67,7 @@ On first launch, `pyCub Studio` creates a writable workspace in `~/Documents/pyC
 - `extra_packages/` — Automatically added to `sys.path` in simulation and script workers for third-party libraries not bundled in the installer.
 - `scripts/`, `projects/`, `exercises/`, `examples/`, `images/` — Saved Python scripts, Scratch `.pycub_blocks` projects, unpacked course exercises, and exported RGB/Depth screenshots.
 
-**External scripts & packages without system Python:** Scripts in Mode 4 or `--run-script` run in an isolated worker using Studio's bundled Python runtime (`pybullet`, `numpy`, `scipy`, `open3d`, `roboticstoolbox`, `spatialmath`, `matplotlib`, etc.). Click **Packages / Python** in the top bar to install PyPI packages into `extra_packages/`, attach `site-packages` from an existing virtual environment, or select an external Python executable for Mode 4 scripts.
+**External scripts & packages without system Python:** Scripts in Mode 4 or `--run-script` run in an isolated worker using Studio's bundled Python runtime (`pybullet`, `numpy`, `scipy`, `open3d`, `matplotlib`, etc.). Click **Packages / Python** in the top bar to install PyPI packages into `extra_packages/`, attach `site-packages` from an existing virtual environment, or select an external Python executable for Mode 4 scripts.
 
 ---
 
@@ -227,6 +227,7 @@ For additional Sphinx targets, run `make -C docs help` or `docs\make.bat help`.
    2. Or add the repository root directory to your `PYTHONPATH`.
 3. **Known bug with Open3D skin visualization:**
    - In standalone Open3D mode, visualization with tactile skin active can crash after ~65k steps (see [Open3D#4992](https://github.com/isl-org/Open3D/issues/4992)). `pyCub Studio`'s embedded OpenGL viewport is not affected.
+4. **What units do the eye depth images use?** `get_camera_depth_images()` returns normalized depth from 0 (near) to 1 (far). Pass the pixel's depth directly to the eye camera's `unproject()` method. Open3D 0.19 supplies normalized depth directly. Starting with Open3D 0.20, the standalone visualizer converts linear camera-space depth to the same range. Studio gets its normalized depth from PyBullet.
 
 ---
 

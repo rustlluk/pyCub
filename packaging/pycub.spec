@@ -7,7 +7,8 @@ Run from repository root:
 """
 import os
 import sys
-from PyInstaller.utils.hooks import collect_all, collect_submodules, copy_metadata
+from pathlib import Path
+from PyInstaller.utils.hooks import collect_all, collect_submodules
 
 SPEC_DIR = os.path.dirname(os.path.abspath(SPEC))
 REPO_ROOT = os.path.abspath(os.path.join(SPEC_DIR, ".."))
@@ -37,6 +38,10 @@ datas = [
     (os.path.join(REPO_ROOT, "THIRD_PARTY_LICENSES.md"), "."),
     (os.path.join(REPO_ROOT, "licenses"), "licenses"),
 ]
+presentations = Path(REPO_ROOT) / "studio" / "presentations"
+for asset in sorted(presentations.rglob("*")):
+    if asset.is_file() and asset.suffix in {".html", ".css", ".js", ".png", ".jpg", ".mp4", ".webm"}:
+        datas.append((str(asset), str(asset.parent.relative_to(REPO_ROOT))))
 # Jedi resolves simulator definitions from source inside the installer.
 for module in ("__init__", "pycub", "utils", "visualizer", "kid_api", "runtime_paths"):
     datas.append((os.path.join(REPO_ROOT, "icub_pybullet", module + ".py"), "icub_pybullet"))
@@ -85,32 +90,6 @@ for pkg in ("open3d", "pip"):
     except Exception:
         pass
 
-# roboticstoolbox only needs its Python/C-extension modules for compute_jacobian();
-# skip rtbdata/robot_descriptions/cpp-extensions (~157 MB of unused meshes, models, headers).
-try:
-    datas += copy_metadata("xacrodoc")
-except Exception:
-    pass
-
-for pkg in ("spatialmath", "spatialgeometry", "xacrodoc"):
-    try:
-        hiddenimports += collect_submodules(pkg)
-    except Exception:
-        pass
-
-try:
-    hiddenimports += collect_submodules(
-        "roboticstoolbox",
-        filter=lambda name: not name.startswith((
-            "roboticstoolbox.blocks",
-            "roboticstoolbox.demo",
-            "roboticstoolbox.backends.swift",
-            "roboticstoolbox.backends.PyPlot",
-        )),
-    )
-except Exception:
-    pass
-
 hiddenimports += collect_submodules("OpenGL.platform")
 
 if sys.platform == "win32":
@@ -143,12 +122,6 @@ a = Analysis(
         "nvidia",
         "tensorflow",
         "tensorboard",
-        "rtbdata",
-        "robot_descriptions",
-        "roboticstoolbox.blocks",
-        "roboticstoolbox.demo",
-        "roboticstoolbox.backends.swift",
-        "roboticstoolbox.backends.PyPlot",
     ],
     noarchive=False,
 )

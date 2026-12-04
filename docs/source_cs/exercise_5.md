@@ -11,7 +11,7 @@ Implementujte metody `find_the_ball()` a `grasp()` v souboru [exercise_5.py](htt
 
 Třída přijímá dva argumenty:
 - `client` – instance třídy `pyCub` ovládající simulaci
-- `eye` – název oka s kamerou (`'l_eye'` nebo `'r_eye'`)
+- `eye` – název oka s kamerou (`'l_eye'` je výchozí oko testeru, `'r_eye'` je druhá možnost)
 
 Předepsané rozhraní obou metod:
 - `find_the_ball()` – bez argumentů, vrací `(u, v)` (střed míčku v obrazové rovině)
@@ -19,16 +19,16 @@ Předepsané rozhraní obou metod:
 
 Do třídy můžete libovolně přidávat vlastní metody a atributy, tester však volá pouze `find_the_ball()` a `grasp()`. Třída `Grasper` obsahuje pomocné metody pro získání RGB a hloubkového obrazu, zpětnou projekci 2D bodu do 3D i zavření prstů.
 
-Míček je vždy zelený `(0, 255, 0)` a má poloměr 2,5 cm.
+Míček má poloměr 2,5 cm a zelený materiál s hodnotami RGB `(0, 255, 0)`. Osvětlení může změnit hodnoty pixelů v obraze.
 
 ## Bodování
-- Pokud je míček po návratu z `grasp()` alespoň 5 cm nad stolem a v ruce robota, testem projdete.
+- Pro úspěch vraťte z `grasp()` hodnotu `0` se spodním okrajem míčku alespoň 5 cm svisle nad deskou stolu. Tester při návratu ověří silový kontakt s dlaní nebo prstem.
 
 ## Požadavky
 **Pro správnou funkci testeru** [exercise_5_tester.py](https://github.com/rustlluk/pycub/blob/master/exercises/exercise_5/exercise_5_tester.py):
 - nevytvářejte nového klienta, použijte předaný argument `client`
-- nepřejmenovávejte `find_the_ball()`, `grasp()` ani soubor
-- po návratu z `grasp()` musí být míček alespoň 5 cm nad stolem a držen v ruce robota
+- zachovejte názvy `Grasper`, `find_the_ball()`, `grasp()` a `exercise_5.py`
+- při návratu z `grasp()` držte míček v ruce v požadované výšce
 
 **Pro správné splnění úlohy:**
 - **Nevypínejte** gravitaci

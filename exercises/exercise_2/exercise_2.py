@@ -15,9 +15,9 @@ def move(client: pyCub, action: str, axis: list, r: list) -> tuple:
     :type client: pointer to pyCub
     :param action: name of the action; "line" or "circle"
     :type action: str
-    :param axis: axes of the action; list of 1 or 2 elements
+    :param axis: list of 1–3 axes for a line or one normal axis for a circle
     :type axis: list of int
-    :param r: radius/lengths of the action; list of 1 or 2 elements
+    :param r: offsets or radius in metres, one value per axis
     :type r: list of float
     :return:
     :rtype:

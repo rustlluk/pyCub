@@ -1,0 +1,42 @@
+:root {
+  --studio-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --studio-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --studio-paper: #fdfaf5;
+  --studio-paper-dark: #0b1220;
+  --studio-surface: #fff;
+  --studio-surface-dark: #111c30;
+  --studio-ink: #19222f;
+  --studio-ink-dark: #edf1f8;
+  --studio-muted: #3f4a5a;
+  --studio-muted-dark: #cbd5e1;
+  --studio-blue: #2563eb;
+  --studio-blue-dark: #3b82f6;
+  --studio-blue-light: #93c5fd;
+
+  --paper: var(--studio-paper);
+  --surface: var(--studio-surface);
+  --ink: var(--studio-ink);
+  --muted: var(--studio-muted);
+  --blue: var(--studio-blue);
+  --action: var(--studio-blue);
+  --on-blue: #fff;
+  --edge: #dfe4ed;
+  --control-edge: #c5cedb;
+  --sans: var(--studio-sans);
+  --serif: var(--studio-serif);
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: var(--studio-paper-dark);
+    --surface: var(--studio-surface-dark);
+    --ink: var(--studio-ink-dark);
+    --muted: var(--studio-muted-dark);
+    --blue: var(--studio-blue-light);
+    --action: var(--studio-blue-dark);
+    --on-blue: var(--studio-paper-dark);
+    --edge: #3f4a5a;
+    --control-edge: #677487;
+  }
+}

@@ -15,23 +15,21 @@ Implementujte funkci `gaze()` v souboru [exercise_3.py](https://github.com/rustl
   - `head_direction` – normalizovaný vektor představující aktuální směr pohledu robota
   - `head_ball_direction` – normalizovaný vektor z hlavy robota směrem k míčku (cílový směr pohledu)
 - Funkce má ovládat krční klouby robota tak, aby sledoval míček:
-  - pohyb **musí** být neblokující, tj. s parametrem `wait=False`
+  - pohyb **musí** být neblokující. Použijte parametr `wait=False` u polohového řízení nebo použijte rychlostní řízení.
   - v této funkci **nevolejte** `update_simulation()`
 
 ## Bodování
-- Míček se pohybuje po dobu 10 s (výchozí nastavení) a v každém kroku se měří chyba ve stupních.
-- Maximální počet bodů je 10 (10 běhů); body můžete **ztratit** za jednotlivé běhy podle:
-  - průměrná absolutní chyba:
-    - `< 0.5°` – ztráta 0 % bodů
-    - `0.5° – 1°` – ztráta 50 % bodů
-    - `1° – 5°` – ztráta 75 % bodů
-    - `> 5°` – ztráta 100 % bodů
-  - maximální chyba:
-    - `< 2°` – ztráta 0 % bodů
-    - `2° – 5°` – ztráta 25 % bodů
-    - `5° – 10°` – ztráta 50 % bodů
-    - `> 10°` – ztráta 100 % bodů
-- Ztráty z průměrné a maximální chyby se sčítají (např. 75 % za průměr a 25 % za maximum znamená 100 % ztrátu a 0 bodů).
+Každý běh trvá 10 sekund. Tester v každém kroku měří úhlovou chybu ve stupních. Samostatný tester ve výchozím nastavení spustí 10 běhů. Tlačítko **Spustit tester cvičení** ve Studiu spustí 3 běhy pro rychlejší kontrolu. Každý běh je za 1 bod.
+
+| Ztráta za běh | Průměrná absolutní chyba | Maximální chyba |
+| --- | --- | --- |
+| 0 % | Méně než 0,5° | Méně než 2° |
+| 25 % | | Od 2° do méně než 5° |
+| 50 % | Od 0,5° do méně než 1° | Od 5° do méně než 10° |
+| 75 % | Od 1° do méně než 5° | |
+| 100 % | 5° a více | 10° a více |
+
+Obě ztráty sečtěte a odečtěte od bodu za běh. Výsledek za každý běh je nejméně 0 bodů.
 
 ## Požadavky
 **Pro správnou funkci testeru** [exercise_3_tester.py](https://github.com/rustlluk/pycub/blob/master/exercises/exercise_3/exercise_3_tester.py):

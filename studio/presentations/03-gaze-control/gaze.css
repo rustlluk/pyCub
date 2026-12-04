@@ -1,0 +1,73 @@
+.lab canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34vh;
+  object-fit: contain;
+  background: #f6fafb;
+}
+
+.gaze-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em 1.2em;
+  margin: 0;
+  padding: .8em 1em;
+  list-style: none;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .77em;
+}
+
+.gaze-legend li {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+}
+
+.gaze-legend li::before {
+  content: "";
+  width: 1.65em;
+  border-top: 3px solid #0070c8;
+}
+
+.gaze-legend .ball-key::before {
+  border-top: 3px dashed #dc5265;
+}
+
+.lab .controls label {
+  grid-template-columns: minmax(3em, 6em) minmax(0, 1fr) 3.2em;
+}
+
+.controls [data-value] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-modes {
+  display: grid;
+  gap: .4em;
+  margin: .85em 0;
+  font-size: .92em;
+  line-height: 1.4;
+}
+
+.practice-modes > div {
+  padding: .45em .8em;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--subtle);
+}
+
+.practice-modes dt {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.practice-modes dd {
+  margin: .16em 0 0;
+}
+
+.practice-modes + aside {
+  margin-top: .75em;
+}

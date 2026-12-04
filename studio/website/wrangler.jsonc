@@ -10,6 +10,7 @@
       "/*",
       "!/_astro/*",
       "!/assets/*",
+      "!/presentations/*",
       "!/cs",
       "!/cs/*",
       "!/favicon.png",

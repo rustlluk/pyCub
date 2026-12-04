@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Presentations | pyCub Studio</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="library.css">
+    <script defer src="library.js"></script>
+    <script defer src="fullscreen.js"></script>
+  </head>
+  <body data-presentation-library>
+    <header>
+      <a class="brand" id="studio-home">
+        <img src="01-push-the-ball/assets/logo.png" alt="">pyCub <span>Studio</span>
+      </a>
+      <div class="view-controls">
+        <button type="button" id="language" lang="cs" hidden>Čeština</button>
+        <button type="button" id="theme" aria-pressed="false" hidden>
+          <span data-locale="en">Dark mode</span>
+          <span data-locale="cs" hidden>Tmavý režim</span>
+        </button>
+        <button type="button" id="fullscreen" hidden>Fullscreen</button>
+      </div>
+      <p class="view-status" role="status" hidden></p>
+    </header>
+    <main>
+      <h1>
+        <span data-locale="en">Presentations</span>
+        <span data-locale="cs" hidden>Prezentace</span>
+      </h1>
+      <div class="grid">
+        <article>
+          <picture>
+            <source media="(prefers-reduced-motion: no-preference)" srcset="01-push-the-ball/assets/library-preview.gif">
+            <img src="01-push-the-ball/assets/exercise-1.jpg" alt="">
+          </picture>
+          <div class="entry">
+            <h2>
+              <span data-locale="en">Push the Ball</span>
+              <span data-locale="cs" hidden>Odstrčení míčku</span>
+            </h2>
+            <p class="audience-links" data-locale="en">
+              <a href="01-push-the-ball/kids.html">For younger learners</a>
+              <a href="01-push-the-ball/index.html">For older learners</a>
+            </p>
+            <p class="audience-links" data-locale="cs" hidden>
+              <a href="01-push-the-ball/kids-cs.html">Pro mladší</a>
+              <a href="01-push-the-ball/index-cs.html">Pro starší</a>
+            </p>
+          </div>
+        </article>
+        <article>
+          <picture>
+            <source media="(prefers-reduced-motion: no-preference)" srcset="02-smooth-movements/assets/library-preview.gif">
+            <img src="02-smooth-movements/assets/cartesian-circle.jpg" alt="">
+          </picture>
+          <div class="entry">
+            <h2>
+              <span data-locale="en">Smooth Movements</span>
+              <span data-locale="cs" hidden>Plynulé pohyby</span>
+            </h2>
+            <p class="audience-links" data-locale="en">
+              <a href="02-smooth-movements/kids.html">For younger learners</a>
+              <a href="02-smooth-movements/index.html">For older learners</a>
+            </p>
+            <p class="audience-links" data-locale="cs" hidden>
+              <a href="02-smooth-movements/kids-cs.html">Pro mladší</a>
+              <a href="02-smooth-movements/index-cs.html">Pro starší</a>
+            </p>
+          </div>
+        </article>
+        <article>
+          <picture>
+            <source media="(prefers-reduced-motion: no-preference)" srcset="03-gaze-control/assets/library-preview.gif">
+            <img src="03-gaze-control/assets/exercise-3.jpg" alt="">
+          </picture>
+          <div class="entry">
+            <h2>
+              <span data-locale="en">Gaze Control</span>
+              <span data-locale="cs" hidden>Řízení pohledu</span>
+            </h2>
+            <p class="audience-links" data-locale="en">
+              <a href="03-gaze-control/kids.html">For younger learners</a>
+              <a href="03-gaze-control/index.html">For older learners</a>
+            </p>
+            <p class="audience-links" data-locale="cs" hidden>
+              <a href="03-gaze-control/kids-cs.html">Pro mladší</a>
+              <a href="03-gaze-control/index-cs.html">Pro starší</a>
+            </p>
+          </div>
+        </article>
+        <article>
+          <picture>
+            <source media="(prefers-reduced-motion: no-preference)" srcset="04-reactive-control/assets/library-preview.gif">
+            <img src="04-reactive-control/assets/exercise-4.jpg" alt="">
+          </picture>
+          <div class="entry">
+            <h2>
+              <span data-locale="en">Reactive Control and Robotic Skins</span>
+              <span data-locale="cs" hidden>Reaktivní řízení a robotická kůže</span>
+            </h2>
+            <p class="audience-links" data-locale="en">
+              <a href="04-reactive-control/kids.html">For younger learners</a>
+              <a href="04-reactive-control/index.html">For older learners</a>
+            </p>
+            <p class="audience-links" data-locale="cs" hidden>
+              <a href="04-reactive-control/kids-cs.html">Pro mladší</a>
+              <a href="04-reactive-control/index-cs.html">Pro starší</a>
+            </p>
+          </div>
+        </article>
+        <article>
+          <picture style="--preview-position: center 20%">
+            <source media="(prefers-reduced-motion: no-preference)" srcset="05-grasping/assets/library-preview.gif">
+            <img src="05-grasping/assets/exercise-5.jpg" alt="">
+          </picture>
+          <div class="entry">
+            <h2>
+              <span data-locale="en">Grasping</span>
+              <span data-locale="cs" hidden>Uchopování</span>
+            </h2>
+            <p class="audience-links" data-locale="en">
+              <a href="05-grasping/kids.html">For younger learners</a>
+              <a href="05-grasping/index.html">For older learners</a>
+            </p>
+            <p class="audience-links" data-locale="cs" hidden>
+              <a href="05-grasping/kids-cs.html">Pro mladší</a>
+              <a href="05-grasping/index-cs.html">Pro starší</a>
+            </p>
+          </div>
+        </article>
+        <article class="download-card" id="download" hidden>
+          <div class="entry">
+            <h2>
+              <span data-locale="en">Offline presentations</span>
+              <span data-locale="cs" hidden>Prezentace offline</span>
+            </h2>
+            <p data-locale="en">Extract the archive and open <code>index.html</code> to browse all five lessons offline.</p>
+            <p data-locale="cs" hidden>Rozbalte archiv a otevřete <code>index.html</code>. Všech pět lekcí je dostupných offline.</p>
+            <a class="download-link" href="pycub-presentations.zip" download>
+              <span data-locale="en">Download ZIP</span>
+              <span data-locale="cs" hidden>Stáhnout ZIP</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

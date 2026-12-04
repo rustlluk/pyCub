@@ -275,7 +275,10 @@ def sim_process(world: str, web_gui: bool, headless: bool, commands: "mp.Queue",
         webbrowser.open = lambda *a, **k: False
 
     set_status_callback(lambda stage, msg: status.put({"state": "loading", "detail": msg}))
-    cfg_path = make_config(world, web_gui, headless)
+    src_yaml = resolve_world_yaml(world)
+    ball_config = os.path.join(ICUB_PKG_DIR, "configs", WORLDS["ball"][1])
+    show_ball_counter = os.path.realpath(src_yaml) == os.path.realpath(ball_config)
+    cfg_path = make_config(src_yaml, web_gui, headless)
     try:
         status.put({"state": "loading"})
         client = pyCub(config=cfg_path)
@@ -292,7 +295,7 @@ def sim_process(world: str, web_gui: bool, headless: bool, commands: "mp.Queue",
     table_id = next((o[0] for o in client.other_objects if o[1] == "table"), None)
     dt = client.getPhysicsEngineParameters()["fixedTimeStep"]
     last_contact_step = None
-    after_5s = float("nan")
+    post_contact_distance = float("nan")
     moving_time = float("nan")
     hits = 0
     in_contact = False
@@ -336,7 +339,7 @@ def sim_process(world: str, web_gui: bool, headless: bool, commands: "mp.Queue",
                 current, current_name = None, None
                 status.put({"state": "ready"})
         client.update_simulation()
-        if ball_info is not None:
+        if show_ball_counter and ball_info is not None:
             dist = float("nan")
             if ball_id is not None and table_id is not None:
                 pts = client.getClosestPoints(ball_id, table_id, 10.0)
@@ -347,17 +350,17 @@ def sim_process(world: str, web_gui: bool, headless: bool, commands: "mp.Queue",
                     if not in_contact and (last_contact_step is None or (steps - last_contact_step) * dt >= 0.5):
                         hits += 1
                     in_contact = True
-                    last_contact_step, after_5s, moving_time = steps, float("nan"), 0.0
+                    last_contact_step, post_contact_distance, moving_time = steps, float("nan"), 0.0
                 else:
                     in_contact = False
-                    if last_contact_step is not None and np.isnan(after_5s) and (steps - last_contact_step) * dt >= 3:
-                        after_5s = dist
+                    if last_contact_step is not None and np.isnan(post_contact_distance) and (steps - last_contact_step) * dt >= 2:
+                        post_contact_distance = dist
                     if last_contact_step is not None:
                         lin, ang = client.getBaseVelocity(ball_id)
                         if np.linalg.norm(lin) > 0.01 or np.linalg.norm(ang) > 0.1:
                             moving_time = (steps - last_contact_step) * dt
             ball_info[0], ball_info[1] = float(ball_id is not None), dist
-            ball_info[2] = after_5s
+            ball_info[2] = post_contact_distance
             ball_info[4] = moving_time
             ball_info[3] = float(last_contact_step is not None)
             ball_info[5] = float(hits)
@@ -572,7 +575,7 @@ const TEXT = {
     stopped: "Vyber svět, ve kterém to začne.",
     slow: "🐢 Pomalu", medium: "🚶 Středně", fast: "🐇 Rychle",
     ballDistance: "⚽ Vzdálenost míčku od stolu:",
-    ballAfter: "⏱️ 3 s po posledním dotyku robota:",
+    ballAfter: "⏱️ 2 s simulace po posledním dotyku robota:",
     ballElapsed: "🏃 Čas od posledního dotyku (míček se hýbe):",
     waiting: "čekám…", untouched: "míček se ještě nedotkl robota"
   },
@@ -585,7 +588,7 @@ const TEXT = {
     stopped: "Choose a world to get started.",
     slow: "🐢 Slow", medium: "🚶 Medium", fast: "🐇 Fast",
     ballDistance: "⚽ Ball distance from the table:",
-    ballAfter: "⏱️ 3 s after the robot's last touch:",
+    ballAfter: "⏱️ 2 simulated seconds after the robot's last touch:",
     ballElapsed: "🏃 Time since the last touch (while the ball is moving):",
     waiting: "waiting…", untouched: "the ball has not touched the robot yet"
   }

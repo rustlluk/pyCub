@@ -50,46 +50,40 @@
     var workspace = null;
     var pyBridge = null;
 
-    var DEFAULT_STARTER_STATE = {
-      blocks: {
-        languageVersion: 0,
-        blocks: [
-          {
-            type: "pycub_look_down_starter",
-            x: 36,
-            y: 36
-          }
-        ]
-      }
-    };
-
     function createDefaultProgram() {
-      var json = {
-        blocks: {
-          languageVersion: 0,
-          blocks: [
-            {
-              type: "pycub_wave",
-              x: 40,
-              y: 36,
-              fields: { SIDE: "right" },
-              next: {
-                block: {
-                  type: "pycub_head_move",
-                  fields: { ACT: "look_down", DEG: 20, SPD: "1.5" },
-                  next: {
-                    block: {
-                      type: "pycub_arm_move",
-                      fields: { SIDE: "right", ACT: "bend_forward" in {} ? "shoulder_up" : "shoulder_up", DEG: 20, SPD: "1.5" }
-                    }
-                  }
+      // Match the Wave & Push the Ball example in Kid Programming.
+      var blocks = [
+        { type: "pycub_head_move", x: 40, y: 36, fields: { ACT: "look_down", DEG: 20, SPD: "1.5" } },
+        { type: "pycub_wave", fields: { SIDE: "left" } },
+        { type: "pycub_body_move", fields: { ACT: "bend_forward", DEG: 9, SPD: "1.5" } },
+        { type: "pycub_arm_move", fields: { SIDE: "right", ACT: "straighten_elbow", DEG: 15, SPD: "1.5" } },
+        { type: "pycub_body_move", fields: { ACT: "turn_body", DEG: -38, SPD: "1.5" } },
+        { type: "pycub_wait", fields: { SEC: 2 } },
+        {
+          type: "text_print",
+          inputs: {
+            TEXT: {
+              block: {
+                type: "text_join",
+                extraState: { itemCount: 5 },
+                inputs: {
+                  ADD0: { shadow: { type: "text", fields: { TEXT: "⚽ " } } },
+                  ADD1: { block: { type: "pycub_ball_hits" } },
+                  ADD2: { shadow: { type: "text", fields: { TEXT: "   📏 " } } },
+                  ADD3: { block: { type: "pycub_ball_distance" } },
+                  ADD4: { shadow: { type: "text", fields: { TEXT: " cm" } } }
                 }
               }
             }
-          ]
+          }
         }
-      };
-      Blockly.serialization.workspaces.load(json, workspace);
+      ];
+      for (var i = 0; i < blocks.length - 1; i++) {
+        blocks[i].next = { block: blocks[i + 1] };
+      }
+      Blockly.serialization.workspaces.load({
+        blocks: { languageVersion: 0, blocks: [blocks[0]] }
+      }, workspace);
     }
 
     function notifyPythonChanged() {

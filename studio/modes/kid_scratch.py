@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 
 from icub_pybullet.runtime_paths import ensure_user_workspace
 from studio.i18n import I18nManager
+from studio.modes.kid_code import WAVE_AND_PUSH
 from studio.resource_paths import locate_studio_asset
 from studio.theme import get_active_theme, get_theme_tokens
 from studio.sim_bridge import SimProcessSupervisor, discover_all_worlds
@@ -80,7 +81,7 @@ class KidScratchMode(QWidget):
         self.i18n = i18n
         self._active = False
         self._last_hits = 0
-        self._clean_python = "from icub_pybullet.kid_api import *\n\nwave('right')\n"
+        self._clean_python = WAVE_AND_PUSH[self.i18n.lang_idx]
         self._custom_world_path: Optional[str] = None
         self._web_ready = False
         self._web_loaded = False
@@ -216,10 +217,6 @@ class KidScratchMode(QWidget):
         top_bar.addWidget(self.reset_view_btn)
         right_lay.addLayout(top_bar)
 
-        self.ball_lbl = QLabel()
-        self.ball_lbl.setWordWrap(True)
-        right_lay.addWidget(self.ball_lbl)
-
         self.viewer_frame = QFrame()
         vf_lay = QVBoxLayout(self.viewer_frame)
         vf_lay.setContentsMargins(2, 2, 2, 2)
@@ -237,13 +234,9 @@ class KidScratchMode(QWidget):
         splitter.setSizes([660, 500])
 
     def apply_theme(self, theme: str) -> None:
-        """Apply ``theme`` colors to status banners, viewer frame, and console."""
+        """Apply ``theme`` colors to the status label, viewer frame, and console."""
         t = get_theme_tokens(theme)
         self.status_lbl.setStyleSheet(f"font-weight: 700; color: {t.heading_accent};")
-        self.ball_lbl.setStyleSheet(
-            f"background: {t.banner_warn_bg}; border: 1px solid {t.banner_warn_border}; border-radius: 8px; "
-            f"padding: 5px 10px; font-weight: 700; color: {t.banner_warn_fg};"
-        )
         self.viewer_frame.setStyleSheet(
             f"border: 2px solid {t.viewer_border}; border-radius: 12px; background: {t.surface_alt_bg};"
         )
@@ -441,13 +434,12 @@ class KidScratchMode(QWidget):
     # --- Worker Signals ---
 
     def _on_scene_init(self, manifest: Dict) -> None:
-        """Load scene meshes into the 3D viewer and toggle the ball banner."""
+        """Load scene meshes into the 3D viewer."""
         if not self._active:
             return
         self.viewer.load_scene_manifest(manifest)
         self.viewer.set_overlay_status("")
-        has_ball = any("ball" in os.path.basename(m.get("path", "")).lower() for m in manifest.get("meshes", []))
-        self.ball_lbl.setVisible(has_ball)
+        self._last_hits = 0
 
     def _on_frame(self, frame: Dict) -> None:
         """Update the 3D viewer with a newly rendered simulator frame."""
@@ -489,26 +481,13 @@ class KidScratchMode(QWidget):
             self.web_view.page().runJavaScript(f"window.pycubApi.highlightBlock({js_arg});")
 
     def _on_ball(self, ball: Dict) -> None:
-        """Update ball telemetry text and trigger confetti when hit count increases."""
+        """Trigger confetti when the ball hit count increases."""
         if not self._active or not ball:
             return
         hits = int(ball.get("hits", 0))
         if hits > self._last_hits:
-            self._last_hits = hits
             self.confetti.burst()
-        if not ball.get("touched"):
-            self.ball_lbl.setText(self.i18n.t("ball_waiting"))
-        else:
-            d = ball.get("distance")
-            a = ball.get("after")
-            self.ball_lbl.setText(
-                self.i18n.t(
-                    "ball_stats",
-                    hits=hits,
-                    dist=f"{d:.1f}" if isinstance(d, (int, float)) else "—",
-                    after=f"{a:.1f}" if isinstance(a, (int, float)) else "…",
-                )
-            )
+        self._last_hits = hits
 
     def _on_console(self, _stream: str, text: str) -> None:
         """Append stdout/stderr text from the simulator worker to the console."""
@@ -528,5 +507,4 @@ class KidScratchMode(QWidget):
         self.restart_btn.setText(self.i18n.t("restart_world"))
         self.reset_view_btn.setText(self.i18n.t("reset_view"))
         self.status_lbl.setText(self.i18n.t("status_ready"))
-        self.ball_lbl.setText(self.i18n.t("ball_waiting"))
         self._populate_worlds()

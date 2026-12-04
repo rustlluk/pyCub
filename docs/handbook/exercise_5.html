@@ -99,7 +99,7 @@
 <p>The goal of the task is to grasp a ball from the table. The exercise is divided into two parts:</p>
 <ul class="simple">
 <li><p>find the ball on a table in the image plane. The ball is in the visual field of the robot and is green.</p></li>
-<li><p>grasp the ball. Use the position of ball in image plane to compote its 3D position and grasp it.</p></li>
+<li><p>grasp the ball. Use its image position and the depth image to recover its 3D position and grasp it.</p></li>
 </ul>
 <p><img alt="Grasp It!" src="images/exercise_5.gif" /></p>
 <section id="task">
@@ -110,19 +110,19 @@ After grasp, you should move the ball up such that it is at least 5cm above the 
 <p>The class takes two arguments</p>
 <ul class="simple">
 <li><p>client - instance of pyCub class that controls the simulation</p></li>
-<li><p>eye - name of the eye in which the camera is placed; ‘l_eye’ or ‘r_eye’
+<li><p>eye - camera name, <code class="docutils literal notranslate"><span class="pre">'l_eye'</span></code> (the tester’s default) or <code class="docutils literal notranslate"><span class="pre">'r_eye'</span></code>
 The two function have predefined arguments and returns:</p></li>
 <li><p>find_the_ball() - takes no arguments and should return (u, v) - center of the ball in image plane</p></li>
 <li><p>grasp() - takes one argument <code class="docutils literal notranslate"><span class="pre">center</span></code> (the 2D center returned by find_the_ball()) and should return 0 in case of successful grasp
 You are free to add any method or variable to the class, but only find_the_ball() and grasp() will be called.</p></li>
 </ul>
 <p>The class Grasper contains several helpful methods, e.g., to get RGB and Depth image; to deproject the 2D point; to close fingers.</p>
-<p>The ball is always green (0, 255, 0) and it’s radius is 2.5cm.</p>
+<p>The ball has a 2.5 cm radius and a green material with RGB values (0, 255, 0). Lighting can change the pixel values in the camera image.</p>
 </section>
 <section id="scoring">
 <h2>Scoring<a class="headerlink" href="#scoring" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>If the ball is 5cm above the table and in the hand of the robot after you return from grasp(), you passed the test</p></li>
+<li><p>To pass, return <code class="docutils literal notranslate"><span class="pre">0</span></code> from <code class="docutils literal notranslate"><span class="pre">grasp()</span></code> with the bottom of the ball at least 5 cm vertically above the tabletop. The tester checks for force-bearing contact with a palm or finger at return.</p></li>
 </ul>
 </section>
 <section id="requirements">
@@ -130,12 +130,12 @@ You are free to add any method or variable to the class, but only find_the_ball(
 <p><strong>Those apply mainly for</strong> <a class="reference external" href="https://github.com/rustlluk/pycub/blob/master/exercises/exercise_5/exercise_5_tester.py">exercise_5_tester.py</a> <strong>to work correctly</strong>:</p>
 <ul class="simple">
 <li><p>do not create new client instance, use the one that is passed as an argument to Grasper class</p></li>
-<li><p>do not rename the functions find_the_ball(), grasp() or the file</p></li>
-<li><p>The ball must be 5cm above the table and in the hand of the robot after grasp() returns</p></li>
+<li><p>keep the names <code class="docutils literal notranslate"><span class="pre">Grasper</span></code>, <code class="docutils literal notranslate"><span class="pre">find_the_ball()</span></code>, <code class="docutils literal notranslate"><span class="pre">grasp()</span></code> and <code class="docutils literal notranslate"><span class="pre">exercise_5.py</span></code></p></li>
+<li><p>lift and hold the ball in the hand at the required height when <code class="docutils literal notranslate"><span class="pre">grasp()</span></code> returns</p></li>
 </ul>
 <p><strong>Those apply so that you fulfill the exercise as intended:</strong></p>
 <ul class="simple">
-<li><p><strong>Do not</strong> turn of gravity</p></li>
+<li><p><strong>Do not</strong> turn off gravity</p></li>
 </ul>
 </section>
 </section>

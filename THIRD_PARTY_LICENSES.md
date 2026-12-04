@@ -58,7 +58,6 @@ Standalone desktop packages (`.exe`, `.dmg`, `.AppImage`, `.deb`) built with [`p
 ### Permissive Python Libraries (`pip` & Standalone Bundles)
 - **`pybullet`, `pybullet-arm64`:** zlib/libpng License (`Zlib`)
 - **`open3d`:** MIT License
-- **`roboticstoolbox-python`, `spatialmath-python`, `spatialgeometry`, `xacrodoc`, `rtb-data`, `ansitable`, `pgraph-python`, `colored`:** MIT License (`progress`: ISC; `robot_descriptions` wrapper: Apache-2.0, excluded from standalone PyInstaller bundles)
 - **`numpy`, `scipy`, `psutil`, `flask`, `werkzeug`, `PyOpenGL`, `qrcode`:** BSD-3-Clause License
 - **`transforms3d`:** BSD-2-Clause License
 - **`jedi`, `parso`, `pyyaml`, `platformdirs`, `configargparse`:** MIT License

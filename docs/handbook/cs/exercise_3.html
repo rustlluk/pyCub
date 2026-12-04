@@ -115,7 +115,7 @@ má robot dívat) a vektor směru, kam se robot dívá právě teď.</p>
 </li>
 <li><p>Funkce má ovládat krční klouby robota tak, aby sledoval míček:</p>
 <ul>
-<li><p>pohyb <strong>musí</strong> být neblokující, tj. s parametrem <code class="docutils literal notranslate"><span class="pre">wait=False</span></code></p></li>
+<li><p>pohyb <strong>musí</strong> být neblokující. Použijte parametr <code class="docutils literal notranslate"><span class="pre">wait=False</span></code> u polohového řízení nebo použijte rychlostní řízení.</p></li>
 <li><p>v této funkci <strong>nevolejte</strong> <code class="docutils literal notranslate"><span class="pre">update_simulation()</span></code></p></li>
 </ul>
 </li>
@@ -123,30 +123,38 @@ má robot dívat) a vektor směru, kam se robot dívá právě teď.</p>
 </section>
 <section id="bodovani">
 <h2>Bodování<a class="headerlink" href="#bodovani" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Míček se pohybuje po dobu 10 s (výchozí nastavení) a v každém kroku se měří chyba ve stupních.</p></li>
-<li><p>Maximální počet bodů je 10 (10 běhů); body můžete <strong>ztratit</strong> za jednotlivé běhy podle:</p>
-<ul>
-<li><p>průměrná absolutní chyba:</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.5°</span></code> – ztráta 0 % bodů</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">0.5°</span> <span class="pre">–</span> <span class="pre">1°</span></code> – ztráta 50 % bodů</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">1°</span> <span class="pre">–</span> <span class="pre">5°</span></code> – ztráta 75 % bodů</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">5°</span></code> – ztráta 100 % bodů</p></li>
-</ul>
-</li>
-<li><p>maximální chyba:</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">2°</span></code> – ztráta 0 % bodů</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">2°</span> <span class="pre">–</span> <span class="pre">5°</span></code> – ztráta 25 % bodů</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">5°</span> <span class="pre">–</span> <span class="pre">10°</span></code> – ztráta 50 % bodů</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">10°</span></code> – ztráta 100 % bodů</p></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><p>Ztráty z průměrné a maximální chyby se sčítají (např. 75 % za průměr a 25 % za maximum znamená 100 % ztrátu a 0 bodů).</p></li>
-</ul>
+<p>Každý běh trvá 10 sekund. Tester v každém kroku měří úhlovou chybu ve stupních. Samostatný tester ve výchozím nastavení spustí 10 běhů. Tlačítko <strong>Spustit tester cvičení</strong> ve Studiu spustí 3 běhy pro rychlejší kontrolu. Každý běh je za 1 bod.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Ztráta za běh</p></th>
+<th class="head"><p>Průměrná absolutní chyba</p></th>
+<th class="head"><p>Maximální chyba</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0 %</p></td>
+<td><p>Méně než 0,5°</p></td>
+<td><p>Méně než 2°</p></td>
+</tr>
+<tr class="row-odd"><td><p>25 %</p></td>
+<td><p></p></td>
+<td><p>Od 2° do méně než 5°</p></td>
+</tr>
+<tr class="row-even"><td><p>50 %</p></td>
+<td><p>Od 0,5° do méně než 1°</p></td>
+<td><p>Od 5° do méně než 10°</p></td>
+</tr>
+<tr class="row-odd"><td><p>75 %</p></td>
+<td><p>Od 1° do méně než 5°</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>100 %</p></td>
+<td><p>5° a více</p></td>
+<td><p>10° a více</p></td>
+</tr>
+</tbody>
+</table>
+<p>Obě ztráty sečtěte a odečtěte od bodu za běh. Výsledek za každý běh je nejméně 0 bodů.</p>
 </section>
 <section id="pozadavky">
 <h2>Požadavky<a class="headerlink" href="#pozadavky" title="Link to this heading"></a></h2>

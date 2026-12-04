@@ -24,7 +24,8 @@
       look_center: "🎯 look straight ahead",
       stand_straight: "🧍 stand straight",
       reset_pose: "🔄 reset robot pose",
-      wait: "⏱️ wait %1 seconds",
+      wait: "⏱️ wait %1 simulation seconds",
+      randomize_ball: "🎲 shuffle ball",
       arm_move: "💪 %1 arm: %2 by %3 ° (%4)",
       shoulder_up: "shoulder up",
       shoulder_down: "shoulder down",
@@ -47,6 +48,10 @@
       ball_touched: "⚽ ball touched?",
       skin_touched: "🖐️ tactile skin touched?",
       ball_distance: "📏 ball distance from table (cm)",
+      ball_gaze_error: "↔️ horizontal angle to ball (°)",
+      ball_gaze_error_tip: "How far to turn the head toward the ball. Positive means left, negative means right, and near zero means lined up horizontally.",
+      ball_gaze_pitch_error: "↕️ vertical angle to ball (°)",
+      ball_gaze_pitch_error_tip: "How far to look up or down toward the ball. Positive means up and negative means down.",
       ball_hits: "🏆 ball hit count",
       repeat_forever: "🔁 repeat forever %1 %2"
     },
@@ -71,7 +76,8 @@
       look_center: "🎯 dívat se rovně",
       stand_straight: "🧍 narovnat tělo",
       reset_pose: "🔄 základní postoj",
-      wait: "⏱️ počkat %1 s",
+      wait: "⏱️ počkat %1 s simulace",
+      randomize_ball: "🎲 přemístit míček",
       arm_move: "💪 %1 ruka: %2 o %3 ° (%4)",
       shoulder_up: "rameno nahoru",
       shoulder_down: "rameno dolů",
@@ -94,6 +100,10 @@
       ball_touched: "⚽ dotkl se míčku?",
       skin_touched: "🖐️ dotyk na kůži?",
       ball_distance: "📏 vzdálenost míčku od stolu (cm)",
+      ball_gaze_error: "↔️ vodorovný úhel k míčku (°)",
+      ball_gaze_error_tip: "O kolik otočit hlavou k míčku. Kladné číslo znamená doleva, záporné doprava a hodnota kolem nuly znamená, že je míček vodorovně v ose pohledu.",
+      ball_gaze_pitch_error: "↕️ svislý úhel k míčku (°)",
+      ball_gaze_pitch_error_tip: "O kolik zvednout nebo sklonit pohled k míčku. Kladné číslo znamená nahoru a záporné dolů.",
       ball_hits: "🏆 počet zásahů míčku",
       repeat_forever: "🔁 opakuj pořád %1 %2"
     }
@@ -181,6 +191,17 @@
           previousStatement: null,
           nextStatement: null,
           colour: "#0284c7"
+        });
+      }
+    };
+
+    Blockly.Blocks["pycub_randomize_ball"] = {
+      init: function () {
+        this.jsonInit({
+          message0: L("randomize_ball"),
+          previousStatement: null,
+          nextStatement: null,
+          colour: "#2563eb"
         });
       }
     };
@@ -295,6 +316,28 @@
       }
     };
 
+    Blockly.Blocks["pycub_ball_gaze_error"] = {
+      init: function () {
+        this.jsonInit({
+          message0: L("ball_gaze_error"),
+          tooltip: L("ball_gaze_error_tip"),
+          output: "Number",
+          colour: "#d97706"
+        });
+      }
+    };
+
+    Blockly.Blocks["pycub_ball_gaze_pitch_error"] = {
+      init: function () {
+        this.jsonInit({
+          message0: L("ball_gaze_pitch_error"),
+          tooltip: L("ball_gaze_pitch_error_tip"),
+          output: "Number",
+          colour: "#d97706"
+        });
+      }
+    };
+
     Blockly.Blocks["pycub_ball_hits"] = {
       init: function () {
         this.jsonInit({
@@ -343,6 +386,9 @@
     reg["pycub_wait"] = function (block) {
       return "wait(" + Number(block.getFieldValue("SEC")) + ")\n";
     };
+    reg["pycub_randomize_ball"] = function () {
+      return "randomize_ball()\n";
+    };
     reg["pycub_arm_move"] = function (block) {
       var side = block.getFieldValue("SIDE");
       var act = block.getFieldValue("ACT");
@@ -371,6 +417,12 @@
     reg["pycub_ball_distance"] = function () {
       return ["ball_distance()", Order.FUNCTION_CALL];
     };
+    reg["pycub_ball_gaze_error"] = function () {
+      return ["ball_gaze_error()", Order.FUNCTION_CALL];
+    };
+    reg["pycub_ball_gaze_pitch_error"] = function () {
+      return ["ball_gaze_pitch_error()", Order.FUNCTION_CALL];
+    };
     reg["pycub_ball_hits"] = function () {
       return ["ball_hits()", Order.FUNCTION_CALL];
     };
@@ -398,7 +450,8 @@
             { kind: "block", type: "pycub_look_center" },
             { kind: "block", type: "pycub_stand_straight" },
             { kind: "block", type: "pycub_reset_pose" },
-            { kind: "block", type: "pycub_wait" }
+            { kind: "block", type: "pycub_wait" },
+            { kind: "block", type: "pycub_randomize_ball" }
           ]
         },
         {
@@ -431,6 +484,8 @@
             { kind: "block", type: "pycub_ball_touched" },
             { kind: "block", type: "pycub_skin_touched" },
             { kind: "block", type: "pycub_ball_distance" },
+            { kind: "block", type: "pycub_ball_gaze_error" },
+            { kind: "block", type: "pycub_ball_gaze_pitch_error" },
             { kind: "block", type: "pycub_ball_hits" }
           ]
         },

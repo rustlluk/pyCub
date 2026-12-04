@@ -79,6 +79,26 @@ function setTheme(isDark, persist = true) {
   syncThemeState(isDark);
 }
 
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+function refreshTheme() {
+  let saved;
+  try {
+    saved = localStorage.getItem("dark_mode");
+  } catch {
+    /* ignore storage restrictions */
+  }
+  setTheme(saved == null ? systemTheme.matches : saved === "true", false);
+}
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) refreshTheme();
+});
+window.addEventListener("storage", (event) => {
+  if (event.key === "dark_mode") refreshTheme();
+});
+systemTheme.addEventListener("change", refreshTheme);
+
 const RELEASE_API = "https://api.github.com/repos/rustlluk/pyCub/releases/latest";
 const RELEASE_CACHE_KEY = "pycub_latest_release_v1";
 const RELEASE_CACHE_TTL_MS = 10 * 60 * 1000;

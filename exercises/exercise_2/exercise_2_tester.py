@@ -6,8 +6,9 @@ Exercise 2 Smooth Movements Tester
 
 from __future__ import annotations
 import os
+from unittest.mock import patch
 from icub_pybullet.pycub import pyCub
-import copy
+from icub_pybullet.utils import Pose
 import numpy as np
 import matplotlib.pyplot as plt
 import scipy
@@ -23,9 +24,9 @@ class Evaluator:
         :type client: pointer to pyCub
         :param action: name of the action; "line" or "circle"
         :type action: str
-        :param axis: axes of the action; list of 1 or 2 elements
+        :param axis: list of 1–3 axes for a line or one normal axis for a circle
         :type axis: list of int
-        :param r: radius/lengths of the action;list of 1 or 2 elements
+        :param r: offsets or radius in metres, one value per axis
         :type r: list of float
         :param test_id: number of test
         :type test_id: int
@@ -91,20 +92,13 @@ class Evaluator:
             diffs = np.diff(self.poses, axis=0)
             dif_norms = np.linalg.norm(diffs, axis=1)
 
-            use_diffs = np.ones(dif_norms.shape, dtype=bool)
-            for i in range(dif_norms.size):
-                if dif_norms[i] == 0:
-                    use_diffs[i] = False
-            diffs = diffs[use_diffs, :]
-            dif_norms = dif_norms[use_diffs]
-
-            diffs = diffs / dif_norms.reshape(-1, 1)
-            mean_diff = np.mean(diffs, axis=0)
-            mean_diff /= np.linalg.norm(mean_diff)
-            x = np.zeros(3)
-            x[self.axis] = self.r
-            self.vector = x / np.linalg.norm(x)
-            self.plane_dist = np.arctan2(np.linalg.norm(np.cross(mean_diff, self.vector)), np.dot(mean_diff, self.vector))
+            moving = dif_norms > 0
+            direction = np.sum(diffs[moving] / dif_norms[moving, None], axis=0)
+            self.vector = self.dir_vector / np.linalg.norm(self.dir_vector)
+            self.plane_dist = (
+                np.arctan2(np.linalg.norm(np.cross(direction, self.vector)), np.dot(direction, self.vector))
+                if np.any(direction) else np.inf
+            )
 
         elif self.action == "circle":  # angle between expected and real plane in which the circle is drawn
             dists = np.dot(self.poses, np.reshape(self.dir_vector, (3, 1)))-np.array(start_pose.pos)[self.axis]
@@ -176,13 +170,17 @@ class Evaluator:
         :return:
         :rtype:
         """
-        self.poses = np.array([_.pos for _ in self.client.pose_logger])
+        if not self.client.pose_logger:
+            raise ValueError("No hand positions were recorded during move().")
 
-        # Get the start and end index of the trajectory
-        si = np.argmin(np.linalg.norm(self.poses - np.array(start_pose.pos), axis=1))
-        ei = np.argmin(np.linalg.norm(self.poses - np.array(end_pose.pos), axis=1))
+        if start_pose.simulation_step >= end_pose.simulation_step:
+            raise ValueError("The end pose must be measured after the start pose.")
 
-        self.poses = self.poses[si:ei + 1, :]
+        # A closed circle can have identical endpoint positions at different steps.
+        # Use the measured endpoints and only the samples strictly between them.
+        interior = (pose.pos for pose in self.client.pose_logger
+                    if start_pose.simulation_step < pose.simulation_step < end_pose.simulation_step)
+        self.poses = np.array([start_pose.pos, *interior, end_pose.pos])
 
         # Compute the ground truth trajectory and distance to it
         self.get_gt_trajectory()
@@ -199,7 +197,7 @@ class Evaluator:
                                  f"<p style='color:{'green' if self.hsd < hsd_th else 'red'}'>Mean difference from radius: {self.hsd}</p>")
 
         elif self.action == "line":
-            length_th = 0.01
+            length_th = 0.0075
             self.eval_string += (f"<p style='color:{'green' if self.plane_dist < plane_th else 'red'}'>Angle from {self.vector} vector: {self.plane_dist}</p>"
                                  f"<p style='color:{'green' if self.length_diff < length_th else 'red'}'>Difference in length: {self.length_diff}</p>"
                                  f"<p style='color:{'green' if self.hsd < hsd_th else 'red'}'>Mean difference from line: {self.hsd}</p>")
@@ -211,7 +209,7 @@ class Evaluator:
         self.visualize()
         self.eval_string += f'<p><img src="test_{self.test_id}.png"></p>\n'
 
-def write_results(upl_dir: str , msg: str) -> None:
+def write_results(upl_dir: str, msg: str, score: int = 0) -> None:
     """
     Function to write results to a html file
 
@@ -228,6 +226,8 @@ def write_results(upl_dir: str , msg: str) -> None:
                 f"      {msg}\n"
                 f"  </body>\n"
                 f"</html>")
+    with open(os.path.join(upl_dir, "results.txt"), "w", encoding="utf-8") as f:
+        f.write(str(score))
 
 def main() -> int:
     """
@@ -271,22 +271,31 @@ def main() -> int:
 
         # prepare axis and r
         if action == "line":
-            num_axes = np.random.randint(1, 3)
-            axis = possible_axis[:num_axes]
-            r = possible_r[:num_axes]
+            num_axes = np.random.randint(1, 4)
+            axis = possible_axis[:num_axes].tolist()
+            r = possible_r[:num_axes].tolist()
 
         elif action == "circle":
-            axis = [possible_axis[0]]
-            r = [np.abs(possible_r[0])]
-            if axis[0] in [1, 2]:
-                r[0] = np.min([r[0], 0.04])
+            axis = [int(possible_axis[0])]
+            radius = float(abs(possible_r[0]))
+            r = [min(radius, 0.04) if axis[0] in [1, 2] else radius]
 
         # Init evaluator with the client, action, axis, r, test_id and results_path
         e = Evaluator(client, action, axis, r, test_id, results_path)
 
         # Call exercise function
         try:
-            start_pose, end_pose = move(client, copy.deepcopy(action), copy.deepcopy(axis), copy.deepcopy(r))
+            client.pose_logger.clear()
+            get_position = client.end_effector.get_position
+
+            def measured_position() -> Pose:
+                pose = get_position()
+                pose.simulation_step = client.steps_done
+                return pose
+
+            # The simulator logger and the solution both read poses via this method.
+            with patch.object(client.end_effector, "get_position", measured_position):
+                start_pose, end_pose = move(client, str(action), axis.copy(), r.copy())
         except Exception as e:
             tr = str(traceback.format_exc())
             client.logger.error(tr)
@@ -314,7 +323,8 @@ def main() -> int:
     print('\x1b[97;10m' + f"Your score is {score} out of {tests}")
     msg += f"<h1>Your score is {score} out of {tests}</h1>"
 
-    write_results(results_path, msg)
+    write_results(results_path, msg, score)
+    return 0
 
 if __name__ == "__main__":
     main()

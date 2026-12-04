@@ -17,10 +17,16 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 class StartupOptimizationsTests(unittest.TestCase):
     """Test lazy heavy dependency loading, binary mesh caching, and deferred URDF parsing."""
 
-    def test_pycub_defers_open3d_and_roboticstoolbox_until_needed(self):
-        """Ensure ``open3d`` and ``roboticstoolbox`` are imported lazily only when requested."""
+    def test_pycub_jacobian_does_not_require_heavy_optional_modules(self):
+        """Exercise the Jacobian without importing open3d or Robotics Toolbox."""
         code = """
-import os, queue, sys, tempfile
+import builtins, os, queue, sys, tempfile
+original_import = builtins.__import__
+def block_toolbox(name, *args, **kwargs):
+    if name == "roboticstoolbox" or name.startswith("roboticstoolbox."):
+        raise ImportError("Robotics Toolbox is intentionally unavailable")
+    return original_import(name, *args, **kwargs)
+builtins.__import__ = block_toolbox
 os.environ["PYCUB_EMBEDDED_VIEWER"] = "1"
 from icub_pybullet.pycub import pyCub, set_visualizer_factory
 from studio.sim_bridge import EmbeddedVisualizerProxy, prepare_world_config
@@ -37,7 +43,7 @@ try:
     assert "roboticstoolbox" not in sys.modules, "roboticstoolbox imported before compute_jacobian"
     J, active = client.compute_jacobian("right_arm", end="r_hand")
     assert J.shape[0] == 6
-    assert "roboticstoolbox" in sys.modules
+    assert "roboticstoolbox" not in sys.modules, "compute_jacobian should use the simulator model"
     assert "open3d" not in sys.modules
     client.disconnect()
 finally:

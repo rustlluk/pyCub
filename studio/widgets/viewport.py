@@ -10,7 +10,7 @@ import ctypes
 import math
 import os
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -29,6 +29,7 @@ from PySide6.QtGui import (
     QWheelEvent,
 )
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
+from PySide6.QtOpenGL import QOpenGLFramebufferObject
 from PySide6.QtWidgets import (
     QComboBox,
     QFileDialog,
@@ -42,6 +43,7 @@ from PySide6.QtWidgets import (
 
 from icub_pybullet.runtime_paths import ensure_user_workspace
 from studio.obj_loader import LoadedMeshData, load_obj_mesh, load_skin_pcd_points
+from studio.sim_bridge import EmbeddedEyeWindow
 
 try:
     from OpenGL import GL as gl
@@ -291,8 +293,14 @@ class _SceneMeshItem:
     color: Tuple[float, float, float, float]
     model: np.ndarray
     is_robot: bool
+    bounds_radius: float = field(init=False)
     vao: int = 0
     vbo: int = 0
+
+    def __post_init__(self) -> None:
+        mesh = self.mesh_data
+        extent = np.maximum(mesh.center - mesh.bbox_min, mesh.bbox_max - mesh.center)
+        self.bounds_radius = float(np.linalg.norm(extent))
 
 
 @dataclass
@@ -501,10 +509,13 @@ class _HardwareGLCanvas(QOpenGLWidget):
         self._dyn_vao = 0
         self._dyn_vbo = 0
         self._bound_ctx = None
+        self._eye_buffer = None
+        self._eye_readback_failed = False
 
     def _reset_gl_handles(self) -> None:
         """Reset stored shader program, VAO, and VBO handles to zero."""
         self._gl_ready = False
+        self._eye_readback_failed = False
         self._mesh_prog = 0
         self._line_prog = 0
         self._dyn_vao = 0
@@ -520,6 +531,7 @@ class _HardwareGLCanvas(QOpenGLWidget):
         if ctx is not None and ctx.isValid():
             try:
                 self.makeCurrent()
+                self._eye_buffer = None
                 for item in self._st.meshes.values():
                     if item.vbo:
                         try:
@@ -700,6 +712,59 @@ class _HardwareGLCanvas(QOpenGLWidget):
             dpr = self.devicePixelRatioF()
             gl.glViewport(0, 0, max(1, int(round(w * dpr))), max(1, int(round(h * dpr))))
 
+    def render_eye(self, position, direction) -> Optional[Tuple[np.ndarray, np.ndarray]]:
+        """Draw the eye using the viewport's resident meshes and read its RGB/depth pair."""
+        if not self._has_valid_context() or self._eye_readback_failed:
+            return None
+        eye = np.asarray(position)
+        view = _look_at(eye, eye + direction, np.array([0., 0., 1.]))
+        width, height = EmbeddedEyeWindow.WIDTH, EmbeddedEyeWindow.HEIGHT
+        vp = _perspective(
+            EmbeddedEyeWindow.FOVY, width / height, EmbeddedEyeWindow.NEAR, EmbeddedEyeWindow.FAR
+        ) @ view
+        planes = np.concatenate((vp[3] + vp[:3], vp[3] - vp[:3]))
+        planes /= np.linalg.norm(planes[:, :3], axis=1, keepdims=True)
+        self.makeCurrent()
+        try:
+            if self._eye_buffer is None:
+                self._eye_buffer = QOpenGLFramebufferObject(
+                    width, height, QOpenGLFramebufferObject.Attachment.Depth
+                )
+            if not self._eye_buffer.isValid() or not self._eye_buffer.bind():
+                return None
+            gl.glViewport(0, 0, width, height)
+            gl.glDepthMask(gl.GL_TRUE)
+            gl.glEnable(gl.GL_DEPTH_TEST)
+            gl.glDisable(gl.GL_BLEND)
+            gl.glClearColor(1., 1., 1., 1.)
+            gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
+            locations = self._bind_mesh_program(eye)
+            for item in self._st.meshes.values():
+                # Most robot links are behind the pupil. Reject their bounding
+                # spheres before submitting any triangles for this eye.
+                center = item.model[:3, :3] @ item.mesh_data.center + item.model[:3, 3]
+                if item.vbo and np.all(planes[:, :3] @ center + planes[:, 3] >= -item.bounds_radius):
+                    self._draw_mesh(item, vp, *locations)
+            rgb = gl.glReadPixels(0, 0, width, height, gl.GL_RGB, gl.GL_UNSIGNED_BYTE)
+            depth = gl.glReadPixels(0, 0, width, height, gl.GL_DEPTH_COMPONENT, gl.GL_FLOAT)
+            return (
+                np.frombuffer(rgb, np.uint8).reshape(height, width, 3)[::-1].copy(),
+                np.frombuffer(depth, np.float32).reshape(height, width)[::-1].copy(),
+            )
+        except gl.GLError:
+            self._eye_readback_failed = True
+            return None
+        finally:
+            gl.glUseProgram(0)
+            QOpenGLFramebufferObject.bindDefault()
+            self.doneCurrent()
+
+    def _bind_mesh_program(self, eye: np.ndarray) -> Tuple[int, ...]:
+        gl.glUseProgram(self._mesh_prog)
+        gl.glUniform3f(gl.glGetUniformLocation(self._mesh_prog, "u_cam_pos"), *eye)
+        return tuple(gl.glGetUniformLocation(self._mesh_prog, name)
+                     for name in ("u_mvp", "u_model", "u_normal_mat", "u_color"))
+
     def paintGL(self) -> None:
         """Render grid, axes, custom lines, opaque/transparent meshes, skin clouds, and status badge."""
         if not self._has_valid_context():
@@ -737,16 +802,10 @@ class _HardwareGLCanvas(QOpenGLWidget):
             else:
                 opaque.append(it)
 
-        gl.glUseProgram(self._mesh_prog)
-        loc_mvp = gl.glGetUniformLocation(self._mesh_prog, "u_mvp")
-        loc_model = gl.glGetUniformLocation(self._mesh_prog, "u_model")
-        loc_nmat = gl.glGetUniformLocation(self._mesh_prog, "u_normal_mat")
-        loc_color = gl.glGetUniformLocation(self._mesh_prog, "u_color")
-        loc_cam = gl.glGetUniformLocation(self._mesh_prog, "u_cam_pos")
-        gl.glUniform3f(loc_cam, float(eye[0]), float(eye[1]), float(eye[2]))
+        locations = self._bind_mesh_program(eye)
 
         for it in opaque:
-            self._draw_mesh(it, vp, loc_mvp, loc_model, loc_nmat, loc_color)
+            self._draw_mesh(it, vp, *locations)
 
         if self._st.skin_clouds:
             self._draw_skin(vp)
@@ -754,12 +813,11 @@ class _HardwareGLCanvas(QOpenGLWidget):
         if transp:
             transp.sort(key=lambda item: float(np.linalg.norm(item.model[:3, 3] - eye)), reverse=True)
             gl.glUseProgram(self._mesh_prog)
-            gl.glUniform3f(loc_cam, float(eye[0]), float(eye[1]), float(eye[2]))
             gl.glEnable(gl.GL_BLEND)
             gl.glBlendFunc(gl.GL_SRC_ALPHA, gl.GL_ONE_MINUS_SRC_ALPHA)
             gl.glDepthMask(gl.GL_FALSE)
             for it in transp:
-                self._draw_mesh(it, vp, loc_mvp, loc_model, loc_nmat, loc_color)
+                self._draw_mesh(it, vp, *locations)
             gl.glDepthMask(gl.GL_TRUE)
             gl.glDisable(gl.GL_BLEND)
 
@@ -1050,6 +1108,12 @@ class EmbeddedGLViewer(QWidget):
                     self._st.custom_lines[name] = (arr, width)
 
         self._trigger_redraw()
+
+    def render_eye(self, position, direction) -> Optional[Tuple[np.ndarray, np.ndarray]]:
+        """Return a live eye frame when the canvas supports offscreen OpenGL rendering."""
+        if isinstance(self._canvas, _HardwareGLCanvas):
+            return self._canvas.render_eye(position, direction)
+        return None
 
     def save_rgb_image(self, target_path: str) -> bool:
         """

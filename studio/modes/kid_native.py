@@ -113,6 +113,7 @@ class KidNativeMode(QWidget):
 
         self.ball_card = QFrame()
         self.ball_card.setObjectName("kidBallCard")
+        self.ball_card.hide()
         ball_lay = QHBoxLayout(self.ball_card)
         ball_lay.setContentsMargins(10, 6, 10, 6)
         self.ball_label = QLabel()
@@ -158,6 +159,11 @@ class KidNativeMode(QWidget):
         )
         self.restart_btn.clicked.connect(self._restart_world)
         w_row2.addWidget(self.restart_btn)
+
+        self.randomize_ball_btn = QPushButton()
+        self.randomize_ball_btn.setEnabled(False)
+        self.randomize_ball_btn.clicked.connect(self.sup.randomize_ball)
+        w_row2.addWidget(self.randomize_ball_btn)
 
         self.reset_pose_btn = QPushButton()
         self.reset_pose_btn.setStyleSheet(
@@ -523,9 +529,10 @@ class KidNativeMode(QWidget):
             return
         self.viewer.load_scene_manifest(manifest)
         self.viewer.set_overlay_status("")
-        has_ball = any("ball" in os.path.basename(m.get("path", "")).lower() for m in manifest.get("meshes", []))
-        self.ball_card.setVisible(has_ball)
-        if has_ball:
+        show_counter = bool(manifest.get("show_ball_counter"))
+        self.ball_card.setVisible(show_counter)
+        self.randomize_ball_btn.setEnabled(show_counter)
+        if show_counter:
             self.ball_label.setText(self.i18n.t("ball_waiting"))
 
     def _on_frame(self, frame: Dict) -> None:
@@ -540,6 +547,8 @@ class KidNativeMode(QWidget):
         state = st.get("state", "ready")
         detail = st.get("detail", "")
         if state == "loading":
+            self.ball_card.hide()
+            self.randomize_ball_btn.setEnabled(False)
             txt = f"{self.i18n.t('status_loading')} {detail}".strip()
             self.status_label.setText(txt)
             self.viewer.set_overlay_status(txt)
@@ -555,13 +564,12 @@ class KidNativeMode(QWidget):
 
     def _on_ball(self, ball: Dict) -> None:
         """Update ball distance/hit telemetry and trigger confetti on new hits."""
-        if not self._active or not ball:
+        if not self._active or not ball or self.ball_card.isHidden():
             return
-        self.ball_card.setVisible(True)
         hits = int(ball.get("hits", 0))
         if hits > self._last_hits:
-            self._last_hits = hits
             self.confetti.burst()
+        self._last_hits = hits
         if not ball.get("touched"):
             self.ball_label.setText(self.i18n.t("ball_waiting"))
         else:
@@ -583,6 +591,7 @@ class KidNativeMode(QWidget):
         self.world_title_lbl.setText(self.i18n.t("world_section"))
         self.custom_world_btn.setText(self.i18n.t("custom_world_btn"))
         self.restart_btn.setText(self.i18n.t("restart_world"))
+        self.randomize_ball_btn.setText(self.i18n.t("randomize_ball"))
         self.reset_pose_btn.setText(self.i18n.t("reset_pose"))
         self.stop_btn.setText(self.i18n.t("stop_robot"))
         self.step_lbl.setText(self.i18n.t("step_label"))
