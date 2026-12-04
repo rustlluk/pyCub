@@ -120,14 +120,17 @@ python studio/presentations/03-gaze-control/record.py
 
 The gaze capture script updates the English and Czech Head panel images and the Exercise 3 left-eye view. The recorder rolls the ball sideways and checks how closely the head follows it. It captures the Studio OpenGL viewport and saves an MP4, WebM, and JPEG poster. Use a graphical session, or prefix the recording command with `xvfb-run -a` on Linux.
 
-Grasping uses the existing simulator demo and a crop of its left-eye view.
+Grasping uses a 960 × 540 Studio simulator recording with a left-eye inset, played at 30 fps and twice the simulation speed.
+To record a new candidate, pass your Exercise 5 solution file and a separate output path to
+`05-grasping/record-preview.py` using `--solution` and `--output`. After reviewing the clip,
+copy the approved MP4 and regenerate its companion media.
 
 ```sh
 assets=studio/presentations/05-grasping/assets
-cp docs/static/videos/exercise_5.mp4 "$assets/exercise-5.mp4"
+cp previews/presentation-5-grasp.mp4 "$assets/exercise-5.mp4"
 ffmpeg -y -i "$assets/exercise-5.mp4" -an -c:v libvpx-vp9 -b:v 0 -crf 30 -pix_fmt yuv420p "$assets/exercise-5.webm"
-ffmpeg -y -ss 38 -i "$assets/exercise-5.mp4" -frames:v 1 -q:v 3 "$assets/exercise-5.jpg"
-ffmpeg -y -ss 2 -i "$assets/exercise-5.mp4" -vf "crop=312:224:140:44" -frames:v 1 -q:v 2 "$assets/eye-view.jpg"
+ffmpeg -y -i "$assets/exercise-5.mp4" -frames:v 1 -q:v 3 "$assets/exercise-5.jpg"
+ffmpeg -y -ss 2 -i "$assets/exercise-5.mp4" -vf "crop=192:144:24:24" -frames:v 1 -q:v 2 "$assets/eye-view.jpg"
 ```
 
 ### Reactive Control and Robotic Skins
@@ -156,7 +159,7 @@ done <<'EOF'
 02-smooth-movements cartesian-circle 1 0.5
 03-gaze-control exercise-3 0 0.5
 04-reactive-control exercise-4 0.35 0.5
-05-grasping exercise-5 36.5 0.2
+05-grasping exercise-5 2.5 0
 EOF
 ```
 

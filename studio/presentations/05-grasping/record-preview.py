@@ -19,8 +19,9 @@ from icub_pybullet.pycub import pyCub, set_visualizer_factory
 from studio.sim_bridge import EmbeddedVisualizerProxy
 from exercises.exercise_5.exercise_5_tester import evaluate_grasp
 
-WIDTH, HEIGHT, FPS = 640, 426, 24
-FRAME_STRIDE, PLAYBACK_FPS = 4, 12  # Two times the simulated speed.
+WIDTH, HEIGHT = 960, 540
+CAPTURE_FPS = 15
+PLAYBACK_FPS = 2 * CAPTURE_FPS
 
 
 class RecordedWorld(pyCub):
@@ -53,7 +54,7 @@ def render(sim, output):
                '-s', f'{WIDTH}x{HEIGHT}', '-r', str(PLAYBACK_FPS), '-i', '-', '-c:v', 'libx264',
                '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(output)]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
-        for q, (pos, orn) in sim.frames[::FRAME_STRIDE]:
+        for q, (pos, orn) in sim.frames:
             for joint, angle in zip(sim.joint_ids, q):
                 sim.resetJointState(sim.robot, joint, angle)
             sim.resetBasePositionAndOrientation(sim.ball, pos, orn)
@@ -62,8 +63,8 @@ def render(sim, output):
             eye = sim.get_camera_images('l_eye')['l_eye']
             rgba = sim.getCameraImage(WIDTH, HEIGHT, view, projection, renderer=bullet.ER_TINY_RENDERER)[2]
             frame = Image.frombytes('RGBA', (WIDTH, HEIGHT), bytes(rgba)).convert('RGB')
-            inset = Image.fromarray(eye[:, :, :3].astype(np.uint8)).resize((144, 108))
-            frame.paste(ImageOps.expand(inset, border=3, fill='white'), (15, 15))
+            inset = Image.fromarray(eye[:, :, :3].astype(np.uint8)).resize((192, 144), Image.Resampling.LANCZOS)
+            frame.paste(ImageOps.expand(inset, border=4, fill='white'), (20, 20))
             encoder.stdin.write(frame.tobytes())
     if encoder.returncode:
         raise RuntimeError('FFmpeg failed to encode preview')
@@ -90,12 +91,12 @@ def main():
                 sim.events = events
                 sim.ball = sim.other_objects[1][0]
                 sim.joint_ids = [j.robot_joint_id for j in sim.joints]
-                sim.stride = round(1 / (FPS * sim.config.simulation_step))
+                sim.stride = round(1 / (CAPTURE_FPS * sim.config.simulation_step))
                 sim.frames = []
                 for _ in range(10):
                     sim.update_simulation()
                 sim.visualizer.render()
-                sim.visualizer._capture_eyes_and_emit(force_emit=True)
+                sim.visualizer.eye_windows['l_eye'].capture()
                 sim.last_render = float('inf')
                 sim.capture()
                 grasper = controller(sim)
@@ -105,7 +106,7 @@ def main():
                 passed, clearance, contact = evaluate_grasp(sim, result)
                 print(f'Tester: passed={passed}, clearance={100*clearance:.2f} cm, hand contact={contact}, '
                       f'return={result}, frames={len(sim.frames)}', flush=True)
-                for _ in range(FPS):
+                for _ in range(CAPTURE_FPS):
                     sim.capture()
                 output = args.output if args.attempts == 1 else args.output.with_name(
                     f'{args.output.stem}-{attempt:02d}-{"pass" if passed else "fail"}{args.output.suffix}'

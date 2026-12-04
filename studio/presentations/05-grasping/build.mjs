@@ -77,11 +77,12 @@ const clip = (label, caption) => `<figure class="photo">
 const clipEn = clip(
   'iCub picks up a green ball from a table',
   'Exercise 5 simulator · The main view shows the right hand lifting the green ball. The small window shows ' +
-    'what the left eye sees.',
+    'what the left eye sees. Playback is at twice the simulation speed.',
 );
 const clipCs = clip(
   'iCub zvedá zelený míček ze stolu',
-  'Simulátor cvičení 5 · V hlavním záběru zvedá pravá ruka zelený míček. Malé okno ukazuje, co vidí levé oko.',
+  'Simulátor cvičení 5 · V hlavním záběru zvedá pravá ruka zelený míček. Malé okno ukazuje, co vidí levé oko. ' +
+    'Záznam se přehrává dvojnásobnou rychlostí.',
 );
 const eyeEn = photo(
   '../03-gaze-control/assets/eye-view-green.png',

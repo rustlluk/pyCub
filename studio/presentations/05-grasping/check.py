@@ -64,7 +64,7 @@ def check(view, filename, count):
 
     assert evaluate(page, """
         [...document.querySelectorAll('video')].every(video =>
-          video.readyState >= 1 && !video.error && video.duration > 40)
+          video.readyState >= 1 && !video.error && video.duration > 6 && video.duration < 7)
     """), (filename, "video metadata")
 
     assert evaluate(page, """

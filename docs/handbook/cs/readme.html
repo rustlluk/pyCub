@@ -377,6 +377,7 @@ python3<span class="w"> </span>docs/build.py<span class="w">          </span><sp
 <li><p>In standalone Open3D mode, visualization with tactile skin active can crash after ~65k steps (see <a class="reference external" href="https://github.com/isl-org/Open3D/issues/4992">Open3D#4992</a>). <code class="docutils literal notranslate"><span class="pre">pyCub</span> <span class="pre">Studio</span></code>’s embedded OpenGL viewport is not affected.</p></li>
 </ul>
 </li>
+<li><p><strong>What units do the eye depth images use?</strong> <code class="docutils literal notranslate"><span class="pre">get_camera_depth_images()</span></code> returns normalized depth from 0 (near) to 1 (far). Pass the pixel’s depth directly to the eye camera’s <code class="docutils literal notranslate"><span class="pre">unproject()</span></code> method. Open3D 0.19 supplies normalized depth directly. Starting with Open3D 0.20, the standalone visualizer converts linear camera-space depth to the same range. Studio gets its normalized depth from PyBullet.</p></li>
 </ol>
 </section>
 <hr class="docutils" />
