@@ -723,9 +723,9 @@ eyes:
           filename: "launch_studio.sh",
           language: "bash",
           description: "Works with both downloaded OS binaries and pip-installed pycub-studio (Python 3.10–3.12).",
-          code: `# Standalone Linux AppImage (no Python install needed):
-chmod +x pyCub-*-Linux-x86_64.AppImage
-./pyCub-*-Linux-x86_64.AppImage --mode kid_scratch --lang cs
+          code: `# Standalone Linux AppImage (replace with the downloaded filename):
+chmod +x pyCub-1.0.0-Linux-x86_64.AppImage
+./pyCub-1.0.0-Linux-x86_64.AppImage --mode kid_scratch --lang cs
 
 # Windows / macOS binaries accept the exact same flags:
 # pyCub.exe --mode normal --run-script my_controller.py
@@ -789,7 +789,7 @@ pycub-studio`,
           arch: "x86_64 & arm64",
           format: ".AppImage & .deb",
           notes: "Portable single-file AppImage or Debian/Ubuntu .deb package.",
-          howTo: "chmod +x *.AppImage && ./pyCub-*.AppImage (or sudo apt install ./*.deb).",
+          howTo: "chmod +x <downloaded>.AppImage && ./<downloaded>.AppImage (or sudo dpkg -i <downloaded>.deb).",
           downloads: [
             { label: "x86_64 .AppImage", assetKey: "linux-x64-appimage" },
             { label: "arm64 .AppImage", assetKey: "linux-arm64-appimage" },
@@ -1473,9 +1473,9 @@ eyes:
           filename: "launch_studio.sh",
           language: "bash",
           description: "Funguje jak se staženými binárkami, tak s balíčkem pycub-studio z PyPI (Python 3.10–3.12).",
-          code: `# Samostatná linuxová binárka AppImage (bez instalace Pythonu):
-chmod +x pyCub-*-Linux-x86_64.AppImage
-./pyCub-*-Linux-x86_64.AppImage --mode kid_scratch --lang cs
+          code: `# Samostatná linuxová binárka AppImage (nahraďte názvem staženého souboru):
+chmod +x pyCub-1.0.0-Linux-x86_64.AppImage
+./pyCub-1.0.0-Linux-x86_64.AppImage --mode kid_scratch --lang cs
 
 # Stejné přepínače přijímá i Windows (.exe) a macOS (.app):
 # pyCub.exe --mode normal --run-script muj_skript.py
@@ -1539,7 +1539,7 @@ pycub-studio`,
           arch: "x86_64 & arm64",
           format: ".AppImage & .deb",
           notes: "Přenosný jediný soubor AppImage nebo Debian/Ubuntu balíček .deb.",
-          howTo: "chmod +x *.AppImage && ./pyCub-*.AppImage (nebo sudo apt install ./*.deb).",
+          howTo: "chmod +x <stažený_soubor>.AppImage && ./<stažený_soubor>.AppImage (nebo sudo dpkg -i <stažený_soubor>.deb).",
           downloads: [
             { label: "x86_64 .AppImage", assetKey: "linux-x64-appimage" },
             { label: "arm64 .AppImage", assetKey: "linux-arm64-appimage" },
