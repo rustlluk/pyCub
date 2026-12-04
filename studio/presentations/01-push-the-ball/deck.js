@@ -1,3 +1,8 @@
+// Format notation in live labs. All markup comes from the local lesson sources.
+function inlineMath(expression) {
+  return `<span class="inline-math">${expression}</span>`;
+}
+
 const slides = [...document.querySelectorAll('.slide')];
 const previous = document.getElementById('previous');
 const next = document.getElementById('next');

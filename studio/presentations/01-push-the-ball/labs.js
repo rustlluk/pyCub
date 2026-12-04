@@ -10,15 +10,22 @@ const blue = '#0065bd';
 const orange = '#c75a16';
 const radians = (degrees) => (degrees * Math.PI) / 180;
 const degrees = (angle) => (angle * 180) / Math.PI;
-const polar = (origin, length, angle) => [origin[0] + length * Math.cos(angle), origin[1] - length * Math.sin(angle)];
+const polar = (origin, length, angle) => [
+  origin[0] + length * Math.cos(angle),
+  origin[1] - length * Math.sin(angle),
+];
 function line(a, b, color, width, extra = '') {
-  return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" ${extra}/>`;
+  return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"
+    stroke="${color}" stroke-width="${width}" stroke-linecap="round" ${extra}/>`;
 }
 function dot(point, radius, fill, stroke) {
   return `<circle cx="${point[0]}" cy="${point[1]}" r="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="3"/>`;
 }
 function setup(el, label) {
-  el.innerHTML = `<div class="lab-title">${label}</div><svg role="img" viewBox="0 0 440 330"></svg><div class="controls"></div><output aria-live="polite"></output>`;
+  el.innerHTML = `<div class="lab-title">${label}</div>
+    <svg role="img" viewBox="0 0 440 330"></svg>
+    <div class="controls"></div>
+    <output aria-live="polite"></output>`;
   return [el.querySelector('svg'), el.querySelector('.controls'), el.querySelector('output')];
 }
 function angleArc(center, radius, from, to, color) {
@@ -90,11 +97,13 @@ function projectionComponents(start, end, subscript, color, labels) {
       position(0.5, -gap - 20),
     ];
     const [labelX, labelY] =
-      candidates.find(([px, py]) => labels.every(([lx, ly]) => Math.abs(px - lx) >= 31 || Math.abs(py - ly) >= 18)) ??
-      candidates[0];
+      candidates.find(([px, py]) =>
+        labels.every(([lx, ly]) => Math.abs(px - lx) >= 31 || Math.abs(py - ly) >= 18),
+      ) ?? candidates[0];
     labels.push([labelX, labelY]);
     markup += `<text class="fk-component" x="${labelX}" y="${labelY}" text-anchor="middle" dominant-baseline="central"
-      style="fill:${color};font-weight:600" stroke="#f6fafb" stroke-width="3" paint-order="stroke">Δ${axis}${subscript}</text>`;
+      style="fill:${color};font-weight:600" stroke="#f6fafb" stroke-width="3"
+      paint-order="stroke">Δ${axis}${subscript}</text>`;
 
     if (length >= 16) {
       const [ux, uy] = [run / length, rise / length];
@@ -144,11 +153,13 @@ function inverseConstruction(x, y, shoulder, elbow, length) {
   const points = [base, joint, target].map((point) => point.join(',')).join(' ');
   const axes = [base, reference]
     .map(
-      ([ox, oy]) => `<path d="M${ox - 18} ${oy} h186 m-5 -3 l5 3 -5 3 M${ox} ${oy + 79} v-173 m-3 5 l3 -5 3 5" fill="none" stroke="#a1b5bf"/>
+      ([ox, oy]) => `<path d="M${ox - 18} ${oy} h186 m-5 -3 l5 3 -5 3 M${ox} ${oy + 79} v-173 m-3 5 l3 -5 3 5"
+      fill="none" stroke="#a1b5bf"/>
     <text x="${ox + 166}" y="${oy + 16}">x</text><text x="${ox + 8}" y="${oy - 88}">y</text>`,
     )
     .join('');
-  const textRows = (rows, left) => rows.map((row, i) => `<text x="${left}" y="${268 + 20 * i}">${row}</text>`).join('');
+  const textRows = (rows, left) =>
+    rows.map((row, i) => `<text x="${left}" y="${268 + 20 * i}">${row}</text>`).join('');
   const directionLabel = (origin, angle, symbol) => {
     const [labelX, labelY] = polar(origin, 37, radians(angle / 2));
     return `<text x="${labelX}" y="${labelY - 5 * Math.sign(angle)}" text-anchor="middle" dominant-baseline="central"
@@ -157,7 +168,8 @@ function inverseConstruction(x, y, shoulder, elbow, length) {
   const xLabelY = reference[1] + (beta > 0 ? 20 : -10);
   const radiusLabel = [base[0] + 0.78 * x * scale - 6, base[1] - 0.78 * y * scale + (elbow > 0 ? -9 : 15)];
   const plot = `<g class="ik-triangles">
-    <text x="16" y="46" font-weight="bold">${leftTitle}</text><text x="236" y="46" font-weight="bold">${rightTitle}</text>
+    <text x="16" y="46" font-weight="bold">${leftTitle}</text>
+    <text x="236" y="46" font-weight="bold">${rightTitle}</text>
     ${line([220, 37], [220, 313], '#c5d5df', 1)}
     ${axes}
     <polygon points="${points}" fill="${violet}" fill-opacity=".12"/>
@@ -227,7 +239,7 @@ function armLab(el, inverse) {
       wrapper.innerHTML = `<span>${label}</span><input aria-label="${label} (${tr(
         'angle in degrees',
         'úhel ve stupních',
-      )})" type="range" min="${min}" max="${max}" value="${val}"><span></span>`;
+      )})" type="range" min="${min}" max="${max}" value="${val}"><span class="inline-math"></span>`;
       const input = wrapper.querySelector('input');
       input.oninput = draw;
       controls.append(wrapper);
@@ -269,7 +281,9 @@ function armLab(el, inverse) {
     const joint = polar(base, length * scale, radians(shoulder));
     const tip = polar(joint, length * scale, radians(forearm));
     const target = [base[0] + x * scale, base[1] - y * scale];
-    let plot = `<path d="M 20 184 H 411 m -5 -3 l 5 3 -5 3 M 161 ${showTriangles && !inverse ? 269 : 304} V 13 m -3 5 l 3 -5 3 5" fill="none" stroke="#a1b5bf"/>
+    const axisStart = showTriangles && !inverse ? 269 : 304;
+    let plot = `<path d="M 20 184 H 411 m -5 -3 l 5 3 -5 3 M 161 ${axisStart} V 13 m -3 5 l 3 -5 3 5"
+      fill="none" stroke="#a1b5bf"/>
       <text x="410" y="202">x</text><text x="174" y="23">y</text>`;
     const measurements = [];
     let components = '';
@@ -321,23 +335,37 @@ function armLab(el, inverse) {
     svg.innerHTML = plot;
     const cmX = decimal((tip[0] - base[0]) / scale);
     const cmY = decimal((base[1] - tip[1]) / scale);
-    const pose = `${tr('Shoulder', 'Rameno')} ${angleLabel(shoulder)} · ${tr('Elbow', 'Loket')} ${angleLabel(elbow)}`;
-    let message = `${tr('Hand', 'Ruka')} ${coords(cmX, cmY)} cm`;
+    const shoulderText = angleLabel(shoulder);
+    const elbowText = angleLabel(elbow);
+    const pose = `${tr('Shoulder', 'Rameno')} ${inlineMath(shoulderText)} · ` +
+      `${tr('Elbow', 'Loket')} ${inlineMath(elbowText)}`;
+    let message = `${tr('Hand', 'Ruka')} ${inlineMath(`${coords(cmX, cmY)} cm`)}`;
     if (inverse) {
       message = reachable
         ? kids
           ? tr('The hand touches the ball!', 'Ruka se dotýká míčku!')
-          : `${tr('Target', 'Cíl')} ${coords(x, y)} cm · ${pose}`
+          : `${tr('Target', 'Cíl')} ${inlineMath(`${coords(x, y)} cm`)} · ${pose}`
         : kids
           ? tr('Fully stretched! The ball is still too far.', 'Ruka je úplně natažená! Míček je pořád moc daleko.')
-          : tr('Target (25, 0) cm · Fully extended, 5 cm short', 'Cíl (25; 0) cm · Při plném natažení chybí 5 cm');
+          : tr(
+              `Target ${inlineMath('(25, 0) cm')} · Fully extended, ${inlineMath('5 cm')} short`,
+              `Cíl ${inlineMath('(25; 0) cm')} · Při plném natažení chybí ${inlineMath('5 cm')}`,
+            );
       if (showTriangles && !reachable)
-        message += tr('. The three sides cannot form a triangle.', '. Tyto tři strany nemohou vytvořit trojúhelník.');
+        message += tr(
+          '. The three sides cannot form a triangle.',
+          '. Tyto tři strany nemohou vytvořit trojúhelník.',
+        );
     }
-    output.textContent = message;
+    output.innerHTML = message;
     svg.setAttribute(
       'aria-label',
-      [pose, `${tr('Hand', 'Ruka')} ${coords(cmX, cmY)} cm`, inverse ? message : '', ...measurements]
+      [
+        `${tr('Shoulder', 'Rameno')} ${shoulderText} · ${tr('Elbow', 'Loket')} ${elbowText}`,
+        `${tr('Hand', 'Ruka')} ${coords(cmX, cmY)} cm`,
+        inverse ? output.textContent : '',
+        ...measurements,
+      ]
         .filter(Boolean)
         .join('. '),
     );
@@ -347,7 +375,9 @@ function armLab(el, inverse) {
 function feedbackLab(el) {
   const [svg, controls, output] = setup(
     el,
-    kids ? tr('Aim for the flag', 'Zamiř na vlajku') : tr('Joint feedback simulator', 'Zpětnovazební řízení kloubu'),
+    kids
+      ? tr('Aim for the flag', 'Zamiř na vlajku')
+      : tr('Joint feedback simulator', 'Zpětnovazební řízení kloubu'),
   );
   const targetAngle = 60,
     base = [125, 245];
@@ -389,17 +419,19 @@ function feedbackLab(el) {
       line(base, tip, blue, 14) +
       dot(base, 11, 'white', blue) +
       dot(tip, 7, 'white', blue);
-    output.textContent = kids
+    const errorAngle = inlineMath(`${number.format(targetAngle - angle)}°`);
+    output.innerHTML = kids
       ? targetAngle - angle < 1
         ? tr('Within one degree of the flag!', 'Do směru k vlajce chybí méně než jeden stupeň!')
         : tr(
-            `Still ${number.format(targetAngle - angle)}° to turn.`,
-            `Zbývá otočit o ${number.format(targetAngle - angle)}°.`,
+            `Still ${errorAngle} to turn.`,
+            `Zbývá otočit o ${errorAngle}.`,
           )
-      : `${tr('Reference', 'Cíl')} 60° · ${tr('Measured', 'Naměřeno')} ${number.format(angle)}° · ${tr(
-          'Error',
-          'Odchylka',
-        )} ${number.format(targetAngle - angle)}°`;
+      : [
+          `${tr('Reference', 'Cíl')} ${inlineMath('60°')}`,
+          `${tr('Measured', 'Naměřeno')} ${inlineMath(`${number.format(angle)}°`)}`,
+          `${tr('Error', 'Odchylka')} ${errorAngle}`,
+        ].join(' · ');
     svg.setAttribute('aria-label', tr('Joint aiming for a flag. ', 'Paže míří k vlajce. ') + output.textContent);
   }
   draw();
@@ -451,7 +483,7 @@ function jogLab(el) {
         : gap > 0
           ? tr('Bend a little more.', 'Ještě trochu ohni loket.')
           : tr('Past the ring. Try straightening.', 'Už jsi za kroužkem. Zkus loket natáhnout.');
-    output.textContent = `${tr('Elbow', 'Loket')} ${angle}° · ${hint}`;
+    output.innerHTML = `${tr('Elbow', 'Loket')} ${inlineMath(`${angle}°`)} · ${hint}`;
     svg.setAttribute('aria-label', output.textContent);
   }
   draw();
@@ -469,7 +501,7 @@ function pushLab(el) {
     </select></label>
     <label>${tr('Rolling distance (cm)', 'Dojezd míčku (cm)')}
       <input type="range" min="10" max="60" step="5" value="30" name="distance">
-      <span data-distance aria-hidden="true"></span>
+      <span class="inline-math" data-distance aria-hidden="true"></span>
     </label>
     <button type="button">${tr('Try the push', 'Zkus odstrčit')}</button>`;
 
@@ -510,8 +542,8 @@ function pushLab(el) {
         : travel === gap
           ? tr('Right at the edge.', 'Přímo na okraji.')
           : tr('Still on the table.', 'Míček zůstal na stole.');
-    output.textContent = tried
-      ? `${outcome} ${tr('Edge distance', 'Vzdálenost k okraji')} ${gap} cm.`
+    output.innerHTML = tried
+      ? `${outcome} ${tr('Edge distance', 'Vzdálenost k okraji')} ${inlineMath(`${gap} cm`)}.`
       : tr(
           'The hand starts behind the ball. Choose a direction and try it.',
           'Ruka začíná za míčkem. Zvol směr a vyzkoušej ho.',

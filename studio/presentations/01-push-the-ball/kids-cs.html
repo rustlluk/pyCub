@@ -8,8 +8,8 @@
     <script src="../theme.js"></script>
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="deck.css">
-    <script defer src="labs.js"></script>
     <script defer src="deck.js"></script>
+    <script defer src="labs.js"></script>
     <script defer src="../fullscreen.js"></script>
   </head>
   <body class="kids">
@@ -71,7 +71,7 @@
           <p>Tipni si, kam se tečka posune, když ohneš loket. Pak posuň jezdec „Loket“.</p>
           <details class="question">
             <summary>Jak z ohnutí poznáš, kde ruka skončí?</summary>
-            <p>Sleduj obě tyčky od ramene až k bílé tečce. Hledání polohy ruky podle ohnutí kloubů se říká přímá kinematika.</p>
+            <p>Sleduj obě tyčky od ramene až k bílé tečce. Hledání polohy ruky podle ohnutí kloubů se říká <b>přímá kinematika</b>.</p>
           </details>
         </article>
         <div class="lab" data-lab="fk"></div>
@@ -85,7 +85,7 @@
           <aside><b>Zkus to!</b> Stiskni „Otočit loket“. Dokážeš oba tvary poskládat ze dvou tužek?</aside>
           <details class="question">
             <summary>Může se loket otočit a ruka zůstat u míčku?</summary>
-            <p>Ano. Vyber míček, na který ruka dosáhne. Dvě různá ohnutí mohou dovést ruku na stejné místo. Hledání těchto ohnutí se říká inverzní kinematika.</p>
+            <p>Ano. Vyber míček, na který ruka dosáhne. Dvě různá ohnutí mohou dovést ruku na stejné místo. Hledání těchto ohnutí se říká <b>inverzní kinematika</b>.</p>
           </details>
         </article>
         <div class="lab" data-lab="ik"></div>
@@ -112,7 +112,7 @@
           <p>Teď stiskni „Šťouchnout“ a rozhoď robota! Potom zkus další krok.</p>
           <details class="question">
             <summary>Uměl se robot i po šťouchnutí přiblížit k vlajce? A víš proč?</summary>
-            <p>Uměl! Zjistí, kde má ruku teď, a podle toho opraví další pohyb. Tomu se říká zpětná vazba.</p>
+            <p>Uměl! Zjistí, kde má ruku teď, a podle toho opraví další pohyb. Tomu se říká <b>zpětná vazba</b>.</p>
           </details>
         </article>
         <div class="lab" data-lab="control"></div>
@@ -123,7 +123,9 @@
           <span class="topic">Dětské ovládání · Tlačítka</span>
           <h1 id="title-6">Zastav ruku v kroužku</h1>
           <p>Dostaň bílou tečku (ruku) do modrého kroužku. Tam má ruka čekat před odstrčením míčku.</p>
-          <p><b>Krok</b> určuje, o kolik stupňů (°) se loket otočí po jednom stisknutí. Zvol krok 15° a stiskni <b>Ohnout</b>. Zkus menší krok 5°, když jsi blízko kroužku. Pokud ho přejedeš, zkus <b>Natáhnout</b>.</p>
+          <p><b>Krok</b> určuje, o kolik stupňů <span class="inline-math">(°)</span> se loket otočí po jednom stisknutí. Zvol
+                      krok <span class="inline-math">15°</span> a stiskni <b>Ohnout</b>. Zkus menší krok <span class="inline-math">5°</span>, když jsi
+                      blízko kroužku. Pokud ho přejedeš, zkus <b>Natáhnout</b>.</p>
           <aside>Až se trefíš, ukaž, kde by měl ležet míček, aby ho další pohyb ruky zasáhl.</aside>
         </article>
         <div class="lab" data-lab="jog"></div>
@@ -161,15 +163,15 @@
         <article>
           <span class="topic">Dětské ovládání · Tlačítka</span>
           <h1 id="title-9">Malý pohyb, nebo velký?</h1>
-          <p><b>Krok</b> říká, o kolik se kloub otočí po jednom stisknutí tlačítka. Značka ° znamená stupně. Rychlost říká, jak rychle se kloub otočí.</p>
+          <p><b>Krok</b> říká, o kolik se kloub otočí po jednom stisknutí tlačítka. Značka ° znamená stupně. <b>Rychlost</b> říká, jak rychle se kloub otočí.</p>
           <details class="question">
-            <summary>Při kterém kroku se ruka posune dál, při 5° nebo 15°?</summary>
-            <p>Při kroku 15°. Větší počet stupňů znamená větší otočení.</p>
+            <summary>Při kterém kroku se ruka posune dál, při <span class="inline-math">5°</span> nebo <span class="inline-math">15°</span>?</summary>
+            <p>Při kroku <span class="inline-math">15°</span>. Větší počet stupňů znamená větší otočení.</p>
           </details>
         </article>
         <figure class="photo">
           <img src="assets/step-speed-cs.png" alt="Panel s nastaveným krokem 5° a rychlostí Pomalu.">
-          <figcaption>Dětské ovládání · Krok 5° a rychlost Pomalu · <a href="assets/step-speed-cs.png" target="_blank" rel="noopener">Zvětšit snímek</a></figcaption>
+          <figcaption>Dětské ovládání · Krok <span class="inline-math">5°</span> a rychlost Pomalu · <a href="assets/step-speed-cs.png" target="_blank" rel="noopener">Zvětšit snímek</a></figcaption>
         </figure>
       </section>
 
@@ -204,7 +206,9 @@
           <span class="topic">Cvičení 1 · Úkol na klikání</span>
           <h1 id="title-12">Odstrč míček tlačítky</h1>
           <p>Míček můžeš odstrčit i v nejjednodušším režimu pyCub Studia, <b>Dětské ovládání (Tlačítka)</b>. Stačí klikat. Přepni do Studia, vyber <b>Stůl s míčkem</b> a klikni na <b>Restartovat svět</b>.</p>
-          <aside>Nejdřív vymysli vlastní pohyby. Kterými tlačítky dostaneš pravou ruku za míček? Před dalším kliknutím počkej, až pohyb skončí. Sleduj <b>Zásahy</b> a údaj <b>Po 2 s</b>, který ukazuje vzdálenost po dvou sekundách simulace od posledního dotyku.</aside>
+          <aside>Nejdřív vymysli vlastní pohyby. Kterými tlačítky dostaneš pravou ruku za míček? Před dalším
+                  kliknutím počkej, až pohyb skončí. Sleduj <b>Zásahy</b> a údaj <b>Po <span class="inline-math">2 s</span></b>, který
+                  ukazuje vzdálenost po dvou sekundách simulace od posledního dotyku.</aside>
           <details class="question">
             <summary>Co se počítá jako zásah?</summary>
             <p>Robot se dotkl míčku. Sleduj, kam se míček kutálí, a zkus ho odstrčit, aniž by ruka narazila do stolu.</p>
@@ -215,10 +219,12 @@
           <summary>Ukaž postup pro odstrčení míčku</summary>
           <figure class="photo sequence">
           <ol>
-            <li>Zvol rychlost <b>Středně</b> a krok <b>30°</b>. V panelu <b>Pravá ruka → Rameno do strany / k tělu</b> klikni na <b>K tělu</b>.</li>
-            <li>Zvol <b>5°</b>. V panelu <b>Tělo → Otáčení těla</b> klikni na <b>Doprava</b>.</li>
-            <li>Zvol <b>15°</b>. V panelu <b>Pravá ruka → Loket</b> klikni na <b>Natáhnout</b>.</li>
-            <li>Vrať krok na <b>30°</b> a v panelu <b>Tělo → Otáčení těla</b> klikni na <b>Doprava</b>. Ruka odstrčí míček do strany.</li>
+            <li>Zvol rychlost <b>Středně</b> a krok <b><span class="inline-math">30°</span></b>. V panelu <b>Pravá ruka → Rameno do
+                  strany / k tělu</b> klikni na <b>K tělu</b>.</li>
+            <li>Zvol <b><span class="inline-math">5°</span></b>. V panelu <b>Tělo → Otáčení těla</b> klikni na <b>Doprava</b>.</li>
+            <li>Zvol <b><span class="inline-math">15°</span></b>. V panelu <b>Pravá ruka → Loket</b> klikni na <b>Natáhnout</b>.</li>
+            <li>Vrať krok na <b><span class="inline-math">30°</span></b> a v panelu <b>Tělo → Otáčení těla</b> klikni na
+                  <b>Doprava</b>. Ruka odstrčí míček do strany.</li>
           </ol>
           <figcaption>Před vyzkoušením těchto pohybů restartuj svět.</figcaption>
         </figure>

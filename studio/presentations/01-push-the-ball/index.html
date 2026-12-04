@@ -8,8 +8,8 @@
     <script src="../theme.js"></script>
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="deck.css">
-    <script defer src="labs.js"></script>
     <script defer src="deck.js"></script>
+    <script defer src="labs.js"></script>
     <script defer src="../fullscreen.js"></script>
   </head>
   <body class="university">
@@ -88,11 +88,13 @@
           <div class="equation">
             <math display="block">
               <mi>x</mi><mo>=</mo><msub><mi>L</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo>
-              <msub><mi>L</mi><mn>2</mn></msub><mi>cos</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo>)</mo>
+              <msub><mi>L</mi><mn>2</mn></msub><mi>cos</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo>
+                <msub><mi>q</mi><mn>2</mn></msub><mo>)</mo>
             </math>
             <math display="block">
               <mi>y</mi><mo>=</mo><msub><mi>L</mi><mn>1</mn></msub><mi>sin</mi><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo>
-              <msub><mi>L</mi><mn>2</mn></msub><mi>sin</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo>)</mo>
+              <msub><mi>L</mi><mn>2</mn></msub><mi>sin</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo>
+                <msub><mi>q</mi><mn>2</mn></msub><mo>)</mo>
             </math>
           </div>
           <details class="definitions">
@@ -103,20 +105,25 @@
               <dt><span class="inline-math"><var>q</var><sub>1</sub>, <var>q</var><sub>2</sub></span></dt>
               <dd>Shoulder angle from the horizontal and forearm angle relative to the upper arm, respectively.</dd>
               <dt><span class="inline-math"><var>L</var><sub>1</sub>, <var>L</var><sub>2</sub></span></dt>
-              <dd>Lengths of the upper arm and forearm. Each is 10 cm here.</dd>
+              <dd>Lengths of the upper arm and forearm. Each is <span class="inline-math">10 cm</span> here.</dd>
               <dt><span class="inline-math">cos, sin</span></dt>
-              <dd>Cosine gives the horizontal fraction of a link’s length and sine the vertical fraction, for an angle measured from the x-axis.</dd>
+              <dd>Cosine gives the horizontal fraction of a link’s length and sine the vertical fraction, for an angle measured from the <var class="axis">x</var>-axis.</dd>
             </dl>
           </details>
           <details class="question">
-            <summary>Both links are 10 cm long. Where does the hand land at (0°, 90°)?</summary>
-            <p>The first link takes you 10 cm across and the second 10 cm up. The hand lands at <b>(10, 10) cm</b>.</p>
+            <summary>Both links are <span class="inline-math">10 cm</span> long. Where does the hand land at <span class="inline-math">(0°, 90°)</span>?</summary>
+            <p>The first link takes you <span class="inline-math">10 cm</span> across and the second <span class="inline-math">10 cm</span> up. The
+                    hand lands at <b><span class="inline-math">(10, 10) cm</span></b>.</p>
           </details>
           <details class="derivation question">
             <summary>How do the triangles give these equations?</summary>
-            <p>Turn on <b>Show triangles and measurements</b>. Each coloured link is the longest side of a right triangle. The dashed sides give its horizontal and vertical displacements, Δ<var>x</var> and Δ<var>y</var>. Left and down count as negative.</p>
-            <p>Let <var>θ</var> be the angle from the positive <var class="axis">x</var> direction and <var>L</var> the link length. The ratios are <span class="inline-math">cos <var>θ</var> = Δ<var>x</var> / <var>L</var></span> and <span class="inline-math">sin <var>θ</var> = Δ<var>y</var> / <var>L</var></span>. Multiply by <var>L</var> to get <span class="inline-math">Δ<var>x</var> = <var>L</var> cos <var>θ</var></span> and <span class="inline-math">Δ<var>y</var> = <var>L</var> sin <var>θ</var></span>.</p>
-            <p>Use <span class="inline-math"><var>θ</var> = <var>q</var><sub>1</sub></span> for link 1 and <span class="inline-math"><var>θ</var> = <var>q</var><sub>1</sub> + <var>q</var><sub>2</sub></span> for link 2. Add the blue and orange horizontal terms for <var class="axis">x</var>, and the vertical terms for <var class="axis">y</var>.</p>
+            <p>Turn on <b>Show triangles and measurements</b>. Each coloured link is the longest side of a right
+                    triangle. The dashed sides give its horizontal and vertical displacements,
+                    <span class="inline-math">Δ<var>x</var></span> and <span class="inline-math">Δ<var>y</var></span>. Left and down count as negative.</p>
+            <p>Let <span class="inline-math"><var>θ</var></span> be the angle from the positive <var class="axis">x</var> direction and <span class="inline-math"><var>L</var></span> the link length. The ratios are <span class="inline-math">cos <var>θ</var> = Δ<var>x</var> / <var>L</var></span> and <span class="inline-math">sin <var>θ</var> = Δ<var>y</var> / <var>L</var></span>. Multiply by <span class="inline-math"><var>L</var></span> to get <span class="inline-math">Δ<var>x</var> = <var>L</var> cos <var>θ</var></span> and <span class="inline-math">Δ<var>y</var> = <var>L</var> sin <var>θ</var></span>.</p>
+            <p>Use <span class="inline-math"><var>θ</var> = <var>q</var><sub>1</sub></span> for link 1 and
+                    <span class="inline-math"><var>θ</var> = <var>q</var><sub>1</sub> + <var>q</var><sub>2</sub></span> for link 2. Add
+                    the blue and orange horizontal terms for <var class="axis">x</var>, and the vertical terms for <var class="axis">y</var>.</p>
           </details>
         </article>
         <div class="lab" data-lab="fk-triangles"></div>
@@ -126,8 +133,38 @@
         <article>
           <span class="topic">Inverse kinematics</span>
           <h1 id="title-3">One point, two elbows</h1>
-          <p>Start with the hand target and work backward to the joint angles. Pick the target at (10, 10) cm and flip the elbow in the diagram.</p>
-          <div class="equation">
+          <p>Start with the hand target and work backward to the joint angles. Pick the target at
+                  <span class="inline-math">(10, 10) cm</span> and flip the elbow in the diagram.</p>
+          <details class="definitions">
+            <summary>Terms and notation</summary>
+            <dl>
+              <dt><span class="inline-math"><var>x</var>, <var>y</var></span></dt>
+              <dd>Target hand coordinates from the shoulder in centimetres.</dd>
+              <dt><span class="inline-math"><var>q</var><sub>1</sub>, <var>q</var><sub>2</sub></span></dt>
+              <dd>Shoulder angle from the horizontal and forearm angle relative to the upper arm, respectively.</dd>
+              <dt><span class="inline-math"><var>L</var><sub>1</sub>, <var>L</var><sub>2</sub></span></dt>
+              <dd>Lengths of the upper arm and forearm. Each is <span class="inline-math">10 cm</span> here.</dd>
+              <dt><span class="inline-math"><var>c</var>, arccos, ±</span></dt>
+              <dd>The formula gives <span class="inline-math"><var>c</var> = cos <var>q</var><sub>2</sub></span>. Arccos recovers the
+                      angle magnitude. The two signs give the two elbow bends where both are possible.</dd>
+              <dt><span class="inline-math"><var>α</var>, <var>β</var></span></dt>
+              <dd>On the left, <span class="inline-math"><var>α</var></span> points from the shoulder to the target. On the right,
+                      <span class="inline-math"><var>β</var></span> points from the shoulder to the hand with the upper arm pointing
+                      straight right and the elbow still bent by the same amount. Measure both angles from horizontal
+                      right. Counterclockwise angles are positive.</dd>
+              <dt><span class="inline-math">atan2(<var>y</var>, <var>x</var>)</span></dt>
+              <dd>Signed angle from the positive <var class="axis">x</var>-axis for a point <span class="inline-math">(<var>x</var>, <var>y</var>)</span>.
+                      The vertical coordinate goes first and the horizontal coordinate goes second.</dd>
+            </dl>
+          </details>
+          <details class="question">
+            <summary>Can two different poses reach the same point?</summary>
+            <p>Yes. Both <span class="inline-math">(0°, 90°)</span> and <span class="inline-math">(90°, −90°)</span> put the hand at
+                    <span class="inline-math">(10, 10) cm</span>. On the robot, check which configuration stays within the joint limits.</p>
+          </details>
+          <details class="derivation question">
+            <summary>How do we work out the two joint angles?</summary>
+            <div class="equation">
             <math display="block">
               <mi>c</mi><mo>=</mo><mfrac>
                 <mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo>
@@ -155,32 +192,22 @@
               <mi>sin</mi><msub><mi>q</mi><mn>2</mn></msub>
             </math>
           </div>
-          <details class="definitions">
-            <summary>Terms and notation</summary>
-            <dl>
-              <dt><span class="inline-math"><var>x</var>, <var>y</var></span></dt>
-              <dd>Target hand coordinates from the shoulder in centimetres.</dd>
-              <dt><span class="inline-math"><var>q</var><sub>1</sub>, <var>q</var><sub>2</sub></span></dt>
-              <dd>Shoulder angle from the horizontal and forearm angle relative to the upper arm, respectively.</dd>
-              <dt><span class="inline-math"><var>L</var><sub>1</sub>, <var>L</var><sub>2</sub></span></dt>
-              <dd>Lengths of the upper arm and forearm. Each is 10 cm here.</dd>
-              <dt><span class="inline-math"><var>c</var>, arccos, ±</span></dt>
-              <dd>The formula gives <var>c</var> = cos <var>q</var><sub>2</sub>. Arccos recovers the angle magnitude. The two signs give the two elbow bends where both are possible.</dd>
-              <dt><span class="inline-math"><var>α</var>, <var>β</var></span></dt>
-              <dd>On the left, α points from the shoulder to the target. On the right, β points from the shoulder to the hand with the upper arm pointing straight right and the elbow still bent by the same amount. Measure both angles from horizontal right. Counterclockwise angles are positive.</dd>
-              <dt><span class="inline-math">atan2(<var>y</var>, <var>x</var>)</span></dt>
-              <dd>Signed angle from the positive x-axis for a point (x, y). The vertical coordinate goes first and the horizontal coordinate goes second.</dd>
-            </dl>
-          </details>
-          <details class="question">
-            <summary>Can two different poses reach the same point?</summary>
-            <p>Yes. Both (0°, 90°) and (90°, −90°) put the hand at (10, 10) cm. On the robot, check which configuration stays within the joint limits.</p>
-          </details>
-          <details class="derivation question">
-            <summary>How do we work out the two joint angles?</summary>
-            <p>Turn on <b>Show triangles</b>. On the left, the dashed side from shoulder to target has length <var>r</var>, with <span class="inline-math"><var>r</var><sup>2</sup> = <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup></span>. The angle inside the triangle at the elbow is <span class="inline-math">180° − |<var>q</var><sub>2</sub>|</span>. The bars give the magnitude of the bend. The law of cosines gives <span class="inline-math"><var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> = <math><msubsup><mi>L</mi><mn>1</mn><mn>2</mn></msubsup></math> + <math><msubsup><mi>L</mi><mn>2</mn><mn>2</mn></msubsup></math> + 2 <var>L</var><sub>1</sub> <var>L</var><sub>2</sub> cos <var>q</var><sub>2</sub></span>.</p>
-            <p>Isolate <span class="inline-math">cos <var>q</var><sub>2</sub></span> to get <var>c</var>. Taking <span class="inline-math">arccos(<var>c</var>)</span> gives the size of the bend, and both signs give the same cosine. With 10 cm links and a target at (10, 10) cm, <span class="inline-math"><var>c</var> = 0</span>, so <span class="inline-math"><var>q</var><sub>2</sub> = ±90°</span>.</p>
-            <p>The target direction on the left is <span class="inline-math"><var>α</var> = atan2(<var>y</var>, <var>x</var>)</span>. The hand direction on the right is <span class="inline-math"><var>β</var> = atan2(<var>y</var><sub>0</sub>, <var>x</var><sub>0</sub>)</span>, where <span class="inline-math"><var>x</var><sub>0</sub></span> and <span class="inline-math"><var>y</var><sub>0</sub></span> are the hand coordinates in the right diagram. Rotate the shoulder by the angle difference <span class="inline-math"><var>q</var><sub>1</sub> = <var>α</var> − <var>β</var></span>.</p>
+            <p>Turn on <b>Show triangles</b>. On the left, the dashed side from shoulder to target has length
+                      <span class="inline-math"><var>r</var></span>, with
+                      <span class="inline-math"><var>r</var><sup>2</sup> = <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup></span>.
+                      The angle inside the triangle at the elbow is <span class="inline-math">180° − |<var>q</var><sub>2</sub>|</span>.
+                      The bars give the magnitude of the bend. The law of cosines gives
+                      <span class="inline-math"><var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> = <math><msubsup><mi>L</mi><mn>1</mn><mn>2</mn></msubsup></math> + <math><msubsup><mi>L</mi><mn>2</mn><mn>2</mn></msubsup></math> + 2 <var>L</var><sub>1</sub> <var>L</var><sub>2</sub> cos <var>q</var><sub>2</sub></span>.</p>
+            <p>Isolate <span class="inline-math">cos <var>q</var><sub>2</sub></span> to get <span class="inline-math"><var>c</var></span>. Taking
+                      <span class="inline-math">arccos(<var>c</var>)</span> gives the size of the bend, and both signs give the same
+                      cosine. With <span class="inline-math">10 cm</span> links and a target at <span class="inline-math">(10, 10) cm</span>,
+                      <span class="inline-math"><var>c</var> = 0</span>, so <span class="inline-math"><var>q</var><sub>2</sub> = ±90°</span>.</p>
+            <p>The target direction on the left is
+                      <span class="inline-math"><var>α</var> = atan2(<var>y</var>, <var>x</var>)</span>. The hand direction on the right
+                      is <span class="inline-math"><var>β</var> = atan2(<var>y</var><sub>0</sub>, <var>x</var><sub>0</sub>)</span>,
+                      where <span class="inline-math"><var>x</var><sub>0</sub></span> and <span class="inline-math"><var>y</var><sub>0</sub></span> are
+                      the hand coordinates in the right diagram. Rotate the shoulder by the angle difference
+                      <span class="inline-math"><var>q</var><sub>1</sub> = <var>α</var> − <var>β</var></span>.</p>
           </details>
         </article>
         <div class="lab" data-lab="ik-triangles"></div>
@@ -190,7 +217,8 @@
         <article>
           <span class="topic">Workspace</span>
           <h1 id="title-4">Can the arm reach every target?</h1>
-          <p>For this ideal arm with unrestricted joints, a target at distance <var>r</var> from the shoulder is reachable when</p>
+          <p>For this ideal arm with unrestricted joints, a target at distance <span class="inline-math"><var>r</var></span> from
+                  the shoulder is reachable when</p>
           <div class="equation">
             <math display="block">
               <mo>|</mo><msub><mi>L</mi><mn>1</mn></msub><mo>−</mo><msub><mi>L</mi><mn>2</mn></msub><mo>|</mo>
@@ -210,13 +238,20 @@
             </dl>
           </details>
           <details class="question">
-            <summary>What happens at the 20 cm limit?</summary>
-            <p>The two 10 cm links line up. At this <b>singularity</b>, the hand loses one direction of instantaneous motion. The far target lies beyond that limit.</p>
+            <summary>What happens at the <span class="inline-math">20 cm</span> limit?</summary>
+            <p>The two <span class="inline-math">10 cm</span> links line up. At this <b>singularity</b>, the hand loses one
+                    direction of instantaneous motion. The far target lies beyond that limit.</p>
           </details>
           <details class="derivation question">
             <summary>Where do the reach limits come from?</summary>
-            <p>Straighten the elbow and both links point in the same direction. Their lengths add to give the farthest reach, <span class="inline-math"><var>L</var><sub>1</sub> + <var>L</var><sub>2</sub></span>. Fold the elbow all the way and the links point in opposite directions. The nearest reach is their absolute difference, <span class="inline-math">|<var>L</var><sub>1</sub> − <var>L</var><sub>2</sub>|</span>.</p>
-            <p>As the elbow bends, the distance changes continuously between these two limits. In the ideal arm, turning the shoulder lets you reach any direction at that distance. With two 10 cm links, <span class="inline-math">0 cm ≤ <var>r</var> ≤ 20 cm</span>, so the 25 cm target is 5 cm beyond reach.</p>
+            <p>Straighten the elbow and both links point in the same direction. Their lengths add to give the
+                    farthest reach, <span class="inline-math"><var>L</var><sub>1</sub> + <var>L</var><sub>2</sub></span>. Fold the elbow
+                    all the way and the links point in opposite directions. The nearest reach is their absolute
+                    difference, <span class="inline-math">|<var>L</var><sub>1</sub> − <var>L</var><sub>2</sub>|</span>.</p>
+            <p>As the elbow bends, the distance changes continuously between these two limits. In the ideal arm,
+                    turning the shoulder lets you reach any direction at that distance. With two <span class="inline-math">10 cm</span>
+                    links, <span class="inline-math">0 cm ≤ <var>r</var> ≤ 20 cm</span>, so the <span class="inline-math">25 cm</span> target is
+                    <span class="inline-math">5 cm</span> beyond reach.</p>
           </details>
         </article>
         <div class="lab" data-lab="ik"></div>
@@ -230,7 +265,8 @@
           <div class="equation">
             <math display="block">
               <msub><mi>q</mi><mi>r</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
-              <mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo><msub><mi>q</mi><mtext>start</mtext></msub>
+              <mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo><msub><mi>q</mi>
+                <mtext>start</mtext></msub>
               <mo>+</mo><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><msub><mi>q</mi><mtext>goal</mtext></msub>
             </math>
             <math display="block">
@@ -243,7 +279,7 @@
               <dt>IK</dt>
               <dd>Inverse kinematics finds joint angles for a target hand pose.</dd>
               <dt><span class="inline-math"><var>q</var><sub><var>r</var></sub>(<var>t</var>)</span></dt>
-              <dd>Reference joint angle at time <var>t</var>. Apply the same rule to each joint.</dd>
+              <dd>Reference joint angle at time <span class="inline-math"><var>t</var></span>. Apply the same rule to each joint.</dd>
               <dt><span class="inline-math"><var>q</var><sub>start</sub>, <var>q</var><sub>goal</sub></span></dt>
               <dd>Starting angle and goal angle for that joint.</dd>
               <dt><span class="inline-math"><var>s</var>(<var>t</var>)</span></dt>
@@ -265,7 +301,9 @@
         <article>
           <span class="topic">Feedback control</span>
           <h1 id="title-6">Measure the gap. Correct it.</h1>
-          <p>A joint sensor measures the current angle <var>q</var>. The controller compares it with the reference <var>q</var><sub><var>r</var></sub> and commands the actuator. The next measurement closes the loop.</p>
+          <p>A joint sensor measures the current angle <span class="inline-math"><var>q</var></span>. The controller compares it
+                  with the reference <span class="inline-math"><var>q</var><sub><var>r</var></sub></span> and commands the actuator. The
+                  next measurement closes the loop.</p>
           <div class="equation">
             <math display="block">
               <mi>e</mi><mo>=</mo><msub><mi>q</mi><mi>r</mi></msub><mo>−</mo><mi>q</mi>
@@ -288,7 +326,8 @@
           </details>
           <details class="question">
             <summary>What happens to the command as the joint gets closer?</summary>
-            <p>The error <var>e</var> gets smaller, so the controller asks for a lower speed. At the target, the ideal controller commands zero speed.</p>
+            <p>The error <span class="inline-math"><var>e</var></span> gets smaller, so the controller asks for a lower speed. At
+                    the target, the ideal controller commands zero speed.</p>
           </details>
         </article>
         <div class="lab" data-lab="control"></div>
@@ -298,7 +337,8 @@
         <article>
           <span class="topic">Studio practical</span>
           <h1 id="title-7">Measure a reach in pyCub</h1>
-          <p>In Studio, open <b>Normal Mode</b> and start with the Cartesian ball example. With its initialized <code>client</code>, try a 2 cm lift in the world frame.</p>
+          <p>In Studio, open <b>Normal Mode</b> and start with the Cartesian ball example. With its initialized
+                  <code>client</code>, try a <span class="inline-math">2 cm</span> lift in the world frame.</p>
           <pre class="python"><code>start = client.end_effector.<span class="function">get_position</span>()
 goal = start.pos.<span class="function">copy</span>()
 goal[<span class="number">2</span>] += <span class="number">0.02</span>
@@ -307,7 +347,8 @@ end = client.end_effector.<span class="function">get_position</span>()
 <span class="function">print</span>(goal[<span class="number">2</span>] - end.pos[<span class="number">2</span>])</code></pre>
           <details class="question">
             <summary>What does the printed number tell you?</summary>
-            <p>The signed error along <var class="axis">z</var> in metres. The example imports <code>Pose</code>. To check the entire reach, compare <var class="axis">x</var>, <var class="axis">y</var> and orientation as well.</p>
+            <p>The signed error along <var class="axis">z</var> in metres. The example imports <code>Pose</code>. To check the
+                    entire reach, compare <var class="axis">x</var>, <var class="axis">y</var> and orientation as well.</p>
           </details>
         </article>
         <figure class="photo">
@@ -323,7 +364,7 @@ end = client.end_effector.<span class="function">get_position</span>()
           <p>The solver returns angles, but the hand stops short of the ball.</p>
           <details class="question">
             <summary>Which measurement would you check first?</summary>
-            <p>Use forward kinematics on the proposed angles to check where the hand should end up. Then compare the requested and measured angles. If the angles differ, check for contact or an unfinished move.</p>
+            <p>Use <b>forward kinematics</b> on the proposed angles to check where the hand should end up. Then compare the requested and measured angles. If the angles differ, check for contact or an unfinished move.</p>
           </details>
           <details class="question">
             <summary>What needs updating if the ball moves?</summary>
@@ -341,7 +382,9 @@ end = client.end_effector.<span class="function">get_position</span>()
           <span class="topic">Normal Mode · Joint control</span>
           <h1 id="title-9">Give the elbow a target angle</h1>
           <p>In Normal Mode, replace the example moves inside <code>main()</code> with this snippet. Keep the line that creates <code>client</code>. Press F5 to run.</p>
-          <p>We want another 0.25 rad of bend (about 14°). The command takes an absolute angle, so add the increment to the measured starting position. The <code>velocity</code> argument caps the speed in rad/s.</p>
+          <p>We want another <span class="inline-math">0.25 rad</span> of bend (about <span class="inline-math">14°</span>). The command takes
+                    an absolute angle, so add the increment to the measured starting position. The <code>velocity</code>
+                    argument caps the speed in <span class="inline-math">rad/s</span>.</p>
           <details class="question">
             <summary>What should the console print if the elbow reaches its target?</summary>
             <p>The difference between <code>target</code> and <code>actual</code> should be close to zero. Both angles are in radians.</p>
@@ -363,12 +406,17 @@ actual = client.<span class="function">get_joint_state</span>(joint)[<span class
         <article>
           <span class="topic">Normal Mode · Joint control</span>
           <h1 id="title-10">How far in half a second?</h1>
-          <p>Run this second snippet from the same starting pose. This time the command asks for 0.5 rad/s. How far the elbow turns depends on how long that command runs.</p>
-          <p><code>fixedTimeStep</code> is the number of simulated seconds per physics step. Take its reciprocal to get steps per second. Multiply by the desired duration and round to whole steps. In the exercise world, 240 steps per second gives 120 steps for 0.5 s.</p>
-          <p>Elapsed simulation time is the step count times <code>dt</code>. With perfect velocity tracking, the turn would be <span class="inline-math">0.5 rad/s × 0.5 s = 0.25 rad</span>.</p>
+          <p>Run this second snippet from the same starting pose. This time the command asks for
+                    <span class="inline-math">0.5 rad/s</span>. How far the elbow turns depends on how long that command runs.</p>
+          <p><code>fixedTimeStep</code> is the number of simulated seconds per physics step. Take its
+                    reciprocal to get steps per second. Multiply by the desired duration and round to whole steps. In
+                    the exercise world, 240 steps per second gives 120 steps for <span class="inline-math">0.5 s</span>.</p>
+          <p>Elapsed simulation time is the step count times <code>dt</code>. With perfect velocity tracking,
+                    the turn would be <span class="inline-math">0.5 rad/s × 0.5 s = 0.25 rad</span>.</p>
           <details class="question">
             <summary>What happened in a test run?</summary>
-            <p>The measured change was about −0.20 rad. pyCub limits motor effort in velocity mode. With gravity acting on the arm, the elbow turned opposite to the command.</p>
+            <p>The measured change was about <span class="inline-math">−0.20 rad</span>. pyCub limits motor effort in velocity
+                      mode. With gravity acting on the arm, the elbow turned opposite to the command.</p>
           </details>
         </article>
         <figure class="photo snippet">
@@ -399,16 +447,22 @@ end = client.<span class="function">get_joint_state</span>(joint)[<span class="n
         <article>
           <span class="topic">Normal Mode · Joint control</span>
           <h1 id="title-11">Same target, two speeds</h1>
-          <p>These two position-control runs both ask for 0.25 rad of extra elbow bend. The blue run limits speed to 0.25 rad/s and the orange run allows 1 rad/s.</p>
-          <p>Start at 0.20 rad on the vertical axis and follow the dotted line to the two dots. Follow each dotted guide down to read the time on the horizontal axis.</p>
+          <p>These two position-control runs both ask for <span class="inline-math">0.25 rad</span> of extra elbow bend. The
+                    blue run limits speed to <span class="inline-math">0.25 rad/s</span> and the orange run allows
+                    <span class="inline-math">1 rad/s</span>.</p>
+          <p>Start at <span class="inline-math">0.20 rad</span> on the vertical axis and follow the dotted line to the two
+                    dots. Follow each dotted guide down to read the time on the horizontal axis.</p>
           <details class="question">
-            <summary>When does each run reach an elbow angle change of 0.20 rad?</summary>
-            <p>The orange run reaches it at about <b>0.20 s</b> and the blue run at <b>0.80 s</b>. Both settle at the same target change of 0.25 rad.</p>
+            <summary>When does each run reach an elbow angle change of <span class="inline-math">0.20 rad</span>?</summary>
+            <p>The orange run reaches it at about <b><span class="inline-math">0.20 s</span></b> and the blue run at
+                      <b><span class="inline-math">0.80 s</span></b>. Both settle at the same target change of
+                      <span class="inline-math">0.25 rad</span>.</p>
           </details>
         </article>
         <figure class="photo">
           <img src="assets/elbow-response-en.png" alt="Dotted guides mark an angle change of 0.20 rad. The orange trace reaches it at 0.20 s and the blue trace at 0.80 s. Both settle at a change of 0.25 rad.">
-          <figcaption>Right elbow angle change (rad) over simulation time (s) · Speed limits of 0.25 and 1 rad/s</figcaption>
+          <figcaption>Right elbow angle change (rad) over simulation time (s) · Speed limits
+                  of <span class="inline-math">0.25</span> and <span class="inline-math">1 rad/s</span></figcaption>
         </figure>
       </section>
 
@@ -417,7 +471,7 @@ end = client.<span class="function">get_joint_state</span>(joint)[<span class="n
           <span class="topic">Exercise 1 · Push the Ball</span>
           <h1 id="title-12">Plan the contact</h1>
           <p>The ball starts in the same place on every run. Choose a push direction and place the right hand on the opposite side of the ball. Plan an approach above the tabletop, then a stroke through the contact point.</p>
-          <p>With joint control, choose joint angles and use forward kinematics to check the hand path. With Cartesian control, choose hand poses and let inverse kinematics find joint targets.</p>
+          <p>With <b>joint control</b>, choose joint angles and use forward kinematics to check the hand path. With <b>Cartesian control</b>, choose hand poses and let inverse kinematics find joint targets.</p>
           <details class="question">
             <summary>Where should the hand be just before contact?</summary>
             <p>Place it on the side opposite the push direction so the stroke passes through the ball. Check clearance for the forearm as well as the hand.</p>
@@ -437,7 +491,8 @@ end = client.<span class="function">get_joint_state</span>(joint)[<span class="n
           <span class="topic">Push direction</span>
           <h1 id="title-13">Choose an edge before you push</h1>
           <p>This top-down model treats the ball as a point that rolls straight for a set distance. Choose an edge to place the hand on the opposite side.</p>
-          <aside>Try the same 30 cm roll toward the top and bottom edges. Then find the smallest setting that clears each edge.</aside>
+          <aside>Try the same <span class="inline-math">30 cm</span> roll toward the top and bottom edges. Then find the smallest
+                  setting that clears each edge.</aside>
           <p>In the simulator, contact speed and friction affect how far the ball rolls.</p>
         </article>
         <div class="lab" data-lab="push"></div>
@@ -447,16 +502,20 @@ end = client.<span class="function">get_joint_state</span>(joint)[<span class="n
         <article>
           <span class="topic">Exercise 1 · Assignment</span>
           <h1 id="title-14">Push the ball as far as you can</h1>
-          <p>In pyCub Studio’s <b>Normal Mode</b>, open <b>Examples &amp; Exercises → Course Exercises (1–5) → Exercise 1</b>. Implement <code>push_the_ball(client)</code> in <a href="../../../exercises/exercise_1/exercise_1.py">exercise_1.py</a>.</p>
+          <p>In pyCub Studio’s <b>Normal Mode</b>, open <b>Examples &amp; Exercises → Course Exercises (1–5) →
+                  Exercise 1</b>. Implement <code>push_the_ball(client)</code> in
+                  <a href="../../../exercises/exercise_1/exercise_1.py">exercise_1.py</a>.</p>
           <p>Push the ball as far as possible from the table. The ball starts in the same place every time. Use joint position or Cartesian control with the supplied client. Keep the function and file names and leave gravity on.</p>
-          <p>Keep the robot clear of the table and limit joint speed to 10 rad/s. Robot self-contact is allowed.</p>
+          <p>Keep the robot clear of the table and limit joint speed to <span class="inline-math">10 rad/s</span>. Robot
+                  self-contact is allowed.</p>
           <p><a href="../../../docs/handbook/exercise_1.html">Handbook assignment</a></p>
         </article>
         <figure class="photo sequence">
           <ol>
             <li>Return as soon as the movement finishes. Skip extra <code>sleep()</code> or <code>update_simulation()</code> calls after the push.</li>
-            <li>Select <b>Run Exercise Tester</b>. It advances the simulation by 2 seconds and measures the shortest gap <var>d</var> from the ball to any part of the table in metres.</li>
-            <li>Earn twice the distance in points, up to 3 points. A gap of 1.5 m earns all 3 points.</li>
+            <li>Select <b>Run Exercise Tester</b>. It advances the simulation by 2 seconds and measures the shortest
+                  gap <span class="inline-math"><var>d</var></span> from the ball to any part of the table in metres.</li>
+            <li>Earn twice the distance in points, up to 3 points. A gap of <span class="inline-math">1.5 m</span> earns all 3 points.</li>
           </ol>
           <figcaption>Test your push</figcaption>
         </figure>

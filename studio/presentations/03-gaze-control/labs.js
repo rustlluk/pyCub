@@ -42,8 +42,14 @@ for (const panel of document.querySelectorAll('[data-lab="aim"], [data-lab="came
       <li class="ball-key">${labels.target}</li>
     </ul>
     <div class="controls">
-      <label>${labels.ball}<input name="ball" type="range" min="-55" max="55" value="${camera ? 12 : 28}"><span data-value="ball" aria-hidden="true"></span></label>
-      <label>${labels.head}<input name="head" type="range" min="-55" max="55" value="-8"><span data-value="head" aria-hidden="true"></span></label>
+      <label>${labels.ball}
+        <input name="ball" type="range" min="-55" max="55" value="${camera ? 12 : 28}">
+        <span class="inline-math" data-value="ball" aria-hidden="true"></span>
+      </label>
+      <label>${labels.head}
+        <input name="head" type="range" min="-55" max="55" value="-8">
+        <span class="inline-math" data-value="head" aria-hidden="true"></span>
+      </label>
       ${camera ? `<button type="button" class="correct-gaze">${cs ? 'Opravit pohled' : 'Correct gaze'}</button>` : ''}
     </div>
     <output aria-live="polite"></output>`;
@@ -117,18 +123,18 @@ for (const panel of document.querySelectorAll('[data-lab="aim"], [data-lab="came
     ball.setAttribute('aria-valuetext', ballText);
     head.setAttribute('aria-valuetext', headText);
 
-    result.textContent = kids
+    result.innerHTML = kids
       ? turn === 0
         ? labels.aligned
         : turn < 0
           ? labels.left
           : labels.right
-      : `${labels.angle} ${Math.abs(turn)}° · ${labels.correction} ${signedAngle(turn)}`;
+      : `${labels.angle} ${inlineMath(`${Math.abs(turn)}°`)} · ${labels.correction} ${inlineMath(signedAngle(turn))}`;
 
     const a = radians(headAngle - 90);
     const b = radians(ballAngle - 90);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (camera) result.textContent += ` · ${drawCamera(a, turn)}`;
+    if (camera) result.append(` · ${drawCamera(a, turn)}`);
 
     // Guide arc for the target slider.
     ctx.beginPath();

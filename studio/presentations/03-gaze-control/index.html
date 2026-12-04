@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="../01-push-the-ball/deck.css">
     <link rel="stylesheet" href="gaze.css">
-    <script defer src="labs.js"></script>
     <script defer src="../01-push-the-ball/deck.js"></script>
+    <script defer src="labs.js"></script>
     <script defer src="../fullscreen.js"></script>
   </head>
   <body class="university">
@@ -38,7 +38,7 @@
         <article>
           <span class="topic">Exercise 3</span>
           <h1 id="title-0">Gaze <em>control</em></h1>
-          <p>Gaze is the direction iCub is looking. In Exercise 3, a ball rolls on a table and iCub turns its neck to keep looking at it.</p>
+          <p><b>Gaze</b> is the direction iCub is looking. In Exercise 3, a ball rolls on a table and iCub turns its neck to keep looking at it.</p>
           <details class="question">
             <summary>How can you tell when iCub is looking right at the ball?</summary>
             <p>The blue line from the head and the red line to the ball point in the same direction.</p>
@@ -74,7 +74,10 @@
         <article>
           <span class="topic">Active vision</span>
           <h1 id="title-2">Why keep looking at the ball?</h1>
-          <p>A camera sees only a limited part of the scene. This model shows a 50° horizontal field of view, the angle between the left and right edges of what the camera can see. Each <b>Correct gaze</b> click removes about half the signed error using the target direction supplied by the simulator.</p>
+          <p>A camera sees only a limited part of the scene. This model shows a <span class="inline-math">50°</span> <b>horizontal
+                    field of view</b>, the angle between the left and right edges of what the camera can see. Each
+                    <b>Correct gaze</b> click removes about half the signed error using the target direction supplied by
+                    the simulator.</p>
           <details class="question">
             <summary>Can a camera keep measuring the ball after it leaves the frame?</summary>
             <p>Once the ball leaves the frame, image-based tracking needs to find it again. In Exercise 3 the simulator supplies the target direction independently of the camera image.</p>
@@ -87,11 +90,15 @@
         <article>
           <span class="topic">Current and desired directions</span>
           <h1 id="title-3">Measure the gap between two rays</h1>
-          <p>Both inputs are vectors of length 1 in the simulator’s fixed coordinate frame. <code>head_direction</code> (<var class="vector">g</var>) is the head’s local <var class="axis">z</var>-axis rotated into the world. <code>head_ball_direction</code> (<var class="vector">b</var>) points from the head to the ball.</p>
+          <p>Both inputs are vectors of length <span class="inline-math">1</span> in the simulator’s fixed coordinate frame.
+                    <code>head_direction</code> (<span class="inline-math"><var class="vector">g</var></span>) is the head’s local
+                    <var class="axis">z</var>-axis rotated into the world. <code>head_ball_direction</code>
+                    (<span class="inline-math"><var class="vector">b</var></span>) points from the head to the ball.</p>
           <div class="equation">
             <math display="block">
               <mi>θ</mi><mo>=</mo><mi>atan2</mi><mo>(</mo>
-              <mo>‖</mo><mi class="vector" mathvariant="normal">g</mi><mo>×</mo><mi class="vector" mathvariant="normal">b</mi><mo>‖</mo><mo>,</mo>
+              <mo>‖</mo><mi class="vector" mathvariant="normal">g</mi><mo>×</mo>
+                <mi class="vector" mathvariant="normal">b</mi><mo>‖</mo><mo>,</mo>
               <mi class="vector" mathvariant="normal">g</mi><mo>⋅</mo><mi class="vector" mathvariant="normal">b</mi><mo>)</mo>
             </math>
           </div>
@@ -102,7 +109,8 @@
               <dt><span class="inline-math"><var class="vector">g</var>, <var class="vector">b</var></span></dt>
               <dd>Unit vectors pointing along the gaze and from the head to the ball, respectively.</dd>
               <dt><span class="inline-math"><var>θ</var></span></dt>
-              <dd>Unsigned angle between the rays, from 0 to <var>π</var> radians (180°).</dd>
+              <dd>Unsigned angle between the rays, from <span class="inline-math">0</span> to <span class="inline-math"><var>π</var></span>
+                    radians <span class="inline-math">(180°)</span>.</dd>
               <dt><span class="inline-math">×, ‖…‖</span></dt>
               <dd>Cross product, then vector length. For these unit vectors the result is 0 for aligned rays and 1 for perpendicular rays.</dd>
               <dt><span class="inline-math">⋅</span></dt>
@@ -112,8 +120,10 @@
             </dl>
           </details>
           <details class="question">
-            <summary>Set the ball to +20° and the head to +10°, then +30°. What stays the same?</summary>
-            <p>The opening angle is 10° both times. The signed turn changes from +10° to −10°. The lab shows yaw from above.</p>
+            <summary>Set the ball to <span class="inline-math">+20°</span> and the head to <span class="inline-math">+10°</span>, then
+                    <span class="inline-math">+30°</span>. What stays the same?</summary>
+            <p>The opening angle is <span class="inline-math">10°</span> both times. The signed turn changes from
+                    <span class="inline-math">+10°</span> to <span class="inline-math">−10°</span>. The lab shows yaw from above.</p>
           </details>
         </article>
         <div class="lab" data-lab="aim"></div>
@@ -123,23 +133,30 @@
         <article>
           <span class="topic">Neck joints</span>
           <h1 id="title-4">Decide which way to turn</h1>
-          <p>An opening angle of 10° can mean the ball is on either side of the gaze ray. The sign of the correction tells you which way to turn.</p>
-          <p>The ball rolls in the table plane (<var class="axis">x</var>, <var class="axis">y</var>). Even at constant height its direction from the head changes in 3D. <code>neck_yaw</code> turns the head sideways, and <code>neck_pitch</code> tilts it up or down.</p>
+          <p>An opening angle of <span class="inline-math">10°</span> can mean the ball is on either side of the gaze ray. The
+                    sign of the correction tells you which way to turn.</p>
+          <p>The ball rolls in the table plane (<var class="axis">x</var>, <var class="axis">y</var>). Even at constant height its direction
+                    from the head changes in 3D. <code>neck_yaw</code> turns the head sideways, and
+                    <code>neck_pitch</code> tilts it up or down.</p>
           <aside>Test it by yourself in the simulator</aside>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>hypot(x, y)</dt>
-              <dd>Horizontal length of the direction vector, √(x² + y²).</dd>
+              <dt><span class="inline-math">hypot(<var>x</var>, <var>y</var>)</span></dt>
+              <dd>Horizontal length of the direction vector,
+                      <span class="inline-math">√(<var>x</var><sup>2</sup> + <var>y</var><sup>2</sup>)</span>.</dd>
             </dl>
           </details>
         </article>
         <figure class="photo sequence">
           <ol>
-            <li><b>Azimuth</b> · <code>atan2(y, x)</code> gives the heading of a ray’s horizontal projection.</li>
-            <li><b>Elevation</b> · <code>atan2(z, hypot(x, y))</code> gives its angle above or below horizontal.</li>
+            <li><b>Azimuth</b> · <span class="inline-math">atan2(<var>y</var>, <var>x</var>)</span> gives the heading of a ray’s
+                  horizontal projection.</li>
+            <li><b>Elevation</b> · <span class="inline-math">atan2(<var>z</var>, hypot(<var>x</var>, <var>y</var>))</span> gives its
+                  angle above or below horizontal.</li>
           </ol>
-          <figcaption>Angles of a direction (x, y, z), with z pointing up</figcaption>
+          <figcaption>Angles of a direction <span class="inline-math">(<var>x</var>, <var>y</var>, <var>z</var>)</span>,
+                  with <var class="axis">z</var> pointing up</figcaption>
         </figure>
       </section>
 
@@ -166,7 +183,7 @@
           <span class="topic">Exercise 3 · Assignment</span>
           <h1 id="title-6">Implement gaze()</h1>
           <p>Switch to pyCub Studio and open <b>Normal Mode (Full IDE &amp; .py)</b>. Choose <b>Examples &amp; Exercises → Course Exercises (1–5) → Exercise 3</b>.</p>
-          <p>Fill in <code>gaze(client, head_direction, head_ball_direction)</code> in <code>exercise_3.py</code>. Both vectors have unit length. The first is the current gaze and the second points from the head to the ball as it moves in x and y.</p>
+          <p>Fill in <code>gaze(client, head_direction, head_ball_direction)</code> in <code>exercise_3.py</code>. Both vectors have unit length. The first is the current gaze and the second points from the head to the ball as it moves in <var class="axis">x</var> and <var class="axis">y</var>.</p>
           <p>Use the supplied client, keep the function and file names, and leave gravity on. Control the neck with non-blocking commands, using <code>wait=False</code> for position moves or using velocity control. Leave all <code>update_simulation()</code> calls to the tester.</p>
           <p><a href="../../../docs/handbook/exercise_3.html">Handbook assignment</a> · <a href="../../../exercises/exercise_3/exercise_3.py">Starter file</a></p>
         </article>
@@ -189,8 +206,13 @@
         </article>
         <figure class="photo sequence">
           <ol>
-            <li><b>Mean absolute error</b> · Below 0.5° loses 0%, 0.5° to below 1° loses 50%, 1° to below 5° loses 75%, and 5° or more loses 100%.</li>
-            <li><b>Peak error</b> · Below 2° loses 0%, 2° to below 5° loses 25%, 5° to below 10° loses 50%, and 10° or more loses 100%.</li>
+            <li><b>Mean absolute error</b> · Below <span class="inline-math">0.5°</span> loses <span class="inline-math">0%</span>,
+                  <span class="inline-math">0.5°</span> to below <span class="inline-math">1°</span> loses <span class="inline-math">50%</span>, <span class="inline-math">1°</span>
+                  to below <span class="inline-math">5°</span> loses <span class="inline-math">75%</span>, and <span class="inline-math">5°</span> or more loses
+                  <span class="inline-math">100%</span>.</li>
+            <li><b>Peak error</b> · Below <span class="inline-math">2°</span> loses <span class="inline-math">0%</span>, <span class="inline-math">2°</span> to below
+                  <span class="inline-math">5°</span> loses <span class="inline-math">25%</span>, <span class="inline-math">5°</span> to below <span class="inline-math">10°</span>
+                  loses <span class="inline-math">50%</span>, and <span class="inline-math">10°</span> or more loses <span class="inline-math">100%</span>.</li>
           </ol>
           <figcaption>Penalties per trial</figcaption>
         </figure>

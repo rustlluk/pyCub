@@ -25,7 +25,7 @@ def evaluate(page, script):
 
 
 def check(view, filename, count):
-    print(f"Checking {filename} at width {view.width()}", flush=True)
+    print(f"Checking {filename} at {view.width()} × {view.height()}", flush=True)
     loop = QEventLoop()
     loaded = []
     def finish(ok):
@@ -85,27 +85,34 @@ def check(view, filename, count):
             return false;
           }
 
-          const pickup = document.querySelector('[data-lab=pickup]');
-          const grip = pickup.querySelector('button');
-          grip.click();
-          if (!set(pickup, 'lift', 5).endsWith('0 cm.')) return false;
-          grip.click();
-          set(pickup, 'lift', 0);
-          set(pickup, 'offset', 0);
-          grip.click();
-          if (!set(pickup, 'lift', 5).endsWith('5 cm.')) return false;
-          grip.click();
-          if (!pickup.querySelector('output').textContent.endsWith('0 cm.')) return false;
-          if (document.body.classList.contains('kids')) return true;
+          if (document.body.classList.contains('kids')) {
+            const pickup = document.querySelector('[data-lab=pickup]');
+            const grip = pickup.querySelector('button');
+            grip.click();
+            if (!set(pickup, 'lift', 5).endsWith('0 cm.')) return false;
+            grip.click();
+            set(pickup, 'lift', 0);
+            set(pickup, 'offset', 0);
+            grip.click();
+            if (!set(pickup, 'lift', 5).endsWith('5 cm.')) return false;
+            grip.click();
+            if (!pickup.querySelector('output').textContent.endsWith('0 cm.')) return false;
+            return true;
+          }
           const wrench = document.querySelector('[data-lab=wrench]');
           const quality = document.querySelector('[data-lab=quality]');
           const posture = document.querySelector('[data-lab=posture]');
-          return set(wrench, 'torque', 0.30).endsWith(cs ? 'Mimo GWS' : 'Outside GWS') &&
+          const beforeFlex = posture.querySelector('canvas').toDataURL();
+          set(posture, 'flex', 1);
+          const hinged = document.querySelector('[data-lab=hinged-pickup]');
+          set(hinged, 'height', 1);
+          set(hinged, 'closure', 100);
+          return posture.querySelector('canvas').toDataURL() !== beforeFlex &&
+            set(hinged, 'height', 6).endsWith('5 cm.') &&
+            set(wrench, 'torque', 0.30).endsWith(cs ? 'Mimo GWS' : 'Outside GWS') &&
             set(wrench, 'force', 0.20).endsWith(cs ? 'Dosažitelné' : 'Achievable') &&
-            set(quality, 'mu', 1).endsWith(cs ? '0,71 N' : '0.71 N') &&
-            set(posture, 'bias', 20).endsWith(cs
-              ? 'Ukazovák 30° · Prostředník 30° · Prsteník 50° · Malík 50°'
-              : 'Index 30° · Middle 30° · Ring 50° · Little 50°');
+            set(quality, 'mu', 1).includes(cs ? '0,71 N' : '0.71 N') &&
+            quality.querySelector('output .inline-math sup')?.textContent === '2';
         })()
     """), (filename, "interactive labs")
 
@@ -115,11 +122,11 @@ if __name__ == "__main__":
         for key in ("XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_CONFIG_HOME"):
             os.environ[key] = work
         app = QApplication([])
-        view = QWebEngineView()
-        view.show()
-        for width, height in [(1366, 768), (390, 844)]:
+        for width, height in [(1920, 1080), (1920, 960), (1366, 768), (390, 844)]:
+            view = QWebEngineView()
+            view.show()
             view.resize(width, height)
             for suffix in ("", "-cs"):
-                check(view, f"index{suffix}.html", 12)
-                check(view, f"kids{suffix}.html", 5)
+                check(view, f"index{suffix}.html", 13)
+                check(view, f"kids{suffix}.html", 9)
         print("All four editions passed at desktop and mobile sizes.")

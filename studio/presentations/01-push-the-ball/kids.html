@@ -8,8 +8,8 @@
     <script src="../theme.js"></script>
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="deck.css">
-    <script defer src="labs.js"></script>
     <script defer src="deck.js"></script>
+    <script defer src="labs.js"></script>
     <script defer src="../fullscreen.js"></script>
   </head>
   <body class="kids">
@@ -71,7 +71,7 @@
           <p>Guess where the dot will go when you turn the elbow. Now move the elbow slider.</p>
           <details class="question">
             <summary>How do the bends tell you where the hand will land?</summary>
-            <p>Follow both sticks from the shoulder to the white dot. Finding the hand from the bends is called forward kinematics.</p>
+            <p>Follow both sticks from the shoulder to the white dot. Finding the hand from the bends is called <b>forward kinematics</b>.</p>
           </details>
         </article>
         <div class="lab" data-lab="fk"></div>
@@ -85,7 +85,7 @@
           <aside><b>Try it.</b> Press “Flip elbow.” Can you make both shapes with two pencils?</aside>
           <details class="question">
             <summary>Can the elbow flip while the hand stays on the ball?</summary>
-            <p>Yes. Try a ball within reach. Two different bends can land the hand on the same spot. Finding those bends is called inverse kinematics.</p>
+            <p>Yes. Try a ball within reach. Two different bends can land the hand on the same spot. Finding those bends is called <b>inverse kinematics</b>.</p>
           </details>
         </article>
         <div class="lab" data-lab="ik"></div>
@@ -112,7 +112,7 @@
           <p>Now press “Give it a nudge” to throw the robot off course! Then try another step.</p>
           <details class="question">
             <summary>Did the robot still get closer to the flag after the nudge? Do you know why?</summary>
-            <p>Yes! It checks where its hand is now and adjusts its next move. That is called feedback.</p>
+            <p>Yes! It checks where its hand is now and adjusts its next move. That is called <b>feedback</b>.</p>
           </details>
         </article>
         <div class="lab" data-lab="control"></div>
@@ -123,7 +123,9 @@
           <span class="topic">Kid GUI · Buttons</span>
           <h1 id="title-6">Stop the hand in the ring</h1>
           <p>Move the white dot (the hand) into the blue ring. That’s where you want the hand to wait before pushing the ball.</p>
-          <p><b>Step</b> sets how many degrees (°) the elbow turns with each press. Choose 15° and press <b>Bend</b>. Try the smaller 5° step when you’re close to the ring. If you go past it, try <b>Straighten</b>.</p>
+          <p><b>Step</b> sets how many degrees <span class="inline-math">(°)</span> the elbow turns with each press. Choose
+                    <span class="inline-math">15°</span> and press <b>Bend</b>. Try the smaller <span class="inline-math">5°</span> step when you’re
+                    close to the ring. If you go past it, try <b>Straighten</b>.</p>
           <aside>Once you land in the ring, point to where the ball would need to be for the next move to hit it.</aside>
         </article>
         <div class="lab" data-lab="jog"></div>
@@ -161,15 +163,15 @@
         <article>
           <span class="topic">Kid GUI · Buttons</span>
           <h1 id="title-9">A little bend or a big bend?</h1>
-          <p><b>Step</b> tells the joint how far to turn with one press of a button. The ° sign means degrees. Speed tells the joint how quickly to turn.</p>
+          <p><b>Step</b> tells the joint how far to turn with one press of a button. The ° sign means degrees. <b>Speed</b> tells the joint how quickly to turn.</p>
           <details class="question">
-            <summary>Which step will move the hand farther, 5° or 15°?</summary>
-            <p>The 15° step. More degrees means a bigger turn.</p>
+            <summary>Which step will move the hand farther, <span class="inline-math">5°</span> or <span class="inline-math">15°</span>?</summary>
+            <p>The <span class="inline-math">15°</span> step. More degrees means a bigger turn.</p>
           </details>
         </article>
         <figure class="photo">
           <img src="assets/step-speed-en.png" alt="Step and speed panel with 5° and Slow selected.">
-          <figcaption>Kid GUI · Step set to 5° and speed set to Slow · <a href="assets/step-speed-en.png" target="_blank" rel="noopener">Enlarge image</a></figcaption>
+          <figcaption>Kid GUI · Step set to <span class="inline-math">5°</span> and speed set to Slow · <a href="assets/step-speed-en.png" target="_blank" rel="noopener">Enlarge image</a></figcaption>
         </figure>
       </section>
 
@@ -204,7 +206,9 @@
           <span class="topic">Exercise 1 · Click-only challenge</span>
           <h1 id="title-12">Push the ball with buttons</h1>
           <p>You can push the ball in the simplest pyCub Studio mode, <b>Kid GUI (Buttons)</b>, just by clicking. Switch to Studio, choose <b>Table with a ball</b> and click <b>Restart World</b>.</p>
-          <aside>Try your own moves first. Which buttons bring the right hand behind the ball? Let each move finish before trying the next. Check <b>Hits</b> and <b>After 2 s</b>, measured two simulated seconds after the last touch.</aside>
+          <aside>Try your own moves first. Which buttons bring the right hand behind the ball? Let each move
+                  finish before trying the next. Check <b>Hits</b> and <b>After <span class="inline-math">2 s</span></b>, measured two
+                  simulated seconds after the last touch.</aside>
           <details class="question">
             <summary>What counts as a hit?</summary>
             <p>The robot touched the ball. Watch where the ball goes and try for a clean push with the arm clear of the table.</p>
@@ -215,10 +219,12 @@
           <summary>Show one way to push the ball</summary>
           <figure class="photo sequence">
           <ol>
-            <li>Choose <b>Medium</b> speed and a <b>30°</b> step. In <b>Right arm → Shoulder out / in</b>, click <b>In</b>.</li>
-            <li>Choose <b>5°</b>. In <b>Body → Turn body</b>, click <b>Right</b>.</li>
-            <li>Choose <b>15°</b>. In <b>Right arm → Elbow</b>, click <b>Straighten</b>.</li>
-            <li>Choose <b>30°</b> again and click <b>Right</b> in <b>Body → Turn body</b> to sweep the ball sideways.</li>
+            <li>Choose <b>Medium</b> speed and a <b><span class="inline-math">30°</span></b> step. In <b>Right arm → Shoulder out /
+                  in</b>, click <b>In</b>.</li>
+            <li>Choose <b><span class="inline-math">5°</span></b>. In <b>Body → Turn body</b>, click <b>Right</b>.</li>
+            <li>Choose <b><span class="inline-math">15°</span></b>. In <b>Right arm → Elbow</b>, click <b>Straighten</b>.</li>
+            <li>Choose <b><span class="inline-math">30°</span></b> again and click <b>Right</b> in <b>Body → Turn body</b> to sweep
+                  the ball sideways.</li>
           </ol>
           <figcaption>Restart the world before trying these moves.</figcaption>
         </figure>

@@ -98,8 +98,8 @@ ${indent(visual, 8)}
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="${shared}deck.css">${stylesheet ? `
     <link rel="stylesheet" href="${stylesheet}">` : ''}
-    <script defer src="labs.js"></script>
     <script defer src="${shared}deck.js"></script>
+    <script defer src="labs.js"></script>
     <script defer src="../fullscreen.js"></script>
   </head>
   <body class="${kidsEdition ? 'kids' : 'university'}">

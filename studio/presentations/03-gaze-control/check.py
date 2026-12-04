@@ -25,7 +25,7 @@ def evaluate(page, script):
 
 
 def check(view, filename, count):
-    print(f"Checking {filename} at width {view.width()}", flush=True)
+    print(f"Checking {filename} at {view.width()} × {view.height()}", flush=True)
     loop = QEventLoop()
     loaded = []
     def finish(ok):
@@ -112,9 +112,9 @@ if __name__ == "__main__":
         for key in ("XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_CONFIG_HOME"):
             os.environ[key] = work
         app = QApplication([])
-        view = QWebEngineView()
-        view.show()
-        for width, height in [(1366, 768), (390, 844)]:
+        for width, height in [(1920, 1080), (1920, 960), (1366, 768), (390, 844)]:
+            view = QWebEngineView()
+            view.show()
             view.resize(width, height)
             for suffix in ("", "-cs"):
                 check(view, f"index{suffix}.html", 8)

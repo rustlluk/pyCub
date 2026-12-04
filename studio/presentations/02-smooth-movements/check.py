@@ -27,7 +27,7 @@ def evaluate(page, script):
 
 
 def check(view, filename, count):
-    print(f"Checking {filename} at width {view.width()}", flush=True)
+    print(f"Checking {filename} at {view.width()} × {view.height()}", flush=True)
     loop = QEventLoop()
     view.loadFinished.connect(loop.quit)
     view.load(QUrl.fromLocalFile(str(FOLDER / filename)))
@@ -47,7 +47,8 @@ def check(view, filename, count):
                 [...slide.querySelectorAll('img')].every(img => img.naturalWidth > 0) &&
                 [...slide.querySelectorAll('.equation:has(math)')]
                   .every(equation => equation.scrollWidth <= equation.clientWidth + 1) &&
-                document.documentElement.scrollWidth <= innerWidth + 1;
+                document.documentElement.scrollWidth <= innerWidth + 1 &&
+                (innerWidth < 1920 || document.documentElement.scrollHeight <= innerHeight + 1);
             }})()
         """), (filename, i)
 
@@ -144,9 +145,9 @@ if __name__ == "__main__":
         for key in ("XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_CONFIG_HOME"):
             os.environ[key] = work
         app = QApplication([])
-        view = QWebEngineView()
-        view.show()
-        for width, height in [(1366, 768), (390, 844)]:
+        for width, height in [(1920, 1080), (1920, 960), (1366, 768), (390, 844)]:
+            view = QWebEngineView()
+            view.show()
             view.resize(width, height)
             for suffix in ("", "-cs"):
                 check(view, f"index{suffix}.html", 15)

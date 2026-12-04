@@ -77,7 +77,7 @@
       ${
         keys.length
           ? `<ul class="legend">${keys
-              .map(([style, name]) => `<li><span class="${style}"></span>${name}</li>`)
+              .map(([style, name]) => `<li><span class="swatch ${style}"></span>${name}</li>`)
               .join('')}</ul>`
           : ''
       }
@@ -303,11 +303,15 @@
     { name: label('Leg', 'Noha'), targets: [leftLeg] },
     { name: label('Arm', kids ? 'Ruka' : 'Paže'), targets: [rightArm] },
     { name: label('Leg and arm', kids ? 'Noha a ruka' : 'Noha a paže'), targets: [leftLeg, rightArm] },
-    { name: label('Leg and both arms', kids ? 'Noha a obě ruce' : 'Noha a obě paže'), targets: [leftLeg, leftArm, rightArm] },
+    {
+      name: label('Leg and both arms', kids ? 'Noha a obě ruce' : 'Noha a obě paže'),
+      targets: [leftLeg, leftArm, rightArm],
+    },
   ];
+  const dropLabel = kids ? label('Drop balls', 'Pustit míčky') : label('Play recording', 'Přehrát záznam');
   const dropControls =
     dropExamples.map(({ name }) => `<button type="button" aria-pressed="false">${name}</button>`).join('') +
-    `<button type="button" class="drop-balls" disabled>${kids ? label('Drop balls', 'Pustit míčky') : label('Play recording', 'Přehrát záznam')}</button>`;
+    `<button type="button" class="drop-balls" disabled>${dropLabel}</button>`;
 
   function connectDropControls(panel, output, select, drop) {
     const options = [...panel.querySelectorAll('button[aria-pressed]')];
@@ -319,11 +323,15 @@
         options.forEach((option) => option.setAttribute('aria-pressed', option === button));
         select(index);
         dropButton.disabled = false;
-        output.textContent = kids ? label('Ready to drop', 'Míčky jsou připravené.') : label('Ready to play', 'Připraveno k přehrání.');
+        output.textContent = kids
+          ? label('Ready to drop', 'Míčky jsou připravené.')
+          : label('Ready to play', 'Připraveno k přehrání.');
       }),
     );
     dropButton.addEventListener('click', () => drop(active));
-    output.textContent = kids ? label('Choose an example.', 'Vyber si pokus.') : label('Select a scenario.', 'Vyberte scénář.');
+    output.textContent = kids
+      ? label('Choose an example.', 'Vyber si pokus.')
+      : label('Select a scenario.', 'Vyberte scénář.');
   }
 
   function ballDropLab(panel) {
@@ -398,14 +406,19 @@
   }
 
   function simulatorDropLab(panel) {
-    const caption = label('Simulator footage · 0.625× speed', 'Záznam ze simulátoru · rychlost 0,625×');
+    const caption = label(
+      `Simulator footage · ${inlineMath('0.625×')} speed`,
+      `Záznam ze simulátoru · rychlost ${inlineMath('0,625×')}`,
+    );
     const playError = label('Could not play the clip.', 'Záznam se nepodařilo přehrát.');
     panel.innerHTML = `
       <div class="lab-title">${caption}</div>
-      <video muted playsinline preload="auto" poster="assets/drop-1.jpg" aria-label="${caption}"></video>
+      <video muted playsinline preload="auto" poster="assets/drop-1.jpg"></video>
       <div class="controls">${dropControls}</div>
       <output aria-live="polite"></output>`;
     const video = panel.querySelector('video');
+    const videoLabel = panel.querySelector('.lab-title').textContent;
+    video.setAttribute('aria-label', videoLabel);
     const output = panel.querySelector('output');
     connectDropControls(
       panel,
@@ -414,7 +427,7 @@
         const path = `assets/drop-${index + 1}`;
         video.pause();
         video.poster = `${path}.jpg`;
-        video.setAttribute('aria-label', `${caption} · ${dropExamples[index].name}`);
+        video.setAttribute('aria-label', `${videoLabel} · ${dropExamples[index].name}`);
         video.innerHTML = `<source src="${path}.webm" type="video/webm">
         <source src="${path}.mp4" type="video/mp4">`;
         video.load();
@@ -433,7 +446,9 @@
       if (video.currentTime > 0 && !video.ended) output.textContent = label('Paused', 'Pozastaveno');
     });
     video.addEventListener('ended', () => {
-      output.textContent = kids ? label('Ready to replay', 'Míčky můžeš pustit znovu.') : label('Ready to replay', 'Připraveno k opětovnému přehrání.');
+      output.textContent = kids
+        ? label('Ready to replay', 'Míčky můžeš pustit znovu.')
+        : label('Ready to replay', 'Připraveno k opětovnému přehrání.');
     });
   }
 
@@ -469,7 +484,7 @@
       .map(
         ([name, title, min, max, initial]) => `<label class="slider"><span>${title}</span>
       <input type="range" name="${name}" min="${min}" max="${max}" value="${initial}">
-      <span aria-hidden="true"></span></label>`,
+      <span class="inline-math" aria-hidden="true"></span></label>`,
       )
       .join('');
     const { ctx, output } = diagram(
@@ -534,8 +549,9 @@
   }
 
   function renderMatrix(readout, title, symbol, rows, units = '') {
+    const unitLabel = units ? ` ${inlineMath(`(${units})`)}` : '';
     readout.innerHTML = `
-      <div class="matrix-label">${title} <var>${symbol}</var>${units ? ` <span>(${units})</span>` : ''}</div>
+      <div class="matrix-label">${title} ${inlineMath(`<var>${symbol}</var>`)}${unitLabel}</div>
       <math><mo>[</mo><mtable columnalign="right">${rows
         .map((row) => `<mtr>${row.map((value) => `<mtd><mn>${signedDecimal(value)}</mn></mtd>`).join('')}</mtr>`)
         .join('')}</mtable><mo>]</mo></math>`;
@@ -549,7 +565,7 @@
       [],
       `<label class="slider"><span>${label('Joint count', 'Počet kloubů')}</span>
         <input type="range" name="joints" min="2" max="7" value="2">
-        <span data-joint-count aria-hidden="true"></span>
+        <span class="inline-math" data-joint-count aria-hidden="true"></span>
       </label>
       <div class="joint-sliders"></div>`,
     );
@@ -595,7 +611,7 @@
           <input type="range" data-joint="${i}" min="${i === 0 ? -20 : -120}" max="${
             i === 0 ? 20 : 120
           }" value="${angle}">
-          <span aria-hidden="true"></span>
+          <span class="inline-math" aria-hidden="true"></span>
         </label>`;
         })
         .join('');
@@ -662,9 +678,11 @@
     const initialOffsets = withDamping ? { x: 15, y: 0 } : { x: -4, y: 26 };
     const offsets = ['x', 'y']
       .map(
-        (name) => `<label class="slider"><span>${label('Offset', 'Posun')} <var class="axis">${name}</var> (cm)</span>
+        (
+          name,
+        ) => `<label class="slider"><span>${label('Offset', 'Posun')} <var class="axis">${name}</var> (cm)</span>
       <input type="range" name="${name}" min="-100" max="100" value="${initialOffsets[name]}">
-      <span data-offset="${name}" aria-hidden="true"></span></label>`,
+      <span class="inline-math" data-offset="${name}" aria-hidden="true"></span></label>`,
       )
       .join('');
     const { ctx, output } = diagram(
@@ -684,9 +702,9 @@
       </select></label>
       ${
         withDamping
-          ? `<label class="slider"><span><var>λ</var> (m/rad)</span>
+          ? `<label class="slider"><span>${inlineMath('<var>λ</var> (m/rad)')}</span>
         <input type="range" name="lambda" min="0" max="0.40" step="0.01" value="0">
-        <span data-value="lambda" aria-hidden="true"></span>
+        <span class="inline-math" data-value="lambda" aria-hidden="true"></span>
       </label>`
           : ''
       }
@@ -789,7 +807,9 @@
               angles[1],
             )}°</span>`
           : '',
-        currentScale === null ? '' : `<span class="inline-math"><var>α</var> = ${signedDecimal(currentScale)}</span>`,
+        currentScale === null
+          ? ''
+          : `<span class="inline-math"><var>α</var> = ${signedDecimal(currentScale)}</span>`,
       ]
         .filter(Boolean)
         .join(' · ');
@@ -893,7 +913,8 @@
             // Remove motion along the full Jacobian's joint-space null vector.
             const row = arm.jacobian.reduce((a, b) => (Math.hypot(...a) > Math.hypot(...b) ? a : b));
             const nullVector = [row[1], -row[0], row[0] - row[1]];
-            const projection = rates.reduce((sum, v, i) => sum + v * nullVector[i], 0) / Math.hypot(...nullVector) ** 2;
+            const projection =
+              rates.reduce((sum, v, i) => sum + v * nullVector[i], 0) / Math.hypot(...nullVector) ** 2;
             nullVector.forEach((v, i) => {
               rates[i] -= v * projection;
             });
@@ -945,7 +966,10 @@
     const damped = panel.dataset.lab === 'arm-damped';
     const { ctx, output } = diagram(
       panel,
-      label('Planar arm · Link lengths 0.45 m and 0.38 m', 'Rovinné rameno · Délky článků 0,45 m a 0,38 m'),
+      label(
+        `Planar arm · Link lengths ${inlineMath('0.45 m')} and ${inlineMath('0.38 m')}`,
+        `Rovinné rameno · Délky článků ${inlineMath('0,45 m')} a ${inlineMath('0,38 m')}`,
+      ),
       label(
         'A planar arm with arrows at the tip for the requested and achieved velocity.',
         'Rovinné rameno se šipkami požadované a výsledné rychlosti na jeho konci.',
@@ -955,23 +979,24 @@
           'target',
           adjustableSpeed
             ? label('Desired velocity along', 'Požadovaná rychlost ve směru') + ' <var class="axis">+x</var>'
-            : label('Requested +0.10 m/s along', 'Požadavek +0,10 m/s v ose') + ' <var class="axis">x</var>',
+            : label(`Requested ${inlineMath('+0.10 m/s')} along`, `Požadavek ${inlineMath('+0,10 m/s')} v ose`) +
+              ' <var class="axis">x</var>',
         ],
         ['retreat', label('Achieved velocity', 'Výsledná rychlost')],
       ],
       `<label class="slider"><span>${label('Shoulder angle', 'Úhel ramene')}</span>
         <input type="range" name="shoulder" min="-20" max="20" value="0">
-        <span data-value="shoulder" aria-hidden="true"></span>
+        <span class="inline-math" data-value="shoulder" aria-hidden="true"></span>
       </label>
       <label class="slider"><span>${label('Elbow angle', 'Úhel lokte')}</span>
         <input type="range" name="angle" min="0" max="120" value="${damped ? 5 : 60}">
-        <span data-value="angle" aria-hidden="true"></span>
+        <span class="inline-math" data-value="angle" aria-hidden="true"></span>
       </label>
       ${
         adjustableSpeed
           ? `<label class="slider"><span>${label('Desired speed', 'Požadovaná rychlost')} (cm/s)</span>
         <input type="range" name="speed" min="0" max="10" value="1">
-        <span data-value="speed" aria-hidden="true"></span>
+        <span class="inline-math" data-value="speed" aria-hidden="true"></span>
       </label>`
           : ''
       }
@@ -987,9 +1012,9 @@
       </select></label>
       ${
         damped
-          ? `<label class="slider"><span><var>λ</var> (m/rad)</span>
+          ? `<label class="slider"><span>${inlineMath('<var>λ</var> (m/rad)')}</span>
         <input type="range" name="lambda" min="0" max="0.40" step="0.01" value="0.10">
-        <span data-value="lambda" aria-hidden="true"></span>
+        <span class="inline-math" data-value="lambda" aria-hidden="true"></span>
       </label>`
           : ''
       }`,
@@ -1061,14 +1086,16 @@
         const error = Math.hypot(vx - target, vy);
         arrow(ctx, tip, [arrowScale * vx, -arrowScale * vy], teal, 2);
         renderMatrix(methodReadout, '', symbol, matrix);
-        output.textContent =
-          `${label('Shoulder', 'Rameno')} ${signedDecimal(q1)} rad/s · ${label('Elbow', 'Loket')} ${signedDecimal(
-            q2,
-          )} rad/s\n` +
-          `${label('Joint-rate norm', 'Norma rychlostí kloubů')} ${number.format(Math.hypot(q1, q2))} rad/s · ` +
-          `${label('Velocity error', 'Chyba rychlosti')} ${velocity.format(error)} m/s`;
+        const shoulderRate = inlineMath(`${signedDecimal(q1)} rad/s`);
+        const elbowRate = inlineMath(`${signedDecimal(q2)} rad/s`);
+        const norm = inlineMath(`${number.format(Math.hypot(q1, q2))} rad/s`);
+        const velocityError = inlineMath(`${velocity.format(error)} m/s`);
+        output.innerHTML =
+          `${label('Shoulder', 'Rameno')} ${shoulderRate} · ${label('Elbow', 'Loket')} ${elbowRate}\n` +
+          `${label('Joint-rate norm', 'Norma rychlostí kloubů')} ${norm} · ` +
+          `${label('Velocity error', 'Chyba rychlosti')} ${velocityError}`;
       } else {
-        methodReadout.innerHTML = `<div class="matrix-label"><var>${symbol}</var></div>
+        methodReadout.innerHTML = `<div class="matrix-label">${inlineMath(`<var>${symbol}</var>`)}</div>
           <span>${label('Undefined', 'Není definována')}</span>`;
         output.textContent = label(
           'The straight arm has a singular Jacobian. Pseudoinverse gives the closest reachable velocity.',

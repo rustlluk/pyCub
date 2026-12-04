@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="../01-push-the-ball/deck.css">
     <link rel="stylesheet" href="reactive.css">
-    <script defer src="labs.js"></script>
     <script defer src="../01-push-the-ball/deck.js"></script>
+    <script defer src="labs.js"></script>
     <script defer src="../fullscreen.js"></script>
   </head>
   <body class="university">
@@ -46,7 +46,8 @@
             <source src="assets/exercise-4.webm" type="video/webm">
             <source src="assets/exercise-4.mp4" type="video/mp4">
           </video>
-          <figcaption>Studio viewport · 0.625× playback. Four runs in order. A ball falls toward the leg, then the arm. The last two runs combine the leg with one arm and then both arms.</figcaption>
+          <figcaption>Studio viewport · <span class="inline-math">0.625×</span> playback. Four runs in order. A ball falls toward the leg, then
+            the arm. The last two runs combine the leg with one arm and then both arms.</figcaption>
         </figure>
       </section>
 
@@ -55,7 +56,9 @@
           <span class="topic">Feedback loop</span>
           <h1 id="title-1">React to the latest sensor reading</h1>
           <p>A falling ball can reach different links at different times. Each time the tester observes a new simulation step, <code>RRMC.process()</code> reads the current skin data and decides what to command.</p>
-          <p><b>Resolved-Rate Motion Control (RRMC)</b> converts the desired Cartesian velocity of a point into joint rates at the current pose. As the limb moves, the same joint rates can produce a different Cartesian velocity. <a href="https://doi.org/10.1109/TMMS.1969.299896" target="_blank" rel="noopener">Whitney (1969)</a></p>
+          <p><b>Resolved-Rate Motion Control (RRMC)</b> converts the desired Cartesian velocity of a point into
+                    joint rates at the current pose. As the limb moves, the same joint rates can produce a different
+                    Cartesian velocity. <a href="https://doi.org/10.1109/TMMS.1969.299896" target="_blank" rel="noopener">Whitney [1969]</a></p>
         </article>
         <figure class="photo sequence">
           <ol>
@@ -71,7 +74,7 @@
         <article>
           <span class="topic">Skin in the simulator</span>
           <h1 id="title-2">Which taxels detect the ball?</h1>
-          <p>Each dot is one simulated skin sensor, or taxel. Select <b>Show contact</b> to see which taxels turned red when the ball reached iCub’s right forearm.</p>
+          <p>Each dot is one simulated skin sensor, or <b>taxel</b>. Select <b>Show contact</b> to see which taxels turned red when the ball reached iCub’s right forearm.</p>
           <details class="question">
             <summary>Where do the active taxels appear?</summary>
             <p>They form a patch just below the ball. The controller can use their positions to estimate where the ball was detected.</p>
@@ -111,8 +114,10 @@
         <article>
           <span class="topic">Why robots use skin</span>
           <h1 id="title-4">Locate contact outside the camera’s view</h1>
-          <p>Robot skin pinpoints contact even outside the camera’s view. When iCub’s forearm touches the shelf, the controller can use that location to stop, retreat, or change its path. <a href="https://ieeexplore.ieee.org/abstract/document/8812712" target="_blank" rel="noopener">Cheng et al. (2019)</a></p>
-          <p>Touch can also guide a search in darkness. In one experiment, a robot swept its arm across a tabletop and used contact with its skin to locate objects before grasping them. <a href="https://ieeexplore.ieee.org/abstract/document/11697315" target="_blank" rel="noopener">Bartunek et al. (2026)</a></p>
+          <p>Robot skin pinpoints contact even outside the camera’s view. When iCub’s forearm touches the shelf,
+                    the controller can use that location to stop, retreat, or change its path. <a href="https://ieeexplore.ieee.org/abstract/document/8812712" target="_blank" rel="noopener">Cheng et al. [2019]</a></p>
+          <p>Touch can also guide a search in darkness. In one experiment, a robot swept its arm across a tabletop
+                    and used contact with its skin to locate objects before grasping them. <a href="https://ieeexplore.ieee.org/abstract/document/11697315" target="_blank" rel="noopener">Bartunek et al. [2026]</a></p>
         </article>
         <figure class="photo">
           <img src="assets/shelf-contact.jpg" alt="iCub reaches for an orange cup. Red dots beneath its forearm mark where it touches the shelf edge.">
@@ -129,7 +134,7 @@
             <summary>What can the controller do when an object begins to slip?</summary>
             <p>It can increase the grip force a little or change the grasp. For a fragile object, the force must also stay below what would damage it.</p>
           </details>
-          <p>Tactile information review · <a href="https://ieeexplore.ieee.org/document/9136877" target="_blank" rel="noopener">Li et al.</a></p>
+          <p>Tactile information review · <a href="https://ieeexplore.ieee.org/document/9136877" target="_blank" rel="noopener">Li et al. [2020]</a></p>
         </article>
         <figure class="photo">
           <img src="assets/grasp-approach.jpg" alt="Close-up of iCub’s open hand reaching for a green ball on a table">
@@ -146,7 +151,9 @@
             <summary>Why does the robot need to know what task it is doing?</summary>
             <p>During guidance, the controller can follow a touch. During an automatic motion, an unexpected touch could instead prompt it to pause.</p>
           </details>
-          <p>People can also play games with robots. In a tabletop game, iCub used vision, proximity, and touch to adjust its arm movements when a human player reached across the table · <a href="https://ieeexplore.ieee.org/abstract/document/10758235" target="_blank" rel="noopener">Rozlivek et al. (2025)</a></p>
+          <p>People can also play games with robots. In a tabletop game, iCub used vision, proximity, and touch to
+                    adjust its arm movements when a human player reached across the table ·
+                    <a href="https://ieeexplore.ieee.org/abstract/document/10758235" target="_blank" rel="noopener">Rozlivek et al. [2025]</a></p>
         </article>
         <div class="guidance-scenes">
           <figure class="photo">
@@ -164,7 +171,7 @@
         <article>
           <span class="topic">Skin processing</span>
           <h1 id="title-7">Find one contact per touched link</h1>
-          <p>A taxel is a skin sensing point. In pyCub, rays extend outward from each taxel, perpendicular to the skin. This direction is its normal. For each link, <code>activated_skin_points</code> and <code>activated_skin_normals</code> contain matching world-frame entries at the same indices.</p>
+          <p>A taxel is a skin sensing point. In pyCub, rays extend outward from each taxel, perpendicular to the skin. This direction is its <b>normal</b>. For each link, <code>activated_skin_points</code> and <code>activated_skin_normals</code> contain matching world-frame entries at the same indices.</p>
           <p>Group nearby active points <b>on each link</b>, for example by connecting points within a distance threshold suited to taxel spacing. Keep the largest connected group by taxel count.</p>
           <details class="question">
             <summary>Activate both patches. Which cluster wins?</summary>
@@ -185,7 +192,9 @@
               <mover accent="true"><mi class="vector" mathvariant="normal">n</mi><mo>^</mo></mover>
             </math>
           </div>
-          <p>The minus sign reverses the normal so the robot moves away from the obstacle. The retreat speed <var>s</var> is measured in metres per second (m/s). Express the velocity and the Jacobian in a common frame.</p>
+          <p>The minus sign reverses the normal so the robot moves away from the obstacle. The retreat speed
+                    <span class="inline-math"><var>s</var></span> is measured in metres per second (<span class="inline-math">m/s</span>). Express the
+                    velocity and the Jacobian in a common frame.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
@@ -194,9 +203,9 @@
               <dt><span class="inline-math"><var class="vector">n̂</var></span></dt>
               <dd>Unit vector along their average outward normal. The hat denotes length 1.</dd>
               <dt><span class="inline-math"><var class="vector">v</var><sub><var>d</var></sub></span></dt>
-              <dd>Desired retreat velocity vector, in m/s.</dd>
+              <dd>Desired retreat velocity vector, in <span class="inline-math">m/s</span>.</dd>
               <dt><span class="inline-math"><var>s</var></span></dt>
-              <dd>Magnitude of the desired retreat velocity, in m/s.</dd>
+              <dd>Magnitude of the desired retreat velocity, in <span class="inline-math">m/s</span>.</dd>
             </dl>
           </details>
           <details class="question">
@@ -217,11 +226,12 @@
               <mo>(</mo><mi class="vector" mathvariant="normal">q</mi><mo>)</mo><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover>
             </math>
           </div>
-          <p>The Jacobian has one row per velocity component and one column per joint. With <span class="inline-math"><var>n</var></span> joints, its size depends on what you measure at the tip.</p>
+          <p>The <b>Jacobian</b> has one row per velocity component and one column per joint. With <span class="inline-math"><var>n</var></span> joints, its size depends on what you measure at the tip.</p>
           <ul>
             <li><b>2D position:</b> <span class="inline-math">2 × <var>n</var></span>, for <var class="axis">x</var> and <var class="axis">y</var>. Start with <span class="inline-math">2 × 2</span> and add joints to see the matrix gain columns.</li>
             <li><b>3D position:</b> <span class="inline-math">3 × <var>n</var></span>, for <var class="axis">x</var>, <var class="axis">y</var>, and <var class="axis">z</var>. A six-joint arm gives a <span class="inline-math">3 × 6</span> matrix.</li>
-            <li><b>3D position and orientation:</b> <span class="inline-math">6 × <var>n</var></span>. The geometric Jacobian adds three angular-velocity rows.</li>
+            <li><b>3D position and orientation:</b> <span class="inline-math">6 × <var>n</var></span>. The geometric Jacobian
+              adds three angular-velocity rows.</li>
           </ul>
           <details class="definitions">
             <summary>Terms and notation</summary>
@@ -229,7 +239,8 @@
               <dt><span class="inline-math"><var class="vector">p</var>, <var class="vector">v</var></span></dt>
               <dd>Position and linear velocity of the point in a fixed frame.</dd>
               <dt><span class="inline-math"><var class="vector">q</var>, <var class="vector">q̇</var></span></dt>
-              <dd>Joint angles and their rates of change in rad/s. A dot above a symbol means a time derivative.</dd>
+              <dd>Joint angles and their rates of change in <span class="inline-math">rad/s</span>. A dot above a symbol means a time
+                      derivative.</dd>
               <dt><span class="inline-math"><var>J</var>(<var class="vector">q</var>), <var>J</var><sub><var>ij</var></sub></span></dt>
               <dd>Jacobian matrix at the current angles. Entry <span class="inline-math"><var>i</var>, <var>j</var></span> is how much coordinate <span class="inline-math"><var>p</var><sub><var>i</var></sub></span> changes per small change in joint angle <span class="inline-math"><var>q</var><sub><var>j</var></sub></span>, with other joints fixed. The symbol <span class="inline-math">∂</span> marks this partial derivative.</dd>
             </dl>
@@ -242,16 +253,17 @@
         <article>
           <span class="topic">Joint velocities</span>
           <h1 id="title-10">Move the tip to the right</h1>
-          <p>Try a 1 cm/s target with a bent elbow, then a straight arm.</p>
+          <p>Try a <span class="inline-math">1 cm/s</span> target with a bent elbow, then a straight arm.</p>
           <div class="equation">
             <math display="block">
-              <mtable columnalign="left left"><mtr><mtd><mtext>Inverse</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Pseudoinverse</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mo>+</mo></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msup><mrow><mo>(</mo><mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Transpose</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr></mtable>
+              <mtable columnalign="left left"><mtr><mtd><mtext>Inverse</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Pseudoinverse</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mo>+</mo></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msup><mrow><mo>(</mo>
+                <mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Transpose</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr></mtable>
             </math>
           </div>
           <p>The expanded form of the Moore–Penrose pseudoinverse applies when the rows of <span class="inline-math"><var>J</var></span> are linearly independent.</p>
           <details class="question">
             <summary>What did you notice while playing with the plot?</summary>
-            <p>The inverse and pseudoinverse hit the velocity target in most poses. Only at the singularity, where the two links line up, does the pseudoinverse miss the rightward target. There the inverse is undefined. The transpose is defined in every pose, but it misses cannot hit the velocity target in this given example.</p>
+            <p>The inverse and pseudoinverse hit the velocity target in most poses. Only at the singularity, where the two links line up, does the pseudoinverse miss the rightward target. There the inverse is undefined. The transpose is defined in every pose, but it cannot hit the velocity target in this given example.</p>
           </details>
           <details class="question">
             <summary>What is a singularity?</summary>
@@ -261,7 +273,8 @@
             <summary>Terms and notation</summary>
             <dl>
               <dt><span class="inline-math"><var class="vector">q̇</var>, <var class="vector">v</var><sub><var>d</var></sub></span></dt>
-              <dd>Shoulder and elbow angular velocities (rad/s), and the desired tip velocity in the plot frame (m/s).</dd>
+              <dd>Shoulder and elbow angular velocities (<span class="inline-math">rad/s</span>), and the desired tip velocity in the
+                      plot frame (<span class="inline-math">m/s</span>).</dd>
               <dt><span class="inline-math"><var>J</var><sup>−1</sup>, <var>J</var><sup>+</sup>, <var>J</var><sup>T</sup></span></dt>
               <dd>The inverse, pseudoinverse and transpose of the Jacobian.</dd>
             </dl>
@@ -277,10 +290,13 @@
           <p>RRMC converts the desired velocity into joint rates at each pose. The expanded form of the Moore–Penrose pseudoinverse applies when the rows of <span class="inline-math"><var>J</var></span> are linearly independent.</p>
           <div class="equation">
             <math display="block">
-              <mtable columnalign="left left"><mtr><mtd><mtext>Inverse</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Pseudoinverse</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mo>+</mo></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msup><mrow><mo>(</mo><mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Transpose</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Scaled Transpose</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><mi>α</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr></mtable>
+              <mtable columnalign="left left"><mtr><mtd><mtext>Inverse</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Pseudoinverse</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mo>+</mo></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msup><mrow><mo>(</mo>
+                <mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Transpose</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Scaled Transpose</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><mi>α</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr></mtable>
             </math>
           </div>
-          <p>Set the target relative to the tip. Move along the tool with <var class="axis">x</var> or to its left with <var class="axis">y</var>. The target keeps the tip’s starting direction. Choose One step or Run to move the green tip toward the orange target.</p>
+          <p>Set the target relative to the tip. Move along the tool with <var class="axis">x</var> or to its left with
+                    <var class="axis">y</var>. The target keeps the tip’s starting direction. Choose One step or Run to move the
+                    green tip toward the orange target.</p>
           <details class="question">
             <summary>What changes at each step?</summary>
             <p>The target stays fixed. The controller measures the remaining position and angle errors, recomputes the Jacobian, and updates the shoulder, elbow and wrist.</p>
@@ -294,12 +310,19 @@
         </details>
             <details class="question">
           <summary>There is also Scaled Transpose. What do you think it is?</summary>
-          <p>For linear tip velocity, the inverse and pseudoinverse give joint rates in <span class="inline-math">rad/s</span> directly. Multiplying by the transpose gives <span class="inline-math">m<sup>2</sup>/(rad·s)</span>, so the scale <span class="inline-math"><var>α</var></span> needs units of <span class="inline-math">(rad/m)<sup>2</sup></span> to give <span class="inline-math">rad/s</span>. In the plot, <span class="inline-math"><var class="vector">e</var></span> contains the remaining position and heading errors. Along the transpose direction, the scale that minimizes the predicted squared error after one step is</p>
+          <p>For linear tip velocity, the inverse and pseudoinverse give joint rates in <span class="inline-math">rad/s</span>
+                directly. Multiplying by the transpose gives <span class="inline-math">m<sup>2</sup>/(rad·s)</span>, so the scale
+                <span class="inline-math"><var>α</var></span> needs units of <span class="inline-math">(rad/m)<sup>2</sup></span> to give
+                <span class="inline-math">rad/s</span>. In the plot, <span class="inline-math"><var class="vector">e</var></span> contains the
+                remaining position and heading errors. Along the transpose direction, the scale that minimizes the
+                predicted squared error after one step is</p>
           <div class="equation">
             <math display="block">
               <msub><mi>α</mi><mo>∗</mo></msub><mo>=</mo><mfrac>
-                  <msup><mrow><mo>‖</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mi class="vector" mathvariant="normal">e</mi><mo>‖</mo></mrow><mn>2</mn></msup>
-                  <msup><mrow><mo>‖</mo><mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mi class="vector" mathvariant="normal">e</mi><mo>‖</mo></mrow><mn>2</mn></msup>
+                  <msup><mrow><mo>‖</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mi class="vector" mathvariant="normal">e</mi>
+                    <mo>‖</mo></mrow><mn>2</mn></msup>
+                  <msup><mrow><mo>‖</mo>
+                    <mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mi class="vector" mathvariant="normal">e</mi><mo>‖</mo></mrow><mn>2</mn></msup>
                 </mfrac>
             </math>
           </div>
@@ -311,7 +334,9 @@
         <article>
           <span class="topic">Force control & statics</span>
           <h1 id="title-12">When would you use the transpose?</h1>
-          <p>To hold a poster against a wall, iCub commands the force <span class="inline-math"><var class="vector">F</var></span> (N) exerted by its hand. Power balance maps it to joint torques <span class="inline-math"><var class="vector">τ</var></span> (N·m), even at a singularity. These are contact torques; gravity is excluded.</p>
+          <p>To hold a poster against a wall, iCub commands the force <span class="inline-math"><var class="vector">F</var></span> (N) exerted by its hand. Power
+                    balance maps it to joint torques <span class="inline-math"><var class="vector">τ</var></span> (<span class="inline-math">N·m</span>), even at a singularity. These
+                    are contact torques; gravity is excluded.</p>
           <div class="equation">
             <math display="block">
               <msup><mi class="vector" mathvariant="normal">τ</mi><mi mathvariant="normal">T</mi></msup><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover>
@@ -321,8 +346,14 @@
                 <mi class="vector" mathvariant="normal">F</mi>
             </math>
           </div>
-          <p>The power equation uses any imagined joint velocity <span class="inline-math"><var class="vector">q̇</var></span>, with hand velocity <span class="inline-math"><var class="vector">v</var> = <var>J</var><var class="vector">q̇</var></span>, even when the arm is at rest.</p>
-          <aside>For position control, the transpose can also be a useful simple approximation. If orientation is less important, an arm with more than three independent joint degrees of freedom can have several ways to reach a 3D position. The result still depends on the pose and gain, and convergence can be slow near singularities.</aside>
+          <p>The power equation uses any imagined joint velocity <span class="inline-math"><var class="vector">q̇</var></span>,
+                    with hand velocity
+                    <span class="inline-math"><var class="vector">v</var> = <var>J</var><var class="vector">q̇</var></span>, even when
+                    the arm is at rest.</p>
+          <details class="question">
+            <summary>How does the transpose behave in position control?</summary>
+            <p>For position control, the transpose can also be a useful simple approximation. If orientation is less important, an arm with more than three independent joint degrees of freedom can have several ways to reach a 3D position. The result still depends on the pose and gain, and convergence can be slow near singularities.</p>
+          </details>
         </article>
         <div>
             <figure class="photo">
@@ -346,19 +377,25 @@
               <mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup>
               <msup><mrow><mo>(</mo><mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup>
                 <mo>+</mo><msup><mi>λ</mi><mn>2</mn></msup><mi>I</mi><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup>
-              <msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mspace width="1em"/><mo stretchy="false">(</mo><mi>λ</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="false">)</mo>
+              <msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mspace width="1em"/><mo stretchy="false">(</mo><mi>λ</mi><mo>&gt;</mo><mn>0</mn>
+                <mo stretchy="false">)</mo>
             </math>
           </div>
-          <p>Use a linear solve for the parenthesized system. The gain becomes <span class="inline-math"><var>σ</var>/(<var>σ</var><sup>2</sup> + <var>λ</var><sup>2</sup>)</span>. Damped least squares is useful when stability near a singularity matters more than exact velocity tracking.</p>
+          <p>Use a linear solve for the parenthesized system. The gain becomes
+                    <span class="inline-math"><var>σ</var>/(<var>σ</var><sup>2</sup> + <var>λ</var><sup>2</sup>)</span>. Damped least
+                    squares is useful when stability near a singularity matters more than exact velocity tracking.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
               <dt><span class="inline-math"><var class="vector">q̇</var>, <var class="vector">v</var><sub><var>d</var></sub></span></dt>
-              <dd>Joint angular velocities in rad/s and desired Cartesian retreat velocity in m/s.</dd>
+              <dd>Joint angular velocities in <span class="inline-math">rad/s</span> and desired Cartesian retreat velocity in
+                      <span class="inline-math">m/s</span>.</dd>
               <dt><span class="inline-math"><var>J</var>, <var>J</var><sup>T</sup>, <var>I</var></span></dt>
-              <dd>Jacobian, its transpose, and the identity matrix (ones on the diagonal). Superscript −1 means matrix inverse.</dd>
+              <dd>Jacobian, its transpose, and the identity matrix (ones on the diagonal).
+                    Superscript <span class="inline-math">−1</span> means matrix inverse.</dd>
               <dt><span class="inline-math"><var>λ</var>, <var>σ</var></span></dt>
-              <dd>Damping and a singular value of J, both in m/rad here. The <var>λ</var> slider sets the cost of large joint rates.</dd>
+              <dd>Damping and a singular value of <span class="inline-math"><var>J</var></span>, both in <span class="inline-math">m/rad</span> here. The
+                      <span class="inline-math"><var>λ</var></span> slider sets the cost of large joint rates.</dd>
               <dt><span class="inline-math">min, ‖…‖</span></dt>
               <dd>Choose the rates that minimize the sum of squared lengths. The two lengths measure velocity error and joint-rate magnitude.</dd>
             </dl>
@@ -369,7 +406,8 @@
           </details>
           <details class="question">
             <summary>Which method do you think is used most often?</summary>
-            <p>It depends on the controller. Damped least squares is a common choice near a singularity because it keeps the joint speeds manageable as the arm straightens. <a href="https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf" target="_blank" rel="noopener">Buss (2009)</a></p>
+            <p>It depends on the controller. Damped least squares is a common choice near a singularity because it
+                    keeps the joint speeds manageable as the arm straightens. <a href="https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf" target="_blank" rel="noopener">Buss [2009]</a></p>
           </details>
         </article>
         <div class="lab" data-lab="arm-damped"></div>
@@ -380,7 +418,8 @@
           <span class="topic">RRMC with damping</span>
           <h1 id="title-14">What happens at full reach?</h1>
           <p>The orange target is <span class="inline-math">15 cm</span> ahead along the tool’s <var class="axis">x</var> axis, about <span class="inline-math">2 cm</span> beyond the arm’s reach.</p>
-          <p>With <span class="inline-math"><var>λ</var> = 0</span>, select <b>Run</b> and watch the elbow as the arm straightens. Does the tip get any closer while the elbow flicks back and forth?</p>
+          <p>With <span class="inline-math"><var>λ</var> = 0</span>, select <b>Run</b> and watch the elbow as the arm straightens.
+                    Does the tip get any closer while the elbow flicks back and forth?</p>
           <aside>Select <b>Reset arm</b>, set <span class="inline-math"><var>λ</var> = 0.10 m/rad</span>, and repeat. What happens to the total joint speed while the position error remains?</aside>
           <details class="question">
             <summary>What does damping improve here?</summary>
@@ -398,9 +437,11 @@
         <article>
           <span class="topic">Manipulability</span>
           <h1 id="title-15">Which way can the tip move fastest?</h1>
-          <p>The green shape is a <b>velocity manipulability ellipse</b>. It shows how easily the tip can move in each direction from this pose. <a href="https://doi.org/10.1177/027836498500400201" target="_blank" rel="noopener">Yoshikawa (1985)</a></p>
+          <p>The green shape is a <b>velocity manipulability ellipse</b>. It shows how easily the tip can move in
+                    each direction from this pose. <a href="https://doi.org/10.1177/027836498500400201" target="_blank" rel="noopener">Yoshikawa [1985]</a></p>
           <p>Pick a direction from the centre of the ellipse. The farther its edge lies in that direction, the faster the tip can move that way.</p>
-          <aside>Straighten the elbow to <span class="inline-math">0°</span>, then rotate the shoulder. Which direction of motion disappears?</aside>
+          <aside>Straighten the elbow to <span class="inline-math">0°</span>, then rotate the shoulder. Which direction of motion
+                    disappears?</aside>
           <details class="question">
             <summary>How does this explain the previous slide?</summary>
             <p>At full extension the ellipse collapses to a line perpendicular to the arm. The tip can still move sideways, but its instantaneous velocity along the arm is zero. This is why the tip stalled short of the outward target.</p>
@@ -434,7 +475,8 @@ linear_jac = jac[:<span class="number">3</span>, :]
         <article>
           <span class="topic">Exercise 4 · Preview</span>
           <h1 id="title-17">Observe the response to contact</h1>
-          <p>Choose a scenario and play the simulator recording at 0.625× speed. Each falling ball creates a separate contact task. Use these videos later to compare with your results.</p>
+          <p>Choose a scenario and play the simulator recording at <span class="inline-math">0.625×</span> speed. Each falling
+                    ball creates a separate contact task. Use these videos later to compare with your results.</p>
           <aside>Compare <b>Leg and arm</b> with <b>Leg and both arms</b>. Check whether every contacted limb moves away and consider how the controller handles simultaneous contacts.</aside>
           <p>In your controller, each active skin part must move against its contact normal. Watch all touched limbs, not just the first one to move.</p>
         </article>

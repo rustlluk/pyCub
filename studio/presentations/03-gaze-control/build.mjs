@@ -1,4 +1,13 @@
-import { axis, buildDeck, definitions, equation, exerciseBrief, inlineMath, question, steps } from '../build-deck.mjs';
+import {
+  axis,
+  buildDeck,
+  definitions,
+  equation,
+  exerciseBrief,
+  inlineMath,
+  question,
+  steps,
+} from '../build-deck.mjs';
 
 const shared = '../01-push-the-ball';
 const exercise = '../../../exercises/exercise_3';
@@ -30,8 +39,8 @@ const clip = (label, caption) => `<figure class="photo">
 
 const clipEn = clip(
   'iCub tracking a red ball on a table',
-  ('Studio viewport · The blue line shows where iCub is looking. The red line shows the direction from its ' +
-    'head to the ball.'),
+  'Studio viewport · The blue line shows where iCub is looking. The red line shows the direction from its ' +
+    'head to the ball.',
 );
 const clipCs = clip(
   'iCub sleduje červený míček na stole',
@@ -49,7 +58,8 @@ const sharedAttentionCs = photo(
 );
 
 const openingAngle = equation(`<mi>θ</mi><mo>=</mo><mi>atan2</mi><mo>(</mo>
-<mo>‖</mo><mi class="vector" mathvariant="normal">g</mi><mo>×</mo><mi class="vector" mathvariant="normal">b</mi><mo>‖</mo><mo>,</mo>
+<mo>‖</mo><mi class="vector" mathvariant="normal">g</mi><mo>×</mo>
+  <mi class="vector" mathvariant="normal">b</mi><mo>‖</mo><mo>,</mo>
 <mi class="vector" mathvariant="normal">g</mi><mo>⋅</mo><mi class="vector" mathvariant="normal">b</mi><mo>)</mo>`);
 
 const university = [
@@ -58,8 +68,8 @@ const university = [
     'Gaze <em>control</em>',
     [
       paragraph(
-        ('Gaze is the direction iCub is looking. In Exercise 3, a ball rolls on a table and iCub turns its ' +
-          'neck to keep looking at it.'),
+        '<b>Gaze</b> is the direction iCub is looking. In Exercise 3, a ball rolls on a table and iCub turns its ' +
+          'neck to keep looking at it.',
       ),
       question(
         'How can you tell when iCub is looking right at the ball?',
@@ -73,16 +83,16 @@ const university = [
     'How do we share attention?',
     [
       paragraph(
-        ('Eye contact can signal that you’re paying attention to someone. If they follow your gaze to the ball ' +
-          'and you both know you’re looking at it together, that’s <b>joint attention</b>.'),
+        'Eye contact can signal that you’re paying attention to someone. If they follow your gaze to the ball ' +
+          'and you both know you’re looking at it together, that’s <b>joint attention</b>.',
       ),
       paragraph(
-        ('A robot can seem more human-like in conversation when it looks toward the face of the person it’s ' +
-          'talking with.'),
+        'A robot can seem more human-like in conversation when it looks toward the face of the person it’s ' +
+          'talking with.',
       ),
       question(
-        ('iCub turns its head toward one of two objects before moving its hand. What might this tell a ' +
-          'teammate?'),
+        'iCub turns its head toward one of two objects before moving its hand. What might this tell a ' +
+          'teammate?',
         'The head turn gives the teammate a cue about which object iCub may reach for.',
       ),
     ],
@@ -93,14 +103,15 @@ const university = [
     'Why keep looking at the ball?',
     [
       paragraph(
-        ('A camera sees only a limited part of the scene. This model shows a 50° horizontal field of view, the ' +
-          'angle between the left and right edges of what the camera can see. Each <b>Correct gaze</b> click ' +
-          'removes about half the signed error using the target direction supplied by the simulator.'),
+        `A camera sees only a limited part of the scene. This model shows a ${inlineMath('50°')} <b>horizontal
+          field of view</b>, the angle between the left and right edges of what the camera can see. Each
+          <b>Correct gaze</b> click removes about half the signed error using the target direction supplied by
+          the simulator.`,
       ),
       question(
         'Can a camera keep measuring the ball after it leaves the frame?',
-        ('Once the ball leaves the frame, image-based tracking needs to find it again. In Exercise 3 the ' +
-          'simulator supplies the target direction independently of the camera image.'),
+        'Once the ball leaves the frame, image-based tracking needs to find it again. In Exercise 3 the ' +
+          'simulator supplies the target direction independently of the camera image.',
       ),
     ],
     cameraLab,
@@ -110,9 +121,10 @@ const university = [
     'Measure the gap between two rays',
     [
       paragraph(
-        `Both inputs are vectors of length 1 in the simulator’s fixed coordinate frame. <code>head_direction</code> (<var class="vector">g</var>) is the head’s local ${axis(
-          'z',
-        )}-axis rotated into the world. <code>head_ball_direction</code> (<var class="vector">b</var>) points from the head to the ball.`,
+        `Both inputs are vectors of length ${inlineMath('1')} in the simulator’s fixed coordinate frame.
+          <code>head_direction</code> (${inlineMath('<var class="vector">g</var>')}) is the head’s local
+          ${axis('z')}-axis rotated into the world. <code>head_ball_direction</code>
+          (${inlineMath('<var class="vector">b</var>')}) points from the head to the ball.`,
       ),
       openingAngle,
       paragraph(
@@ -125,11 +137,15 @@ const university = [
           inlineMath('<var class="vector">g</var>, <var class="vector">b</var>'),
           'Unit vectors pointing along the gaze and from the head to the ball, respectively.',
         ],
-        [inlineMath('<var>θ</var>'), 'Unsigned angle between the rays, from 0 to <var>π</var> radians (180°).'],
+        [
+          inlineMath('<var>θ</var>'),
+          `Unsigned angle between the rays, from ${inlineMath('0')} to ${inlineMath('<var>π</var>')}
+          radians ${inlineMath('(180°)')}.`,
+        ],
         [
           inlineMath('×, ‖…‖'),
-          ('Cross product, then vector length. For these unit vectors the result is 0 for aligned rays and 1 ' +
-            'for perpendicular rays.'),
+          'Cross product, then vector length. For these unit vectors the result is 0 for aligned rays and 1 ' +
+            'for perpendicular rays.',
         ],
         [
           inlineMath('⋅'),
@@ -141,9 +157,10 @@ const university = [
         ],
       ]),
       question(
-        'Set the ball to +20° and the head to +10°, then +30°. What stays the same?',
-        ('The opening angle is 10° both times. The signed turn changes from +10° to −10°. The lab shows yaw ' +
-          'from above.'),
+        `Set the ball to ${inlineMath('+20°')} and the head to ${inlineMath('+10°')}, then
+          ${inlineMath('+30°')}. What stays the same?`,
+        `The opening angle is ${inlineMath('10°')} both times. The signed turn changes from
+          ${inlineMath('+10°')} to ${inlineMath('−10°')}. The lab shows yaw from above.`,
       ),
     ],
     lab,
@@ -153,23 +170,32 @@ const university = [
     'Decide which way to turn',
     [
       paragraph(
-        ('An opening angle of 10° can mean the ball is on either side of the gaze ray. The sign of the ' +
-          'correction tells you which way to turn.'),
+        `An opening angle of ${inlineMath('10°')} can mean the ball is on either side of the gaze ray. The
+          sign of the correction tells you which way to turn.`,
       ),
       paragraph(
-        `The ball rolls in the table plane (${axis('x')}, ${axis(
-          'y',
-        )}). Even at constant height its direction from the head changes in 3D. <code>neck_yaw</code> turns the head sideways, and <code>neck_pitch</code> tilts it up or down.`,
+        `The ball rolls in the table plane (${axis('x')}, ${axis('y')}). Even at constant height its direction
+          from the head changes in 3D. <code>neck_yaw</code> turns the head sideways, and
+          <code>neck_pitch</code> tilts it up or down.`,
       ),
       prompt('Test it by yourself in the simulator'),
-      definitions('en', [['hypot(x, y)', 'Horizontal length of the direction vector, √(x² + y²).']]),
+      definitions('en', [
+        [
+          inlineMath('hypot(<var>x</var>, <var>y</var>)'),
+          `Horizontal length of the direction vector,
+            ${inlineMath('√(<var>x</var><sup>2</sup> + <var>y</var><sup>2</sup>)')}.`,
+        ],
+      ]),
     ],
     steps(
       [
-        '<b>Azimuth</b> · <code>atan2(y, x)</code> gives the heading of a ray’s horizontal projection.',
-        '<b>Elevation</b> · <code>atan2(z, hypot(x, y))</code> gives its angle above or below horizontal.',
+        `<b>Azimuth</b> · ${inlineMath('atan2(<var>y</var>, <var>x</var>)')} gives the heading of a ray’s
+          horizontal projection.`,
+        `<b>Elevation</b> · ${inlineMath('atan2(<var>z</var>, hypot(<var>x</var>, <var>y</var>))')} gives its
+          angle above or below horizontal.`,
       ],
-      'Angles of a direction (x, y, z), with z pointing up',
+      `Angles of a direction ${inlineMath('(<var>x</var>, <var>y</var>, <var>z</var>)')},
+          with ${axis('z')} pointing up`,
     ),
   ],
   [
@@ -177,16 +203,16 @@ const university = [
     'Measure, correct, repeat',
     [
       paragraph(
-        ('The tester supplies the latest two vectors and calls <code>gaze(...)</code> after each new ' +
-          'simulation step. A controller uses the current error to choose its next correction.'),
+        'The tester supplies the latest two vectors and calls <code>gaze(...)</code> after each new ' +
+          'simulation step. A controller uses the current error to choose its next correction.',
       ),
       paragraph(
-        ('Start with a small correction proportional to the signed error. As the rays align, the correction ' +
-          'shrinks. The next measurement tells you whether the move helped.'),
+        'Start with a small correction proportional to the signed error. As the rays align, the correction ' +
+          'shrinks. The next measurement tells you whether the move helped.',
       ),
       paragraph(
-        ('The tester advances the simulation. Send a non-blocking joint command so it can keep stepping and ' +
-          'measuring while the head moves.'),
+        'The tester advances the simulation. Send a non-blocking joint command so it can keep stepping and ' +
+          'measuring while the head moves.',
       ),
     ],
     steps(
@@ -203,18 +229,18 @@ const university = [
     'Implement gaze()',
     [
       paragraph(
-        ('Switch to pyCub Studio and open <b>Normal Mode (Full IDE &amp; .py)</b>. Choose <b>Examples &amp; ' +
-          'Exercises → Course Exercises (1–5) → Exercise 3</b>.'),
+        'Switch to pyCub Studio and open <b>Normal Mode (Full IDE &amp; .py)</b>. Choose <b>Examples &amp; ' +
+          'Exercises → Course Exercises (1–5) → Exercise 3</b>.',
       ),
       paragraph(
-        ('Fill in <code>gaze(client, head_direction, head_ball_direction)</code> in ' +
+        'Fill in <code>gaze(client, head_direction, head_ball_direction)</code> in ' +
           '<code>exercise_3.py</code>. Both vectors have unit length. The first is the current gaze and the ' +
-          'second points from the head to the ball as it moves in x and y.'),
+          `second points from the head to the ball as it moves in ${axis('x')} and ${axis('y')}.`,
       ),
       paragraph(
-        ('Use the supplied client, keep the function and file names, and leave gravity on. Control the neck ' +
+        'Use the supplied client, keep the function and file names, and leave gravity on. Control the neck ' +
           'with non-blocking commands, using <code>wait=False</code> for position moves or using velocity ' +
-          'control. Leave all <code>update_simulation()</code> calls to the tester.'),
+          'control. Leave all <code>update_simulation()</code> calls to the tester.',
       ),
       paragraph(`${exerciseBrief(3)} · <a href="${exercise}/exercise_3.py">Starter file</a>`),
     ],
@@ -229,25 +255,28 @@ const university = [
     'Track a rolling ball',
     [
       paragraph(
-        ('Select <b>Run Exercise Tester</b> and open <code>results.html</code>. Studio runs 3 trials and the ' +
-          'standalone tester defaults to 10. Each trial lasts 10 seconds and starts at 1 point.'),
+        'Select <b>Run Exercise Tester</b> and open <code>results.html</code>. Studio runs 3 trials and the ' +
+          'standalone tester defaults to 10. Each trial lasts 10 seconds and starts at 1 point.',
       ),
       paragraph(
-        ('The tester measures angular error in degrees at each step. Add the penalties for the mean absolute ' +
-          'error and the peak error. The minimum score per trial is 0.'),
+        'The tester measures angular error in degrees at each step. Add the penalties for the mean absolute ' +
+          'error and the peak error. The minimum score per trial is 0.',
       ),
       question(
         'What can a repeating overshoot tell you?',
-        ('The correction may be too strong. Reduce the gain and compare the peak error after the ball changes ' +
-          'direction.'),
+        'The correction may be too strong. Reduce the gain and compare the peak error after the ball changes ' +
+          'direction.',
       ),
     ],
     steps(
       [
-        ('<b>Mean absolute error</b> · Below 0.5° loses 0%, 0.5° to below 1° loses 50%, 1° to below 5° loses ' +
-          '75%, and 5° or more loses 100%.'),
-        ('<b>Peak error</b> · Below 2° loses 0%, 2° to below 5° loses 25%, 5° to below 10° loses 50%, and 10° ' +
-          'or more loses 100%.'),
+        `<b>Mean absolute error</b> · Below ${inlineMath('0.5°')} loses ${inlineMath('0%')},
+          ${inlineMath('0.5°')} to below ${inlineMath('1°')} loses ${inlineMath('50%')}, ${inlineMath('1°')}
+          to below ${inlineMath('5°')} loses ${inlineMath('75%')}, and ${inlineMath('5°')} or more loses
+          ${inlineMath('100%')}.`,
+        `<b>Peak error</b> · Below ${inlineMath('2°')} loses ${inlineMath('0%')}, ${inlineMath('2°')} to below
+          ${inlineMath('5°')} loses ${inlineMath('25%')}, ${inlineMath('5°')} to below ${inlineMath('10°')}
+          loses ${inlineMath('50%')}, and ${inlineMath('10°')} or more loses ${inlineMath('100%')}.`,
       ],
       'Penalties per trial',
     ),
@@ -260,8 +289,8 @@ const universityCs = [
     'Řízení <em>pohledu</em>',
     [
       paragraph(
-        ('Směr pohledu říká, kam se iCub dívá. Ve cvičení 3 se po stole kutálí míček a iCub otáčí hlavou tak, ' +
-          'aby jej sledoval.'),
+        '<b>Směr pohledu</b> říká, kam se iCub dívá. Ve cvičení 3 se po stole kutálí míček a iCub otáčí hlavou tak, ' +
+          'aby jej sledoval.',
       ),
       question(
         'Jak poznáte, že se iCub dívá přímo na míček?',
@@ -275,13 +304,13 @@ const universityCs = [
     'Jak sdílíme pozornost?',
     [
       paragraph(
-        ('Oční kontakt může dát druhému najevo, že mu věnujete pozornost. Když druhý sleduje váš pohled až k ' +
-          'míčku a oba víte, že se díváte na totéž, jde o <b>sdílenou pozornost</b>.'),
+        'Oční kontakt může dát druhému najevo, že mu věnujete pozornost. Když druhý sleduje váš pohled až k ' +
+          'míčku a oba víte, že se díváte na totéž, jde o <b>sdílenou pozornost</b>.',
       ),
       paragraph('Robot může při rozhovoru působit lidštěji, když se dívá do tváře člověka, se kterým mluví.'),
       question(
-        ('iCub se podívá na jeden ze dvou předmětů a teprve potom pohne rukou. Co z toho může člověk vedle něj ' +
-          'poznat?'),
+        'iCub se podívá na jeden ze dvou předmětů a teprve potom pohne rukou. Co z toho může člověk vedle něj ' +
+          'poznat?',
         'Směr pohledu napovídá, po kterém předmětu asi iCub sáhne.',
       ),
     ],
@@ -292,14 +321,14 @@ const universityCs = [
     'Proč sledovat míček pohledem?',
     [
       paragraph(
-        ('Kamera vidí jen omezený výřez scény. Model ukazuje vodorovný zorný úhel 50°, tedy úhel mezi levým a ' +
-          'pravým okrajem záběru kamery. Každé kliknutí na <b>Opravit pohled</b> zmenší odchylku asi na ' +
-          'polovinu. Směr k míčku dodává simulátor.'),
+        `Kamera vidí jen omezený výřez scény. Model ukazuje <b>vodorovný zorný úhel</b> ${inlineMath('50°')}, tedy
+          úhel mezi levým a pravým okrajem záběru kamery. Každé kliknutí na <b>Opravit pohled</b> zmenší
+          odchylku asi na polovinu. Směr k míčku dodává simulátor.`,
       ),
       question(
         'Může kamera dál měřit polohu míčku, když zmizí ze záběru?',
-        ('Když míček opustí záběr, musí ho systém sledující obraz znovu najít. Ve cvičení 3 dostáváme směr k ' +
-          'míčku ze simulátoru nezávisle na obraze kamery.'),
+        'Když míček opustí záběr, musí ho systém sledující obraz znovu najít. Ve cvičení 3 dostáváme směr k ' +
+          'míčku ze simulátoru nezávisle na obraze kamery.',
       ),
     ],
     cameraLab,
@@ -309,9 +338,11 @@ const universityCs = [
     'Změřte úhel mezi dvěma paprsky',
     [
       paragraph(
-        `Oba vstupy jsou vektory délky 1 ve společné pevné soustavě simulátoru. <code>head_direction</code> (<var class="vector">g</var>) je lokální osa ${axis(
-          'z',
-        )} hlavy převedená do souřadnic světa. <code>head_ball_direction</code> (<var class="vector">b</var>) míří od hlavy k míčku.`,
+        `Oba vstupy jsou vektory délky ${inlineMath('1')} ve společné pevné soustavě simulátoru.
+          <code>head_direction</code>
+          (${inlineMath('<var class="vector">g</var>')}) je lokální osa ${axis('z')} hlavy převedená do
+          souřadnic světa. <code>head_ball_direction</code> (${inlineMath('<var class="vector">b</var>')})
+          míří od hlavy k míčku.`,
       ),
       openingAngle,
       paragraph(
@@ -324,7 +355,11 @@ const universityCs = [
           inlineMath('<var class="vector">g</var>, <var class="vector">b</var>'),
           'Jednotkové vektory ve směru pohledu a od hlavy k míčku.',
         ],
-        [inlineMath('<var>θ</var>'), 'Úhel mezi paprsky bez znaménka, od 0 do <var>π</var> radiánů (180°).'],
+        [
+          inlineMath('<var>θ</var>'),
+          `Úhel mezi paprsky bez znaménka, od ${inlineMath('0')} do ${inlineMath('<var>π</var>')}
+          radiánů ${inlineMath('(180°)')}.`,
+        ],
         [
           inlineMath('×, ‖…‖'),
           'Vektorový součin a pak délka výsledného vektoru. Pro souběžné směry je výsledek 0, pro kolmé 1.',
@@ -333,9 +368,10 @@ const universityCs = [
         [inlineMath('atan2(<var>y</var>, <var>x</var>)'), 'Určí úhel ze sinu a kosinu s využitím obou znamének.'],
       ]),
       question(
-        'Nastavte míček na +20° a hlavu na +10°, pak na +30°. Co se nezmění?',
-        ('Úhel mezi paprsky je v obou případech 10°. Znaménko otočení se změní z +10° na −10°. Obrázek ukazuje ' +
-          'otočení hlavy při pohledu shora.'),
+        `Nastavte míček na ${inlineMath('+20°')} a hlavu na ${inlineMath('+10°')}, pak na
+          ${inlineMath('+30°')}. Co se nezmění?`,
+        `Úhel mezi paprsky je v obou případech ${inlineMath('10°')}. Znaménko otočení se změní z
+          ${inlineMath('+10°')} na ${inlineMath('−10°')}. Obrázek ukazuje otočení hlavy při pohledu shora.`,
       ),
     ],
     lab,
@@ -345,24 +381,31 @@ const universityCs = [
     'Určete směr otočení',
     [
       paragraph(
-        ('Při odchylce 10° může být míček na kterékoli straně od směru pohledu. Znaménko korekce určuje, ' +
-          'kterým směrem hlavu otočit.'),
+        `Při odchylce ${inlineMath('10°')} může být míček na kterékoli straně od směru pohledu. Znaménko
+          korekce určuje, kterým směrem hlavu otočit.`,
       ),
       paragraph(
-        `Míček se kutálí po stole v rovině (${axis('x')}, ${axis(
-          'y',
-        )}). I při stejné výšce míčku se směr od hlavy k míčku mění v prostoru. <code>neck_yaw</code> otáčí hlavou do stran, <code>neck_pitch</code> ji naklání nahoru nebo dolů.`,
+        `Míček se kutálí po stole v rovině (${axis('x')}, ${axis('y')}). I při stejné výšce míčku se směr od
+          hlavy k míčku mění v prostoru. <code>neck_yaw</code> otáčí hlavou do stran, <code>neck_pitch</code>
+          ji naklání nahoru nebo dolů.`,
       ),
       prompt('Vyzkoušejte si to sami v simulátoru'),
-      definitions('cs', [['hypot(x, y)', 'Délka vodorovného průmětu směrového vektoru, √(x² + y²).']]),
+      definitions('cs', [
+        [
+          inlineMath('hypot(<var>x</var>, <var>y</var>)'),
+          `Délka vodorovného průmětu směrového vektoru,
+            ${inlineMath('√(<var>x</var><sup>2</sup> + <var>y</var><sup>2</sup>)')}.`,
+        ],
+      ]),
     ],
     steps(
       [
-        '<b>Azimut</b> · <code>atan2(y, x)</code> udává směr průmětu paprsku do vodorovné roviny.',
-        ('<b>Elevace</b> · <code>atan2(z, hypot(x, y))</code> udává úhel paprsku nad nebo pod vodorovnou ' +
-          'rovinou.'),
+        `<b>Azimut</b> · ${inlineMath('atan2(<var>y</var>, <var>x</var>)')} udává směr průmětu paprsku do
+          vodorovné roviny.`,
+        `<b>Elevace</b> · ${inlineMath('atan2(<var>z</var>, hypot(<var>x</var>, <var>y</var>))')} udává úhel
+          paprsku nad nebo pod vodorovnou rovinou.`,
       ],
-      'Úhly směru (x, y, z), kde osa z míří nahoru',
+      `Úhly směru ${inlineMath('(<var>x</var>, <var>y</var>, <var>z</var>)')}, kde osa ${axis('z')} míří nahoru`,
     ),
   ],
   [
@@ -370,16 +413,16 @@ const universityCs = [
     'Změřte, opravte, opakujte',
     [
       paragraph(
-        ('Po každém novém kroku simulace tester předá dva aktuální vektory funkci <code>gaze(...)</code>. ' +
-          'Regulátor podle aktuální odchylky určí další korekci.'),
+        'Po každém novém kroku simulace tester předá dva aktuální vektory funkci <code>gaze(...)</code>. ' +
+          'Regulátor podle aktuální odchylky určí další korekci.',
       ),
       paragraph(
-        ('Začněte malou korekcí úměrnou odchylce se znaménkem. Jak se paprsky přibližují, korekce se zmenšuje. ' +
-          'Další měření ukáže, zda pohyb pomohl.'),
+        'Začněte malou korekcí úměrnou odchylce se znaménkem. Jak se paprsky přibližují, korekce se zmenšuje. ' +
+          'Další měření ukáže, zda pohyb pomohl.',
       ),
       paragraph(
-        ('Simulaci krokuje tester. Pošlete neblokující příkaz, aby mohl během pohybu hlavy dál krokovat a ' +
-          'měřit.'),
+        'Simulaci krokuje tester. Pošlete neblokující příkaz, aby mohl během pohybu hlavy dál krokovat a ' +
+          'měřit.',
       ),
     ],
     steps(
@@ -396,18 +439,18 @@ const universityCs = [
     'Doplňte funkci gaze()',
     [
       paragraph(
-        ('Přepněte do pyCub Studia a otevřete <b>Normální režim (Plné IDE &amp; .py)</b>. Zvolte <b>Příklady ' +
-          '&amp; Cvičení → Course Exercises (1–5) → Exercise 3</b>.'),
+        'Přepněte do pyCub Studia a otevřete <b>Normální režim (Plné IDE &amp; .py)</b>. Zvolte <b>Příklady ' +
+          '&amp; Cvičení → Course Exercises (1–5) → Exercise 3</b>.',
       ),
       paragraph(
-        ('V souboru <code>exercise_3.py</code> doplňte <code>gaze(client, head_direction, ' +
+        'V souboru <code>exercise_3.py</code> doplňte <code>gaze(client, head_direction, ' +
           'head_ball_direction)</code>. Oba vektory mají jednotkovou délku. První popisuje aktuální směr ' +
-          'pohledu, druhý míří z hlavy k míčku, který se pohybuje v osách x a y.'),
+          `pohledu, druhý míří z hlavy k míčku, který se pohybuje v osách ${axis('x')} a ${axis('y')}.`,
       ),
       paragraph(
-        ('Použijte předaný objekt <code>client</code>, zachovejte název funkce i souboru a nechte zapnutou ' +
+        'Použijte předaný objekt <code>client</code>, zachovejte název funkce i souboru a nechte zapnutou ' +
           'gravitaci. Krční klouby ovládejte neblokujícími povely pomocí <code>wait=False</code> u polohového ' +
-          'řízení nebo použijte rychlostní řízení. Volání <code>update_simulation()</code> přenechte testeru.'),
+          'řízení nebo použijte rychlostní řízení. Volání <code>update_simulation()</code> přenechte testeru.',
       ),
       paragraph(`${exerciseBrief(3, 'cs')} · <a href="${exercise}/exercise_3.py">Šablona</a>`),
     ],
@@ -422,25 +465,29 @@ const universityCs = [
     'Sledujte kutálející se míček',
     [
       paragraph(
-        ('Klikněte na <b>Spustit tester cvičení</b> a otevřete <code>results.html</code>. Studio spustí 3 ' +
-          'běhy, samostatný tester ve výchozím nastavení 10. Každý běh trvá 10 sekund a je za 1 bod.'),
+        'Klikněte na <b>Spustit tester cvičení</b> a otevřete <code>results.html</code>. Studio spustí 3 ' +
+          'běhy, samostatný tester ve výchozím nastavení 10. Každý běh trvá 10 sekund a je za 1 bod.',
       ),
       paragraph(
-        ('Tester v každém kroku měří úhlovou chybu ve stupních. Sečtěte ztráty za průměrnou absolutní a ' +
-          'maximální chybu. Výsledek za každý běh je nejméně 0 bodů.'),
+        'Tester v každém kroku měří úhlovou chybu ve stupních. Sečtěte ztráty za průměrnou absolutní a ' +
+          'maximální chybu. Výsledek za každý běh je nejméně 0 bodů.',
       ),
       question(
         'Co může znamenat opakované přestřelování cíle?',
-        ('Korekce může být příliš silná. Snižte zesílení a porovnejte špičky chyby po změně směru pohybu ' +
-          'míčku.'),
+        'Korekce může být příliš silná. Snižte zesílení a porovnejte špičky chyby po změně směru pohybu ' +
+          'míčku.',
       ),
     ],
     steps(
       [
-        ('<b>Průměrná absolutní chyba</b> · Pod 0,5° ztráta 0 %, od 0,5° do méně než 1° ztráta 50 %, od 1° do ' +
-          'méně než 5° ztráta 75 %, od 5° ztráta 100 %.'),
-        ('<b>Maximální chyba</b> · Pod 2° ztráta 0 %, od 2° do méně než 5° ztráta 25 %, od 5° do méně než 10° ' +
-          'ztráta 50 %, od 10° ztráta 100 %.'),
+        `<b>Průměrná absolutní chyba</b> · Pod ${inlineMath('0,5°')} ztráta ${inlineMath('0 %')}, od
+          ${inlineMath('0,5°')} do méně než ${inlineMath('1°')} ztráta ${inlineMath('50 %')}, od
+          ${inlineMath('1°')} do méně než ${inlineMath('5°')} ztráta ${inlineMath('75 %')}, od
+          ${inlineMath('5°')} ztráta ${inlineMath('100 %')}.`,
+        `<b>Maximální chyba</b> · Pod ${inlineMath('2°')} ztráta ${inlineMath('0 %')}, od ${inlineMath('2°')}
+          do méně než ${inlineMath('5°')} ztráta ${inlineMath('25 %')}, od ${inlineMath('5°')} do méně než
+          ${inlineMath('10°')} ztráta ${inlineMath('50 %')}, od ${inlineMath('10°')} ztráta
+          ${inlineMath('100 %')}.`,
       ],
       'Ztráty bodů za jeden běh',
     ),
@@ -453,8 +500,8 @@ const kids = [
     'Keep your <em>eyes on the ball</em>',
     [
       paragraph(
-        ('Gaze means where you are looking. In Exercise 3, iCub turns its head to keep looking at a rolling ' +
-          'ball.'),
+        '<b>Gaze</b> means where you are looking. In Exercise 3, iCub turns its head to keep looking at a rolling ' +
+          'ball.',
       ),
       prompt('Play the clip. Watch the blue line. Where does it point when iCub is looking at the ball?'),
     ],
@@ -465,13 +512,13 @@ const kids = [
     'Can you point with your eyes?',
     [
       paragraph(
-        ('Your eyes can give a friend a clue. When your friend follows your gaze, you can both look at the ' +
-          'same thing.'),
+        'Your eyes can give a friend a clue. When your friend follows your gaze, you can both look at the ' +
+          'same thing.',
       ),
       paragraph('When a robot talks with you and looks at your face, it can seem a little more like a person.'),
       prompt(
-        ('Pick something in the room and look at it. Keep your hands still and say nothing. Can your friend ' +
-          'guess what you picked? Then swap roles.'),
+        'Pick something in the room and look at it. Keep your hands still and say nothing. Can your friend ' +
+          'guess what you picked? Then swap roles.',
       ),
     ],
     sharedAttentionEn,
@@ -481,8 +528,8 @@ const kids = [
     'Why turn your head?',
     [
       paragraph(
-        ('Hold up a finger and watch it. Move it slowly to the side and turn your head to follow it. iCub can ' +
-          'turn its head to keep a moving ball in its camera picture too.'),
+        'Hold up a finger and watch it. Move it slowly to the side and turn your head to follow it. iCub can ' +
+          'turn its head to keep a moving ball in its camera picture too.',
       ),
       question(
         'Why look at the ball before reaching for it?',
@@ -501,8 +548,8 @@ const kids = [
     [
       paragraph('The blue patch shows how much the camera can see. The little window shows what the camera sees.'),
       prompt(
-        ('Move the <b>Ball</b> until it disappears from the window. Press <b>Correct gaze</b> one click at a ' +
-          'time. When does the ball come back? Can you bring it to the middle?'),
+        'Move the <b>Ball</b> until it disappears from the window. Press <b>Correct gaze</b> one click at a ' +
+          'time. When does the ball come back? Can you bring it to the middle?',
       ),
     ],
     cameraLab,
@@ -512,12 +559,12 @@ const kids = [
     'Aim at the ball',
     [
       paragraph(
-        ('The blue line shows where iCub is looking. The red line leads to the ball. The angle between them ' +
-          'tells you how far to turn. A reading of 0° means the two lines point the same way.'),
+        `The blue line shows where iCub is looking. The red line leads to the ball. The angle between them
+          tells you how far to turn. A reading of ${inlineMath('0°')} means the two lines point the same way.`,
       ),
       prompt(
-        ('Take turns with a partner. One moves the <b>Ball</b> slider to three different spots. The other ' +
-          'turns the <b>Head</b> to line up the two rays each time. Which move takes the biggest turn?'),
+        'Take turns with a partner. One moves the <b>Ball</b> slider to three different spots. The other ' +
+          'turns the <b>Head</b> to line up the two rays each time. Which move takes the biggest turn?',
       ),
     ],
     lab,
@@ -531,16 +578,18 @@ const kids = [
         ['Kid GUI (Buttons)', 'Click <b>Shuffle Ball</b>. Aim at the ball with the <b>Head</b> buttons.'],
         [
           'Kid “Scratch” (Blocks)',
-          ('Use <b>shuffle ball</b> in <b>Robot Actions</b>. Find the horizontal and vertical angles in ' +
-            '<b>Sensors</b>.'),
+          'Use <b>shuffle ball</b> in <b>Robot Actions</b>. Find the horizontal and vertical angles in ' +
+            '<b>Sensors</b>.',
         ],
         [
           'Kid Programming (Python)',
-          ('Call <code>randomize_ball()</code>. Find both angle readings in the palette under <b>Sensors &amp; ' +
-            'Loops</b>.'),
+          'Call <code>randomize_ball()</code>. Find both angle readings in the palette under <b>Sensors &amp; ' +
+            'Loops</b>.',
         ],
       ]),
-      prompt('Can you line up iCub’s gaze twice in a row? If you’re coding, get both angles close to 0°.'),
+      prompt(
+        `Can you line up iCub’s gaze twice in a row? If you’re coding, get both angles close to ${inlineMath('0°')}.`,
+      ),
     ],
     photo(
       'assets/simulator-challenge.png',
@@ -555,7 +604,9 @@ const kidsCs = [
     'Cvičení 3',
     'Nespusť <em>míček z očí</em>',
     [
-      paragraph('Směr pohledu říká, kam se díváš. Ve cvičení 3 iCub otáčí hlavou a sleduje kutálející se míček.'),
+      paragraph(
+        '<b>Směr pohledu</b> říká, kam se díváš. Ve cvičení 3 iCub otáčí hlavou a sleduje kutálející se míček.',
+      ),
       prompt('Pusť si ukázku a sleduj modrou čáru. Kam míří, když se iCub dívá na míček?'),
     ],
     clipCs,
@@ -565,13 +616,13 @@ const kidsCs = [
     'Umíš ukázat očima?',
     [
       paragraph(
-        ('Pohledem můžeš kamarádovi něco ukázat. Když se podívá tam, kam se díváš ty, všímáte si oba stejné ' +
-          'věci.'),
+        'Pohledem můžeš kamarádovi něco ukázat. Když se podívá tam, kam se díváš ty, všímáte si oba stejné ' +
+          'věci.',
       ),
       paragraph('Když si s tebou robot povídá a dívá se ti přitom do tváře, může působit víc jako člověk.'),
       prompt(
-        ('Vyber si věc v místnosti a podívej se na ni. Nemluv ani neukazuj prstem. Uhodne kamarád, co sis ' +
-          'vybral? Pak se vystřídejte.'),
+        'Vyber si věc v místnosti a podívej se na ni. Nemluv ani neukazuj prstem. Uhodne kamarád, co sis ' +
+          'vybral? Pak se vystřídejte.',
       ),
     ],
     sharedAttentionCs,
@@ -581,8 +632,8 @@ const kidsCs = [
     'Proč otáčet hlavou?',
     [
       paragraph(
-        ('Zvedni prst a dívej se na něj. Pomalu ho posuň do strany a otoč za ním hlavu. I iCub může otáčet ' +
-          'hlavou, aby mu míček nezmizel z obrazu kamery.'),
+        'Zvedni prst a dívej se na něj. Pomalu ho posuň do strany a otoč za ním hlavu. I iCub může otáčet ' +
+          'hlavou, aby mu míček nezmizel z obrazu kamery.',
       ),
       question(
         'Proč se podívat na míček, než pro něj sáhneš?',
@@ -601,8 +652,8 @@ const kidsCs = [
     [
       paragraph('Modrá plocha ukazuje, kam až kamera dohlédne. V malém okně vidíš její obraz.'),
       prompt(
-        ('Posuň <b>Míček</b>, až v okně zmizí. Stiskni <b>Opravit pohled</b> a sleduj, co se stane po každém ' +
-          'kliknutí. Kdy se míček vrátí do záběru? Dostaneš ho doprostřed?'),
+        'Posuň <b>Míček</b>, až v okně zmizí. Stiskni <b>Opravit pohled</b> a sleduj, co se stane po každém ' +
+          'kliknutí. Kdy se míček vrátí do záběru? Dostaneš ho doprostřed?',
       ),
     ],
     cameraLab,
@@ -612,12 +663,12 @@ const kidsCs = [
     'Zamiř na míček',
     [
       paragraph(
-        ('Modrá čára ukazuje, kam se iCub dívá. Červená míří k míčku. Úhel mezi nimi říká, o kolik má iCub ' +
-          'otočit hlavu. Hodnota 0° znamená, že obě čáry míří stejným směrem.'),
+        `Modrá čára ukazuje, kam se iCub dívá. Červená míří k míčku. Úhel mezi nimi říká, o kolik má iCub
+          otočit hlavu. Hodnota ${inlineMath('0°')} znamená, že obě čáry míří stejným směrem.`,
       ),
       prompt(
-        ('Střídejte se ve dvojici. Jeden posune <b>Míček</b> postupně na tři různá místa. Druhý pokaždé otočí ' +
-          '<b>Hlavu</b> tak, aby obě čáry mířily stejným směrem. Kdy musíš hlavu otočit nejvíc?'),
+        'Střídejte se ve dvojici. Jeden posune <b>Míček</b> postupně na tři různá místa. Druhý pokaždé otočí ' +
+          '<b>Hlavu</b> tak, aby obě čáry mířily stejným směrem. Kdy musíš hlavu otočit nejvíc?',
       ),
     ],
     lab,
@@ -634,16 +685,19 @@ const kidsCs = [
         ],
         [
           'Dětské „Scratch“ (Bloky)',
-          ('V části <b>Hotové pohyby</b> použij blok <b>přemístit míček</b>. Vodorovný a svislý úhel najdeš v ' +
-            'části <b>Senzory</b>.'),
+          'V části <b>Hotové pohyby</b> použij blok <b>přemístit míček</b>. Vodorovný a svislý úhel najdeš v ' +
+            'části <b>Senzory</b>.',
         ],
         [
           'Dětské programování (Python)',
-          ('Použij <code>přemísti_míček()</code>. Oba úhly najdeš v paletě příkazů v části <b>Senzory a ' +
-            'cykly</b>.'),
+          'Použij <code>přemísti_míček()</code>. Oba úhly najdeš v paletě příkazů v části <b>Senzory a ' +
+            'cykly</b>.',
         ],
       ]),
-      prompt('Dokážeš na míček zamířit dvakrát za sebou? Při programování zkus oba úhly dostat co nejblíž k 0°.'),
+      prompt(
+        `Dokážeš na míček zamířit dvakrát za sebou? Při programování zkus oba úhly dostat co nejblíž k
+          ${inlineMath('0°')}.`,
+      ),
     ],
     photo(
       'assets/simulator-challenge.png',

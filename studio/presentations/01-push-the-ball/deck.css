@@ -41,6 +41,14 @@ pre{background:#142d43;color:#ecf6ff;font-size:.78em;line-height:1.65}
 summary{cursor:pointer;color:var(--blue);font-weight:650}
 .lab svg{width:100%;height:clamp(210px,38vh,440px);display:block;background-color:#f6fafb;background-image:radial-gradient(#c7d9e1 1px,transparent 1px);background-size:16px 16px}
 svg text{font:16px var(--sans);fill:#455e70}
+.lab canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: #f6fafb;
+  background-image: radial-gradient(#c7d9e1 1px, transparent 1px);
+  background-size: 16px 16px;
+}
 .controls{display:flex;flex-wrap:wrap;gap:.45em;padding:.85em}
 .controls label{display:grid;grid-template-columns:5em 1fr 3em;gap:1em;align-items:center;width:100%;font-size:.86em}
 input{accent-color:var(--blue);min-width:0;width:100%}
@@ -259,3 +267,26 @@ var.axis:not(.inline-math *) {
   }
 }
 
+
+/* Leave room for both navigation bars in a window on a Full HD display. */
+@media screen and (min-width: 761px) {
+  body {
+    font-size: clamp(16px, min(1.32vw, 2.08vh), 22px);
+  }
+
+  .slide {
+    padding-block: clamp(1.25rem, 2.5vh, 2.5rem);
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, min(4.2vw, 7.1vh), 5rem);
+  }
+
+  .cover h1 {
+    font-size: clamp(3.5rem, min(6.9vw, 10.5vh), 8rem);
+  }
+
+  .snippet pre {
+    font-size: clamp(.85rem, min(1.2vw, 1.8vh), 1.2rem);
+  }
+}

@@ -68,8 +68,9 @@
         .map(
           (slider) => `<label class="grasp-slider">
         <span${slider.describe ? ' class="material-label"' : ''}>${slider.label}</span>
-        <input type="range" name="${slider.name}" min="${slider.min}" max="${slider.max}" step="${slider.step}" value="${slider.value}">
-        <span class="value" aria-hidden="true"></span>
+        <input type="range" name="${slider.name}" min="${slider.min}" max="${slider.max}"
+          step="${slider.step}" value="${slider.value}">
+        <span class="value inline-math" aria-hidden="true"></span>
       </label>`,
         )
         .join('')}</div>
@@ -85,7 +86,7 @@
         const formatted = (sliders[i].step < 1 ? number.format(value) : String(value)).replace('-', '−');
         const unit = sliders[i].unit || '';
         const examples = sliders[i].describe?.(value);
-        if (examples) input.previousElementSibling.textContent = `${sliders[i].label} (${examples})`;
+        if (examples) input.previousElementSibling.innerHTML = `${sliders[i].label} (${examples})`;
         input.nextElementSibling.textContent = formatted + unit;
         input.setAttribute('aria-valuetext', formatted + unit + (examples ? `, ${examples}` : ''));
         return value;
@@ -93,7 +94,7 @@
       ctx.clearRect(0, 0, 600, 270);
       ctx.font = '17px system-ui, sans-serif';
       ctx.textAlign = 'left';
-      output.textContent = draw(ctx, ...values);
+      output.innerHTML = draw(ctx, ...values);
       output.hidden = !output.textContent;
     }
 
@@ -114,11 +115,13 @@
     diagram(
       panel,
       label('Inclined plane · Friction cone', 'Nakloněná rovina · Třecí kužel'),
-      label('An object on an incline, with gravity and the contact force needed to keep it still.',
-        'Předmět na nakloněné rovině, tíha a kontaktní síla potřebná k jeho udržení v klidu.'),
+      label(
+        'An object on an incline, with gravity and the contact force needed to keep it still.',
+        'Předmět na nakloněné rovině, tíha a kontaktní síla potřebná k jeho udržení v klidu.',
+      ),
       [
         {
-          ...frictionSlider(label('Friction μ', 'Tření μ')),
+          ...frictionSlider(`${label('Friction', 'Tření')} ${inlineMath('<var>μ</var>')}`),
           describe: (mu) => {
             const materials = [
               [0.25, 0.5, 'wood', 'dřevo'],
@@ -134,22 +137,39 @@
             ];
             const matches = materials.filter(([min, max]) => mu >= min - 1e-9 && mu <= max + 1e-9);
             const prior = materials.filter(([, max]) => max < mu);
+            const midpointDistance = ([min, max]) => Math.abs(mu - (min + max) / 2);
             const chosen = matches.length
-              ? matches.reduce((best, item) => Math.abs(mu - (item[0] + item[1]) / 2) < Math.abs(mu - (best[0] + best[1]) / 2) ? item : best)
+              ? matches.reduce((best, item) => (midpointDistance(item) < midpointDistance(best) ? item : best))
               : prior.length
-                ? prior.reduce((best, item) => item[1] > best[1] ? item : best)
-                : materials.reduce((best, item) => item[0] < best[0] ? item : best);
+                ? prior.reduce((best, item) => (item[1] > best[1] ? item : best))
+                : materials.reduce((best, item) => (item[0] < best[0] ? item : best));
             const [, , en, cz] = chosen;
             return label(en, cz);
           },
         },
-        { name: 'mass', label: label('Object mass', 'Hmotnost předmětu'), min: 0.05, max: 0.2, step: 0.01, value: 0.1, unit: ' kg' },
-        { name: 'angle', label: label('Incline angle', 'Sklon roviny'), min: 0, max: 70, step: 1, value: 25, unit: '°' },
+        {
+          name: 'mass',
+          label: label('Object mass', 'Hmotnost předmětu'),
+          min: 0.05,
+          max: 0.2,
+          step: 0.01,
+          value: 0.1,
+          unit: ' kg',
+        },
+        {
+          name: 'angle',
+          label: label('Incline angle', 'Sklon roviny'),
+          min: 0,
+          max: 70,
+          step: 1,
+          value: 25,
+          unit: '°',
+        },
       ],
       (ctx, mu, mass, angle) => {
         const x = 160;
         const y = 175;
-        const radians = angle * Math.PI / 180;
+        const radians = (angle * Math.PI) / 180;
         const n = [Math.sin(radians), -Math.cos(radians)];
         const downhill = [Math.cos(radians), Math.sin(radians)];
         const weight = mass * 9.81;
@@ -162,7 +182,12 @@
         polygon(ctx, [point(0, -28), point(0, 28), point(36, 28), point(36, -28)], '#c7e4c4', green);
         arrow(ctx, [x, y], [normal * scale * n[0], normal * scale * n[1]], blue);
         if (tangent > 0) {
-          arrow(ctx, point(normal * scale, 0), [-tangent * scale * downhill[0], -tangent * scale * downhill[1]], green);
+          arrow(
+            ctx,
+            point(normal * scale, 0),
+            [-tangent * scale * downhill[0], -tangent * scale * downhill[1]],
+            green,
+          );
         }
         arrow(ctx, [x, y], [0, -weight * scale], orange, 3.5);
         arrow(ctx, point(18, 0), [0, weight * scale], ink);
@@ -172,11 +197,26 @@
         ctx.fillStyle = blue;
         ctx.fillText(`${label('Normal force fₙ', 'Normálová síla fₙ')}: ${number.format(normal)} N`, 300, 75);
         ctx.fillStyle = green;
-        ctx.fillText(`${label('Required friction force fₜ', 'Potřebná třecí síla fₜ')}: ${number.format(tangent)} N`, 300, 110, 295);
+        ctx.fillText(
+          `${label('Required friction force fₜ', 'Potřebná třecí síla fₜ')}: ${number.format(tangent)} N`,
+          300,
+          110,
+          295,
+        );
         ctx.fillStyle = orange;
-        ctx.fillText(`${label('Required contact force f', 'Potřebná kontaktní síla f')}: ${number.format(weight)} N`, 300, 145, 295);
+        ctx.fillText(
+          `${label('Required contact force f', 'Potřebná kontaktní síla f')}: ${number.format(weight)} N`,
+          300,
+          145,
+          295,
+        );
         ctx.fillStyle = ink;
-        ctx.fillText(`${label('Gravitational force mg', 'Gravitační síla mg')}: ${number.format(weight)} N`, 300, 185, 295);
+        ctx.fillText(
+          `${label('Gravitational force mg', 'Gravitační síla mg')}: ${number.format(weight)} N`,
+          300,
+          185,
+          295,
+        );
         ctx.fillStyle = blue;
         ctx.fillText(label('Blue area: friction cone', 'Modrá oblast: třecí kužel'), 300, 220);
         return tangent <= mu * normal + 1e-10
@@ -193,12 +233,14 @@
         ? label('Two fingers and a ball', 'Dva prsty a míček')
         : label('Static model · Two contacts', 'Statický model · Dva kontakty'),
       label(
-        ('Opposing fingers on a ball. Shaded wedges show the friction cones and arrows show the required ' +
-          'forces.'),
+        'Opposing fingers on a ball. Shaded wedges show the friction cones and arrows show the required ' +
+          'forces.',
         'Prsty svírají míček z obou stran. Vybarvené oblasti ukazují třecí kužely, šipky požadované síly.',
       ),
       [
-        frictionSlider(kids ? label('Friction', 'Tření') : label('Friction μ', 'Tření μ')),
+        frictionSlider(
+          kids ? label('Friction', 'Tření') : `${label('Friction', 'Tření')} ${inlineMath('<var>μ</var>')}`,
+        ),
         {
           name: 'normal',
           label: kids ? label('Squeeze', 'Sevření') : label('Squeeze per finger', 'Sevření na prst'),
@@ -208,18 +250,22 @@
           value: 1.25,
           unit: ' N',
         },
-        ...(kids ? [] : [{
-          name: 'mass',
-          label: label('Object mass', 'Hmotnost předmětu'),
-          min: 0.05,
-          max: 0.2,
-          step: 0.01,
-          value: 0.1,
-          unit: ' kg',
-        }]),
+        ...(kids
+          ? []
+          : [
+              {
+                name: 'mass',
+                label: label('Object mass', 'Hmotnost předmětu'),
+                min: 0.05,
+                max: 0.2,
+                step: 0.01,
+                value: 0.1,
+                unit: ' kg',
+              },
+            ]),
       ],
       (ctx, mu, normal, mass = 0.1) => {
-        const required = mass * 9.81 / 2;
+        const required = (mass * 9.81) / 2;
         const supported = mu * normal >= required;
         const y = 131;
         const color = supported ? green : orange;
@@ -257,9 +303,10 @@
         ctx.fillText(kids ? label('Weight', 'Tíha') : 'mg', 300, 225);
         const status = supported ? label('Holds', 'Drží') : label('Would slip', 'Proklouzne');
         if (kids) return status;
+        const availableForce = inlineMath(`${number.format(mu * normal)} N`);
         return (
-          `${label('Max. friction per finger', 'Max. tření na prst')} ${number.format(mu * normal)} N · ` +
-          `${label('Required', 'Potřeba')} ${number.format(required)} N · ${status}`
+          `${label('Max. friction per finger', 'Max. tření na prst')} ${availableForce} · ` +
+          `${label('Required', 'Potřeba')} ${inlineMath(`${number.format(required)} N`)} · ${status}`
         );
       },
     );
@@ -272,12 +319,15 @@
       panel,
       label('Two side contacts', 'Dva boční kontakty'),
       label(
-        ('An object sketch shows fingers squeezing from both sides and positive force and torque directions. A diamond-shaped region shows achievable ' +
-          'vertical force and torque, with a marker for the requested wrench.'),
-        'Náčrt ukazuje prsty svírající předmět z obou stran a kladné směry síly a momentu. Kosočtverec ukazuje dosažitelnou svislou sílu a moment s bodem označujícím požadované zatížení.',
+        'An object sketch shows fingers squeezing from both sides and positive force and torque ' +
+          'directions. A diamond-shaped region shows achievable ' +
+          'vertical force and torque, with a marker for the requested wrench.',
+        'Náčrt ukazuje prsty svírající předmět z obou stran a kladné směry síly a momentu. ' +
+          'Kosočtverec ukazuje dosažitelnou svislou sílu a moment s bodem označujícím požadované ' +
+          'zatížení.',
       ),
       [
-        frictionSlider(label('Friction μ', 'Tření μ')),
+        frictionSlider(`${label('Friction', 'Tření')} ${inlineMath('<var>μ</var>')}`),
         {
           name: 'squeeze',
           label: label('Total squeeze', 'Celkové sevření'),
@@ -289,7 +339,7 @@
         },
         {
           name: 'force',
-          label: label('Applied Fᵧ', 'Působící Fᵧ'),
+          label: `${label('Applied', 'Působící')} ${inlineMath('<var>F</var><sub><var>y</var></sub>')}`,
           min: -1,
           max: 1,
           step: 0.05,
@@ -298,7 +348,7 @@
         },
         {
           name: 'torque',
-          label: label('Applied τ', 'Působící τ'),
+          label: `${label('Applied', 'Působící')} ${inlineMath('<var>τ</var>')}`,
           min: -1,
           max: 1,
           step: 0.05,
@@ -312,8 +362,24 @@
         // Fy=tL+tR and τ/R=tL−tR; each contact has normal force ≤ squeeze/2.
         // The small object sketch names the quantities; it is not another graph axis.
         dot(ctx, 70, 137, 27, '#c7e4c4');
-        line(ctx, [[38, 124], [38, 150]], muted, 8);
-        line(ctx, [[102, 124], [102, 150]], muted, 8);
+        line(
+          ctx,
+          [
+            [38, 124],
+            [38, 150],
+          ],
+          muted,
+          8,
+        );
+        line(
+          ctx,
+          [
+            [102, 124],
+            [102, 150],
+          ],
+          muted,
+          8,
+        );
         arrow(ctx, [9, 137], [28, 0], green, 2);
         arrow(ctx, [131, 137], [-28, 0], green, 2);
         arrow(ctx, [70, 137], [0, 55], blue, 3);
@@ -322,7 +388,16 @@
         ctx.lineWidth = 3;
         ctx.arc(70, 137, 33, -0.85, -2.29, true);
         ctx.stroke();
-        line(ctx, [[56, 103], [48, 112], [60, 112]], orange, 3);
+        line(
+          ctx,
+          [
+            [56, 103],
+            [48, 112],
+            [60, 112],
+          ],
+          orange,
+          3,
+        );
         ctx.textAlign = 'left';
         ctx.font = '15px system-ui, sans-serif';
         ctx.fillStyle = blue;
@@ -342,7 +417,12 @@
         const achievable = demanded <= capacity + 1e-10;
         arrow(ctx, [164, 138], [274, 0], muted, 2);
         arrow(ctx, [300, 251], [0, -231], muted, 2);
-        polygon(ctx, [position(-capacity, 0), position(0, capacity), position(capacity, 0), position(0, -capacity)], '#b6d9f1aa', blue);
+        polygon(
+          ctx,
+          [position(-capacity, 0), position(0, capacity), position(capacity, 0), position(0, -capacity)],
+          '#b6d9f1aa',
+          blue,
+        );
         if (showRadius && capacity > 0) {
           ctx.beginPath();
           ctx.setLineDash([6, 5]);
@@ -380,11 +460,14 @@
         ctx.fillText('1', 280, 36);
         dot(ctx, ...position(force, torque / contactRadius), 9, achievable ? green : orange);
         const status = achievable ? label('Achievable', 'Dosažitelné') : label('Outside GWS', 'Mimo GWS');
-        const radius = showRadius
-          ? ` · ${label('ε quality (slice)', 'ε kvalita (řez)')} ${number.format(capacity / Math.SQRT2)} N` +
-            ` · ${label('GWS area (slice)', 'Plocha GWS (řez)')} ${number.format(2 * capacity ** 2)} N²`
-          : '';
-        return `${status}${radius}`;
+        if (!showRadius) return status;
+        const radius = inlineMath(`${number.format(capacity / Math.SQRT2)} N`);
+        const area = inlineMath(`${number.format(2 * capacity ** 2)} N<sup>2</sup>`);
+        return [
+          status,
+          `${inlineMath('<var>ε</var>')} ${label('quality (slice)', 'kvalita (řez)')} ${radius}`,
+          `${label('GWS area (slice)', 'Plocha GWS (řez)')} ${area}`,
+        ].join(' · ');
       },
     );
   }
@@ -394,8 +477,10 @@
       panel,
       label('Barrett hand · Simplified views', 'Ruka Barrett · Zjednodušené pohledy'),
       label(
-        'Three fingers rotate around a ball in the palm. A side view shows one finger bending toward the ball: 0 is open, 1 is closed.',
-        'Tři prsty se otáčejí kolem míčku v dlani. Boční pohled ukazuje ohýbání jednoho prstu k míčku: 0 znamená otevřeno, 1 zavřeno.',
+        'Three fingers rotate around a ball in the palm. A side view shows one finger bending toward ' +
+          'the ball: 0 is open, 1 is closed.',
+        'Tři prsty se otáčejí kolem míčku v dlani. Boční pohled ukazuje ohýbání jednoho prstu k ' +
+          'míčku: 0 znamená otevřeno, 1 zavřeno.',
       ),
       [
         {
@@ -437,7 +522,7 @@
           const dy = Math.sin(direction);
           // Project the same closing angles shown in the side view toward the palm.
           const proximal = 45 * Math.sin(flexAngle);
-          const distal = 38 * Math.sin(flexAngle + bend * Math.PI / 2);
+          const distal = 38 * Math.sin(flexAngle + (bend * Math.PI) / 2);
           const joint = [base[0] - proximal * dx, base[1] - proximal * dy];
           const tip = [joint[0] - distal * dx, joint[1] - distal * dy];
           line(ctx, [base, joint], i === 2 ? green : blue, 20);
@@ -447,11 +532,19 @@
         });
         // A side view makes the out-of-plane closing motion and linked joints visible.
         const proximalAngle = -Math.PI / 2 + flexAngle;
-        const distalAngle = proximalAngle + bend * Math.PI / 2;
+        const distalAngle = proximalAngle + (bend * Math.PI) / 2;
         const sideBase = [390, 180];
         const sideJoint = [sideBase[0] + 45 * Math.cos(proximalAngle), sideBase[1] + 45 * Math.sin(proximalAngle)];
         const sideTip = [sideJoint[0] + 38 * Math.cos(distalAngle), sideJoint[1] + 38 * Math.sin(distalAngle)];
-        line(ctx, [[390, 190], [465, 190]], '#a2b9c9', 20);
+        line(
+          ctx,
+          [
+            [390, 190],
+            [465, 190],
+          ],
+          '#a2b9c9',
+          20,
+        );
         dot(ctx, 432, 168, 12, '#a8d69e');
         line(ctx, [sideBase, sideJoint], blue, 20);
         line(ctx, [sideJoint, sideTip], '#004681', 12);
@@ -474,10 +567,12 @@
       <canvas width="600" height="255" aria-hidden="true"></canvas>
       <div class="controls experiment-controls">
         <label>${label('Hand left / right', 'Ruka vlevo / vpravo')}
-          <input type="range" name="offset" min="-8" max="8" value="-5"><span aria-hidden="true"></span>
+          <input type="range" name="offset" min="-8" max="8" value="-5">
+          <span class="inline-math" aria-hidden="true"></span>
         </label>
         <label>${label('Lift', 'Zvednutí')}
-          <input type="range" name="lift" min="0" max="8" value="0"><span aria-hidden="true"></span>
+          <input type="range" name="lift" min="0" max="8" value="0">
+          <span class="inline-math" aria-hidden="true"></span>
         </label>
         <button type="button" class="grip-toggle">${label('Close fingers', 'Sevři prsty')}</button>
       </div>
@@ -566,7 +661,7 @@
         : closed
           ? label('The fingers missed. Open them and try again.', 'Prsty míček minuly. Otevři je a zkus to znovu.')
           : label('Bring the open fingers around the ball.', 'Nastav rozevřené prsty kolem míčku.');
-      output.textContent = `${hint} ${gap} ${clearance} cm.`;
+      output.innerHTML = `${hint} ${gap} ${inlineMath(`${clearance} cm`)}.`;
     }
 
     toggle.addEventListener('click', () => {
@@ -581,18 +676,25 @@
   }
 
   function hingedPickupLab(panel) {
+    const description = label(
+      'A hinged gripper closes around a ball above a table.',
+      'Kloubové chapadlo se zavírá kolem míčku nad stolem.',
+    );
     panel.innerHTML = `
       <div class="lab-title">${label('Hinged gripper · Side view', 'Kloubové chapadlo · Pohled zboku')}</div>
-      <canvas width="600" height="255" role="img" aria-label="${label('A hinged gripper closes around a ball above a table.', 'Kloubové chapadlo se zavírá kolem míčku nad stolem.')}"></canvas>
+      <canvas width="600" height="255" role="img" aria-label="${description}"></canvas>
       <div class="controls experiment-controls">
         <label>${label('Hand left / right', 'Ruka vlevo / vpravo')}
-          <input type="range" name="offset" min="-8" max="8" value="0"><span></span>
+          <input type="range" name="offset" min="-8" max="8" value="0">
+          <span class="inline-math" aria-hidden="true"></span>
         </label>
         <label>${label('Hand height', 'Výška ruky')}
-          <input type="range" name="height" min="-2" max="8" value="0"><span></span>
+          <input type="range" name="height" min="-2" max="8" value="0">
+          <span class="inline-math" aria-hidden="true"></span>
         </label>
         <label>${label('Finger closure', 'Sevření prstů')}
-          <input type="range" name="closure" min="0" max="100" value="0"><span></span>
+          <input type="range" name="closure" min="0" max="100" value="0">
+          <span class="inline-math" aria-hidden="true"></span>
         </label>
         <button type="button" class="auto-close">${label('Auto close', 'Automaticky sevřít')}</button>
       </div>
@@ -620,8 +722,11 @@
     let autoFrame = null;
 
     function tip(centre, y, side, amount) {
-      const angle = -1.05 + 1.5 * amount / 100;
-      return [centre + side * (hingeOffset - fingerLength * Math.sin(angle)), y - 55 + fingerLength * Math.cos(angle)];
+      const angle = -1.05 + (1.5 * amount) / 100;
+      return [
+        centre + side * (hingeOffset - fingerLength * Math.sin(angle)),
+        y - 55 + fingerLength * Math.cos(angle),
+      ];
     }
 
     function hitsTable(nextHeight, amount) {
@@ -638,7 +743,8 @@
         const end = tip(centre, y, side, amount);
         const dx = end[0] - start[0];
         const dy = end[1] - start[1];
-        const t = Math.max(0, Math.min(1, ((ball[0] - start[0]) * dx + (ball[1] - start[1]) * dy) / (dx * dx + dy * dy)));
+        const projection = ((ball[0] - start[0]) * dx + (ball[1] - start[1]) * dy) / (dx * dx + dy * dy);
+        const t = Math.max(0, Math.min(1, projection));
         return Math.hypot(ball[0] - start[0] - t * dx, ball[1] - start[1] - t * dy);
       });
     }
@@ -648,7 +754,11 @@
       const y = table - radius - 14 * height;
       if (held) ballX = offset.valueAsNumber;
       const clearance = held ? Math.max(0, height - graspHeight) : 0;
-      for (const [input, unit] of [[offset, ' cm'], [heightInput, ' cm'], [closureInput, '%']]) {
+      for (const [input, unit] of [
+        [offset, ' cm'],
+        [heightInput, ' cm'],
+        [closureInput, '%'],
+      ]) {
         const value = input.value + unit;
         input.nextElementSibling.textContent = value;
         input.setAttribute('aria-valuetext', value);
@@ -656,30 +766,70 @@
       ctx.clearRect(0, 0, 600, 255);
       ctx.fillStyle = '#e6cfaa';
       ctx.fillRect(48, table, 505, 19);
-      line(ctx, [[48, table], [553, table]], '#947451', 3);
+      line(
+        ctx,
+        [
+          [48, table],
+          [553, table],
+        ],
+        '#947451',
+        3,
+      );
       ctx.setLineDash([6, 6]);
-      line(ctx, [[53, table - 70], [553, table - 70]], muted);
+      line(
+        ctx,
+        [
+          [53, table - 70],
+          [553, table - 70],
+        ],
+        muted,
+      );
       ctx.setLineDash([]);
       ctx.font = '600 19px system-ui, sans-serif';
       ctx.fillStyle = ink;
       ctx.fillText('5 cm', 60, table - 81);
       dot(ctx, px(ballX), table - radius - 14 * clearance, radius, green);
       dot(ctx, px(ballX) - 9, table - radius - 14 * clearance - 12, 9, '#70baa2');
-      line(ctx, [[centre - hingeOffset, y - 55], [centre + hingeOffset, y - 55]], blue, 12);
-      line(ctx, [[centre, y - 55], [centre, y - 74]], blue, 12);
+      line(
+        ctx,
+        [
+          [centre - hingeOffset, y - 55],
+          [centre + hingeOffset, y - 55],
+        ],
+        blue,
+        12,
+      );
+      line(
+        ctx,
+        [
+          [centre, y - 55],
+          [centre, y - 74],
+        ],
+        blue,
+        12,
+      );
       for (const side of [-1, 1]) {
         const hinge = [centre + side * hingeOffset, y - 55];
         line(ctx, [hinge, tip(centre, y, side, closure)], blue, fingerRadius * 2);
         dot(ctx, ...hinge, 5, ink);
       }
       const hint = held
-          ? label('The ball is held. Raise the hand to lift it.', 'Míček je uchopen. Zvednutím ruky jej zdvihnete.')
+        ? label('The ball is held. Raise the hand to lift it.', 'Míček je uchopen. Zvednutím ruky jej zdvihnete.')
         : blocked === 'table'
-          ? label('The fingertips hit the table. Raise the hand before closing further.', 'Konečky prstů narážejí do stolu. Před dalším sevřením zvedněte ruku.')
-        : blocked === 'ball'
-          ? label('A finger hit the ball. Open and align the hand to grasp it.', 'Prst narazil do míčku. Otevřete a srovnejte ruku, abyste jej uchopili.')
-          : label('Align the hand and close the fingers around the ball.', 'Srovnejte ruku a sevřete prsty kolem míčku.');
-      output.textContent = `${hint} ${label('Ball clearance', 'Výška míčku')} ${clearance} cm.`;
+          ? label(
+              'The fingertips hit the table. Raise the hand before closing further.',
+              'Konečky prstů narážejí do stolu. Před dalším sevřením zvedněte ruku.',
+            )
+          : blocked === 'ball'
+            ? label(
+                'A finger hit the ball. Open and align the hand to grasp it.',
+                'Prst narazil do míčku. Otevřete a srovnejte ruku, abyste jej uchopili.',
+              )
+            : label(
+                'Align the hand and close the fingers around the ball.',
+                'Srovnejte ruku a sevřete prsty kolem míčku.',
+              );
+      output.innerHTML = `${hint} ${label('Ball clearance', 'Výška míčku')} ${inlineMath(`${clearance} cm`)}.`;
     }
 
     function setClosure(target) {
@@ -688,9 +838,15 @@
       if (direction < 0 && held) held = false;
       while (closure !== target) {
         const next = closure + direction;
-        if (hitsTable(height, next)) { blocked = 'table'; break; }
+        if (hitsTable(height, next)) {
+          blocked = 'table';
+          break;
+        }
         if (direction > 0) {
-          if (held) { blocked = 'ball'; break; }
+          if (held) {
+            blocked = 'ball';
+            break;
+          }
           const distances = ballDistances(next);
           if (distances.some((distance) => distance <= radius + fingerRadius)) {
             if (distances.every((distance) => distance <= radius + fingerRadius + 1.5)) {
@@ -742,8 +898,17 @@
       blocked = false;
       while (height !== target) {
         const next = height + direction;
-        if (hitsTable(next, closure)) { blocked = 'table'; break; }
-        if (!held && ballDistances(closure, handOffset, next).some((distance) => distance < radius + fingerRadius)) { blocked = 'ball'; break; }
+        if (hitsTable(next, closure)) {
+          blocked = 'table';
+          break;
+        }
+        if (
+          !held &&
+          ballDistances(closure, handOffset, next).some((distance) => distance < radius + fingerRadius)
+        ) {
+          blocked = 'ball';
+          break;
+        }
         height = next;
       }
       heightInput.value = String(height);
@@ -756,7 +921,10 @@
       blocked = false;
       while (handOffset !== target) {
         const next = handOffset + direction;
-        if (!held && ballDistances(closure, next).some((distance) => distance < radius + fingerRadius)) { blocked = 'ball'; break; }
+        if (!held && ballDistances(closure, next).some((distance) => distance < radius + fingerRadius)) {
+          blocked = 'ball';
+          break;
+        }
         handOffset = next;
       }
       offset.value = String(handOffset);
@@ -765,6 +933,14 @@
     draw();
   }
 
-  const labs = { contact: contactLab, friction: frictionLab, wrench: wrenchLab, quality: wrenchLab, posture: postureLab, pickup: pickupLab, 'hinged-pickup': hingedPickupLab };
+  const labs = {
+    contact: contactLab,
+    friction: frictionLab,
+    wrench: wrenchLab,
+    quality: wrenchLab,
+    posture: postureLab,
+    pickup: pickupLab,
+    'hinged-pickup': hingedPickupLab,
+  };
   document.querySelectorAll('[data-lab]').forEach((panel) => labs[panel.dataset.lab](panel));
 })();

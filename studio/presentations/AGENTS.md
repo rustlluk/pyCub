@@ -8,10 +8,11 @@ These instructions apply throughout `studio/presentations/`. The slides are offl
 - Use `01-push-the-ball/` as the working example. Its four entry points are `index.html` and `index-cs.html` for university students and `kids.html` and `kids-cs.html` for children. Keep media and scripts local so the deck opens from disk without a server or CDN.
 - Edit slides in the lesson's `build.mjs`. Presentation 1 also uses `control-slides.mjs` for joint-control practice and `kid-programming.mjs` for Scratch and Python. Each slide has a topic, heading, array of HTML content blocks, and one visual. Use one paragraph, exercise prompt, equation, or disclosure per block. The shared `build-deck.mjs` emits two-space-indented HTML and preserves whitespace inside `pre` blocks.
 - Use the shared `01-push-the-ball/deck.css` for responsive and print layouts and `01-push-the-ball/deck.js` for hash and keyboard navigation. Keep interactive diagrams in each lesson's `labs.js`. Use the shared `question` helper for click-to-reveal answers and `axis` to highlight coordinate axes. Keep paired English and Czech slides in the same order within each audience so switching languages opens the corresponding `#slide-N`.
-- Regenerate the HTML alongside any source edits. Run from the repository root.
+- Keep every line in each lesson’s `build.mjs` and `labs.js` at 120 characters or fewer, including prose, MathML and SVG. Wrap prose at word boundaries, keep complete expressions together, and give repeated formulas descriptive names. Store slides in presentation order so an author can find the slide they want to edit.
+- Regenerate each edited lesson’s HTML. To rebuild all five lessons, run this from the repository root.
 
 ```sh
-node studio/presentations/01-push-the-ball/build.mjs
+for build in studio/presentations/0*/build.mjs; do node "$build" || exit 1; done
 ```
 
 ## Visual style and teaching
@@ -21,6 +22,8 @@ node studio/presentations/01-push-the-ball/build.mjs
 - Keep each slide focused on one idea or action. Put the explanation on the left and a single photo, clip, chart, or interactive diagram on the right. Let the visual stack below the text on phones. Use captions for context and localized alt text for what learners should notice.
 - Match the teaching style of the other presentations. Start a new concept with a question or a concrete example. Ask learners to predict or observe before revealing the answer, and use the shared question style in both languages.
 - Write for someone reading alone. Explain unfamiliar terms and acronyms when they first appear, using plain language and an example from the slide. Give children a short explanation in the activity itself when a term is needed to follow it.
+- Use `<b>` sparingly for the key term in a definition, including definitions in reveal answers. Emphasize the corresponding term in English and Czech.
+- Include the publication year in square brackets in every visible citation label, for example `Li et al. [2020]` or `Dex-Net 2.0 [2017]`. Use the year of the cited work and link to that work in both languages.
 - Define every symbol, index, and unfamiliar operator used in an equation, plot, or control. Give the relevant units, frame, and sign convention. Keep definitions on the slide or readily available where the notation is used, including when a symbol changes meaning. Use the shared `definitions(lang, entries)` disclosure for longer explanations and localize it in both editions. The disclosure must work by keyboard, mouse, and touch.
 - Use `inlineMath(...)` for the whole inline expression, including dimensions, numeric examples, and indexed quantities in paragraphs, lists, and definitions. For example, write `inlineMath('3 × <var>n</var>')` for a matrix size and `inlineMath('<var>q</var><sub>1</sub> + <var>q</var><sub>2</sub>')` for a sum. Use `<var>` for individual variables, `axis('x')` for axis names, and `<sub>` and `<sup>` for indices and powers. Mark bold upright vectors with `<var class="vector">`. See the diagonal slide in [Smooth Movements](02-smooth-movements/build.mjs) and the friction slide in [Grasping](05-grasping/build.mjs) for examples.
 - Pass each row of a display equation as a MathML fragment to `equation(...)`. Reserve code styling for commands, identifiers in code, and snippets. After regeneration, check the notation in both languages, including lists and open definitions.
@@ -47,10 +50,10 @@ Store reproducible capture scripts beside each deck and their finished media und
 
 ## Verify the deck
 
-Run the local Qt WebEngine smoke check after generating the slides. It opens all four editions from disk at desktop and mobile widths and exercises navigation, image loading, video support, and representative labs. If the number of slides changes, update the expected edition counts in `check.py`.
+Run the local Qt WebEngine smoke check after generating the slides. Each lesson’s check opens its four editions from disk. Check that the full slide and footer fit at 100% zoom with disclosures closed, both at 1920 × 1080 and at 1920 × 960 to allow room for browser controls. Keep the main activity visible and put supporting explanations in localized questions or definitions. Expanded answers and stacked phone layouts may scroll vertically. The checks also exercise navigation, media and representative labs at laptop and mobile sizes. If the number of slides changes, update the expected edition counts in `check.py`.
 
 ```sh
-python studio/presentations/01-push-the-ball/check.py
+for check in studio/presentations/0*/check.py; do python "$check" || exit 1; done
 ```
 
 Preview the slides you changed in both languages. Check that screenshots match the current Studio labels and videos show the intended action. Verify readability at projector and phone widths in both themes with definitions and answers open. Try entering and leaving fullscreen and check that navigation and labs still work. Qt WebEngine requires local interprocess sockets even when it runs offscreen.

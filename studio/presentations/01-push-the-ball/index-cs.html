@@ -8,8 +8,8 @@
     <script src="../theme.js"></script>
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="deck.css">
-    <script defer src="labs.js"></script>
     <script defer src="deck.js"></script>
+    <script defer src="labs.js"></script>
     <script defer src="../fullscreen.js"></script>
   </head>
   <body class="university">
@@ -61,7 +61,9 @@
         <article>
           <span class="topic">Model paže</span>
           <h1 id="title-1">Jak popsat stejnou polohu paže?</h1>
-          <p>V <b>kloubovém prostoru</b> popíšeme držení paže seznamem úhlů kloubů. V našem rovinném modelu je <span class="inline-math"><var>q</var><sub>1</sub></span> úhel nadloktí vůči vodorovné ose a <span class="inline-math"><var>q</var><sub>2</sub></span> úhel předloktí vůči nadloktí.</p>
+          <p>V <b>kloubovém prostoru</b> popíšeme držení paže seznamem úhlů kloubů. V našem rovinném modelu je
+                  <span class="inline-math"><var>q</var><sub>1</sub></span> úhel nadloktí vůči vodorovné ose a
+                  <span class="inline-math"><var>q</var><sub>2</sub></span> úhel předloktí vůči nadloktí.</p>
           <p>V <b>kartézských souřadnicích</b> udáme polohu ruky hodnotami <var class="axis">x</var> a <var class="axis">y</var> měřenými od ramene. V prostoru nás u ruky vedle polohy zajímá i orientace.</p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
@@ -88,11 +90,13 @@
           <div class="equation">
             <math display="block">
               <mi>x</mi><mo>=</mo><msub><mi>L</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo>
-              <msub><mi>L</mi><mn>2</mn></msub><mi>cos</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo>)</mo>
+              <msub><mi>L</mi><mn>2</mn></msub><mi>cos</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo>
+                <msub><mi>q</mi><mn>2</mn></msub><mo>)</mo>
             </math>
             <math display="block">
               <mi>y</mi><mo>=</mo><msub><mi>L</mi><mn>1</mn></msub><mi>sin</mi><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo>
-              <msub><mi>L</mi><mn>2</mn></msub><mi>sin</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo>)</mo>
+              <msub><mi>L</mi><mn>2</mn></msub><mi>sin</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo>
+                <msub><mi>q</mi><mn>2</mn></msub><mo>)</mo>
             </math>
           </div>
           <details class="definitions">
@@ -103,20 +107,32 @@
               <dt><span class="inline-math"><var>q</var><sub>1</sub>, <var>q</var><sub>2</sub></span></dt>
               <dd>Úhel nadloktí vůči vodorovné ose a úhel předloktí vůči nadloktí.</dd>
               <dt><span class="inline-math"><var>L</var><sub>1</sub>, <var>L</var><sub>2</sub></span></dt>
-              <dd>Délky nadloktí a předloktí. V modelu mají obě 10 cm.</dd>
+              <dd>Délky nadloktí a předloktí. V modelu mají obě <span class="inline-math">10 cm</span>.</dd>
               <dt><span class="inline-math">cos, sin</span></dt>
-              <dd>Kosinus udává vodorovný a sinus svislý podíl délky článku při úhlu měřeném od osy x.</dd>
+              <dd>Kosinus udává vodorovný a sinus svislý podíl délky článku při úhlu měřeném od osy <var class="axis">x</var>.</dd>
             </dl>
           </details>
           <details class="question">
-            <summary>Oba články měří 10 cm. Kde skončí ruka při úhlech (0°; 90°)?</summary>
-            <p>První článek vede 10 cm vodorovně, druhý 10 cm nahoru. Ruka skončí v bodě <b>(10; 10) cm</b>.</p>
+            <summary>Oba články měří <span class="inline-math">10 cm</span>. Kde skončí ruka při úhlech <span class="inline-math">(0°; 90°)</span>?</summary>
+            <p>První článek vede <span class="inline-math">10 cm</span> vodorovně, druhý <span class="inline-math">10 cm</span> nahoru. Ruka skončí
+                    v bodě <b><span class="inline-math">(10; 10) cm</span></b>.</p>
           </details>
           <details class="derivation question">
             <summary>Jak odvodíme rovnice z trojúhelníků?</summary>
-            <p>Zapněte <b>Zobrazit trojúhelníky a hodnoty</b>. Každý barevný článek je přepona pravoúhlého trojúhelníku. Čárkované strany ukazují vodorovný posun Δ<var>x</var> a svislý posun Δ<var>y</var>. Vlevo a dolů jsou posuny záporné.</p>
-            <p>Označme <var>θ</var> úhel od kladného směru osy <var class="axis">x</var> a <var>L</var> délku článku. Platí <span class="inline-math">cos <var>θ</var> = Δ<var>x</var> / <var>L</var></span> a <span class="inline-math">sin <var>θ</var> = Δ<var>y</var> / <var>L</var></span>. Vynásobením délkou <var>L</var> dostaneme <span class="inline-math">Δ<var>x</var> = <var>L</var> cos <var>θ</var></span> a <span class="inline-math">Δ<var>y</var> = <var>L</var> sin <var>θ</var></span>.</p>
-            <p>Pro první článek použijeme <span class="inline-math"><var>θ</var> = <var>q</var><sub>1</sub></span> a pro druhý <span class="inline-math"><var>θ</var> = <var>q</var><sub>1</sub> + <var>q</var><sub>2</sub></span>. Sečtením modrého a oranžového vodorovného posunu dostaneme <var class="axis">x</var>, sečtením svislých posunů dostaneme <var class="axis">y</var>.</p>
+            <p>Zapněte <b>Zobrazit trojúhelníky a hodnoty</b>. Každý barevný článek je přepona pravoúhlého
+                    trojúhelníku. Čárkované strany ukazují vodorovný posun <span class="inline-math">Δ<var>x</var></span> a svislý posun
+                    <span class="inline-math">Δ<var>y</var></span>. Vlevo a dolů jsou posuny záporné.</p>
+            <p>Označme <span class="inline-math"><var>θ</var></span> úhel od kladného směru osy <var class="axis">x</var> a
+                    <span class="inline-math"><var>L</var></span> délku článku. Platí
+                    <span class="inline-math">cos <var>θ</var> = Δ<var>x</var> / <var>L</var></span> a
+                    <span class="inline-math">sin <var>θ</var> = Δ<var>y</var> / <var>L</var></span>. Vynásobením délkou
+                    <span class="inline-math"><var>L</var></span> dostaneme
+                    <span class="inline-math">Δ<var>x</var> = <var>L</var> cos <var>θ</var></span> a
+                    <span class="inline-math">Δ<var>y</var> = <var>L</var> sin <var>θ</var></span>.</p>
+            <p>Pro první článek použijeme <span class="inline-math"><var>θ</var> = <var>q</var><sub>1</sub></span> a pro druhý
+                    <span class="inline-math"><var>θ</var> = <var>q</var><sub>1</sub> + <var>q</var><sub>2</sub></span>. Sečtením
+                    modrého a oranžového vodorovného posunu dostaneme <var class="axis">x</var>, sečtením svislých posunů dostaneme
+                    <var class="axis">y</var>.</p>
           </details>
         </article>
         <div class="lab" data-lab="fk-triangles"></div>
@@ -126,8 +142,38 @@
         <article>
           <span class="topic">Inverzní kinematika</span>
           <h1 id="title-3">Jeden cíl, dvě polohy lokte</h1>
-          <p>Začněte cílovým bodem ruky a dopočítejte úhly kloubů. V diagramu zvolte bod (10; 10) cm a přepněte polohu lokte.</p>
-          <div class="equation">
+          <p>Začněte cílovým bodem ruky a dopočítejte úhly kloubů. V diagramu zvolte bod
+                  <span class="inline-math">(10; 10) cm</span> a přepněte polohu lokte.</p>
+          <details class="definitions">
+            <summary>Pojmy a značení</summary>
+            <dl>
+              <dt><span class="inline-math"><var>x</var>, <var>y</var></span></dt>
+              <dd>Cílové souřadnice ruky v centimetrech od ramene.</dd>
+              <dt><span class="inline-math"><var>q</var><sub>1</sub>, <var>q</var><sub>2</sub></span></dt>
+              <dd>Úhel nadloktí vůči vodorovné ose a úhel předloktí vůči nadloktí.</dd>
+              <dt><span class="inline-math"><var>L</var><sub>1</sub>, <var>L</var><sub>2</sub></span></dt>
+              <dd>Délky nadloktí a předloktí. V modelu mají obě <span class="inline-math">10 cm</span>.</dd>
+              <dt><span class="inline-math"><var>c</var>, arccos, ±</span></dt>
+              <dd>Vzorec vypočte <span class="inline-math"><var>c</var> = cos <var>q</var><sub>2</sub></span>. Arkuskosinus určí
+                      velikost úhlu. Obě znaménka dávají dvě polohy lokte, pokud jsou obě možné.</dd>
+              <dt><span class="inline-math"><var>α</var>, <var>β</var></span></dt>
+              <dd>Vlevo ukazuje <span class="inline-math"><var>α</var></span> směr od ramene k cíli. Vpravo ukazuje
+                      <span class="inline-math"><var>β</var></span> směr od ramene k ruce, když nadloktí míří vodorovně doprava a loket
+                      zůstává stejně ohnutý. Výchozí směr pro oba úhly je vodorovně doprava. Otočení proti směru
+                      hodinových ručiček je kladné.</dd>
+              <dt><span class="inline-math">atan2(<var>y</var>, <var>x</var>)</span></dt>
+              <dd>Úhel se znaménkem od kladného směru osy <var class="axis">x</var> k bodu <span class="inline-math">(<var>x</var>, <var>y</var>)</span>.
+                      Prvním argumentem je svislá souřadnice, druhým vodorovná.</dd>
+            </dl>
+          </details>
+          <details class="question">
+            <summary>Lze do stejného bodu dosáhnout dvěma způsoby?</summary>
+            <p>Ano. Při úhlech <span class="inline-math">(0°; 90°)</span> i <span class="inline-math">(90°; −90°)</span> je ruka v bodě
+                    <span class="inline-math">(10; 10) cm</span>. U robota ověřte, které úhly se vejdou do rozsahů kloubů.</p>
+          </details>
+          <details class="derivation question">
+            <summary>Jak vypočítáme oba kloubové úhly?</summary>
+            <div class="equation">
             <math display="block">
               <mi>c</mi><mo>=</mo><mfrac>
                 <mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo>
@@ -155,31 +201,17 @@
               <mi>sin</mi><msub><mi>q</mi><mn>2</mn></msub>
             </math>
           </div>
-          <details class="definitions">
-            <summary>Pojmy a značení</summary>
-            <dl>
-              <dt><span class="inline-math"><var>x</var>, <var>y</var></span></dt>
-              <dd>Cílové souřadnice ruky v centimetrech od ramene.</dd>
-              <dt><span class="inline-math"><var>q</var><sub>1</sub>, <var>q</var><sub>2</sub></span></dt>
-              <dd>Úhel nadloktí vůči vodorovné ose a úhel předloktí vůči nadloktí.</dd>
-              <dt><span class="inline-math"><var>L</var><sub>1</sub>, <var>L</var><sub>2</sub></span></dt>
-              <dd>Délky nadloktí a předloktí. V modelu mají obě 10 cm.</dd>
-              <dt><span class="inline-math"><var>c</var>, arccos, ±</span></dt>
-              <dd>Vzorec vypočte <var>c</var> = cos <var>q</var><sub>2</sub>. Arkuskosinus určí velikost úhlu. Obě znaménka dávají dvě polohy lokte, pokud jsou obě možné.</dd>
-              <dt><span class="inline-math"><var>α</var>, <var>β</var></span></dt>
-              <dd>Vlevo ukazuje α směr od ramene k cíli. Vpravo ukazuje β směr od ramene k ruce, když nadloktí míří vodorovně doprava a loket zůstává stejně ohnutý. Výchozí směr pro oba úhly je vodorovně doprava. Otočení proti směru hodinových ručiček je kladné.</dd>
-              <dt><span class="inline-math">atan2(<var>y</var>, <var>x</var>)</span></dt>
-              <dd>Úhel se znaménkem od kladného směru osy x k bodu (x, y). Prvním argumentem je svislá souřadnice, druhým vodorovná.</dd>
-            </dl>
-          </details>
-          <details class="question">
-            <summary>Lze do stejného bodu dosáhnout dvěma způsoby?</summary>
-            <p>Ano. Při úhlech (0°; 90°) i (90°; −90°) je ruka v bodě (10; 10) cm. U robota ověřte, které úhly se vejdou do rozsahů kloubů.</p>
-          </details>
-          <details class="derivation question">
-            <summary>Jak vypočítáme oba kloubové úhly?</summary>
-            <p>Zapněte <b>Zobrazit trojúhelníky</b>. Vlevo značí čárkovaná strana vzdálenost <var>r</var> od ramene k cíli. Platí <span class="inline-math"><var>r</var><sup>2</sup> = <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup></span>. Vnitřní úhel u lokte je <span class="inline-math">180° − |<var>q</var><sub>2</sub>|</span>, kde svislé čáry značí velikost ohnutí bez znaménka. Z kosinové věty dostaneme <span class="inline-math"><var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> = <math><msubsup><mi>L</mi><mn>1</mn><mn>2</mn></msubsup></math> + <math><msubsup><mi>L</mi><mn>2</mn><mn>2</mn></msubsup></math> + 2 <var>L</var><sub>1</sub> <var>L</var><sub>2</sub> cos <var>q</var><sub>2</sub></span>.</p>
-            <p>Z rovnice vyjádříme <span class="inline-math">cos <var>q</var><sub>2</sub></span> jako <var>c</var>. Funkce <span class="inline-math">arccos(<var>c</var>)</span> udává velikost ohnutí. Kosinus má stejnou hodnotu pro obě znaménka úhlu. Pro články délky 10 cm a cíl (10; 10) cm vyjde <span class="inline-math"><var>c</var> = 0</span>, takže <span class="inline-math"><var>q</var><sub>2</sub> = ±90°</span>.</p>
+            <p>Zapněte <b>Zobrazit trojúhelníky</b>. Vlevo značí čárkovaná strana vzdálenost
+                      <span class="inline-math"><var>r</var></span> od ramene k cíli. Platí
+                      <span class="inline-math"><var>r</var><sup>2</sup> = <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup></span>.
+                      Vnitřní úhel u lokte je <span class="inline-math">180° − |<var>q</var><sub>2</sub>|</span>, kde svislé čáry značí
+                      velikost ohnutí bez znaménka. Z kosinové věty dostaneme
+                      <span class="inline-math"><var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> = <math><msubsup><mi>L</mi><mn>1</mn><mn>2</mn></msubsup></math> + <math><msubsup><mi>L</mi><mn>2</mn><mn>2</mn></msubsup></math> + 2 <var>L</var><sub>1</sub> <var>L</var><sub>2</sub> cos <var>q</var><sub>2</sub></span>.</p>
+            <p>Z rovnice vyjádříme <span class="inline-math">cos <var>q</var><sub>2</sub></span> jako
+                      <span class="inline-math"><var>c</var></span>. Funkce <span class="inline-math">arccos(<var>c</var>)</span> udává velikost ohnutí.
+                      Kosinus má stejnou hodnotu pro obě znaménka úhlu. Pro články délky <span class="inline-math">10 cm</span> a cíl
+                      <span class="inline-math">(10; 10) cm</span> vyjde <span class="inline-math"><var>c</var> = 0</span>, takže
+                      <span class="inline-math"><var>q</var><sub>2</sub> = ±90°</span>.</p>
             <p>Směr k cíli vlevo je <span class="inline-math"><var>α</var> = atan2(<var>y</var>, <var>x</var>)</span>. Směr k ruce vpravo je <span class="inline-math"><var>β</var> = atan2(<var>y</var><sub>0</sub>, <var>x</var><sub>0</sub>)</span>, kde <span class="inline-math"><var>x</var><sub>0</sub></span> a <span class="inline-math"><var>y</var><sub>0</sub></span> jsou souřadnice ruky v pravém nákresu. Rameno otočíme o rozdíl úhlů <span class="inline-math"><var>q</var><sub>1</sub> = <var>α</var> − <var>β</var></span>.</p>
           </details>
         </article>
@@ -190,7 +222,8 @@
         <article>
           <span class="topic">Pracovní prostor</span>
           <h1 id="title-4">Kam až paže dosáhne?</h1>
-          <p>U ideální paže bez omezení kloubů lze dosáhnout do vzdálenosti <var>r</var> od ramene, pokud platí</p>
+          <p>U ideální paže bez omezení kloubů lze dosáhnout do vzdálenosti <span class="inline-math"><var>r</var></span> od
+                  ramene, pokud platí</p>
           <div class="equation">
             <math display="block">
               <mo>|</mo><msub><mi>L</mi><mn>1</mn></msub><mo>−</mo><msub><mi>L</mi><mn>2</mn></msub><mo>|</mo>
@@ -210,13 +243,19 @@
             </dl>
           </details>
           <details class="question">
-            <summary>Co se stane na hranici dosahu 20 cm?</summary>
+            <summary>Co se stane na hranici dosahu <span class="inline-math">20 cm</span>?</summary>
             <p>Oba deseticentimetrové články leží v jedné přímce. V této <b>singularitě</b> ztrácí ruka jeden směr okamžitého pohybu. Vzdálený cíl leží až za touto hranicí.</p>
           </details>
           <details class="derivation question">
             <summary>Jak odvodíme hranice dosahu?</summary>
-            <p>Při nataženém lokti míří oba články stejným směrem. Součet jejich délek dává největší dosah <span class="inline-math"><var>L</var><sub>1</sub> + <var>L</var><sub>2</sub></span>. Při úplném ohnutí lokte míří články proti sobě. Nejmenší dosah je absolutní hodnota rozdílu délek <span class="inline-math">|<var>L</var><sub>1</sub> − <var>L</var><sub>2</sub>|</span>.</p>
-            <p>Při ohýbání lokte se vzdálenost plynule mění mezi oběma mezemi. Otočením ramene může ideální paže dosáhnout do této vzdálenosti v libovolném směru. Pro dva články délky 10 cm platí <span class="inline-math">0 cm ≤ <var>r</var> ≤ 20 cm</span>, takže cíl ve vzdálenosti 25 cm leží 5 cm mimo dosah.</p>
+            <p>Při nataženém lokti míří oba články stejným směrem. Součet jejich délek dává největší dosah
+                    <span class="inline-math"><var>L</var><sub>1</sub> + <var>L</var><sub>2</sub></span>. Při úplném ohnutí lokte míří
+                    články proti sobě. Nejmenší dosah je absolutní hodnota rozdílu délek
+                    <span class="inline-math">|<var>L</var><sub>1</sub> − <var>L</var><sub>2</sub>|</span>.</p>
+            <p>Při ohýbání lokte se vzdálenost plynule mění mezi oběma mezemi. Otočením ramene může ideální paže
+                    dosáhnout do této vzdálenosti v libovolném směru. Pro dva články délky <span class="inline-math">10 cm</span> platí
+                    <span class="inline-math">0 cm ≤ <var>r</var> ≤ 20 cm</span>, takže cíl ve vzdálenosti <span class="inline-math">25 cm</span> leží
+                    <span class="inline-math">5 cm</span> mimo dosah.</p>
           </details>
         </article>
         <div class="lab" data-lab="ik"></div>
@@ -230,7 +269,8 @@
           <div class="equation">
             <math display="block">
               <msub><mi>q</mi><mi>r</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
-              <mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo><msub><mi>q</mi><mtext>poč</mtext></msub>
+              <mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo><msub><mi>q</mi>
+                <mtext>poč</mtext></msub>
               <mo>+</mo><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><msub><mi>q</mi><mtext>cíl</mtext></msub>
             </math>
             <math display="block">
@@ -241,7 +281,7 @@
             <summary>Pojmy a značení</summary>
             <dl>
               <dt><span class="inline-math"><var>q</var><sub><var>r</var></sub>(<var>t</var>)</span></dt>
-              <dd>Požadovaný úhel kloubu v čase <var>t</var>. Stejné pravidlo platí pro každý kloub.</dd>
+              <dd>Požadovaný úhel kloubu v čase <span class="inline-math"><var>t</var></span>. Stejné pravidlo platí pro každý kloub.</dd>
               <dt><span class="inline-math"><var>q</var><sub>poč</sub>, <var>q</var><sub>cíl</sub></span></dt>
               <dd>Počáteční a cílový úhel daného kloubu.</dd>
               <dt><span class="inline-math"><var>s</var>(<var>t</var>)</span></dt>
@@ -263,7 +303,9 @@
         <article>
           <span class="topic">Zpětnovazební řízení</span>
           <h1 id="title-6">Změřit odchylku a opravit pohyb</h1>
-          <p>Snímač změří úhel <var>q</var>. Regulátor ho porovná s požadovaným úhlem <var>q</var><sub><var>r</var></sub> a zadá pohonu rychlost. Další měření uzavře zpětnovazební smyčku.</p>
+          <p>Snímač změří úhel <span class="inline-math"><var>q</var></span>. Regulátor ho porovná s požadovaným úhlem
+                  <span class="inline-math"><var>q</var><sub><var>r</var></sub></span> a zadá pohonu rychlost. Další měření uzavře
+                  zpětnovazební smyčku.</p>
           <div class="equation">
             <math display="block">
               <mi>e</mi><mo>=</mo><msub><mi>q</mi><mi>r</mi></msub><mo>−</mo><mi>q</mi>
@@ -286,7 +328,8 @@
           </details>
           <details class="question">
             <summary>Jak se mění příkaz, když se kloub blíží k cíli?</summary>
-            <p>Odchylka <var>e</var> se zmenšuje, a proto regulátor žádá menší rychlost. V cíli je požadovaná rychlost nulová.</p>
+            <p>Odchylka <span class="inline-math"><var>e</var></span> se zmenšuje, a proto regulátor žádá menší rychlost. V cíli je
+                    požadovaná rychlost nulová.</p>
           </details>
         </article>
         <div class="lab" data-lab="control"></div>
@@ -296,7 +339,9 @@
         <article>
           <span class="topic">Vyzkoušejte ve Studiu</span>
           <h1 id="title-7">Změřte zdvih ruky</h1>
-          <p>Ve Studiu otevřete <b>Normální režim</b> a příklad s míčkem řízeným v kartézských souřadnicích. S připraveným objektem <code>client</code> zvedněte ruku o 2 cm podél světové osy&nbsp;<var class="axis">z</var>.</p>
+          <p>Ve Studiu otevřete <b>Normální režim</b> a příklad s míčkem řízeným v kartézských souřadnicích. S
+                  připraveným objektem <code>client</code> zvedněte ruku o <span class="inline-math">2 cm</span> podél světové
+                  osy&nbsp;<var class="axis">z</var>.</p>
           <pre class="python"><code>start = client.end_effector.<span class="function">get_position</span>()
 goal = start.pos.<span class="function">copy</span>()
 goal[<span class="number">2</span>] += <span class="number">0.02</span>
@@ -305,7 +350,9 @@ end = client.end_effector.<span class="function">get_position</span>()
 <span class="function">print</span>(goal[<span class="number">2</span>] - end.pos[<span class="number">2</span>])</code></pre>
           <details class="question">
             <summary>Co říká vypsané číslo?</summary>
-            <p>Udává odchylku podél osy&nbsp;<var class="axis">z</var> v metrech včetně znaménka. Příklad importuje třídu <code>Pose</code>. Pro kontrolu celé polohy porovnejte také <var class="axis">x</var>, <var class="axis">y</var> a orientaci ruky.</p>
+            <p>Udává odchylku podél osy&nbsp;<var class="axis">z</var> v metrech včetně znaménka. Příklad importuje třídu
+                    <code>Pose</code>. Pro kontrolu celé polohy porovnejte také <var class="axis">x</var>, <var class="axis">y</var> a orientaci
+                    ruky.</p>
           </details>
         </article>
         <figure class="photo">
@@ -321,7 +368,7 @@ end = client.end_effector.<span class="function">get_position</span>()
           <p>Výpočet vrátil kloubové úhly, ale ruka na míček nedosáhla.</p>
           <details class="question">
             <summary>Co zkontrolujete jako první?</summary>
-            <p>Přímou kinematikou zjistěte, kam by ruka měla při vypočtených úhlech dosáhnout. Pak porovnejte požadované a skutečné úhly. Pokud se liší, ověřte kontakt s překážkou nebo zda pohyb doběhl.</p>
+            <p><b>Přímou kinematikou</b> zjistěte, kam by ruka měla při vypočtených úhlech dosáhnout. Pak porovnejte požadované a skutečné úhly. Pokud se liší, ověřte kontakt s překážkou nebo zda pohyb doběhl.</p>
           </details>
           <details class="question">
             <summary>Co změníte, když se míček posune?</summary>
@@ -339,7 +386,9 @@ end = client.end_effector.<span class="function">get_position</span>()
           <span class="topic">Normální režim · Řízení kloubu</span>
           <h1 id="title-9">Zadejte lokti cílový úhel</h1>
           <p>V Normálním režimu nahraďte ukázkové pohyby ve funkci <code>main()</code> tímto kódem. Ponechte řádek, který vytváří <code>client</code>. Skript spustíte klávesou F5.</p>
-          <p>Chceme ohnout loket ještě o 0,25 rad (asi 14°). Příkaz očekává absolutní úhel, proto přírůstek přičteme k naměřené poloze. Parametr <code>velocity</code> omezuje rychlost v rad/s.</p>
+          <p>Chceme ohnout loket ještě o <span class="inline-math">0,25 rad</span> (asi <span class="inline-math">14°</span>). Příkaz očekává
+                      absolutní úhel, proto přírůstek přičteme k naměřené poloze. Parametr <code>velocity</code> omezuje
+                      rychlost v <span class="inline-math">rad/s</span>.</p>
           <details class="question">
             <summary>Co se vypíše, pokud loket dosáhne cíle?</summary>
             <p>Rozdíl mezi <code>target</code> a <code>actual</code> bude blízko nule. Obě hodnoty jsou úhly v radiánech.</p>
@@ -361,12 +410,18 @@ actual = client.<span class="function">get_joint_state</span>(joint)[<span class
         <article>
           <span class="topic">Normální režim · Řízení kloubu</span>
           <h1 id="title-10">Jak daleko se dostane za půl sekundy?</h1>
-          <p>Spusťte druhou ukázku ze stejné výchozí polohy. Tentokrát zadáte rychlost 0,5 rad/s. O délce pohybu rozhodne doba, po kterou příkaz působí.</p>
-          <p><code>fixedTimeStep</code> udává, o kolik sekund simulace postoupí za jeden krok. Převrácená hodnota je počet kroků za sekundu. Vynásobte ho požadovanou dobou a zaokrouhlete na celé kroky. Ve světě cvičení je to 120 kroků za 0,5 s při 240 krocích za sekundu.</p>
-          <p>Uplynulý čas simulace je počet kroků krát <code>dt</code>. Při přesném sledování rychlosti by změna úhlu byla <span class="inline-math">0,5 rad/s × 0,5 s = 0,25 rad</span>.</p>
+          <p>Spusťte druhou ukázku ze stejné výchozí polohy. Tentokrát zadáte rychlost
+                      <span class="inline-math">0,5 rad/s</span>. O délce pohybu rozhodne doba, po kterou příkaz působí.</p>
+          <p><code>fixedTimeStep</code> udává, o kolik sekund simulace postoupí za jeden krok. Převrácená
+                      hodnota je počet kroků za sekundu. Vynásobte ho požadovanou dobou a zaokrouhlete na celé kroky. Ve
+                      světě cvičení je to 120 kroků za <span class="inline-math">0,5 s</span> při 240 krocích za sekundu.</p>
+          <p>Uplynulý čas simulace je počet kroků krát <code>dt</code>. Při přesném sledování rychlosti by
+                      změna úhlu byla <span class="inline-math">0,5 rad/s × 0,5 s = 0,25 rad</span>.</p>
           <details class="question">
             <summary>Jak dopadl zkušební běh?</summary>
-            <p>Ve světě s míčkem jsme naměřili změnu přibližně −0,20 rad. V rychlostním režimu pyCub omezuje moment motoru. Při zatížení gravitací se tak skutečná rychlost může od požadované lišit i znaménkem.</p>
+            <p>Ve světě s míčkem jsme naměřili změnu přibližně <span class="inline-math">−0,20 rad</span>. V rychlostním režimu
+                        pyCub omezuje moment motoru. Při zatížení gravitací se tak skutečná rychlost může od požadované
+                        lišit i znaménkem.</p>
           </details>
         </article>
         <figure class="photo snippet">
@@ -397,16 +452,20 @@ end = client.<span class="function">get_joint_state</span>(joint)[<span class="n
         <article>
           <span class="topic">Normální režim · Řízení kloubu</span>
           <h1 id="title-11">Stejný cíl, dvě rychlosti</h1>
-          <p>Graf porovnává dva běhy s řízením polohy. V obou se má úhel lokte zvětšit o 0,25 rad. Modrá křivka má rychlostní limit 0,25 rad/s, oranžová 1 rad/s.</p>
-          <p>Na svislé ose najděte 0,20 rad a sledujte tečkovanou čáru ke dvěma bodům. Od každého bodu se po svislé tečkované čáře dostanete k času na vodorovné ose.</p>
+          <p>Graf porovnává dva běhy s řízením polohy. V obou se má úhel lokte zvětšit o
+                      <span class="inline-math">0,25 rad</span>. Modrá křivka má rychlostní limit <span class="inline-math">0,25 rad/s</span>, oranžová
+                      <span class="inline-math">1 rad/s</span>.</p>
+          <p>Na svislé ose najděte <span class="inline-math">0,20 rad</span> a sledujte tečkovanou čáru ke dvěma bodům. Od
+                      každého bodu se po svislé tečkované čáře dostanete k času na vodorovné ose.</p>
           <details class="question">
-            <summary>Za jak dlouho dosáhne modrá a oranžová křivka změny o 0,20 rad?</summary>
-            <p>Oranžová za přibližně <b>0,20 s</b>, modrá za <b>0,80 s</b>. Obě se nakonec ustálí na stejné cílové změně 0,25 rad.</p>
+            <summary>Za jak dlouho dosáhne modrá a oranžová křivka změny o <span class="inline-math">0,20 rad</span>?</summary>
+            <p>Oranžová za přibližně <b><span class="inline-math">0,20 s</span></b>, modrá za <b><span class="inline-math">0,80 s</span></b>.
+                        Obě se nakonec ustálí na stejné cílové změně <span class="inline-math">0,25 rad</span>.</p>
           </details>
         </article>
         <figure class="photo">
           <img src="assets/elbow-response-cs.png" alt="Tečkované čáry vyznačují průsečíky se změnou úhlu 0,20 rad. Oranžová křivka jí dosáhne za 0,20 s, modrá za 0,80 s. Obě se ustálí na změně 0,25 rad.">
-          <figcaption>Změna úhlu pravého lokte (rad) v čase simulace (s) · Rychlostní limity 0,25 a 1 rad/s</figcaption>
+          <figcaption>Změna úhlu pravého lokte (rad) v čase simulace (s) · Rychlostní limity <span class="inline-math">0,25</span> a <span class="inline-math">1 rad/s</span></figcaption>
         </figure>
       </section>
 
@@ -415,7 +474,7 @@ end = client.<span class="function">get_joint_state</span>(joint)[<span class="n
           <span class="topic">Cvičení 1 · Odstrčení míčku</span>
           <h1 id="title-12">Naplánujte kontakt s míčkem</h1>
           <p>Míček začíná vždy na stejném místě. Zvolte směr, kterým ho chcete odstrčit. Naplánujte přiblížení pravé ruky z opačné strany nad deskou stolu a pak pohyb přes místo dotyku.</p>
-          <p>Při řízení v kloubových souřadnicích zvolte úhly a přímou kinematikou ověřte dráhu ruky. Při kartézském řízení zadávejte polohu a orientaci ruky. Cílové úhly určí inverzní kinematika.</p>
+          <p>Při <b>řízení v kloubových souřadnicích</b> zvolte úhly a přímou kinematikou ověřte dráhu ruky. Při <b>kartézském řízení</b> zadávejte polohu a orientaci ruky. Cílové úhly určí inverzní kinematika.</p>
           <details class="question">
             <summary>Kde má být ruka těsně před dotykem?</summary>
             <p>Na opačné straně míčku, než kam ho chcete odstrčit. Zkontrolujte odstup od stolu u ruky i předloktí.</p>
@@ -435,7 +494,8 @@ end = client.<span class="function">get_joint_state</span>(joint)[<span class="n
           <span class="topic">Směr odstrčení</span>
           <h1 id="title-13">Před odstrčením zvolte okraj</h1>
           <p>V tomto modelu shora se míček chová jako bod, který se kutálí rovně o nastavenou vzdálenost. Výběrem okraje nastavíte ruku na protilehlou stranu míčku.</p>
-          <aside>Zkuste stejný dojezd 30 cm směrem k hornímu a dolnímu okraji. Pak najděte nejmenší nastavení, se kterým míček přejede přes každý okraj.</aside>
+          <aside>Zkuste stejný dojezd <span class="inline-math">30 cm</span> směrem k hornímu a dolnímu okraji. Pak najděte
+                  nejmenší nastavení, se kterým míček přejede přes každý okraj.</aside>
           <p>V simulátoru závisí dojezd míčku na rychlosti při dotyku a na tření.</p>
         </article>
         <div class="lab" data-lab="push"></div>
@@ -445,16 +505,21 @@ end = client.<span class="function">get_joint_state</span>(joint)[<span class="n
         <article>
           <span class="topic">Cvičení 1 · Zadání</span>
           <h1 id="title-14">Odstrčte míček co nejdál</h1>
-          <p>V <b>Normálním režimu</b> pyCub Studia zvolte <b>Příklady &amp; Cvičení → Course Exercises (1–5) → Exercise 1</b>. V souboru <a href="../../../exercises/exercise_1/exercise_1.py">exercise_1.py</a> doplňte <code>push_the_ball(client)</code>.</p>
+          <p>V <b>Normálním režimu</b> pyCub Studia zvolte <b>Příklady &amp; Cvičení → Course Exercises (1–5) →
+                  Exercise 1</b>. V souboru <a href="../../../exercises/exercise_1/exercise_1.py">exercise_1.py</a> doplňte
+                  <code>push_the_ball(client)</code>.</p>
           <p>Odstrčte míček co nejdál od stolu. Míček začíná vždy na stejném místě. S předaným klientem použijte polohové nebo kartézské řízení. Zachovejte název funkce i souboru a nechte zapnutou gravitaci.</p>
-          <p>Vyhněte se kolizi se stolem a omezte rychlost kloubů na 10 rad/s. Vzájemný kontakt částí robota je povolen.</p>
+          <p>Vyhněte se kolizi se stolem a omezte rychlost kloubů na <span class="inline-math">10 rad/s</span>. Vzájemný kontakt
+                  částí robota je povolen.</p>
           <p><a href="../../../docs/handbook/cs/exercise_1.html">Zadání v příručce</a></p>
         </article>
         <figure class="photo sequence">
           <ol>
             <li>Funkci ukončete hned po posledním pohybu. Po odstrčení už nevolejte <code>sleep()</code> ani <code>update_simulation()</code>.</li>
-            <li>Klikněte na <b>Spustit tester cvičení</b>. Tester posune simulaci o 2 sekundy a změří nejkratší vzdálenost <var>d</var> mezi míčkem a libovolnou částí stolu v metrech.</li>
-            <li>Získáte dvojnásobek vzdálenosti v bodech, nejvýše 3 body. Za vzdálenost 1,5 m získáte plné 3 body.</li>
+            <li>Klikněte na <b>Spustit tester cvičení</b>. Tester posune simulaci o 2 sekundy a změří nejkratší
+                  vzdálenost <span class="inline-math"><var>d</var></span> mezi míčkem a libovolnou částí stolu v metrech.</li>
+            <li>Získáte dvojnásobek vzdálenosti v bodech, nejvýše 3 body. Za vzdálenost <span class="inline-math">1,5 m</span>
+                  získáte plné 3 body.</li>
           </ol>
           <figcaption>Ověřte svůj pokus</figcaption>
         </figure>

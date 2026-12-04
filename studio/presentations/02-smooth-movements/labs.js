@@ -30,7 +30,7 @@
     function update() {
       ctx.fillStyle = '#f6fafb';
       ctx.fillRect(0, 0, width, height);
-      panel.querySelector('output').textContent = draw(ctx, values());
+      panel.querySelector('output').innerHTML = draw(ctx, values());
     }
     const position = panel.querySelector(`[name="${playbackField}"]`);
     const button = panel.querySelector('.play-motion');
@@ -186,17 +186,21 @@
         label(ctx, circle ? tr('Start / end', 'Start / cíl') : tr('Start', 'Start'), start[0] + 15, start[1] + 6);
         if (!circle) label(ctx, tr('End', 'Cíl'), 355, 251);
 
-        if (kids) return `${tr('Along the drawing', 'Podél obrázku')} · ${progress} %`;
+        if (kids) return `${tr('Along the drawing', 'Podél obrázku')} · ${inlineMath(`${progress} %`)}`;
         if (circle)
           return tr(
-            'Projection onto the yz plane · Dashed circle, solid chords',
-            'Průmět do roviny yz · Čárkovaná kružnice, plné tětivy',
+            `Projection onto the ${inlineMath('<var>yz</var>')} plane · Dashed circle, solid chords`,
+            `Průmět do roviny ${inlineMath('<var>yz</var>')} · Čárkovaná kružnice, plné tětivy`,
           );
         const fraction = progress / 100;
         const movement = number.format(5 * fraction);
         const x = fraction ? `+${movement}` : movement;
         const y = fraction ? `−${movement}` : movement;
-        return `s = ${number.format(fraction)} · Δx = ${x} cm · Δy = ${y} cm`;
+        return [
+          inlineMath(`<var>s</var> = ${number.format(fraction)}`),
+          inlineMath(`Δ<var>x</var> = ${x} cm`),
+          inlineMath(`Δ<var>y</var> = ${y} cm`),
+        ].join(' · ');
       },
       'progress',
     );
@@ -270,9 +274,11 @@
         dot(ctx, [x(phase), y(speed(phase))], 6, blue);
         label(ctx, '0 s', x(0), 278, ink, 'center');
         label(ctx, '2 s', x(1), 278, ink, 'center');
-        return `t = ${number.format(time)} s · ${number.format(5 * position(phase))} cm · ${number.format(
-          speed(phase),
-        )} cm/s`;
+        return [
+          inlineMath(`<var>t</var> = ${number.format(time)} s`),
+          inlineMath(`${number.format(5 * position(phase))} cm`),
+          inlineMath(`${number.format(speed(phase))} cm/s`),
+        ].join(' · ');
       },
       'time',
     );
@@ -308,7 +314,7 @@
     ]);
     setup(
       panel,
-      tr('New goal at 0.8 s', 'Nový cíl v 0,8 s'),
+      tr(`New goal at ${inlineMath('0.8 s')}`, `Nový cíl v ${inlineMath('0,8 s')}`),
       tr(
         'Moving hand and new goal, with velocity before and after the switch',
         'Pohyb ruky a nový cíl s rychlostí před přepnutím a po něm',
@@ -316,7 +322,9 @@
       modes + range('time', timedLabel, finishTime, 0.01),
       (ctx, { carry, time }) => {
         const before = time < switchTime;
-        const state = before ? { position: oldPosition(time), velocity: oldVelocity(time) } : replacement(time, carry);
+        const state = before
+          ? { position: oldPosition(time), velocity: oldVelocity(time) }
+          : replacement(time, carry);
         const x = (t) => 62 + (412 * t) / finishTime;
         const xHand = (s) => 62 + 412 * s;
         const y = (velocity) => 204 - 5.5 * velocity;
@@ -439,9 +447,18 @@
             : state.velocity < -0.025
               ? tr('Left', 'Doleva')
               : tr('Still', 'V klidu');
+        const timeLabel = inlineMath(`<var>t</var> = ${number.format(time)} s`);
         return kids
-          ? `t = ${number.format(time)} s · ${tr('Turn at', 'Otočka v')} ${number.format(turnTime)} s · ${direction}`
-          : `t = ${number.format(time)} s · p = ${decimal(state.position)} cm · v = ${decimal(state.velocity)} cm/s`;
+          ? [
+              timeLabel,
+              `${tr('Turn at', 'Otočka v')} ${inlineMath(`${number.format(turnTime)} s`)}`,
+              direction,
+            ].join(' · ')
+          : [
+              timeLabel,
+              inlineMath(`<var>p</var> = ${decimal(state.position)} cm`),
+              inlineMath(`<var>v</var> = ${decimal(state.velocity)} cm/s`),
+            ].join(' · ');
       },
       'time',
     );
