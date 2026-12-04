@@ -126,6 +126,27 @@ a = Analysis(
     noarchive=False,
 )
 
+if sys.platform == "darwin":
+    # The QtWebEngine hook can mistake Versions/Resources in the PySide6 wheel
+    # for a framework version. Put its collected files alongside the library
+    # before PyInstaller processes Mach-O dependencies and signs the bundle.
+    versions = "PySide6/Qt/lib/QtWebEngineCore.framework/Versions/"
+    current_version = next(
+        (target for dest, target, kind in a.datas
+         if dest == versions + "Current" and kind == "SYMLINK"),
+        None,
+    )
+    if current_version:
+        def webengine_destinations(entries):
+            misplaced = versions + "Resources/"
+            for dest, src, kind in entries:
+                if dest.startswith(misplaced):
+                    dest = versions + current_version + "/" + dest[len(misplaced):]
+                yield dest, src, kind
+
+        a.binaries = list(webengine_destinations(a.binaries))
+        a.datas = list(webengine_destinations(a.datas))
+
 if not sys.platform.startswith("linux"):
     # Windows and macOS ship native system emoji/UI fonts; keep bundled Linux fonts Linux-only.
     a.datas = [
