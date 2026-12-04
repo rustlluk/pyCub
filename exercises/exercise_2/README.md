@@ -25,18 +25,22 @@ that will move the robot's arm in a straight line or a circle.
      - both should be obtained with `client.end_effector.get_position()`
 
 ## Scoring
+Measure the start pose after positioning the hand and the end pose on a later simulation step, when the movement finishes. The tester scores both returned poses and the hand positions logged strictly between those steps.
+
  - you will be given 10 random test cases
    - each earns 1 point if it meets all three criteria for its action
  - both circle and line movements will be evaluated with three sub-criteria:
    - circle:
-     - standard deviation of each point of the circle to center; must be < r*0.125
-     - difference between expected and real radius; must be < r*0.1
+     - use the mean sampled position as the center. The standard deviation of distances from this center must be < r*0.125
+     - the absolute difference between the mean measured radius and the requested radius must be < r*0.1
      - mean distance of all points from the expected plane; must be < 0.1 m
    - line:
      - difference between the measured path length and expected line length; must be < 0.0075 m
-     - angle between the expected and real line; must be < 0.1 rad
+     - angle between the requested direction and the sum of the unit directions of all nonzero measured steps; must be < 0.1 rad
      - mean distance of all points from the expected line; must be < 0.01 m
  - **Inspect smoothness separately. The tester checks trajectory geometry.**
+ - For a circle, also check that the hand completes a full turn and returns to its start. The three scored metrics only measure radius and plane deviation.
+ - If importing or running `move()` or evaluating a case raises an exception, the tester stops and writes a total score of 0, even if earlier cases passed. See `results/results.html` for the error.
  - **the code should be as general as possible to work for any allowed input.** Meaning that it should not be, for example, 
    a long if/else (switch) statement for each axis etc.
 

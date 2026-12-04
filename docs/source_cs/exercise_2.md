@@ -21,17 +21,21 @@ Implementujte funkci `move()` v souboru [exercise_2.py](https://github.com/rustl
   - obě získejte pomocí `client.end_effector.get_position()`
 
 ## Bodování
+Po nastavení ruky do výchozí polohy změřte počáteční pózu. Koncovou pózu změřte po dokončení pohybu v pozdějším kroku simulace. Tester hodnotí obě vrácené pózy a polohy ruky zaznamenané mezi těmito dvěma kroky.
+
 - Tester spustí 10 náhodných případů. Za každý získáte 1 bod při splnění všech tří kritérií.
 - Kruhové i přímkové pohyby se vyhodnocují podle tří dílčích kritérií:
   - **kružnice**:
-    - směrodatná odchylka vzdálenosti bodů kružnice od středu musí být `< r * 0.125`
-    - rozdíl očekávaného a skutečného poloměru musí být `< r * 0.1`
+    - za střed se bere průměrná poloha všech měřených bodů. Směrodatná odchylka jejich vzdáleností od tohoto středu musí být `< r * 0.125`
+    - absolutní rozdíl mezi průměrným naměřeným a požadovaným poloměrem musí být `< r * 0.1`
     - průměrná vzdálenost bodů od očekávané roviny musí být menší než 0,1 m
   - **přímka**:
     - rozdíl délky změřené dráhy a očekávané délky úsečky musí být menší než 0,0075 m
-    - úhel mezi očekávanou a skutečnou přímkou musí být menší než 0,1 rad
+    - úhel mezi požadovaným směrem a součtem jednotkových směrových vektorů všech nenulových posunů musí být menší než 0,1 rad
     - průměrná vzdálenost všech bodů od očekávané přímky musí být menší než 0,01 m
 - **Plynulost pohybu není automatickým testerem kontrolována!**
+- U kružnice také ověřte, že ruka opíše celou kružnici a vrátí se do výchozí polohy. Tři bodovaná kritéria hodnotí pouze poloměr a odchylku od roviny.
+- Pokud při importu nebo volání `move()` či při vyhodnocení případu dojde k výjimce, tester skončí a zapíše celkové skóre 0, i když předchozí případy uspěly. Podrobnosti o chybě najdete v souboru `results/results.html`.
 - **Kód by měl být co nejobecnější**, aby fungoval pro jakýkoli povolený vstup (nepište např. dlouhé `if/else` větvení pro každou kombinaci os).
 
 ## Požadavky

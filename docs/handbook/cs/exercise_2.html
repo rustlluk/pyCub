@@ -128,27 +128,30 @@ přímce nebo po kružnici s plynulou trajektorií — pohyb tedy musí být spo
 </section>
 <section id="bodovani">
 <h2>Bodování<a class="headerlink" href="#bodovani" title="Link to this heading"></a></h2>
+<p>Po nastavení ruky do výchozí polohy změřte počáteční pózu. Koncovou pózu změřte po dokončení pohybu v pozdějším kroku simulace. Tester hodnotí obě vrácené pózy a polohy ruky zaznamenané mezi těmito dvěma kroky.</p>
 <ul class="simple">
 <li><p>Tester spustí 10 náhodných případů. Za každý získáte 1 bod při splnění všech tří kritérií.</p></li>
 <li><p>Kruhové i přímkové pohyby se vyhodnocují podle tří dílčích kritérií:</p>
 <ul>
 <li><p><strong>kružnice</strong>:</p>
 <ul>
-<li><p>směrodatná odchylka vzdálenosti bodů kružnice od středu musí být <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">r</span> <span class="pre">*</span> <span class="pre">0.125</span></code></p></li>
-<li><p>rozdíl očekávaného a skutečného poloměru musí být <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">r</span> <span class="pre">*</span> <span class="pre">0.1</span></code></p></li>
+<li><p>za střed se bere průměrná poloha všech měřených bodů. Směrodatná odchylka jejich vzdáleností od tohoto středu musí být <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">r</span> <span class="pre">*</span> <span class="pre">0.125</span></code></p></li>
+<li><p>absolutní rozdíl mezi průměrným naměřeným a požadovaným poloměrem musí být <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">r</span> <span class="pre">*</span> <span class="pre">0.1</span></code></p></li>
 <li><p>průměrná vzdálenost bodů od očekávané roviny musí být menší než 0,1 m</p></li>
 </ul>
 </li>
 <li><p><strong>přímka</strong>:</p>
 <ul>
 <li><p>rozdíl délky změřené dráhy a očekávané délky úsečky musí být menší než 0,0075 m</p></li>
-<li><p>úhel mezi očekávanou a skutečnou přímkou musí být menší než 0,1 rad</p></li>
+<li><p>úhel mezi požadovaným směrem a součtem jednotkových směrových vektorů všech nenulových posunů musí být menší než 0,1 rad</p></li>
 <li><p>průměrná vzdálenost všech bodů od očekávané přímky musí být menší než 0,01 m</p></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><p><strong>Plynulost pohybu není automatickým testerem kontrolována!</strong></p></li>
+<li><p>U kružnice také ověřte, že ruka opíše celou kružnici a vrátí se do výchozí polohy. Tři bodovaná kritéria hodnotí pouze poloměr a odchylku od roviny.</p></li>
+<li><p>Pokud při importu nebo volání <code class="docutils literal notranslate"><span class="pre">move()</span></code> či při vyhodnocení případu dojde k výjimce, tester skončí a zapíše celkové skóre 0, i když předchozí případy uspěly. Podrobnosti o chybě najdete v souboru <code class="docutils literal notranslate"><span class="pre">results/results.html</span></code>.</p></li>
 <li><p><strong>Kód by měl být co nejobecnější</strong>, aby fungoval pro jakýkoli povolený vstup (nepište např. dlouhé <code class="docutils literal notranslate"><span class="pre">if/else</span></code> větvení pro každou kombinaci os).</p></li>
 </ul>
 </section>

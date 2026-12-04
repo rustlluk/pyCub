@@ -6,6 +6,8 @@ Exercise 5 Grasp It Tester
 
 from math import isclose
 import os
+import time
+import cv2
 from icub_pybullet.pycub import pyCub
 import traceback
 
@@ -39,6 +41,29 @@ def evaluate_grasp(client: pyCub, grasp_result: int) -> tuple[bool, float, bool]
     return grasp_result == 0 and enough_clearance and in_hand, clearance, in_hand
 
 
+def wait_for_eye(client: pyCub, timeout: float = 10.0) -> str:
+    """Wait for an enabled eye to see the ball with valid depth."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        client.update_simulation()
+        if not client.gui or not client.is_alive():
+            raise RuntimeError("The camera visualizer is unavailable.")
+        images = client.get_camera_images()
+        if not images:
+            raise RuntimeError("Exercise 5 requires an open eye camera.")
+        depths = client.get_camera_depth_images()
+        for eye, rgb in images.items():
+            depth = depths[eye]
+            if rgb.ndim != 3 or not rgb.size or depth.shape != rgb.shape[:2]:
+                continue
+            hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+            green = cv2.inRange(hsv, (35, 120, 70), (85, 255, 255))
+            if ((green != 0) & (depth > 0) & (depth < 1)).any():
+                return eye
+        time.sleep(0.01)
+    raise TimeoutError(f"No eye saw the green ball with depth within {timeout:g}s.")
+
+
 def main() -> int:
     results_path = os.path.join(os.path.realpath(os.path.dirname(os.path.basename(__file__))), "results")
     if not os.path.exists(results_path):
@@ -56,12 +81,9 @@ def main() -> int:
         return 1
 
     client = pyCub(config="exercise_5.yaml")
-    grasper = Grasper(client)
-
-    for i in range(10):
-        client.update_simulation()
-
     try:
+        eye = wait_for_eye(client)
+        grasper = Grasper(client, eye)
         center = grasper.find_the_ball()
         grasp_result = grasper.grasp(center)
         passed, clearance, in_hand = evaluate_grasp(client, grasp_result)

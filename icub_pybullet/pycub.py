@@ -222,8 +222,8 @@ class pyCub(BulletClient):
         # prepare IK config so we can utilize null space
         self.IK_config = {
             "movable_joints": [_.joints_id for _ in self.joints if "_hand_" not in _.name],
-            "lower_limits": [_.lower_limit + 0.025 * _.lower_limit for _ in self.joints],
-            "upper_limits": [_.upper_limit - 0.025 * _.upper_limit for _ in self.joints],
+            "lower_limits": [_.lower_limit + 0.025 * np.abs(_.lower_limit) for _ in self.joints],
+            "upper_limits": [_.upper_limit - 0.025 * np.abs(_.upper_limit) for _ in self.joints],
             "joint_ranges": [np.abs(_.upper_limit - _.lower_limit) for _ in self.joints],
             "rest_poses": [
                 0 if not hasattr(self.config.initial_joint_angles, _.name)

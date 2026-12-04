@@ -135,6 +135,7 @@ and y-axis for -0.05m</p>
 </section>
 <section id="scoring">
 <h2>Scoring<a class="headerlink" href="#scoring" title="Link to this heading"></a></h2>
+<p>Measure the start pose after positioning the hand and the end pose on a later simulation step, when the movement finishes. The tester scores both returned poses and the hand positions logged strictly between those steps.</p>
 <ul class="simple">
 <li><p>you will be given 10 random test cases</p>
 <ul>
@@ -145,21 +146,23 @@ and y-axis for -0.05m</p>
 <ul>
 <li><p>circle:</p>
 <ul>
-<li><p>standard deviation of each point of the circle to center; must be &lt; r*0.125</p></li>
-<li><p>difference between expected and real radius; must be &lt; r*0.1</p></li>
+<li><p>use the mean sampled position as the center. The standard deviation of distances from this center must be &lt; r*0.125</p></li>
+<li><p>the absolute difference between the mean measured radius and the requested radius must be &lt; r*0.1</p></li>
 <li><p>mean distance of all points from the expected plane; must be &lt; 0.1 m</p></li>
 </ul>
 </li>
 <li><p>line:</p>
 <ul>
 <li><p>difference between the measured path length and expected line length; must be &lt; 0.0075 m</p></li>
-<li><p>angle between the expected and real line; must be &lt; 0.1 rad</p></li>
+<li><p>angle between the requested direction and the sum of the unit directions of all nonzero measured steps; must be &lt; 0.1 rad</p></li>
 <li><p>mean distance of all points from the expected line; must be &lt; 0.01 m</p></li>
 </ul>
 </li>
 </ul>
 </li>
 <li><p><strong>Inspect smoothness separately. The tester checks trajectory geometry.</strong></p></li>
+<li><p>For a circle, also check that the hand completes a full turn and returns to its start. The three scored metrics only measure radius and plane deviation.</p></li>
+<li><p>If importing or running <code class="docutils literal notranslate"><span class="pre">move()</span></code> or evaluating a case raises an exception, the tester stops and writes a total score of 0, even if earlier cases passed. See <code class="docutils literal notranslate"><span class="pre">results/results.html</span></code> for the error.</p></li>
 <li><p><strong>the code should be as general as possible to work for any allowed input.</strong> Meaning that it should not be, for example,
 a long if/else (switch) statement for each axis etc.</p></li>
 </ul>

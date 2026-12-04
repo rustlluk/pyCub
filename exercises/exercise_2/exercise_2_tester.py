@@ -6,7 +6,9 @@ Exercise 2 Smooth Movements Tester
 
 from __future__ import annotations
 import os
+from unittest.mock import patch
 from icub_pybullet.pycub import pyCub
+from icub_pybullet.utils import Pose
 import numpy as np
 import matplotlib.pyplot as plt
 import scipy
@@ -171,8 +173,14 @@ class Evaluator:
         if not self.client.pose_logger:
             raise ValueError("No hand positions were recorded during move().")
 
-        # Preserve step order when a closed path returns to its starting pose.
-        self.poses = np.array([start_pose.pos, *(pose.pos for pose in self.client.pose_logger), end_pose.pos])
+        if start_pose.simulation_step >= end_pose.simulation_step:
+            raise ValueError("The end pose must be measured after the start pose.")
+
+        # A closed circle can have identical endpoint positions at different steps.
+        # Use the measured endpoints and only the samples strictly between them.
+        interior = (pose.pos for pose in self.client.pose_logger
+                    if start_pose.simulation_step < pose.simulation_step < end_pose.simulation_step)
+        self.poses = np.array([start_pose.pos, *interior, end_pose.pos])
 
         # Compute the ground truth trajectory and distance to it
         self.get_gt_trajectory()
@@ -201,7 +209,7 @@ class Evaluator:
         self.visualize()
         self.eval_string += f'<p><img src="test_{self.test_id}.png"></p>\n'
 
-def write_results(upl_dir: str , msg: str) -> None:
+def write_results(upl_dir: str, msg: str, score: int = 0) -> None:
     """
     Function to write results to a html file
 
@@ -218,6 +226,8 @@ def write_results(upl_dir: str , msg: str) -> None:
                 f"      {msg}\n"
                 f"  </body>\n"
                 f"</html>")
+    with open(os.path.join(upl_dir, "results.txt"), "w", encoding="utf-8") as f:
+        f.write(str(score))
 
 def main() -> int:
     """
@@ -276,7 +286,16 @@ def main() -> int:
         # Call exercise function
         try:
             client.pose_logger.clear()
-            start_pose, end_pose = move(client, str(action), axis.copy(), r.copy())
+            get_position = client.end_effector.get_position
+
+            def measured_position() -> Pose:
+                pose = get_position()
+                pose.simulation_step = client.steps_done
+                return pose
+
+            # The simulator logger and the solution both read poses via this method.
+            with patch.object(client.end_effector, "get_position", measured_position):
+                start_pose, end_pose = move(client, str(action), axis.copy(), r.copy())
         except Exception as e:
             tr = str(traceback.format_exc())
             client.logger.error(tr)
@@ -304,7 +323,8 @@ def main() -> int:
     print('\x1b[97;10m' + f"Your score is {score} out of {tests}")
     msg += f"<h1>Your score is {score} out of {tests}</h1>"
 
-    write_results(results_path, msg)
+    write_results(results_path, msg, score)
+    return 0
 
 if __name__ == "__main__":
     main()

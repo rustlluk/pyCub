@@ -11,7 +11,7 @@ import os
 import numpy as np
 import open3d.visualization.gui as gui
 import open3d.visualization.rendering as rendering
-from typing import Optional, Tuple
+from typing import Callable, Optional, Tuple
 
 try:
     from icub_pybullet.runtime_paths import ensure_user_workspace, is_writable_dir
@@ -21,6 +21,9 @@ except Exception:
 
 class Visualizer:
     """Class to help with custom rendering"""
+
+    # TODO: Recheck the GUI depth format when upgrading Open3D beyond 0.20.
+    _OPEN3D_LINEAR_DEPTH = tuple(map(int, o3d.__version__.split(".")[:2])) >= (0, 20)
 
     def __init__(self, client: pyCub):
         """Initialize the Open3D GUI window, scene meshes, menus, and optional eye cameras.
@@ -268,6 +271,22 @@ class Visualizer:
 
         return 0
 
+    def _render_depth_image(self, scene: rendering.Open3DScene, callback: Callable[[o3d.geometry.Image], None]) -> None:
+        """Capture normalized depth for camera unprojection and depth image exports."""
+        if not self._OPEN3D_LINEAR_DEPTH:
+            scene.scene.render_to_depth_image(callback)
+            return
+
+        near = scene.camera.get_near()
+
+        def on_depth(image: o3d.geometry.Image) -> None:
+            # Open3D 0.20+ returns near / reversed_depth, with infinity for background.
+            distance = np.asarray(image)
+            normalized = 1.0 - near / np.maximum(distance, near)
+            callback(o3d.geometry.Image(normalized))
+
+        scene.scene.render_to_depth_image(on_depth)
+
     def render(self) -> None:
         """Synchronize the 3D scene and eye windows with PyBullet and advance one GUI tick."""
         self.read_info(self.client.robot)
@@ -305,15 +324,15 @@ class Visualizer:
             if self.id == 0:
                 self.parent.vis.scene.render_to_image(lambda im: self.save_image(im, 0))
             elif self.id == 1:
-                self.parent.vis.scene.render_to_depth_image(lambda im: self.save_image(im, 1))
+                self.parent._render_depth_image(self.parent.vis, lambda im: self.save_image(im, 1))
             elif self.id == 2:
                 self.parent.eye_windows["l_eye"].vis.scene.render_to_image(lambda im: self.save_image(im, 0))
             elif self.id == 3:
-                self.parent.eye_windows["l_eye"].vis.scene.render_to_depth_image(lambda im: self.save_image(im, 1))
+                self.parent._render_depth_image(self.parent.eye_windows["l_eye"].vis, lambda im: self.save_image(im, 1))
             elif self.id == 4:
                 self.parent.eye_windows["r_eye"].vis.scene.render_to_image(lambda im: self.save_image(im, 0))
             elif self.id == 5:
-                self.parent.eye_windows["r_eye"].vis.scene.render_to_depth_image(lambda im: self.save_image(im, 1))
+                self.parent._render_depth_image(self.parent.eye_windows["r_eye"].vis, lambda im: self.save_image(im, 1))
             elif self.id in [6, 7]:
                 eye = "l_eye" if self.id == 6 else "r_eye"
                 if eye in self.parent.eye_windows:
@@ -440,7 +459,7 @@ class Visualizer:
 
         def get_depth_image(self) -> None:
             """Capture an asynchronous depth snapshot from the eye scene."""
-            self.vis.scene.render_to_depth_image(self.save_depth_image)
+            self.parent._render_depth_image(self.vis, self.save_depth_image)
 
         def save_images(self) -> None:
             """Save the latest captured RGB frame to disk and increment the frame counter."""
