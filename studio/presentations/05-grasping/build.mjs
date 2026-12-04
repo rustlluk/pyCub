@@ -18,6 +18,35 @@ const photo = (path, alt, caption) => `<figure class="photo">
   <img src="${path}" alt="${alt}">
   <figcaption>${caption}</figcaption>
 </figure>`;
+const momentExamples = (lang) => {
+  const cs = lang === 'cs';
+  const examples = [
+    [
+      cs ? 'Radiální tlak prochází středem: moment je nulový.' : 'A radial push passes through the centre: its moment is zero.',
+      '<path d="M52 48 H80" marker-end="url(#force-0)"/>',
+    ],
+    [
+      cs ? 'Síla vzhůru na boku vytváří moment po směru hodinových ručiček.' : 'An upward force at the side creates a clockwise moment.',
+      '<path d="M52 48 V10" marker-end="url(#force-1)"/><path class="moment-arrow" d="M76 17 Q99 13 107 34" marker-end="url(#moment-1)"/>',
+    ],
+    [
+      cs ? 'Stejné síly vzhůru nesou tíhu a jejich momenty se vyruší.' : 'Equal upward forces support the weight and their moments cancel.',
+      '<path d="M52 48 V10" marker-end="url(#force-2)"/><path d="M108 48 V10" marker-end="url(#force-2)"/><path class="weight-arrow" d="M80 48 V84" marker-end="url(#weight-2)"/>',
+    ],
+  ];
+  return `<figure class="photo moment-examples"><ol>${examples.map(([description, arrows], i) => `
+    <li><svg viewBox="0 0 160 96" aria-hidden="true">
+      <defs>
+        <marker id="force-${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0065bd"/></marker>
+        <marker id="moment-${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a6520a"/></marker>
+        <marker id="weight-${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#182c40"/></marker>
+      </defs>
+      <circle cx="80" cy="48" r="28" fill="#c7e4c4" stroke="#15796c"/>
+      <circle cx="80" cy="48" r="2.5" fill="#182c40"/>
+      <g fill="none" stroke="#0065bd" stroke-width="3" stroke-linecap="round">${arrows}</g>
+    </svg><span>${description}</span></li>`).join('')}</ol>
+    <figcaption>${cs ? 'Modrá: kontaktní síla · Oranžová: moment · Tmavá: tíha' : 'Blue: contact force · Orange: moment · Dark: weight'}</figcaption></figure>`;
+};
 const clip = (label, caption) => `<figure class="photo">
   <video controls playsinline preload="metadata" poster="assets/exercise-5.jpg" aria-label="${label}">
     <source src="assets/exercise-5.webm" type="video/webm">
@@ -35,25 +64,33 @@ const clipCs = clip(
   'Simulátor cvičení 5 · V hlavním záběru zvedá pravá ruka zelený míček. Malé okno ukazuje, co vidí levé oko.',
 );
 const eyeEn = photo(
-  'assets/eye-view.jpg',
-  'Green ball on the tan tabletop in the left-eye camera',
-  'Left-eye camera image · Green ball against the tabletop',
+  '../03-gaze-control/assets/eye-view-green.png',
+  'Green ball on a tabletop in an illustrative eye-camera image',
+  'Eye-camera illustration · Green ball on the table',
 );
 const eyeCs = photo(
-  'assets/eye-view.jpg',
-  'Zelený míček na hnědé desce stolu v obraze levého oka',
-  'Snímek z kamery v levém oku · Zelený míček na pozadí desky stolu',
+  '../03-gaze-control/assets/eye-view-green.png',
+  'Zelený míček na desce stolu v ilustračním obrazu kamery oka',
+  'Ilustrační obraz kamery · Zelený míček na stole',
 );
 const ferrari = externalLink('Ferrari &amp; Canny (1992)', 'https://doi.org/10.1109/ROBOT.1992.219918');
 const ciocarlie = externalLink('Ciocarlie &amp; Allen (2009)', 'https://doi.org/10.1177/0278364909105606');
+const eigengraspStudy = externalLink('Ciocarlie et al. (2007)', 'https://bdml.stanford.edu/twiki/pub/Seabed/LiteratureReview/Ciocarlie_Goldfeder_Allen_-_2007_-_Dexterous_Grasping_via_Eigengrasps_A_Low-dimensional_Approach_to_a_High-complexity_Problem.pdf');
 const closure = externalLink(
   'Modern Robotics §12.2.3',
   'https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/',
 );
-const depthDoc = externalLink(
-  'Open3D',
-  'https://www.open3d.org/docs/release/python_api/open3d.visualization.rendering.Scene.html#open3d.visualization.rendering.Scene.render_to_depth_image',
-);
+const formClosure = externalLink('Modern Robotics §12.1.7', 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-7-form-closure/');
+const graspVolume = externalLink('Miller &amp; Allen (2004)', 'https://www.cs.columbia.edu/~allen/PAPERS/graspit.final.pdf#page=8');
+const dexNet = externalLink('Dex-Net 2.0', 'https://arxiv.org/abs/1703.09312');
+const contactGraspNet = externalLink('Contact-GraspNet', 'https://arxiv.org/abs/2103.14127');
+const graspIt = externalLink('GraspIt!', 'https://graspit-simulator.github.io/');
+const gpd = externalLink('GPD', 'https://journals.sagepub.com/doi/full/10.1177/0278364917735594');
+const tactileGrasp = externalLink('ShapeGrasp', 'https://arxiv.org/abs/2605.02347');
+const rtx = externalLink('RT-2-X', 'https://arxiv.org/abs/2310.08864');
+const piModel = externalLink('π₀.₅', 'https://arxiv.org/abs/2504.16054');
+const backProjection = eq(`<mi>X</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mi>u</mi><mo>−</mo><msub><mi>c</mi><mi>x</mi></msub><mo>)</mo><mi>Z</mi></mrow><msub><mi>f</mi><mi>x</mi></msub></mfrac><mo>,</mo>
+<mspace width=".6em"/><mi>Y</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mi>v</mi><mo>−</mo><msub><mi>c</mi><mi>y</mi></msub><mo>)</mo><mi>Z</mi></mrow><msub><mi>f</mi><mi>y</mi></msub></mfrac>`);
 
 const normalForce = `<msub><mi>f</mi><mi>n</mi></msub>`;
 const frictionCone = eq(
@@ -67,9 +104,12 @@ const contactForce = `<msub><mi class="vector" mathvariant="normal">f</mi><mi>i<
 const wrench = eq(`<msub><mi class="vector" mathvariant="normal">w</mi><mi>i</mi></msub><mo>=</mo>
 <mo>(</mo>${contactForce}<mo>,</mo><msub><mi class="vector" mathvariant="normal">r</mi><mi>i</mi></msub>
 <mo>×</mo>${contactForce}<mo>)</mo>`);
-const eigengrasp = eq(`<mi class="vector" mathvariant="normal">q</mi><mo>=</mo>
-<msub><mi class="vector" mathvariant="normal">q</mi><mn>0</mn></msub>
-<mo>+</mo><mi>E</mi><mi class="vector" mathvariant="normal">a</mi>`);
+const totalWrench = eq(`<mi class="vector" mathvariant="normal">w</mi><mo>=</mo>
+<munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+<msub><mi class="vector" mathvariant="normal">w</mi><mi>i</mi></msub><mo>=</mo>
+<mo>(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>${contactForce}<mo>,</mo>
+<munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+<msub><mi class="vector" mathvariant="normal">r</mi><mi>i</mi></msub><mo>×</mo>${contactForce}<mo>)</mo>`);
 
 const university = [
   [
@@ -85,43 +125,26 @@ const university = [
     clipEn,
   ],
   [
-    'Grasp planning',
-    'Choose where and how to hold',
-    [
-      p(
-        ('A grasp combines a wrist pose, a finger posture and contacts on the object. A precision grip uses ' +
-          'fingertips for control. A power grasp wraps the fingers around the object and may use the palm for ' +
-          'support.'),
-      ),
-      p(
-        ('For the 2.5 cm radius ball, choose a reachable pregrasp with room to open the fingers. Aim for ' +
-          'contacts on different sides of the ball while keeping the hand clear of the table.'),
-      ),
-    ],
-    sequence(
-      [
-        '<b>Pregrasp</b> · Open the hand and align the wrist above the ball.',
-        '<b>Approach and close</b> · Move down to a pose where several fingers can make contact.',
-        '<b>Lift and hold</b> · Raise the ball and check that it stays in the hand.',
-      ],
-      'Three stages of the Exercise 5 grasp',
-    ),
-  ],
-  [
     'Coulomb friction',
     'Forces that keep a contact from slipping',
     [
-      frictionCone,
       p(
-        `The inward normal force ${inlineMath(
+        `The normal force ${inlineMath(
           '<var>f</var><sub><var>n</var></sub>',
-        )} is a push. The tangential force ${inlineMath(
+        )} pushes the object away from the surface. The tangential force ${inlineMath(
           '<var class="vector">f</var><sub><var>t</var></sub>',
-        )} lies along the surface. The static friction coefficient ${inlineMath(
-          '<var>μ</var>',
-        )} sets the cone half-angle ${inlineMath(
+        )} acts along it. The <b>friction cone</b> is the set of contact forces the surface can exert without slipping. Its axis is the normal direction, and its half-angle ${inlineMath(
           '<var>θ</var>',
-        )}. A required contact force outside the cone cannot be supported without slip.`,
+        )} runs from that axis to the cone’s edge. The static friction coefficient ${inlineMath(
+          '<var>μ</var>',
+        )} determines this angle. A required contact force outside the cone cannot be supported without slip.`,
+      ),
+      frictionCone,
+      question(
+        'Where does the friction equation come from?',
+        ('The Coulomb friction model starts with an experimentally motivated rule: the maximum static ' +
+          'friction magnitude is μ times the normal force, μfₙ. Static friction adjusts to the force ' +
+          'needed to prevent sliding, up to that maximum.'),
       ),
       definitions('en', [
         [
@@ -136,16 +159,22 @@ const university = [
         ],
         [
           'Friction cone',
-          ('Set of forces the finger can transmit without slipping. Greater squeeze allows more force along ' +
+          ('Set of contact forces the surface can exert without slipping. Greater normal force allows more force along ' +
             'the surface.'),
         ],
       ]),
       question(
-        `Drag ${inlineMath('<var>μ</var>')} down with the squeeze fixed. What changes?`,
-        `The friction cones narrow. Once the forces needed to support the object lie outside the cones, the grip slips.`,
+        'What does each slider change?',
+        'Try changing each slider:',
+        `<ul>
+          <li><b>Friction μ:</b> Increasing it widens the cone and raises the maximum available friction.</li>
+          <li><b>Mass:</b> Increasing it raises both the normal force and required friction. In this model, it does not change whether the block slips.</li>
+          <li><b>Angle:</b> Increasing it reduces the normal force and increases the required friction, until the block slips.</li>
+        </ul>`,
+        p('The arrows show the forces needed to keep the block still. The material in brackets is an approximate example against wood; surface conditions matter.'),
       ),
     ],
-    lab('friction'),
+    lab('contact'),
   ],
   [
     'Lift against gravity',
@@ -158,8 +187,7 @@ const university = [
         )}. Their horizontal pushes cancel.`,
       ),
       p(
-        ('Increasing the squeeze enlarges the available tangential force at that contact. In Exercise 5 a slow ' +
-          'lift makes it easier to tell whether the ball is slipping or was pushed away during closure.'),
+        ('Increasing the squeeze enlarges the available tangential force at that contact.'),
       ),
       definitions('en', [
         [
@@ -186,10 +214,11 @@ const university = [
     'Factor in the moment arm',
     [
       wrench,
+      totalWrench,
       p(
         ('A wrench combines force (N) and torque (N·m). <var class="vector">r</var><sub><var>i</var></sub> ' +
           'runs from a chosen object origin to contact <var>i</var>. Use the same origin and axes for every ' +
-          'wrench before adding them.'),
+          'wrench before adding them. The total contact wrench sums the contributions from all N contacts.'),
       ),
       definitions('en', [
         [
@@ -206,42 +235,26 @@ const university = [
             'gives the torque about that origin.'),
         ],
       ]),
-      p(
-        ('At static equilibrium the summed contact wrench balances the external wrench. A lift needs upward ' +
-          'force to balance gravity and enough torque authority to handle off-centre contact and disturbances.'),
-      ),
     ],
-    sequence(
-      [
-        'A radial push on the sphere passes through its centre and gives zero moment there.',
-        'An upward force at a side contact makes a moment about the centre.',
-        ('Equal upward forces at diametrically opposite contacts support weight while cancelling their ' +
-          'moments.'),
-      ],
-      'Moments about the object centre',
-    ),
+    momentExamples('en'),
   ],
   [
     'Grasp wrench space (GWS)',
-    'Combine what the contacts can exert',
+    'Which forces and moments can a grasp produce?',
     [
       p(
-        ('The GWS is the set of net wrenches achievable under a chosen contact model and force budget. ' +
-          'Approximate each 3D friction cone by edge rays, then map those forces into wrenches.'),
-      ),
-      p(
-        ('With a shared budget on total normal force, normalize each edge to unit normal force and scale by ' +
-          'the budget. The convex hull of those edge wrenches and zero gives the resulting polytope.'),
+        ('Grasp wrench space (GWS) is the set of all combined forces and moments that a grasp can produce. ' +
+          'Each point represents one possible total wrench from the contacts. Its shape depends on where the ' +
+          'contacts are, friction and the forces the fingers can apply.'),
       ),
       definitions('en', [
         [
           inlineMath('<var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub>'),
-          'Net sideways and upward force, in newtons. This diagram fixes the sideways component at zero.',
+          'Net horizontal and vertical force, in newtons. In this diagram Fₓ is zero and positive Fᵧ points down.',
         ],
         [
-          inlineMath('<var>τ</var>/<var>R</var>'),
-          ('Twisting torque <var>τ</var> divided by the contact’s distance <var>R</var> from the centre. This ' +
-            'puts both plot axes in newtons.'),
+          inlineMath('<var>τ</var>, <var>R</var>'),
+          ('Torque in N·m and the distance from the centre to each contact, set to R = 1 m in this example.'),
         ],
         [
           inlineMath('<var>μ</var>'),
@@ -254,9 +267,7 @@ const university = [
             'combinations of the available contact forces.'),
         ],
       ]),
-      ask(
-        `This slice models two opposing contacts at distance <var>R</var> from the centre. Set twist to zero, then add twist and see how much upward force is still available.`,
-      ),
+      p('The same friction must provide both vertical force and torque, so increasing one leaves less capacity for the other. The full GWS includes all force and torque directions.'),
     ],
     lab('wrench'),
   ],
@@ -265,20 +276,28 @@ const university = [
     'What disturbances can it resist?',
     [
       p(
-        `A grasp has force closure if it can resist forces and torques in every direction. Two hard point contacts cannot resist twisting around the line joining them. ${closure}`,
+        `<b>Form closure</b> means fixed contacts geometrically prevent the object from moving without relying on friction. <b>Force closure</b> means a grasp can resist forces and torques in every direction. Two hard point contacts cannot resist twisting around the line joining them. ${closure}`,
       ),
       p(
         `Ferrari–Canny <var>ε</var> measures the margin against the hardest disturbance to resist. The larger the sphere that fits around zero in wrench space, the larger the margin. ${ferrari}`,
       ),
+      p(`GWS volume measures the size of the achievable wrench region. A larger volume alone does not guarantee a good margin in every direction. ${graspVolume}`),
+      question(
+        'How many contact points are needed for form closure in 2D and 3D?',
+        `In first-order form closure, fixed contacts immobilize the object without relying on friction. At least <b>4 point contacts in 2D</b> or <b>7 in 3D</b> are needed. Their positions and surface normals must block motion in every direction; the number alone is not enough. ${formClosure}`,
+      ),
+      question(
+        'How many contact points are needed for force closure in 2D and 3D?',
+        `For suitable contacts with friction, force closure is possible with as few as <b>2 points in 2D</b> or <b>3 hard point contacts in 3D</b>. Two soft contacts can also suffice in 3D if they can resist twisting about their normals. The placement and friction matter; these counts alone do not guarantee closure. ${closure}`,
+      ),
       definitions('en', [
         [
           inlineMath('<var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub>'),
-          'Net sideways and upward force, in newtons. This diagram fixes the sideways component at zero.',
+          'Net horizontal and vertical force, in newtons. In this diagram Fₓ is zero and positive Fᵧ points down.',
         ],
         [
-          inlineMath('<var>τ</var>/<var>R</var>'),
-          ('Twisting torque <var>τ</var> divided by the contact’s distance <var>R</var> from the centre. This ' +
-            'puts both plot axes in newtons.'),
+          inlineMath('<var>τ</var>, <var>R</var>'),
+          'Torque in N·m and the distance from the centre to each contact.',
         ],
         [
           inlineMath('<var>μ</var>'),
@@ -288,13 +307,9 @@ const university = [
         [
           '<var>ε</var> in the full GWS',
           ('Radius of the largest sphere centred at zero in the full grasp wrench space. Use the same norm, ' +
-            'force budget and torque scale across grasps. Force closure requires a positive radius.'),
+            'force budget and torque scale across grasps.'),
         ],
       ]),
-      ask(
-        ('Raise force and torque until the point leaves the shaded region. The dashed circle shows the radius ' +
-          'in this slice. A 3D grasp needs margin in all six wrench directions.'),
-      ),
     ],
     lab('quality'),
   ],
@@ -302,109 +317,136 @@ const university = [
     'Eigengrasps',
     'Coordinate many joints with a few numbers',
     [
-      eigengrasp,
       p(
-        `Each column of <var>E</var> describes one way to move the fingers together. A few coefficients <var class="vector">a</var> make planning easier and limit the reachable postures. ${ciocarlie}`,
+        `The human hand has more than 20 degrees of freedom, but when grasping we often move joints together rather than controlling each separately. In robotics, coordinated patterns called <b>eigengrasps</b> help simplify grasp planning by combining several joint movements. ${ciocarlie}`,
       ),
       definitions('en', [
         [
-          inlineMath('<var class="vector">q</var>, <var class="vector">q</var><sub>0</sub>'),
-          'Finger joint angles for the chosen grasp and the reference posture.',
-        ],
-        [
-          inlineMath('<var>E</var>, <var class="vector">a</var>'),
-          ('Matrix of posture directions (eigengrasps) and the coefficients giving how far to follow each ' +
-            'direction.'),
-        ],
-        [
           'PCA',
-          ('Principal component analysis finds the main directions of variation across example postures. You ' +
-            'can use those directions as the columns of <var>E</var>.'),
+          'Principal component analysis finds common patterns of variation across example hand postures.',
         ],
       ]),
-      p(
-        ('In Exercise 5, <code>move_fingers(closure)</code> moves ten joints between their limits using a ' +
-          'single value from 0 to 1.'),
+      question(
+        'How many degrees of freedom does the human hand have, and how many eigengrasps are often enough?',
+        `The human hand has <b>more than 20 degrees of freedom</b>. For many common grasps, <b>two dominant eigengrasps</b> can capture much of the variation in hand posture. More may be needed for precise or varied manipulation. ${eigengraspStudy}`,
       ),
-      ask(
-        ('Change the common flex and then the outer-finger bias. How many different joint angles can two ' +
-          'inputs control together?'),
+      question(
+        'What is often done in robotics?',
+        'Common approaches include:',
+        `<ul>
+          <li><b>Underactuated hands</b> use fewer motors than joint degrees of freedom.</li>
+          <li>Some APIs provide a command such as <code>close_hand()</code> that moves all fingers together.</li>
+        </ul>`,
       ),
     ],
     lab('posture'),
   ],
   [
-    'Exercise 5 · RGB',
-    'Find the ball in the image',
+    'Exercise 5 · Overview',
+    'From seeing the ball to lifting it',
+    [
+      p('A grasp combines perception and movement. First the robot finds the ball and estimates its position; then it places the hand, closes the fingers and moves the held ball.'),
+      p('Each stage depends on the one before it: an inaccurate position or approach can leave the fingers unable to surround the ball.'),
+    ],
+    sequence([
+      '<b>Detect</b> · Find the ball in the camera image and use depth to estimate its position.',
+      '<b>Move</b> · Open the hand and approach the ball.',
+      '<b>Grasp</b> · Close the fingers around it.',
+      '<b>Move</b> · Lift the ball while maintaining the grip.',
+    ], 'The grasping pipeline'),
+  ],
+  [
+    'Perception · RGB',
+    'Detect an object in an image',
     [
       p(
-        ('Implement <code>Grasper.find_the_ball()</code>. The supplied configuration opens <code>l_eye</code>. ' +
-          'Read <code>self.get_rgb()</code> and find a compact green region. Use tolerance for shading instead ' +
-          'of requiring an exact RGB triple.'),
-      ),
-      p(
-        ('Use the centre of the selected region. Return <code>(u, v)</code> in pixels, where <var>u</var> is ' +
-          'the column and <var>v</var> is the row. For depth indexing, use <code>depth[v, u]</code> at valid ' +
-          'integer pixel coordinates.'),
+        ('An RGB camera measures colour at each pixel. A robot can identify an object using colour, shape ' +
+          'or a learned detector, then locate the image region that belongs to it.'),
       ),
       question(
-        'Which pixels should determine the centre?',
-        ('Use the connected green patch on the tabletop. Its centre gives the pixel to look up in the depth ' +
-          'image.'),
+        'Is detecting exactly “green” sufficient?',
+        'No. Lighting and shadows change the apparent colour, so detection needs a range of shades. Other green objects can also cause false detections.',
+      ),
+      question(
+        'Why is a pixel position not enough to reach an object in most cases?',
+        'A pixel gives a direction in the image, but objects at different distances can appear at the same pixel. The robot also needs depth and camera calibration.',
       ),
     ],
     eyeEn,
   ],
   [
-    'Exercise 5 · Depth',
-    'Recover a world point',
+    'Perception · Depth',
+    'Locate the object in 3D',
     [
       p(
-        `In <code>Grasper.grasp(center)</code>, sample the matching <code>self.get_depth()</code> frame. Pass the original depth-buffer value <code>d</code> (0–1) and the pixel column and row <code>u, v</code> to <code>self.get_3d_point(u, v, d)</code> to unproject into world coordinates. ${depthDoc}`,
+        'A depth measurement gives information about the visible surface along a camera ray. Combined with the pixel location and camera calibration, it can be converted into a 3D point in the camera frame.',
       ),
-      p(
-        ('The ray meets the visible surface before it reaches the centre. For a ray through the centre of the ' +
-          'sphere, add one radius (0.025 m) along the unit direction from pupil to surface. This is an ' +
-          'approximation when the image centre is off.'),
+      backProjection,
+      definitions('en', [
+        ['(u, v)', 'The undistorted pixel position, in pixels.'],
+        ['Z', 'Metric depth along the camera’s optical axis. Other depth formats must first be converted to Z.'],
+        ['fₓ, fᵧ', 'Camera focal lengths, in pixels.'],
+        ['(cₓ, cᵧ)', 'The camera’s principal point, in pixels.'],
+        ['X, Y', 'The point’s coordinates in the camera frame.'],
+      ]),
+      question(
+        'In our ball example, is depth at the centre of the detected ball enough for grasping?',
+        'Not directly. The depth at the centre of the ball’s image usually locates a visible point on its surface, not its actual 3D centre. The ball’s size and shape can help estimate that centre.',
+      ),
+      question(
+        'If depth is not directly available, how can a robot estimate it?',
+        'Common approaches include:',
+        `<ul>
+          <li><b>Stereo vision:</b> Compare corresponding points from two calibrated cameras.</li>
+          <li><b>Multiple views:</b> Use images taken from different positions as a camera moves.</li>
+          <li><b>Monocular estimation:</b> Estimate depth from one image, often using a learned model; metric scale may require extra information.</li>
+          <li><b>Active sensing:</b> Measure range using structured light, a time-of-flight camera or lidar.</li>
+        </ul>`,
       ),
     ],
     sequence(
       [
-        '<b>Pixel</b> · <code>(u, v)</code> locates the viewing ray.',
-        '<b>Depth</b> · <code>get_3d_point(u, v, d)</code> locates the visible surface on that ray.',
-        '<b>Radius</b> · Move 0.025 m farther along the central ray to estimate the ball centre.',
+        '<b>Pixel</b> · Identify a viewing ray.',
+        '<b>Depth</b> · Locate a visible surface point along that ray.',
+        '<b>Transform</b> · Express the point in the robot’s frame.',
+        '<b>Estimate</b> · Use the object shape to choose a grasp pose.',
       ],
-      'Pixel → surface point → estimated centre',
+      'Image → depth → 3D position → grasp pose',
     ),
   ],
   [
-    'Exercise 5 · Movement',
+    'Grasp execution',
     'Open, approach, close, lift',
     [
       p(
-        ('The end effector is <code>r_hand</code>. Use <code>client.move_cartesian(Pose(position, ' +
-          'orientation))</code> for a world-frame hand target in metres and an <code>[x, y, z, w]</code> ' +
-          'quaternion. The hand target needs an offset from the estimated centre to place the fingers around ' +
-          'the ball.'),
+        ('A grasp pose specifies the hand’s position and orientation relative to the object. The approach ' +
+          'must leave room for the open fingers and avoid the object, table and other obstacles.'),
       ),
       p(
-        ('Start with an open hand above the ball. Set the wrist orientation, descend without striking the ' +
-          'table, and close with <code>self.move_fingers(closure)</code>. Lift while maintaining the grip.'),
+        ('The robot approaches with an open hand, closes its fingers around the object and moves it while ' +
+          'maintaining contact. A suitable grip must prevent slipping without damaging the object.'),
       ),
-      definitions('en', [
-        ['End effector', 'The robot part used to perform the task, here the right hand.'],
-        [
-          '[x, y, z, w]',
-          ('Unit quaternion representing the hand’s rotation. x, y, z are its vector components and w is the ' +
-            'scalar component. Position is a separate input.'),
-        ],
-      ]),
-      ask(
-        ('Try closing above or to the side of the ball. Then align the hand before you close and lift. This ' +
-          'model assumes an aligned grip holds until you open.'),
+      question(
+        'With grippers that do not close strictly in parallel, is clearance before grasping enough?',
+        'No. The fingertips can sweep downward as they close and hit the table even if the open gripper fits. Clearance must be checked throughout the closing motion.',
       ),
     ],
-    lab('pickup'),
+    lab('hinged-pickup'),
+  ],
+  [
+    'Beyond the pipeline',
+    'Other ways to plan a grasp',
+    [
+      p('The pipeline we described is an engineered approach: perception, position estimation and motion are designed as explicit stages. Other approaches use data and deep learning to predict or refine grasps.'),
+      p('These ideas can be combined: a learned model can suggest a grasp, while geometric planning checks reachability and collisions. Feedback can then help correct the grasp during execution.'),
+    ],
+    sequence([
+      `<b>Simulation-based planning</b> · Test and optimize grasps using simulated hands and objects. ${graspIt}`,
+      `<b>Candidate scoring</b> · Sample grasps and use a trained model to score them. GPD samples from a point cloud; Dex-Net uses depth images. ${gpd} · ${dexNet}`,
+      `<b>Grasp generation</b> · Predict possible gripper poses directly from a scene point cloud. ${contactGraspNet}`,
+      `<b>Vision and touch</b> · Combine visual and tactile information to refine object shape and replan grasps. ${tactileGrasp}`,
+      `<b>VLA and world models</b> · VLA policies use vision and language to guide actions; world models can predict outcomes to support planning or learning. VLA examples: ${rtx} · ${piModel}`,
+    ], 'Examples of grasping approaches'),
   ],
   [
     'Exercise 5 · Assignment',
@@ -456,40 +498,24 @@ const universityCs = [
     clipCs,
   ],
   [
-    'Plánování úchopu',
-    'Zvolte, kde a jak míček držet',
-    [
-      p(
-        ('Úchop zahrnuje polohu a orientaci zápěstí, konfiguraci prstů a kontakty s předmětem. Přesný úchop ' +
-          'využívá konečky prstů. Při silovém úchopu prsty předmět obepínají a může ho podpírat i dlaň.'),
-      ),
-      p(
-        ('Pro míček o poloměru 2,5 cm zvolte dosažitelnou přípravnou polohu s prostorem pro otevření ruky. ' +
-          'Miřte na kontakty na různých stranách míčku a nechte ruce odstup od desky stolu.'),
-      ),
-    ],
-    sequence(
-      [
-        '<b>Příprava</b> · Otevřete ruku a nastavte zápěstí nad míčkem.',
-        '<b>Přiblížení a sevření</b> · Spusťte ruku do polohy, kde se míčku může dotknout více prstů.',
-        '<b>Zvednutí a držení</b> · Zvedněte míček a ověřte, že zůstává v ruce.',
-      ],
-      'Tři fáze úchopu ve cvičení 5',
-    ),
-  ],
-  [
     'Coulombovo tření',
     'Kdy kontakt neproklouzne',
     [
-      frictionCone,
       p(
-        `Normálová síla ${inlineMath('<var>f</var><sub><var>n</var></sub>')} tlačí dovnitř. Tečná síla ${inlineMath(
+        `Normálová síla ${inlineMath('<var>f</var><sub><var>n</var></sub>')} tlačí předmět od povrchu. Tečná síla ${inlineMath(
           '<var class="vector">f</var><sub><var>t</var></sub>',
-        )} působí podél povrchu. Součinitel statického tření ${inlineMath(
-          '<var>μ</var>',
-        )} určuje poloviční úhel kužele ${inlineMath(
+        )} působí podél povrchu. <b>Třecí kužel</b> je množina kontaktních sil, kterými může povrch působit bez prokluzu. Jeho osou je směr normály a poloviční úhel ${inlineMath(
           '<var>θ</var>',
-        )}. Požadovanou sílu mimo kužel kontakt bez prokluzu neudrží.`,
+        )} měříme od této osy k okraji kužele. Součinitel statického tření ${inlineMath(
+          '<var>μ</var>',
+        )} určuje tento úhel. Požadovanou sílu mimo kužel kontakt bez prokluzu neudrží.`,
+      ),
+      frictionCone,
+      question(
+        'Odkud se bere rovnice tření?',
+        ('Coulombův model tření vychází z experimentálně podloženého pravidla: maximální velikost statické ' +
+          'třecí síly je μ krát normálová síla, tedy μfₙ. Statické tření se přizpůsobí síle potřebné ' +
+          'k zabránění prokluzu, nejvýše však do této meze.'),
       ),
       definitions('cs', [
         [
@@ -504,15 +530,21 @@ const universityCs = [
         ],
         [
           'Třecí kužel',
-          'Množina sil, které může prst přenést bez prokluzu. Silnější sevření dovolí větší sílu podél povrchu.',
+          'Množina kontaktních sil, kterými může povrch působit bez prokluzu. Větší normálová síla dovolí větší sílu podél povrchu.',
         ],
       ]),
       question(
-        `Snižujte ${inlineMath('<var>μ</var>')} při stejném sevření. Co se změní?`,
-        `Třecí kužely se zúží. Jakmile síly potřebné k udržení předmětu leží mimo kužely, úchop proklouzne.`,
+        'Co mění jednotlivé posuvníky?',
+        'Zkuste změnit každý posuvník:',
+        `<ul>
+          <li><b>Tření μ:</b> Jeho zvýšení rozšíří kužel a zvýší maximální dostupnou třecí sílu.</li>
+          <li><b>Hmotnost:</b> Její zvýšení zvětší normálovou sílu i potřebné tření. V tomto modelu však nezmění, zda kvádr proklouzne.</li>
+          <li><b>Sklon:</b> Jeho zvýšení zmenší normálovou sílu a zvýší potřebné tření, až kvádr proklouzne.</li>
+        </ul>`,
+        p('Šipky ukazují síly potřebné k udržení kvádru v klidu. Materiál v závorce je přibližný příklad pro styk se dřevem; záleží i na stavu povrchů.'),
       ),
     ],
-    lab('friction'),
+    lab('contact'),
   ],
   [
     'Zvedání proti gravitaci',
@@ -525,8 +557,7 @@ const universityCs = [
         )} směrem vzhůru. Vodorovné tlaky se vyruší.`,
       ),
       p(
-        ('Silnější sevření zvyšuje dostupnou tečnou sílu v kontaktu. Ve cvičení 5 při pomalém zvedání lépe ' +
-          'poznáte, zda míček prokluzuje, nebo zda ho prsty odstrčily už při sevření.'),
+        ('Silnější sevření zvyšuje dostupnou tečnou sílu v kontaktu.'),
       ),
       definitions('cs', [
         [
@@ -555,10 +586,12 @@ const universityCs = [
     'Započítejte rameno síly',
     [
       wrench,
+      totalWrench,
       p(
         ('Vektor „wrench“ sdružuje sílu (N) a moment síly (N·m). <var ' +
           'class="vector">r</var><sub><var>i</var></sub> vede od zvoleného počátku předmětu ke kontaktu ' +
-          '<var>i</var>. Před sčítáním vyjádřete všechny síly i momenty ve společné soustavě.'),
+          '<var>i</var>. Před sčítáním vyjádřete všechny síly i momenty ve společné soustavě. Celkový ' +
+          'kontaktní wrench je součtem příspěvků ze všech N kontaktů.'),
       ),
       definitions('cs', [
         [
@@ -575,43 +608,26 @@ const universityCs = [
             'udává moment vůči tomuto počátku.'),
         ],
       ]),
-      p(
-        ('Ve statické rovnováze součet sil a momentů kontaktů vyrovnává vnější zatížení. Při zvedání působíte ' +
-          'vzhůru proti tíze a potřebujete také vyrovnávat momenty od nesouměrných kontaktů nebo vnějších ' +
-          'poruch.'),
-      ),
     ],
-    sequence(
-      [
-        'Radiální tlak na kouli prochází jejím středem a má vůči němu nulový moment.',
-        'Svislá síla na boku míčku vytváří moment vůči středu.',
-        'Stejné síly vzhůru v protilehlých kontaktech nesou tíhu a jejich momenty se vyruší.',
-      ],
-      'Momenty vůči středu předmětu',
-    ),
+    momentExamples('cs'),
   ],
   [
     'Prostor sil a momentů úchopu (GWS)',
-    'Sečtěte účinky jednotlivých kontaktů',
+    'Jaké síly a momenty úchop vytvoří?',
     [
       p(
-        ('GWS je množina výsledných sil a momentů dosažitelných při daném modelu kontaktu a omezení sil. Každý ' +
-          'prostorový třecí kužel nahraďte několika hraničními paprsky a převeďte jejich síly na vektory sil a ' +
-          'momentů.'),
-      ),
-      p(
-        ('Při společném limitu součtu normálových sil normalizujte každý paprsek na jednotkovou normálovou ' +
-          'sílu a vynásobte ho limitem. Konvexní obal výsledných vektorů a nuly tvoří hledaný mnohostěn.'),
+        ('Grasp Wrench Space (GWS), česky prostor sil a momentů úchopu, je množina všech výsledných sil ' +
+          'a momentů, které úchop dokáže vytvořit. Každý bod představuje jeden možný výsledný wrench ' +
+          'kontaktů. Tvar prostoru závisí na poloze kontaktů, tření a silách, kterými prsty mohou působit.'),
       ),
       definitions('cs', [
         [
           inlineMath('<var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub>'),
-          'Výsledná vodorovná a svislá síla v newtonech. V diagramu je vodorovná složka nulová.',
+          'Výsledná vodorovná a svislá síla v newtonech. V diagramu je Fₓ nulová a kladná Fᵧ směřuje dolů.',
         ],
         [
-          inlineMath('<var>τ</var>/<var>R</var>'),
-          ('Krouticí moment τ dělený vzdáleností <var>R</var> kontaktu od středu. Obě osy grafu tak mají ' +
-            'jednotku newton.'),
+          inlineMath('<var>τ</var>, <var>R</var>'),
+          'Moment síly v N·m a vzdálenost kontaktu od středu, v tomto příkladu R = 1 m.',
         ],
         [
           inlineMath('<var>μ</var>'),
@@ -624,9 +640,7 @@ const universityCs = [
             'kontaktech.'),
         ],
       ]),
-      ask(
-        `Řez modeluje dva protilehlé kontakty ve vzdálenosti <var>R</var> od středu. Nastavte nulový moment, pak ho zvyšte a sledujte, kolik síly vzhůru zbývá.`,
-      ),
+      p('Stejné tření musí zajistit svislou sílu i moment, takže větší nárok na jedno ponechává méně prostoru pro druhé. Celý GWS zahrnuje všechny směry sil a momentů.'),
     ],
     lab('wrench'),
   ],
@@ -635,20 +649,28 @@ const universityCs = [
     'Jakému zatížení úchop odolá?',
     [
       p(
-        `Silový uzávěr znamená, že úchop odolá síle i momentu v každém směru. Dva tvrdé bodové kontakty nevyrovnají moment kolem své spojnice. ${closure}`,
+        `<b>Geometrický uzávěr</b> znamená, že pevné kontakty svým uspořádáním brání pohybu předmětu bez pomoci tření. <b>Silový uzávěr</b> znamená, že úchop odolá síle i momentu v každém směru. Dva tvrdé bodové kontakty nevyrovnají moment kolem své spojnice. ${closure}`,
       ),
       p(
         `Ferrariho–Cannyho <var>ε</var> měří rezervu v nejméně odolném směru. Čím větší koule se vejde kolem nuly v prostoru sil a momentů, tím větší je rezerva. ${ferrari}`,
       ),
+      p(`Objem GWS měří velikost oblasti dosažitelných sil a momentů. Větší objem sám o sobě nezaručuje dobrou rezervu ve všech směrech. ${graspVolume}`),
+      question(
+        'Kolik kontaktních bodů je potřeba pro geometrický uzávěr ve 2D a 3D?',
+        `Při geometrickém uzávěru prvního řádu pevné kontakty znehybní předmět bez pomoci tření. Jsou potřeba alespoň <b>4 bodové kontakty ve 2D</b> nebo <b>7 ve 3D</b>. Jejich poloha a normály povrchu musí bránit pohybu ve všech směrech; samotný počet nestačí. ${formClosure}`,
+      ),
+      question(
+        'Kolik kontaktních bodů je potřeba pro silový uzávěr ve 2D a 3D?',
+        `Při vhodném umístění a tření mohou stačit <b>2 body ve 2D</b> nebo <b>3 tvrdé bodové kontakty ve 3D</b>. Ve 3D mohou stačit i dva měkké kontakty, pokud odolají kroucení kolem své normály. Samotný počet uzávěr nezaručuje; záleží také na poloze kontaktů a tření. ${closure}`,
+      ),
       definitions('cs', [
         [
           inlineMath('<var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub>'),
-          'Výsledná vodorovná a svislá síla v newtonech. V diagramu je vodorovná složka nulová.',
+          'Výsledná vodorovná a svislá síla v newtonech. V diagramu je Fₓ nulová a kladná Fᵧ směřuje dolů.',
         ],
         [
-          inlineMath('<var>τ</var>/<var>R</var>'),
-          ('Krouticí moment τ dělený vzdáleností <var>R</var> kontaktu od středu. Obě osy grafu tak mají ' +
-            'jednotku newton.'),
+          inlineMath('<var>τ</var>, <var>R</var>'),
+          'Moment síly v N·m a vzdálenost kontaktu od středu.',
         ],
         [
           inlineMath('<var>μ</var>'),
@@ -658,13 +680,9 @@ const universityCs = [
         [
           '<var>ε</var> v celém GWS',
           ('Poloměr největší koule se středem v nule v celém prostoru sil a momentů úchopu. Pro srovnání ' +
-            'použijte stejnou normu, limit sil i měřítko momentu. Silový uzávěr vyžaduje kladný poloměr.'),
+            'použijte stejnou normu, limit sil i měřítko momentu.'),
         ],
       ]),
-      ask(
-        ('Zvyšujte sílu a moment, až bod opustí vybarvenou oblast. Čárkovaná kružnice ukazuje poloměr v tomto ' +
-          'řezu. Pro prostorový úchop je potřeba rezerva ve všech šesti směrech.'),
-      ),
     ],
     lab('quality'),
   ],
@@ -672,103 +690,136 @@ const universityCs = [
     'Eigengraspy',
     'Mnoho kloubů, několik parametrů',
     [
-      eigengrasp,
       p(
-        `Každý sloupec <var>E</var> popisuje jeden společný pohyb prstů. S několika koeficienty <var class="vector">a</var> je plánování jednodušší a výběr poloh menší. ${ciocarlie}`,
+        `Lidská ruka má více než 20 stupňů volnosti, ale při uchopování často pohybujeme klouby společně, nikoli každým zvlášť. V robotice pomáhají koordinované vzory zvané <b>eigengraspy</b> zjednodušit plánování úchopu kombinací pohybů několika kloubů. ${ciocarlie}`,
       ),
       definitions('cs', [
         [
-          inlineMath('<var class="vector">q</var>, <var class="vector">q</var><sub>0</sub>'),
-          'Úhly kloubů prstů při zvoleném úchopu a ve výchozí konfiguraci.',
-        ],
-        [
-          inlineMath('<var>E</var>, <var class="vector">a</var>'),
-          'Matice směrů změny konfigurace (eigengraspů) a koeficienty, které určují posun v každém směru.',
-        ],
-        [
           'PCA',
-          ('Analýza hlavních komponent hledá hlavní směry změn mezi vzorovými polohami. Ty lze použít jako ' +
-            'sloupce matice E.'),
+          'Analýza hlavních komponent hledá společné vzory změn mezi vzorovými polohami ruky.',
         ],
       ]),
-      p(
-        ('Ve cvičení 5 pohybuje <code>move_fingers(closure)</code> deseti klouby v rámci jejich mezí jedinou ' +
-          'hodnotou od 0 do 1.'),
+      question(
+        'Kolik stupňů volnosti má lidská ruka a kolik eigengraspů často stačí?',
+        `Lidská ruka má <b>více než 20 stupňů volnosti</b>. Pro mnoho běžných úchopů mohou <b>dva dominantní eigengraspy</b> zachytit velkou část variability poloh ruky. Přesná nebo rozmanitější manipulace jich může vyžadovat více. ${eigengraspStudy}`,
       ),
-      ask('Změňte společné ohnutí a pak zvýhodněte vnější prsty. Kolik kloubových úhlů řídí dva vstupy?'),
+      question(
+        'Jak se to často řeší v robotice?',
+        'Časté přístupy zahrnují:',
+        `<ul>
+          <li><b>Podaktuované ruce</b> používají méně motorů než kloubových stupňů volnosti.</li>
+          <li>Některá API poskytují příkaz jako <code>close_hand()</code>, který pohne všemi prsty společně.</li>
+        </ul>`,
+      ),
     ],
     lab('posture'),
   ],
   [
-    'Cvičení 5 · RGB',
-    'Najděte míček v obraze',
+    'Cvičení 5 · Přehled',
+    'Od nalezení míčku k jeho zvednutí',
+    [
+      p('Úchop spojuje vnímání a pohyb. Robot nejprve najde míček a odhadne jeho polohu; pak nastaví ruku, sevře prsty a uchopený míček přemístí.'),
+      p('Každá fáze závisí na té předchozí: nepřesná poloha nebo přiblížení může prstům zabránit míček obemknout.'),
+    ],
+    sequence([
+      '<b>Najděte</b> · Vyhledejte míček v obrazu a pomocí hloubky odhadněte jeho polohu.',
+      '<b>Přibližte</b> · Otevřete ruku a přesuňte ji k míčku.',
+      '<b>Uchopte</b> · Sevřete kolem míčku prsty.',
+      '<b>Přemístěte</b> · Zvedněte míček a přitom jej držte.',
+    ], 'Postup uchopení'),
+  ],
+  [
+    'Vnímání · RGB',
+    'Detekce předmětu v obraze',
     [
       p(
-        ('Doplňte <code>Grasper.find_the_ball()</code>. Konfigurace otevře <code>l_eye</code>. Načtěte ' +
-          '<code>self.get_rgb()</code> a najděte kompaktní zelenou oblast. Kvůli osvětlení použijte toleranci ' +
-          'barev.'),
-      ),
-      p(
-        ('Vraťte střed vybrané oblasti jako <code>(u, v)</code> v pixelech. Souřadnice <var>u</var> je ' +
-          'sloupec, <var>v</var> je řádek. Pro přístup k hloubce použijte <code>depth[v, u]</code> s platnými ' +
-          'celočíselnými indexy.'),
+        ('RGB kamera zaznamenává barvu každého pixelu. Robot může předmět rozpoznat podle barvy, tvaru ' +
+          'nebo pomocí naučeného detektoru a určit oblast obrazu, která k němu patří.'),
       ),
       question(
-        'Ze kterých pixelů určíte střed?',
-        'Použijte souvislou zelenou oblast na desce stolu. Její střed určuje pixel pro odečet hloubky.',
+        'Stačí detekovat přesně „zelenou“?',
+        'Ne. Osvětlení a stíny mění zdánlivou barvu, proto detekce potřebuje rozsah odstínů. Jiné zelené předměty mohou také vést k chybné detekci.',
+      ),
+      question(
+        'Proč ve většině případů nestačí poloha pixelu k dosažení předmětu?',
+        'Pixel určuje směr v obraze, ale na stejném pixelu se mohou zobrazit předměty v různých vzdálenostech. Robot potřebuje také hloubku a kalibraci kamery.',
       ),
     ],
     eyeCs,
   ],
   [
-    'Cvičení 5 · Hloubka',
-    'Najděte bod ve světové soustavě',
+    'Vnímání · Hloubka',
+    'Určete polohu předmětu v prostoru',
     [
       p(
-        `V <code>Grasper.grasp(center)</code> použijte odpovídající snímek z <code>self.get_depth()</code>. Původní hodnotu hloubkového bufferu <code>d</code> (0–1) a sloupec a řádek pixelu <code>u, v</code> předejte do <code>self.get_3d_point(u, v, d)</code>, která ji s pixelem převede na světové souřadnice. ${depthDoc}`,
+        'Měření hloubky poskytuje informaci o viditelném povrchu podél paprsku kamery. Spolu s polohou pixelu a kalibrací kamery umožňuje určit 3D bod v soustavě kamery.',
       ),
-      p(
-        ('Paprsek protne viditelný povrch před středem. Pro paprsek procházející středem koule přičtěte jeden ' +
-          'poloměr (0,025 m) v jednotkovém směru od zornice k povrchu. Při nepřesné poloze pixelu středu jde o ' +
-          'aproximaci.'),
+      backProjection,
+      definitions('cs', [
+        ['(u, v)', 'Poloha pixelu po odstranění zkreslení, v pixelech.'],
+        ['Z', 'Metrická hloubka podél optické osy kamery. Jiné formáty hloubky je nejprve nutné převést na Z.'],
+        ['fₓ, fᵧ', 'Ohniskové vzdálenosti kamery v pixelech.'],
+        ['(cₓ, cᵧ)', 'Hlavní bod kamery v pixelech.'],
+        ['X, Y', 'Souřadnice bodu v soustavě kamery.'],
+      ]),
+      question(
+        'Stačí v příkladu s míčkem hloubka ve středu jeho detekovaného obrazu k uchopení?',
+        'Ne přímo. Hloubka ve středu obrazu míčku obvykle určuje viditelný bod na jeho povrchu, nikoli jeho skutečný prostorový střed. Velikost a tvar míčku mohou pomoci tento střed odhadnout.',
+      ),
+      question(
+        'Jak může robot odhadnout hloubku, pokud ji nemá přímo k dispozici?',
+        'Běžné postupy zahrnují:',
+        `<ul>
+          <li><b>Stereovidění:</b> Porovnání odpovídajících bodů z dvojice kalibrovaných kamer.</li>
+          <li><b>Více pohledů:</b> Využití snímků z různých poloh pohybující se kamery.</li>
+          <li><b>Monokulární odhad:</b> Odhad hloubky z jediného obrazu, často pomocí naučeného modelu; pro metrické měřítko mohou být potřeba další informace.</li>
+          <li><b>Aktivní snímání:</b> Měření vzdálenosti pomocí strukturovaného světla, time-of-flight kamery nebo lidaru.</li>
+        </ul>`,
       ),
     ],
     sequence(
       [
-        '<b>Pixel</b> · <code>(u, v)</code> určuje paprsek pohledu.',
-        '<b>Hloubka</b> · <code>get_3d_point(u, v, d)</code> na něm najde viditelný povrch.',
-        '<b>Poloměr</b> · Po centrálním paprsku pokračujte o 0,025 m k odhadu středu míčku.',
+        '<b>Pixel</b> · Určete paprsek pohledu.',
+        '<b>Hloubka</b> · Najděte viditelný bod na povrchu.',
+        '<b>Transformace</b> · Vyjádřete bod v soustavě robota.',
+        '<b>Odhad</b> · Podle tvaru předmětu zvolte úchopovou polohu.',
       ],
-      'Pixel → bod na povrchu → odhad středu',
+      'Obraz → hloubka → poloha v prostoru → úchopová poloha',
     ),
   ],
   [
-    'Cvičení 5 · Pohyb',
+    'Provedení úchopu',
     'Otevřete, přibližte, sevřete a zvedněte',
     [
       p(
-        ('Koncový člen je <code>r_hand</code>. Pro cíl ruky ve světové soustavě použijte ' +
-          '<code>client.move_cartesian(Pose(position, orientation))</code> s polohou v metrech a kvaternionem ' +
-          '<code>[x, y, z, w]</code>. Cíl posuňte vůči středu míčku tak, aby ho prsty obemkly.'),
+        ('Úchopová poloha určuje pozici a orientaci ruky vůči předmětu. Přiblížení musí ponechat prostor ' +
+          'pro otevřené prsty a vyhnout se předmětu, stolu i dalším překážkám.'),
       ),
       p(
-        ('Začněte s otevřenou rukou nad míčkem. Nastavte zápěstí, klesněte bez nárazu do stolu a sevřete prsty ' +
-          'pomocí <code>self.move_fingers(closure)</code>. Potom ruku zvedněte se sevřenými prsty.'),
+        ('Robot přiblíží otevřenou ruku, sevře prsty kolem předmětu a přemístí jej při zachování kontaktu. ' +
+          'Vhodný úchop musí zabránit prokluzu, aniž by předmět poškodil.'),
       ),
-      definitions('cs', [
-        ['Koncový člen', 'Část robota, která provádí úlohu, zde pravá ruka.'],
-        [
-          '[x, y, z, w]',
-          ('Jednotkový kvaternion popisující natočení ruky. x, y, z jsou jeho vektorové složky a w je skalární ' +
-            'složka. Poloha se zadává zvlášť.'),
-        ],
-      ]),
-      ask(
-        ('Zkuste sevřít prsty nad míčkem nebo vedle něj. Pak ruku srovnejte, sevřete prsty a zvedněte ji. V ' +
-          'tomto modelu správně umístěné prsty drží míček až do otevření.'),
+      question(
+        'Stačí u chapadel, která se nezavírají přesně rovnoběžně, zkontrolovat odstup od stolu před uchopením?',
+        'Ne. Konečky prstů mohou při zavírání klesnout a narazit do stolu, přestože se otevřené chapadlo vejde. Odstup je nutné kontrolovat během celého pohybu sevření.',
       ),
     ],
-    lab('pickup'),
+    lab('hinged-pickup'),
+  ],
+  [
+    'Za hranice postupu',
+    'Další způsoby plánování úchopu',
+    [
+      p('Popsaný postup je inženýrský přístup: vnímání, odhad polohy a pohyb jsou navržené jako samostatné fáze. Jiné přístupy využívají data a hluboké učení k předpovědi nebo úpravě úchopu.'),
+      p('Tyto postupy lze kombinovat: naučený model může navrhnout úchop a geometrické plánování ověřit dosažitelnost a kolize. Zpětná vazba pak může pomoci úchop při provádění opravit.'),
+    ],
+    sequence([
+      `<b>Plánování v simulaci</b> · Testování a optimalizace úchopů pomocí simulovaných rukou a předmětů. ${graspIt}`,
+      `<b>Hodnocení kandidátů</b> · Model hodnotí navržené úchopy. GPD je vzorkuje z mračna bodů; Dex-Net využívá hloubkové obrazy. ${gpd} · ${dexNet}`,
+      `<b>Generování úchopů</b> · Model přímo z mračna bodů scény navrhuje možné polohy chapadla. ${contactGraspNet}`,
+      `<b>Zrak a hmat</b> · Kombinace obrazových a hmatových informací zpřesňuje tvar předmětu a umožňuje přeplánovat úchop. ${tactileGrasp}`,
+      `<b>VLA a modely světa</b> · VLA strategie využívají obraz a jazyk k řízení akcí; modely světa mohou předpovídat výsledky pro plánování nebo učení. Příklady VLA: ${rtx} · ${piModel}`,
+    ], 'Příklady přístupů k uchopování'),
   ],
   [
     'Cvičení 5 · Zadání',
@@ -836,23 +887,22 @@ const kids = [
     lab('friction'),
   ],
   [
-    'Studio activity',
-    'Watch where the hand goes',
+    'Robot eyes',
+    'Can you spot the ball?',
     [
-      p(
-        ('Switch to pyCub Studio and open <b>Kid GUI (Buttons)</b>. Find the <b>Right arm</b> panel and the ' +
-          '<b>Elbow</b> row.'),
-      ),
-      ask(
-        ('Press <b>Bend</b> and watch where the hand goes. Then press <b>Straighten</b>. Which move brought ' +
-          'the hand closer to the robot?'),
-      ),
+      p('iCub uses a camera in its eye to look at the table. The green ball stands out against the table.'),
+      ask('Point to the ball. Can you find something green near you?'),
     ],
-    photo(
-      `${shared}/assets/right-arm-en.png`,
-      'Right arm panel with the Bend and Straighten buttons',
-      'pyCub Studio · Elbow row in the Right arm panel',
-    ),
+    photo('../03-gaze-control/assets/eye-view-green.png', 'A green ball on a table seen by iCub’s eye camera', 'Eye-camera illustration · Green ball on the table'),
+  ],
+  [
+    'Robot hand',
+    'First open, then close',
+    [
+      p('The hand needs room to go around the ball. Then the fingers close to hold it.'),
+      ask('Pretend to pick up a ball. Can you open your hand, close your fingers and lift it?'),
+    ],
+    sequence(['<b>Open</b> · Make room for the ball.', '<b>Close</b> · Hold the ball gently.', '<b>Lift</b> · Raise your hand.'], 'Three steps to pick up a ball'),
   ],
   [
     'Try a grasp',
@@ -870,23 +920,13 @@ const kids = [
     lab('pickup'),
   ],
   [
-    'Exercise 5 · Your challenge',
-    'Find it, then lift it 5 cm',
+    'Think like a robot',
+    'What if the ball slips?',
     [
-      p(
-        ('Play the clip and point to the green ball in iCub’s camera picture. Say “find”, “reach”, “close” and ' +
-          '“lift” as iCub does each step.'),
-      ),
-      ask(
-        ('Try it with a soft ball and your own hand. Use a ruler to lift the bottom of the ball at least 5 cm ' +
-          'above the table. Can you stop and hold it there?'),
-      ),
-      p(
-        ('In <b>Normal Mode</b>, the full assignment uses Python to find the ball in the camera picture and ' +
-          'control the fingers.'),
-      ),
+      p('If the ball slips, the robot can try again. It can move its hand or change its grip. Remember the artificial skin from the last presentation? Its sensors can help a robot detect contact.'),
+      ask('Try holding a soft ball gently. What happens when you loosen your fingers?'),
     ],
-    clipEn,
+    sequence(['<b>Look</b> · Did the ball slip?', '<b>Adjust</b> · Move your hand or change your grip.', '<b>Try again</b> · Lift gently.'], 'Try again if the ball slips'),
   ],
 ];
 
@@ -916,23 +956,22 @@ const kidsCs = [
     lab('friction'),
   ],
   [
-    'Úkol ve Studiu',
-    'Sleduj robotovu ruku',
+    'Robotovy oči',
+    'Najdeš míček?',
     [
-      p(
-        ('Přepni do pyCub Studia a otevři <b>Dětské ovládání (Tlačítka)</b>. V panelu <b>Pravá ruka</b> najdi ' +
-          'řádek <b>Loket</b>.'),
-      ),
-      ask(
-        ('Stiskni <b>Ohnout</b> a sleduj, kam ruka jde. Potom stiskni <b>Natáhnout</b>. Který pohyb přiblížil ' +
-          'ruku k tělu robota?'),
-      ),
+      p('iCub se dívá na stůl kamerou v oku. Zelený míček na stole dobře vidí.'),
+      ask('Ukaž na míček. Najdeš ve svém okolí něco zeleného?'),
     ],
-    photo(
-      `${shared}/assets/right-arm-cs.png`,
-      'Panel Pravá ruka s tlačítky Ohnout a Natáhnout',
-      'pyCub Studio · Řádek Loket v panelu Pravá ruka',
-    ),
+    photo('../03-gaze-control/assets/eye-view-green.png', 'Zelený míček na stole v obraze kamery iCuba', 'Ilustrační obraz kamery · Zelený míček na stole'),
+  ],
+  [
+    'Robotova ruka',
+    'Nejdřív otevři, pak sevři',
+    [
+      p('Ruka potřebuje místo, aby se dostala kolem míčku. Potom se prsty sevřou a míček podrží.'),
+      ask('Představ si, že zvedáš míček. Dokážeš otevřít ruku, sevřít prsty a zvednout ji?'),
+    ],
+    sequence(['<b>Otevři</b> · Udělej místo pro míček.', '<b>Sevři</b> · Jemně míček podrž.', '<b>Zvedni</b> · Zvedni ruku.'], 'Tři kroky ke zvednutí míčku'),
   ],
   [
     'Vyzkoušej úchop',
@@ -947,27 +986,65 @@ const kidsCs = [
     lab('pickup'),
   ],
   [
-    'Cvičení 5 · Tvůj úkol',
-    'Najdi míček a zvedni ho o 5 cm',
+    'Přemýšlej jako robot',
+    'Co když míček klouže?',
     [
-      p(
-        ('Pusť video a ukaž zelený míček v obraze z kamery. Říkej „najdi“, „přibliž ruku“, „sevři“ a „zvedni“, ' +
-          'jak iCub jednotlivé kroky provádí.'),
-      ),
-      ask(
-        ('Zkus to s měkkým míčkem a vlastní rukou. Pomocí pravítka zvedni spodní okraj míčku alespoň 5 cm nad ' +
-          'stůl. Dokážeš ho v té výšce chvíli udržet?'),
-      ),
-      p(('Celé cvičení v <b>Normálním režimu</b> používá program v Pythonu, který hledá míček v obraze a ovládá ' +
-        'prsty.')),
+      p('Když míček klouže, robot to může zkusit znovu. Může posunout ruku nebo změnit sevření. Pamatuješ na umělou kůži z minulé prezentace? Její čidla mohou robotovi pomoci poznat dotyk.'),
+      ask('Zkus jemně podržet měkký míček. Co se stane, když prsty povolíš?'),
     ],
-    clipCs,
+    sequence(['<b>Podívej se</b> · Vyklouzl míček?', '<b>Uprav úchop</b> · Posuň ruku nebo změň sevření.', '<b>Zkus to znovu</b> · Jemně zvedni míček.'], 'Zkus to znovu, když míček klouže'),
+  ],
+];
+const kidsOrdered = [
+  kids[0], kids[4], kids[1], kids[5],
+  [
+    'The whole journey', 'How does the ball get into the air?',
+    [p('The robot follows a series of steps. Each step helps it get ready for the next one.'),
+      ask('Can you act out the steps with your hand?')],
+    sequence(['<b>Find</b> · Find the ball on the table.', '<b>Reach</b> · Move the open hand down around it.', '<b>Grasp</b> · Close the fingers.', '<b>Lift</b> · Raise the ball.'], 'Steps for picking up the ball'),
+  ],
+  kids[2],
+  [
+    'Finding the ball', 'Where should the hand go?',
+    [p('Finding the ball in the picture helps the robot work out where to reach on the table.'),
+      ask('Point to the ball, then pretend to move your hand down around it. What could happen if you reach beside it?')],
+    sequence(['<b>Look</b> · Find the ball in the picture.', '<b>Reach</b> · Move towards the ball.', '<b>Check</b> · Is the hand around it?'], 'Looking and reaching'),
+  ],
+  kids[3],
+  [
+    'Your turn', 'Can you teach a robot?',
+    [p('A robot needs clear instructions, one step at a time.'),
+      ask('Give a friend the steps to pick up a soft ball. Can they follow your instructions?')],
+    sequence(['<b>Find</b> the ball.', '<b>Reach</b> with an open hand.', '<b>Close</b> your fingers.', '<b>Lift</b> and hold.'], 'Tell a friend the steps'),
+  ],
+];
+const kidsCsOrdered = [
+  kidsCs[0], kidsCs[4], kidsCs[1], kidsCs[5],
+  [
+    'Celý postup', 'Jak dostat míček do vzduchu?',
+    [p('Robot postupuje krok za krokem. Každý krok ho připraví na ten další.'),
+      ask('Dokážeš jednotlivé kroky předvést rukou?')],
+    sequence(['<b>Najdi</b> · Najdi míček na stole.', '<b>Přibliž</b> · Spusť otevřenou ruku kolem míčku.', '<b>Uchop</b> · Sevři prsty.', '<b>Zvedni</b> · Zvedni míček.'], 'Kroky ke zvednutí míčku'),
+  ],
+  kidsCs[2],
+  [
+    'Hledání míčku', 'Kam má ruka zamířit?',
+    [p('Když robot najde míček v obrázku, může zjistit, kam má na stole sáhnout.'),
+      ask('Ukaž na míček a předveď, jak kolem něj spustíš ruku. Co se stane, když sáhneš vedle?')],
+    sequence(['<b>Podívej se</b> · Najdi míček v obrázku.', '<b>Přibliž ruku</b> · Zamiř k míčku.', '<b>Zkontroluj</b> · Je ruka kolem něj?'], 'Pohled a přiblížení ruky'),
+  ],
+  kidsCs[3],
+  [
+    'Teď ty', 'Dokážeš naučit robota?',
+    [p('Robot potřebuje jasné pokyny, jeden krok po druhém.'),
+      ask('Řekni kamarádovi, jak zvednout měkký míček. Dokáže se řídit tvými pokyny?')],
+    sequence(['<b>Najdi</b> míček.', '<b>Přibliž</b> otevřenou ruku.', '<b>Sevři</b> prsty.', '<b>Zvedni</b> a drž.'], 'Řekni kamarádovi jednotlivé kroky'),
   ],
 ];
 buildDeck(import.meta.url, {
   number: 5,
   title: { en: 'Grasping', cs: 'Uchopování' },
   stylesheet: 'grasping.css',
-  en: { university, kids: kids },
-  cs: { university: universityCs, kids: kidsCs },
+  en: { university, kids: kidsOrdered },
+  cs: { university: universityCs, kids: kidsCsOrdered },
 });

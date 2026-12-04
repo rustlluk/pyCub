@@ -52,25 +52,9 @@
 
       <section class="slide" id="slide-2" aria-labelledby="title-1">
         <article>
-          <span class="topic">Plánování úchopu</span>
-          <h1 id="title-1">Zvolte, kde a jak míček držet</h1>
-          <p>Úchop zahrnuje polohu a orientaci zápěstí, konfiguraci prstů a kontakty s předmětem. Přesný úchop využívá konečky prstů. Při silovém úchopu prsty předmět obepínají a může ho podpírat i dlaň.</p>
-          <p>Pro míček o poloměru 2,5 cm zvolte dosažitelnou přípravnou polohu s prostorem pro otevření ruky. Miřte na kontakty na různých stranách míčku a nechte ruce odstup od desky stolu.</p>
-        </article>
-        <figure class="photo sequence">
-          <ol>
-            <li><b>Příprava</b> · Otevřete ruku a nastavte zápěstí nad míčkem.</li>
-            <li><b>Přiblížení a sevření</b> · Spusťte ruku do polohy, kde se míčku může dotknout více prstů.</li>
-            <li><b>Zvednutí a držení</b> · Zvedněte míček a ověřte, že zůstává v ruce.</li>
-          </ol>
-          <figcaption>Tři fáze úchopu ve cvičení 5</figcaption>
-        </figure>
-      </section>
-
-      <section class="slide" id="slide-3" aria-labelledby="title-2">
-        <article>
           <span class="topic">Coulombovo tření</span>
-          <h1 id="title-2">Kdy kontakt neproklouzne</h1>
+          <h1 id="title-1">Kdy kontakt neproklouzne</h1>
+          <p>Normálová síla <span class="inline-math"><var>f</var><sub><var>n</var></sub></span> tlačí předmět od povrchu. Tečná síla <span class="inline-math"><var class="vector">f</var><sub><var>t</var></sub></span> působí podél povrchu. <b>Třecí kužel</b> je množina kontaktních sil, kterými může povrch působit bez prokluzu. Jeho osou je směr normály a poloviční úhel <span class="inline-math"><var>θ</var></span> měříme od této osy k okraji kužele. Součinitel statického tření <span class="inline-math"><var>μ</var></span> určuje tento úhel. Požadovanou sílu mimo kužel kontakt bez prokluzu neudrží.</p>
           <div class="equation">
             <math display="block">
               <mo>‖</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>t</mi></msub><mo>‖</mo>
@@ -81,7 +65,10 @@
               <mi>θ</mi><mo>=</mo><mi>arctan</mi><mspace width=".16em"/><mi>μ</mi>
             </math>
           </div>
-          <p>Normálová síla <span class="inline-math"><var>f</var><sub><var>n</var></sub></span> tlačí dovnitř. Tečná síla <span class="inline-math"><var class="vector">f</var><sub><var>t</var></sub></span> působí podél povrchu. Součinitel statického tření <span class="inline-math"><var>μ</var></span> určuje poloviční úhel kužele <span class="inline-math"><var>θ</var></span>. Požadovanou sílu mimo kužel kontakt bez prokluzu neudrží.</p>
+          <details class="question">
+            <summary>Odkud se bere rovnice tření?</summary>
+            <p>Coulombův model tření vychází z experimentálně podloženého pravidla: maximální velikost statické třecí síly je μ krát normálová síla, tedy μfₙ. Statické tření se přizpůsobí síle potřebné k zabránění prokluzu, nejvýše však do této meze.</p>
+          </details>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
@@ -90,28 +77,34 @@
               <dt><span class="inline-math"><var>μ</var>, <var>θ</var></span></dt>
               <dd>Bezrozměrný součinitel statického tření a úhel mezi normálou a okrajem kužele. Arkustangens je úhel, jehož tangens je μ.</dd>
               <dt>Třecí kužel</dt>
-              <dd>Množina sil, které může prst přenést bez prokluzu. Silnější sevření dovolí větší sílu podél povrchu.</dd>
+              <dd>Množina kontaktních sil, kterými může povrch působit bez prokluzu. Větší normálová síla dovolí větší sílu podél povrchu.</dd>
             </dl>
           </details>
           <details class="question">
-            <summary>Snižujte <span class="inline-math"><var>μ</var></span> při stejném sevření. Co se změní?</summary>
-            <p>Třecí kužely se zúží. Jakmile síly potřebné k udržení předmětu leží mimo kužely, úchop proklouzne.</p>
+            <summary>Co mění jednotlivé posuvníky?</summary>
+            <p>Zkuste změnit každý posuvník:</p>
+            <ul>
+                      <li><b>Tření μ:</b> Jeho zvýšení rozšíří kužel a zvýší maximální dostupnou třecí sílu.</li>
+                      <li><b>Hmotnost:</b> Její zvýšení zvětší normálovou sílu i potřebné tření. V tomto modelu však nezmění, zda kvádr proklouzne.</li>
+                      <li><b>Sklon:</b> Jeho zvýšení zmenší normálovou sílu a zvýší potřebné tření, až kvádr proklouzne.</li>
+                    </ul>
+            <p>Šipky ukazují síly potřebné k udržení kvádru v klidu. Materiál v závorce je přibližný příklad pro styk se dřevem; záleží i na stavu povrchů.</p>
           </details>
         </article>
-        <div class="lab" data-lab="friction"></div>
+        <div class="lab" data-lab="contact"></div>
       </section>
 
-      <section class="slide" id="slide-4" aria-labelledby="title-3">
+      <section class="slide" id="slide-3" aria-labelledby="title-2">
         <article>
           <span class="topic">Zvedání proti gravitaci</span>
-          <h1 id="title-3">Silnější sevření umožní větší tření</h1>
+          <h1 id="title-2">Silnější sevření umožní větší tření</h1>
           <div class="equation">
             <math display="block">
               <mn>2</mn><mi>μ</mi><msub><mi>f</mi><mi>n</mi></msub><mo>≥</mo><mi>m</mi><mi>g</mi>
             </math>
           </div>
           <p>V tomto statickém příkladu nesou dva protilehlé bodové kontakty ve stejné výšce tíhu napůl. Každý potřebuje tečnou sílu <span class="inline-math"><var>m</var><var>g</var>/2</span> směrem vzhůru. Vodorovné tlaky se vyruší.</p>
-          <p>Silnější sevření zvyšuje dostupnou tečnou sílu v kontaktu. Ve cvičení 5 při pomalém zvedání lépe poznáte, zda míček prokluzuje, nebo zda ho prsty odstrčily už při sevření.</p>
+          <p>Silnější sevření zvyšuje dostupnou tečnou sílu v kontaktu.</p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
@@ -129,10 +122,10 @@
         <div class="lab" data-lab="friction"></div>
       </section>
 
-      <section class="slide" id="slide-5" aria-labelledby="title-4">
+      <section class="slide" id="slide-4" aria-labelledby="title-3">
         <article>
           <span class="topic">Síly a momenty v kontaktu</span>
-          <h1 id="title-4">Započítejte rameno síly</h1>
+          <h1 id="title-3">Započítejte rameno síly</h1>
           <div class="equation">
             <math display="block">
               <msub><mi class="vector" mathvariant="normal">w</mi><mi>i</mi></msub><mo>=</mo>
@@ -140,7 +133,17 @@
               <mo>×</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>i</mi></msub><mo>)</mo>
             </math>
           </div>
-          <p>Vektor „wrench“ sdružuje sílu (N) a moment síly (N·m). <var class="vector">r</var><sub><var>i</var></sub> vede od zvoleného počátku předmětu ke kontaktu <var>i</var>. Před sčítáním vyjádřete všechny síly i momenty ve společné soustavě.</p>
+          <div class="equation">
+            <math display="block">
+              <mi class="vector" mathvariant="normal">w</mi><mo>=</mo>
+              <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+              <msub><mi class="vector" mathvariant="normal">w</mi><mi>i</mi></msub><mo>=</mo>
+              <mo>(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi class="vector" mathvariant="normal">f</mi><mi>i</mi></msub><mo>,</mo>
+              <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+              <msub><mi class="vector" mathvariant="normal">r</mi><mi>i</mi></msub><mo>×</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>i</mi></msub><mo>)</mo>
+            </math>
+          </div>
+          <p>Vektor „wrench“ sdružuje sílu (N) a moment síly (N·m). <var class="vector">r</var><sub><var>i</var></sub> vede od zvoleného počátku předmětu ke kontaktu <var>i</var>. Před sčítáním vyjádřete všechny síly i momenty ve společné soustavě. Celkový kontaktní wrench je součtem příspěvků ze všech N kontaktů.</p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
@@ -150,153 +153,251 @@
               <dd>Síla v kontaktu a vektor od zvoleného počátku ke kontaktu. Vektorový součin <var class="vector">r</var><sub><var>i</var></sub> × <var class="vector">f</var><sub><var>i</var></sub> udává moment vůči tomuto počátku.</dd>
             </dl>
           </details>
-          <p>Ve statické rovnováze součet sil a momentů kontaktů vyrovnává vnější zatížení. Při zvedání působíte vzhůru proti tíze a potřebujete také vyrovnávat momenty od nesouměrných kontaktů nebo vnějších poruch.</p>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li>Radiální tlak na kouli prochází jejím středem a má vůči němu nulový moment.</li>
-            <li>Svislá síla na boku míčku vytváří moment vůči středu.</li>
-            <li>Stejné síly vzhůru v protilehlých kontaktech nesou tíhu a jejich momenty se vyruší.</li>
-          </ol>
-          <figcaption>Momenty vůči středu předmětu</figcaption>
-        </figure>
+        <figure class="photo moment-examples"><ol>
+            <li><svg viewBox="0 0 160 96" aria-hidden="true">
+              <defs>
+                <marker id="force-0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0065bd"/></marker>
+                <marker id="moment-0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a6520a"/></marker>
+                <marker id="weight-0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#182c40"/></marker>
+              </defs>
+              <circle cx="80" cy="48" r="28" fill="#c7e4c4" stroke="#15796c"/>
+              <circle cx="80" cy="48" r="2.5" fill="#182c40"/>
+              <g fill="none" stroke="#0065bd" stroke-width="3" stroke-linecap="round"><path d="M52 48 H80" marker-end="url(#force-0)"/></g>
+            </svg><span>Radiální tlak prochází středem: moment je nulový.</span></li>
+            <li><svg viewBox="0 0 160 96" aria-hidden="true">
+              <defs>
+                <marker id="force-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0065bd"/></marker>
+                <marker id="moment-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a6520a"/></marker>
+                <marker id="weight-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#182c40"/></marker>
+              </defs>
+              <circle cx="80" cy="48" r="28" fill="#c7e4c4" stroke="#15796c"/>
+              <circle cx="80" cy="48" r="2.5" fill="#182c40"/>
+              <g fill="none" stroke="#0065bd" stroke-width="3" stroke-linecap="round"><path d="M52 48 V10" marker-end="url(#force-1)"/><path class="moment-arrow" d="M76 17 Q99 13 107 34" marker-end="url(#moment-1)"/></g>
+            </svg><span>Síla vzhůru na boku vytváří moment po směru hodinových ručiček.</span></li>
+            <li><svg viewBox="0 0 160 96" aria-hidden="true">
+              <defs>
+                <marker id="force-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0065bd"/></marker>
+                <marker id="moment-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a6520a"/></marker>
+                <marker id="weight-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#182c40"/></marker>
+              </defs>
+              <circle cx="80" cy="48" r="28" fill="#c7e4c4" stroke="#15796c"/>
+              <circle cx="80" cy="48" r="2.5" fill="#182c40"/>
+              <g fill="none" stroke="#0065bd" stroke-width="3" stroke-linecap="round"><path d="M52 48 V10" marker-end="url(#force-2)"/><path d="M108 48 V10" marker-end="url(#force-2)"/><path class="weight-arrow" d="M80 48 V84" marker-end="url(#weight-2)"/></g>
+            </svg><span>Stejné síly vzhůru nesou tíhu a jejich momenty se vyruší.</span></li></ol>
+            <figcaption>Modrá: kontaktní síla · Oranžová: moment · Tmavá: tíha</figcaption></figure>
       </section>
 
-      <section class="slide" id="slide-6" aria-labelledby="title-5">
+      <section class="slide" id="slide-5" aria-labelledby="title-4">
         <article>
           <span class="topic">Prostor sil a momentů úchopu (GWS)</span>
-          <h1 id="title-5">Sečtěte účinky jednotlivých kontaktů</h1>
-          <p>GWS je množina výsledných sil a momentů dosažitelných při daném modelu kontaktu a omezení sil. Každý prostorový třecí kužel nahraďte několika hraničními paprsky a převeďte jejich síly na vektory sil a momentů.</p>
-          <p>Při společném limitu součtu normálových sil normalizujte každý paprsek na jednotkovou normálovou sílu a vynásobte ho limitem. Konvexní obal výsledných vektorů a nuly tvoří hledaný mnohostěn.</p>
+          <h1 id="title-4">Jaké síly a momenty úchop vytvoří?</h1>
+          <p>Grasp Wrench Space (GWS), česky prostor sil a momentů úchopu, je množina všech výsledných sil a momentů, které úchop dokáže vytvořit. Každý bod představuje jeden možný výsledný wrench kontaktů. Tvar prostoru závisí na poloze kontaktů, tření a silách, kterými prsty mohou působit.</p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
               <dt><span class="inline-math"><var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub></span></dt>
-              <dd>Výsledná vodorovná a svislá síla v newtonech. V diagramu je vodorovná složka nulová.</dd>
-              <dt><span class="inline-math"><var>τ</var>/<var>R</var></span></dt>
-              <dd>Krouticí moment τ dělený vzdáleností <var>R</var> kontaktu od středu. Obě osy grafu tak mají jednotku newton.</dd>
+              <dd>Výsledná vodorovná a svislá síla v newtonech. V diagramu je Fₓ nulová a kladná Fᵧ směřuje dolů.</dd>
+              <dt><span class="inline-math"><var>τ</var>, <var>R</var></span></dt>
+              <dd>Moment síly v N·m a vzdálenost kontaktu od středu, v tomto příkladu R = 1 m.</dd>
               <dt><span class="inline-math"><var>μ</var></span></dt>
               <dd>Součinitel statického tření. Větší <var>μ</var> umožní při stejném sevření větší tečnou sílu v kontaktu.</dd>
               <dt>Konvexní obal</dt>
               <dd>Nejmenší konvexní oblast obsahující dané body včetně nuly. Zahrnuje kombinace dostupných sil v kontaktech.</dd>
             </dl>
           </details>
-          <aside>Řez modeluje dva protilehlé kontakty ve vzdálenosti <var>R</var> od středu. Nastavte nulový moment, pak ho zvyšte a sledujte, kolik síly vzhůru zbývá.</aside>
+          <p>Stejné tření musí zajistit svislou sílu i moment, takže větší nárok na jedno ponechává méně prostoru pro druhé. Celý GWS zahrnuje všechny směry sil a momentů.</p>
         </article>
         <div class="lab" data-lab="wrench"></div>
       </section>
 
-      <section class="slide" id="slide-7" aria-labelledby="title-6">
+      <section class="slide" id="slide-6" aria-labelledby="title-5">
         <article>
           <span class="topic">Kvalita úchopu</span>
-          <h1 id="title-6">Jakému zatížení úchop odolá?</h1>
-          <p>Silový uzávěr znamená, že úchop odolá síle i momentu v každém směru. Dva tvrdé bodové kontakty nevyrovnají moment kolem své spojnice. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/" target="_blank" rel="noopener">Modern Robotics §12.2.3</a></p>
+          <h1 id="title-5">Jakému zatížení úchop odolá?</h1>
+          <p><b>Geometrický uzávěr</b> znamená, že pevné kontakty svým uspořádáním brání pohybu předmětu bez pomoci tření. <b>Silový uzávěr</b> znamená, že úchop odolá síle i momentu v každém směru. Dva tvrdé bodové kontakty nevyrovnají moment kolem své spojnice. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/" target="_blank" rel="noopener">Modern Robotics §12.2.3</a></p>
           <p>Ferrariho–Cannyho <var>ε</var> měří rezervu v nejméně odolném směru. Čím větší koule se vejde kolem nuly v prostoru sil a momentů, tím větší je rezerva. <a href="https://doi.org/10.1109/ROBOT.1992.219918" target="_blank" rel="noopener">Ferrari &amp; Canny (1992)</a></p>
+          <p>Objem GWS měří velikost oblasti dosažitelných sil a momentů. Větší objem sám o sobě nezaručuje dobrou rezervu ve všech směrech. <a href="https://www.cs.columbia.edu/~allen/PAPERS/graspit.final.pdf#page=8" target="_blank" rel="noopener">Miller &amp; Allen (2004)</a></p>
+          <details class="question">
+            <summary>Kolik kontaktních bodů je potřeba pro geometrický uzávěr ve 2D a 3D?</summary>
+            <p>Při geometrickém uzávěru prvního řádu pevné kontakty znehybní předmět bez pomoci tření. Jsou potřeba alespoň <b>4 bodové kontakty ve 2D</b> nebo <b>7 ve 3D</b>. Jejich poloha a normály povrchu musí bránit pohybu ve všech směrech; samotný počet nestačí. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-7-form-closure/" target="_blank" rel="noopener">Modern Robotics §12.1.7</a></p>
+          </details>
+          <details class="question">
+            <summary>Kolik kontaktních bodů je potřeba pro silový uzávěr ve 2D a 3D?</summary>
+            <p>Při vhodném umístění a tření mohou stačit <b>2 body ve 2D</b> nebo <b>3 tvrdé bodové kontakty ve 3D</b>. Ve 3D mohou stačit i dva měkké kontakty, pokud odolají kroucení kolem své normály. Samotný počet uzávěr nezaručuje; záleží také na poloze kontaktů a tření. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/" target="_blank" rel="noopener">Modern Robotics §12.2.3</a></p>
+          </details>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
               <dt><span class="inline-math"><var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub></span></dt>
-              <dd>Výsledná vodorovná a svislá síla v newtonech. V diagramu je vodorovná složka nulová.</dd>
-              <dt><span class="inline-math"><var>τ</var>/<var>R</var></span></dt>
-              <dd>Krouticí moment τ dělený vzdáleností <var>R</var> kontaktu od středu. Obě osy grafu tak mají jednotku newton.</dd>
+              <dd>Výsledná vodorovná a svislá síla v newtonech. V diagramu je Fₓ nulová a kladná Fᵧ směřuje dolů.</dd>
+              <dt><span class="inline-math"><var>τ</var>, <var>R</var></span></dt>
+              <dd>Moment síly v N·m a vzdálenost kontaktu od středu.</dd>
               <dt><span class="inline-math"><var>μ</var></span></dt>
               <dd>Součinitel statického tření. Větší <var>μ</var> umožní při stejném sevření větší tečnou sílu v kontaktu.</dd>
               <dt><var>ε</var> v celém GWS</dt>
-              <dd>Poloměr největší koule se středem v nule v celém prostoru sil a momentů úchopu. Pro srovnání použijte stejnou normu, limit sil i měřítko momentu. Silový uzávěr vyžaduje kladný poloměr.</dd>
+              <dd>Poloměr největší koule se středem v nule v celém prostoru sil a momentů úchopu. Pro srovnání použijte stejnou normu, limit sil i měřítko momentu.</dd>
             </dl>
           </details>
-          <aside>Zvyšujte sílu a moment, až bod opustí vybarvenou oblast. Čárkovaná kružnice ukazuje poloměr v tomto řezu. Pro prostorový úchop je potřeba rezerva ve všech šesti směrech.</aside>
         </article>
         <div class="lab" data-lab="quality"></div>
       </section>
 
-      <section class="slide" id="slide-8" aria-labelledby="title-7">
+      <section class="slide" id="slide-7" aria-labelledby="title-6">
         <article>
           <span class="topic">Eigengraspy</span>
-          <h1 id="title-7">Mnoho kloubů, několik parametrů</h1>
-          <div class="equation">
-            <math display="block">
-              <mi class="vector" mathvariant="normal">q</mi><mo>=</mo>
-              <msub><mi class="vector" mathvariant="normal">q</mi><mn>0</mn></msub>
-              <mo>+</mo><mi>E</mi><mi class="vector" mathvariant="normal">a</mi>
-            </math>
-          </div>
-          <p>Každý sloupec <var>E</var> popisuje jeden společný pohyb prstů. S několika koeficienty <var class="vector">a</var> je plánování jednodušší a výběr poloh menší. <a href="https://doi.org/10.1177/0278364909105606" target="_blank" rel="noopener">Ciocarlie &amp; Allen (2009)</a></p>
+          <h1 id="title-6">Mnoho kloubů, několik parametrů</h1>
+          <p>Lidská ruka má více než 20 stupňů volnosti, ale při uchopování často pohybujeme klouby společně, nikoli každým zvlášť. V robotice pomáhají koordinované vzory zvané <b>eigengraspy</b> zjednodušit plánování úchopu kombinací pohybů několika kloubů. <a href="https://doi.org/10.1177/0278364909105606" target="_blank" rel="noopener">Ciocarlie &amp; Allen (2009)</a></p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt><span class="inline-math"><var class="vector">q</var>, <var class="vector">q</var><sub>0</sub></span></dt>
-              <dd>Úhly kloubů prstů při zvoleném úchopu a ve výchozí konfiguraci.</dd>
-              <dt><span class="inline-math"><var>E</var>, <var class="vector">a</var></span></dt>
-              <dd>Matice směrů změny konfigurace (eigengraspů) a koeficienty, které určují posun v každém směru.</dd>
               <dt>PCA</dt>
-              <dd>Analýza hlavních komponent hledá hlavní směry změn mezi vzorovými polohami. Ty lze použít jako sloupce matice E.</dd>
+              <dd>Analýza hlavních komponent hledá společné vzory změn mezi vzorovými polohami ruky.</dd>
             </dl>
           </details>
-          <p>Ve cvičení 5 pohybuje <code>move_fingers(closure)</code> deseti klouby v rámci jejich mezí jedinou hodnotou od 0 do 1.</p>
-          <aside>Změňte společné ohnutí a pak zvýhodněte vnější prsty. Kolik kloubových úhlů řídí dva vstupy?</aside>
+          <details class="question">
+            <summary>Kolik stupňů volnosti má lidská ruka a kolik eigengraspů často stačí?</summary>
+            <p>Lidská ruka má <b>více než 20 stupňů volnosti</b>. Pro mnoho běžných úchopů mohou <b>dva dominantní eigengraspy</b> zachytit velkou část variability poloh ruky. Přesná nebo rozmanitější manipulace jich může vyžadovat více. <a href="https://bdml.stanford.edu/twiki/pub/Seabed/LiteratureReview/Ciocarlie_Goldfeder_Allen_-_2007_-_Dexterous_Grasping_via_Eigengrasps_A_Low-dimensional_Approach_to_a_High-complexity_Problem.pdf" target="_blank" rel="noopener">Ciocarlie et al. (2007)</a></p>
+          </details>
+          <details class="question">
+            <summary>Jak se to často řeší v robotice?</summary>
+            <p>Časté přístupy zahrnují:</p>
+            <ul>
+                      <li><b>Podaktuované ruce</b> používají méně motorů než kloubových stupňů volnosti.</li>
+                      <li>Některá API poskytují příkaz jako <code>close_hand()</code>, který pohne všemi prsty společně.</li>
+                    </ul>
+          </details>
         </article>
         <div class="lab" data-lab="posture"></div>
       </section>
 
+      <section class="slide" id="slide-8" aria-labelledby="title-7">
+        <article>
+          <span class="topic">Cvičení 5 · Přehled</span>
+          <h1 id="title-7">Od nalezení míčku k jeho zvednutí</h1>
+          <p>Úchop spojuje vnímání a pohyb. Robot nejprve najde míček a odhadne jeho polohu; pak nastaví ruku, sevře prsty a uchopený míček přemístí.</p>
+          <p>Každá fáze závisí na té předchozí: nepřesná poloha nebo přiblížení může prstům zabránit míček obemknout.</p>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Najděte</b> · Vyhledejte míček v obrazu a pomocí hloubky odhadněte jeho polohu.</li>
+            <li><b>Přibližte</b> · Otevřete ruku a přesuňte ji k míčku.</li>
+            <li><b>Uchopte</b> · Sevřete kolem míčku prsty.</li>
+            <li><b>Přemístěte</b> · Zvedněte míček a přitom jej držte.</li>
+          </ol>
+          <figcaption>Postup uchopení</figcaption>
+        </figure>
+      </section>
+
       <section class="slide" id="slide-9" aria-labelledby="title-8">
         <article>
-          <span class="topic">Cvičení 5 · RGB</span>
-          <h1 id="title-8">Najděte míček v obraze</h1>
-          <p>Doplňte <code>Grasper.find_the_ball()</code>. Konfigurace otevře <code>l_eye</code>. Načtěte <code>self.get_rgb()</code> a najděte kompaktní zelenou oblast. Kvůli osvětlení použijte toleranci barev.</p>
-          <p>Vraťte střed vybrané oblasti jako <code>(u, v)</code> v pixelech. Souřadnice <var>u</var> je sloupec, <var>v</var> je řádek. Pro přístup k hloubce použijte <code>depth[v, u]</code> s platnými celočíselnými indexy.</p>
+          <span class="topic">Vnímání · RGB</span>
+          <h1 id="title-8">Detekce předmětu v obraze</h1>
+          <p>RGB kamera zaznamenává barvu každého pixelu. Robot může předmět rozpoznat podle barvy, tvaru nebo pomocí naučeného detektoru a určit oblast obrazu, která k němu patří.</p>
           <details class="question">
-            <summary>Ze kterých pixelů určíte střed?</summary>
-            <p>Použijte souvislou zelenou oblast na desce stolu. Její střed určuje pixel pro odečet hloubky.</p>
+            <summary>Stačí detekovat přesně „zelenou“?</summary>
+            <p>Ne. Osvětlení a stíny mění zdánlivou barvu, proto detekce potřebuje rozsah odstínů. Jiné zelené předměty mohou také vést k chybné detekci.</p>
+          </details>
+          <details class="question">
+            <summary>Proč ve většině případů nestačí poloha pixelu k dosažení předmětu?</summary>
+            <p>Pixel určuje směr v obraze, ale na stejném pixelu se mohou zobrazit předměty v různých vzdálenostech. Robot potřebuje také hloubku a kalibraci kamery.</p>
           </details>
         </article>
         <figure class="photo">
-          <img src="assets/eye-view.jpg" alt="Zelený míček na hnědé desce stolu v obraze levého oka">
-          <figcaption>Snímek z kamery v levém oku · Zelený míček na pozadí desky stolu</figcaption>
+          <img src="../03-gaze-control/assets/eye-view-green.png" alt="Zelený míček na desce stolu v ilustračním obrazu kamery oka">
+          <figcaption>Ilustrační obraz kamery · Zelený míček na stole</figcaption>
         </figure>
       </section>
 
       <section class="slide" id="slide-10" aria-labelledby="title-9">
         <article>
-          <span class="topic">Cvičení 5 · Hloubka</span>
-          <h1 id="title-9">Najděte bod ve světové soustavě</h1>
-          <p>V <code>Grasper.grasp(center)</code> použijte odpovídající snímek z <code>self.get_depth()</code>. Původní hodnotu hloubkového bufferu <code>d</code> (0–1) a sloupec a řádek pixelu <code>u, v</code> předejte do <code>self.get_3d_point(u, v, d)</code>, která ji s pixelem převede na světové souřadnice. <a href="https://www.open3d.org/docs/release/python_api/open3d.visualization.rendering.Scene.html#open3d.visualization.rendering.Scene.render_to_depth_image" target="_blank" rel="noopener">Open3D</a></p>
-          <p>Paprsek protne viditelný povrch před středem. Pro paprsek procházející středem koule přičtěte jeden poloměr (0,025 m) v jednotkovém směru od zornice k povrchu. Při nepřesné poloze pixelu středu jde o aproximaci.</p>
+          <span class="topic">Vnímání · Hloubka</span>
+          <h1 id="title-9">Určete polohu předmětu v prostoru</h1>
+          <p>Měření hloubky poskytuje informaci o viditelném povrchu podél paprsku kamery. Spolu s polohou pixelu a kalibrací kamery umožňuje určit 3D bod v soustavě kamery.</p>
+          <div class="equation">
+            <math display="block">
+              <mi>X</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mi>u</mi><mo>−</mo><msub><mi>c</mi><mi>x</mi></msub><mo>)</mo><mi>Z</mi></mrow><msub><mi>f</mi><mi>x</mi></msub></mfrac><mo>,</mo>
+              <mspace width=".6em"/><mi>Y</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mi>v</mi><mo>−</mo><msub><mi>c</mi><mi>y</mi></msub><mo>)</mo><mi>Z</mi></mrow><msub><mi>f</mi><mi>y</mi></msub></mfrac>
+            </math>
+          </div>
+          <details class="definitions">
+            <summary>Pojmy a značení</summary>
+            <dl>
+              <dt>(u, v)</dt>
+              <dd>Poloha pixelu po odstranění zkreslení, v pixelech.</dd>
+              <dt>Z</dt>
+              <dd>Metrická hloubka podél optické osy kamery. Jiné formáty hloubky je nejprve nutné převést na Z.</dd>
+              <dt>fₓ, fᵧ</dt>
+              <dd>Ohniskové vzdálenosti kamery v pixelech.</dd>
+              <dt>(cₓ, cᵧ)</dt>
+              <dd>Hlavní bod kamery v pixelech.</dd>
+              <dt>X, Y</dt>
+              <dd>Souřadnice bodu v soustavě kamery.</dd>
+            </dl>
+          </details>
+          <details class="question">
+            <summary>Stačí v příkladu s míčkem hloubka ve středu jeho detekovaného obrazu k uchopení?</summary>
+            <p>Ne přímo. Hloubka ve středu obrazu míčku obvykle určuje viditelný bod na jeho povrchu, nikoli jeho skutečný prostorový střed. Velikost a tvar míčku mohou pomoci tento střed odhadnout.</p>
+          </details>
+          <details class="question">
+            <summary>Jak může robot odhadnout hloubku, pokud ji nemá přímo k dispozici?</summary>
+            <p>Běžné postupy zahrnují:</p>
+            <ul>
+                      <li><b>Stereovidění:</b> Porovnání odpovídajících bodů z dvojice kalibrovaných kamer.</li>
+                      <li><b>Více pohledů:</b> Využití snímků z různých poloh pohybující se kamery.</li>
+                      <li><b>Monokulární odhad:</b> Odhad hloubky z jediného obrazu, často pomocí naučeného modelu; pro metrické měřítko mohou být potřeba další informace.</li>
+                      <li><b>Aktivní snímání:</b> Měření vzdálenosti pomocí strukturovaného světla, time-of-flight kamery nebo lidaru.</li>
+                    </ul>
+          </details>
         </article>
         <figure class="photo sequence">
           <ol>
-            <li><b>Pixel</b> · <code>(u, v)</code> určuje paprsek pohledu.</li>
-            <li><b>Hloubka</b> · <code>get_3d_point(u, v, d)</code> na něm najde viditelný povrch.</li>
-            <li><b>Poloměr</b> · Po centrálním paprsku pokračujte o 0,025 m k odhadu středu míčku.</li>
+            <li><b>Pixel</b> · Určete paprsek pohledu.</li>
+            <li><b>Hloubka</b> · Najděte viditelný bod na povrchu.</li>
+            <li><b>Transformace</b> · Vyjádřete bod v soustavě robota.</li>
+            <li><b>Odhad</b> · Podle tvaru předmětu zvolte úchopovou polohu.</li>
           </ol>
-          <figcaption>Pixel → bod na povrchu → odhad středu</figcaption>
+          <figcaption>Obraz → hloubka → poloha v prostoru → úchopová poloha</figcaption>
         </figure>
       </section>
 
       <section class="slide" id="slide-11" aria-labelledby="title-10">
         <article>
-          <span class="topic">Cvičení 5 · Pohyb</span>
+          <span class="topic">Provedení úchopu</span>
           <h1 id="title-10">Otevřete, přibližte, sevřete a zvedněte</h1>
-          <p>Koncový člen je <code>r_hand</code>. Pro cíl ruky ve světové soustavě použijte <code>client.move_cartesian(Pose(position, orientation))</code> s polohou v metrech a kvaternionem <code>[x, y, z, w]</code>. Cíl posuňte vůči středu míčku tak, aby ho prsty obemkly.</p>
-          <p>Začněte s otevřenou rukou nad míčkem. Nastavte zápěstí, klesněte bez nárazu do stolu a sevřete prsty pomocí <code>self.move_fingers(closure)</code>. Potom ruku zvedněte se sevřenými prsty.</p>
-          <details class="definitions">
-            <summary>Pojmy a značení</summary>
-            <dl>
-              <dt>Koncový člen</dt>
-              <dd>Část robota, která provádí úlohu, zde pravá ruka.</dd>
-              <dt>[x, y, z, w]</dt>
-              <dd>Jednotkový kvaternion popisující natočení ruky. x, y, z jsou jeho vektorové složky a w je skalární složka. Poloha se zadává zvlášť.</dd>
-            </dl>
+          <p>Úchopová poloha určuje pozici a orientaci ruky vůči předmětu. Přiblížení musí ponechat prostor pro otevřené prsty a vyhnout se předmětu, stolu i dalším překážkám.</p>
+          <p>Robot přiblíží otevřenou ruku, sevře prsty kolem předmětu a přemístí jej při zachování kontaktu. Vhodný úchop musí zabránit prokluzu, aniž by předmět poškodil.</p>
+          <details class="question">
+            <summary>Stačí u chapadel, která se nezavírají přesně rovnoběžně, zkontrolovat odstup od stolu před uchopením?</summary>
+            <p>Ne. Konečky prstů mohou při zavírání klesnout a narazit do stolu, přestože se otevřené chapadlo vejde. Odstup je nutné kontrolovat během celého pohybu sevření.</p>
           </details>
-          <aside>Zkuste sevřít prsty nad míčkem nebo vedle něj. Pak ruku srovnejte, sevřete prsty a zvedněte ji. V tomto modelu správně umístěné prsty drží míček až do otevření.</aside>
         </article>
-        <div class="lab" data-lab="pickup"></div>
+        <div class="lab" data-lab="hinged-pickup"></div>
       </section>
 
       <section class="slide" id="slide-12" aria-labelledby="title-11">
         <article>
+          <span class="topic">Za hranice postupu</span>
+          <h1 id="title-11">Další způsoby plánování úchopu</h1>
+          <p>Popsaný postup je inženýrský přístup: vnímání, odhad polohy a pohyb jsou navržené jako samostatné fáze. Jiné přístupy využívají data a hluboké učení k předpovědi nebo úpravě úchopu.</p>
+          <p>Tyto postupy lze kombinovat: naučený model může navrhnout úchop a geometrické plánování ověřit dosažitelnost a kolize. Zpětná vazba pak může pomoci úchop při provádění opravit.</p>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Plánování v simulaci</b> · Testování a optimalizace úchopů pomocí simulovaných rukou a předmětů. <a href="https://graspit-simulator.github.io/" target="_blank" rel="noopener">GraspIt!</a></li>
+            <li><b>Hodnocení kandidátů</b> · Model hodnotí navržené úchopy. GPD je vzorkuje z mračna bodů; Dex-Net využívá hloubkové obrazy. <a href="https://journals.sagepub.com/doi/full/10.1177/0278364917735594" target="_blank" rel="noopener">GPD</a> · <a href="https://arxiv.org/abs/1703.09312" target="_blank" rel="noopener">Dex-Net 2.0</a></li>
+            <li><b>Generování úchopů</b> · Model přímo z mračna bodů scény navrhuje možné polohy chapadla. <a href="https://arxiv.org/abs/2103.14127" target="_blank" rel="noopener">Contact-GraspNet</a></li>
+            <li><b>Zrak a hmat</b> · Kombinace obrazových a hmatových informací zpřesňuje tvar předmětu a umožňuje přeplánovat úchop. <a href="https://arxiv.org/abs/2605.02347" target="_blank" rel="noopener">ShapeGrasp</a></li>
+            <li><b>VLA a modely světa</b> · VLA strategie využívají obraz a jazyk k řízení akcí; modely světa mohou předpovídat výsledky pro plánování nebo učení. Příklady VLA: <a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener">RT-2-X</a> · <a href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π₀.₅</a></li>
+          </ol>
+          <figcaption>Příklady přístupů k uchopování</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-13" aria-labelledby="title-12">
+        <article>
           <span class="topic">Cvičení 5 · Zadání</span>
-          <h1 id="title-11">Najděte, uchopte a zvedněte zelený míček</h1>
+          <h1 id="title-12">Najděte, uchopte a zvedněte zelený míček</h1>
           <p>Přepněte do <b>Normálního režimu</b> Studia a zvolte <b>Příklady &amp; Cvičení → Course Exercises (1–5) → Exercise 5</b>. Doplňte obě metody třídy <code>Grasper</code> v souboru <code>exercise_5.py</code> a zachovejte jejich názvy. Použijte předaný objekt <code>client</code> a nechte zapnutou gravitaci.</p>
           <p><code>Grasper(client, eye)</code> používá výchozí oko <code>l_eye</code> a přijímá i <code>r_eye</code>. Zelený míček má poloměr 2,5 cm. Využijte pomocné metody pro čtení barvy a hloubky, výpočet polohy ve světě a pohyb prstů.</p>
           <p>Při návratu z metody musí robot stále držet míček a jeho spodní okraj musí být <b>alespoň 5 cm svisle nad deskou stolu</b>.</p>

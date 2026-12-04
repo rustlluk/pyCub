@@ -12,10 +12,42 @@
   gap: .55em;
 }
 
+.lab[data-lab="wrench"] .grasp-slider,
+.lab[data-lab="quality"] .grasp-slider {
+  grid-template-columns: minmax(9em, auto) minmax(0, 1fr) 8em;
+}
+
 .grasp-slider .value {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+.grasp-slider .material-label {
+  white-space: nowrap;
+}
+
+.moment-examples ol {
+  list-style: none;
+  margin: 0;
+  padding: .5rem 1rem;
+}
+
+.moment-examples li {
+  display: grid;
+  grid-template-columns: minmax(100px, 30%) 1fr;
+  align-items: center;
+  gap: .75rem;
+  font-size: .85em;
+}
+
+.moment-examples svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.moment-examples .moment-arrow { stroke: #a6520a; }
+.moment-examples .weight-arrow { stroke: #182c40; }
 
 @media (min-width: 761px) and (max-height: 820px) {
   .slide {

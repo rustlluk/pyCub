@@ -490,9 +490,9 @@ const kids = [
       ),
     ],
     photo(
-      'assets/eye-view.png',
-      'Red ball on the table seen by iCub’s left eye',
-      'View from iCub’s left eye · Red ball on the table',
+      'assets/eye-view-green.png',
+      'Green ball on the table seen by iCub’s left eye',
+      'iCub’s left-eye view · Green ball on the table',
     ),
   ],
   [
@@ -590,9 +590,9 @@ const kidsCs = [
       ),
     ],
     photo(
-      'assets/eye-view.png',
-      'Červený míček na stole z pohledu levého oka robota',
-      'Pohled z levého oka iCuba · Červený míček na stole',
+      'assets/eye-view-green.png',
+      'Zelený míček na stole z pohledu levého oka robota',
+      'Pohled z levého oka iCuba · Zelený míček na stole',
     ),
   ],
   [

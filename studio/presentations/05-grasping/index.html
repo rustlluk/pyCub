@@ -52,25 +52,9 @@
 
       <section class="slide" id="slide-2" aria-labelledby="title-1">
         <article>
-          <span class="topic">Grasp planning</span>
-          <h1 id="title-1">Choose where and how to hold</h1>
-          <p>A grasp combines a wrist pose, a finger posture and contacts on the object. A precision grip uses fingertips for control. A power grasp wraps the fingers around the object and may use the palm for support.</p>
-          <p>For the 2.5 cm radius ball, choose a reachable pregrasp with room to open the fingers. Aim for contacts on different sides of the ball while keeping the hand clear of the table.</p>
-        </article>
-        <figure class="photo sequence">
-          <ol>
-            <li><b>Pregrasp</b> · Open the hand and align the wrist above the ball.</li>
-            <li><b>Approach and close</b> · Move down to a pose where several fingers can make contact.</li>
-            <li><b>Lift and hold</b> · Raise the ball and check that it stays in the hand.</li>
-          </ol>
-          <figcaption>Three stages of the Exercise 5 grasp</figcaption>
-        </figure>
-      </section>
-
-      <section class="slide" id="slide-3" aria-labelledby="title-2">
-        <article>
           <span class="topic">Coulomb friction</span>
-          <h1 id="title-2">Forces that keep a contact from slipping</h1>
+          <h1 id="title-1">Forces that keep a contact from slipping</h1>
+          <p>The normal force <span class="inline-math"><var>f</var><sub><var>n</var></sub></span> pushes the object away from the surface. The tangential force <span class="inline-math"><var class="vector">f</var><sub><var>t</var></sub></span> acts along it. The <b>friction cone</b> is the set of contact forces the surface can exert without slipping. Its axis is the normal direction, and its half-angle <span class="inline-math"><var>θ</var></span> runs from that axis to the cone’s edge. The static friction coefficient <span class="inline-math"><var>μ</var></span> determines this angle. A required contact force outside the cone cannot be supported without slip.</p>
           <div class="equation">
             <math display="block">
               <mo>‖</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>t</mi></msub><mo>‖</mo>
@@ -81,7 +65,10 @@
               <mi>θ</mi><mo>=</mo><mi>arctan</mi><mspace width=".16em"/><mi>μ</mi>
             </math>
           </div>
-          <p>The inward normal force <span class="inline-math"><var>f</var><sub><var>n</var></sub></span> is a push. The tangential force <span class="inline-math"><var class="vector">f</var><sub><var>t</var></sub></span> lies along the surface. The static friction coefficient <span class="inline-math"><var>μ</var></span> sets the cone half-angle <span class="inline-math"><var>θ</var></span>. A required contact force outside the cone cannot be supported without slip.</p>
+          <details class="question">
+            <summary>Where does the friction equation come from?</summary>
+            <p>The Coulomb friction model starts with an experimentally motivated rule: the maximum static friction magnitude is μ times the normal force, μfₙ. Static friction adjusts to the force needed to prevent sliding, up to that maximum.</p>
+          </details>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
@@ -90,28 +77,34 @@
               <dt><span class="inline-math"><var>μ</var>, <var>θ</var></span></dt>
               <dd>Unitless static friction coefficient and the angle from the normal to the cone’s edge. Arctan gives the angle whose tangent equals μ.</dd>
               <dt>Friction cone</dt>
-              <dd>Set of forces the finger can transmit without slipping. Greater squeeze allows more force along the surface.</dd>
+              <dd>Set of contact forces the surface can exert without slipping. Greater normal force allows more force along the surface.</dd>
             </dl>
           </details>
           <details class="question">
-            <summary>Drag <span class="inline-math"><var>μ</var></span> down with the squeeze fixed. What changes?</summary>
-            <p>The friction cones narrow. Once the forces needed to support the object lie outside the cones, the grip slips.</p>
+            <summary>What does each slider change?</summary>
+            <p>Try changing each slider:</p>
+            <ul>
+                      <li><b>Friction μ:</b> Increasing it widens the cone and raises the maximum available friction.</li>
+                      <li><b>Mass:</b> Increasing it raises both the normal force and required friction. In this model, it does not change whether the block slips.</li>
+                      <li><b>Angle:</b> Increasing it reduces the normal force and increases the required friction, until the block slips.</li>
+                    </ul>
+            <p>The arrows show the forces needed to keep the block still. The material in brackets is an approximate example against wood; surface conditions matter.</p>
           </details>
         </article>
-        <div class="lab" data-lab="friction"></div>
+        <div class="lab" data-lab="contact"></div>
       </section>
 
-      <section class="slide" id="slide-4" aria-labelledby="title-3">
+      <section class="slide" id="slide-3" aria-labelledby="title-2">
         <article>
           <span class="topic">Lift against gravity</span>
-          <h1 id="title-3">Squeeze gives friction room to act</h1>
+          <h1 id="title-2">Squeeze gives friction room to act</h1>
           <div class="equation">
             <math display="block">
               <mn>2</mn><mi>μ</mi><msub><mi>f</mi><mi>n</mi></msub><mo>≥</mo><mi>m</mi><mi>g</mi>
             </math>
           </div>
           <p>In this static example, two opposite point contacts at the same height share the weight equally. Each needs an upward tangential force of <span class="inline-math"><var>m</var><var>g</var>/2</span>. Their horizontal pushes cancel.</p>
-          <p>Increasing the squeeze enlarges the available tangential force at that contact. In Exercise 5 a slow lift makes it easier to tell whether the ball is slipping or was pushed away during closure.</p>
+          <p>Increasing the squeeze enlarges the available tangential force at that contact.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
@@ -129,10 +122,10 @@
         <div class="lab" data-lab="friction"></div>
       </section>
 
-      <section class="slide" id="slide-5" aria-labelledby="title-4">
+      <section class="slide" id="slide-4" aria-labelledby="title-3">
         <article>
           <span class="topic">Contact wrenches</span>
-          <h1 id="title-4">Factor in the moment arm</h1>
+          <h1 id="title-3">Factor in the moment arm</h1>
           <div class="equation">
             <math display="block">
               <msub><mi class="vector" mathvariant="normal">w</mi><mi>i</mi></msub><mo>=</mo>
@@ -140,7 +133,17 @@
               <mo>×</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>i</mi></msub><mo>)</mo>
             </math>
           </div>
-          <p>A wrench combines force (N) and torque (N·m). <var class="vector">r</var><sub><var>i</var></sub> runs from a chosen object origin to contact <var>i</var>. Use the same origin and axes for every wrench before adding them.</p>
+          <div class="equation">
+            <math display="block">
+              <mi class="vector" mathvariant="normal">w</mi><mo>=</mo>
+              <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+              <msub><mi class="vector" mathvariant="normal">w</mi><mi>i</mi></msub><mo>=</mo>
+              <mo>(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi class="vector" mathvariant="normal">f</mi><mi>i</mi></msub><mo>,</mo>
+              <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+              <msub><mi class="vector" mathvariant="normal">r</mi><mi>i</mi></msub><mo>×</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>i</mi></msub><mo>)</mo>
+            </math>
+          </div>
+          <p>A wrench combines force (N) and torque (N·m). <var class="vector">r</var><sub><var>i</var></sub> runs from a chosen object origin to contact <var>i</var>. Use the same origin and axes for every wrench before adding them. The total contact wrench sums the contributions from all N contacts.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
@@ -150,153 +153,251 @@
               <dd>Contact force and offset to the contact from the chosen origin. The cross product <var class="vector">r</var><sub><var>i</var></sub> × <var class="vector">f</var><sub><var>i</var></sub> gives the torque about that origin.</dd>
             </dl>
           </details>
-          <p>At static equilibrium the summed contact wrench balances the external wrench. A lift needs upward force to balance gravity and enough torque authority to handle off-centre contact and disturbances.</p>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li>A radial push on the sphere passes through its centre and gives zero moment there.</li>
-            <li>An upward force at a side contact makes a moment about the centre.</li>
-            <li>Equal upward forces at diametrically opposite contacts support weight while cancelling their moments.</li>
-          </ol>
-          <figcaption>Moments about the object centre</figcaption>
-        </figure>
+        <figure class="photo moment-examples"><ol>
+            <li><svg viewBox="0 0 160 96" aria-hidden="true">
+              <defs>
+                <marker id="force-0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0065bd"/></marker>
+                <marker id="moment-0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a6520a"/></marker>
+                <marker id="weight-0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#182c40"/></marker>
+              </defs>
+              <circle cx="80" cy="48" r="28" fill="#c7e4c4" stroke="#15796c"/>
+              <circle cx="80" cy="48" r="2.5" fill="#182c40"/>
+              <g fill="none" stroke="#0065bd" stroke-width="3" stroke-linecap="round"><path d="M52 48 H80" marker-end="url(#force-0)"/></g>
+            </svg><span>A radial push passes through the centre: its moment is zero.</span></li>
+            <li><svg viewBox="0 0 160 96" aria-hidden="true">
+              <defs>
+                <marker id="force-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0065bd"/></marker>
+                <marker id="moment-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a6520a"/></marker>
+                <marker id="weight-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#182c40"/></marker>
+              </defs>
+              <circle cx="80" cy="48" r="28" fill="#c7e4c4" stroke="#15796c"/>
+              <circle cx="80" cy="48" r="2.5" fill="#182c40"/>
+              <g fill="none" stroke="#0065bd" stroke-width="3" stroke-linecap="round"><path d="M52 48 V10" marker-end="url(#force-1)"/><path class="moment-arrow" d="M76 17 Q99 13 107 34" marker-end="url(#moment-1)"/></g>
+            </svg><span>An upward force at the side creates a clockwise moment.</span></li>
+            <li><svg viewBox="0 0 160 96" aria-hidden="true">
+              <defs>
+                <marker id="force-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0065bd"/></marker>
+                <marker id="moment-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a6520a"/></marker>
+                <marker id="weight-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#182c40"/></marker>
+              </defs>
+              <circle cx="80" cy="48" r="28" fill="#c7e4c4" stroke="#15796c"/>
+              <circle cx="80" cy="48" r="2.5" fill="#182c40"/>
+              <g fill="none" stroke="#0065bd" stroke-width="3" stroke-linecap="round"><path d="M52 48 V10" marker-end="url(#force-2)"/><path d="M108 48 V10" marker-end="url(#force-2)"/><path class="weight-arrow" d="M80 48 V84" marker-end="url(#weight-2)"/></g>
+            </svg><span>Equal upward forces support the weight and their moments cancel.</span></li></ol>
+            <figcaption>Blue: contact force · Orange: moment · Dark: weight</figcaption></figure>
       </section>
 
-      <section class="slide" id="slide-6" aria-labelledby="title-5">
+      <section class="slide" id="slide-5" aria-labelledby="title-4">
         <article>
           <span class="topic">Grasp wrench space (GWS)</span>
-          <h1 id="title-5">Combine what the contacts can exert</h1>
-          <p>The GWS is the set of net wrenches achievable under a chosen contact model and force budget. Approximate each 3D friction cone by edge rays, then map those forces into wrenches.</p>
-          <p>With a shared budget on total normal force, normalize each edge to unit normal force and scale by the budget. The convex hull of those edge wrenches and zero gives the resulting polytope.</p>
+          <h1 id="title-4">Which forces and moments can a grasp produce?</h1>
+          <p>Grasp wrench space (GWS) is the set of all combined forces and moments that a grasp can produce. Each point represents one possible total wrench from the contacts. Its shape depends on where the contacts are, friction and the forces the fingers can apply.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
               <dt><span class="inline-math"><var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub></span></dt>
-              <dd>Net sideways and upward force, in newtons. This diagram fixes the sideways component at zero.</dd>
-              <dt><span class="inline-math"><var>τ</var>/<var>R</var></span></dt>
-              <dd>Twisting torque <var>τ</var> divided by the contact’s distance <var>R</var> from the centre. This puts both plot axes in newtons.</dd>
+              <dd>Net horizontal and vertical force, in newtons. In this diagram Fₓ is zero and positive Fᵧ points down.</dd>
+              <dt><span class="inline-math"><var>τ</var>, <var>R</var></span></dt>
+              <dd>Torque in N·m and the distance from the centre to each contact, set to R = 1 m in this example.</dd>
               <dt><span class="inline-math"><var>μ</var></span></dt>
               <dd>Static friction coefficient. Larger <var>μ</var> allows more sideways force at each contact for the same squeeze.</dd>
               <dt>Convex hull</dt>
               <dd>Smallest convex region containing the listed points, including the zero-force case. It represents combinations of the available contact forces.</dd>
             </dl>
           </details>
-          <aside>This slice models two opposing contacts at distance <var>R</var> from the centre. Set twist to zero, then add twist and see how much upward force is still available.</aside>
+          <p>The same friction must provide both vertical force and torque, so increasing one leaves less capacity for the other. The full GWS includes all force and torque directions.</p>
         </article>
         <div class="lab" data-lab="wrench"></div>
       </section>
 
-      <section class="slide" id="slide-7" aria-labelledby="title-6">
+      <section class="slide" id="slide-6" aria-labelledby="title-5">
         <article>
           <span class="topic">Grasp quality</span>
-          <h1 id="title-6">What disturbances can it resist?</h1>
-          <p>A grasp has force closure if it can resist forces and torques in every direction. Two hard point contacts cannot resist twisting around the line joining them. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/" target="_blank" rel="noopener">Modern Robotics §12.2.3</a></p>
+          <h1 id="title-5">What disturbances can it resist?</h1>
+          <p><b>Form closure</b> means fixed contacts geometrically prevent the object from moving without relying on friction. <b>Force closure</b> means a grasp can resist forces and torques in every direction. Two hard point contacts cannot resist twisting around the line joining them. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/" target="_blank" rel="noopener">Modern Robotics §12.2.3</a></p>
           <p>Ferrari–Canny <var>ε</var> measures the margin against the hardest disturbance to resist. The larger the sphere that fits around zero in wrench space, the larger the margin. <a href="https://doi.org/10.1109/ROBOT.1992.219918" target="_blank" rel="noopener">Ferrari &amp; Canny (1992)</a></p>
+          <p>GWS volume measures the size of the achievable wrench region. A larger volume alone does not guarantee a good margin in every direction. <a href="https://www.cs.columbia.edu/~allen/PAPERS/graspit.final.pdf#page=8" target="_blank" rel="noopener">Miller &amp; Allen (2004)</a></p>
+          <details class="question">
+            <summary>How many contact points are needed for form closure in 2D and 3D?</summary>
+            <p>In first-order form closure, fixed contacts immobilize the object without relying on friction. At least <b>4 point contacts in 2D</b> or <b>7 in 3D</b> are needed. Their positions and surface normals must block motion in every direction; the number alone is not enough. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-7-form-closure/" target="_blank" rel="noopener">Modern Robotics §12.1.7</a></p>
+          </details>
+          <details class="question">
+            <summary>How many contact points are needed for force closure in 2D and 3D?</summary>
+            <p>For suitable contacts with friction, force closure is possible with as few as <b>2 points in 2D</b> or <b>3 hard point contacts in 3D</b>. Two soft contacts can also suffice in 3D if they can resist twisting about their normals. The placement and friction matter; these counts alone do not guarantee closure. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/" target="_blank" rel="noopener">Modern Robotics §12.2.3</a></p>
+          </details>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
               <dt><span class="inline-math"><var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub></span></dt>
-              <dd>Net sideways and upward force, in newtons. This diagram fixes the sideways component at zero.</dd>
-              <dt><span class="inline-math"><var>τ</var>/<var>R</var></span></dt>
-              <dd>Twisting torque <var>τ</var> divided by the contact’s distance <var>R</var> from the centre. This puts both plot axes in newtons.</dd>
+              <dd>Net horizontal and vertical force, in newtons. In this diagram Fₓ is zero and positive Fᵧ points down.</dd>
+              <dt><span class="inline-math"><var>τ</var>, <var>R</var></span></dt>
+              <dd>Torque in N·m and the distance from the centre to each contact.</dd>
               <dt><span class="inline-math"><var>μ</var></span></dt>
               <dd>Static friction coefficient. Larger <var>μ</var> allows more sideways force at each contact for the same squeeze.</dd>
               <dt><var>ε</var> in the full GWS</dt>
-              <dd>Radius of the largest sphere centred at zero in the full grasp wrench space. Use the same norm, force budget and torque scale across grasps. Force closure requires a positive radius.</dd>
+              <dd>Radius of the largest sphere centred at zero in the full grasp wrench space. Use the same norm, force budget and torque scale across grasps.</dd>
             </dl>
           </details>
-          <aside>Raise force and torque until the point leaves the shaded region. The dashed circle shows the radius in this slice. A 3D grasp needs margin in all six wrench directions.</aside>
         </article>
         <div class="lab" data-lab="quality"></div>
       </section>
 
-      <section class="slide" id="slide-8" aria-labelledby="title-7">
+      <section class="slide" id="slide-7" aria-labelledby="title-6">
         <article>
           <span class="topic">Eigengrasps</span>
-          <h1 id="title-7">Coordinate many joints with a few numbers</h1>
-          <div class="equation">
-            <math display="block">
-              <mi class="vector" mathvariant="normal">q</mi><mo>=</mo>
-              <msub><mi class="vector" mathvariant="normal">q</mi><mn>0</mn></msub>
-              <mo>+</mo><mi>E</mi><mi class="vector" mathvariant="normal">a</mi>
-            </math>
-          </div>
-          <p>Each column of <var>E</var> describes one way to move the fingers together. A few coefficients <var class="vector">a</var> make planning easier and limit the reachable postures. <a href="https://doi.org/10.1177/0278364909105606" target="_blank" rel="noopener">Ciocarlie &amp; Allen (2009)</a></p>
+          <h1 id="title-6">Coordinate many joints with a few numbers</h1>
+          <p>The human hand has more than 20 degrees of freedom, but when grasping we often move joints together rather than controlling each separately. In robotics, coordinated patterns called <b>eigengrasps</b> help simplify grasp planning by combining several joint movements. <a href="https://doi.org/10.1177/0278364909105606" target="_blank" rel="noopener">Ciocarlie &amp; Allen (2009)</a></p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt><span class="inline-math"><var class="vector">q</var>, <var class="vector">q</var><sub>0</sub></span></dt>
-              <dd>Finger joint angles for the chosen grasp and the reference posture.</dd>
-              <dt><span class="inline-math"><var>E</var>, <var class="vector">a</var></span></dt>
-              <dd>Matrix of posture directions (eigengrasps) and the coefficients giving how far to follow each direction.</dd>
               <dt>PCA</dt>
-              <dd>Principal component analysis finds the main directions of variation across example postures. You can use those directions as the columns of <var>E</var>.</dd>
+              <dd>Principal component analysis finds common patterns of variation across example hand postures.</dd>
             </dl>
           </details>
-          <p>In Exercise 5, <code>move_fingers(closure)</code> moves ten joints between their limits using a single value from 0 to 1.</p>
-          <aside>Change the common flex and then the outer-finger bias. How many different joint angles can two inputs control together?</aside>
+          <details class="question">
+            <summary>How many degrees of freedom does the human hand have, and how many eigengrasps are often enough?</summary>
+            <p>The human hand has <b>more than 20 degrees of freedom</b>. For many common grasps, <b>two dominant eigengrasps</b> can capture much of the variation in hand posture. More may be needed for precise or varied manipulation. <a href="https://bdml.stanford.edu/twiki/pub/Seabed/LiteratureReview/Ciocarlie_Goldfeder_Allen_-_2007_-_Dexterous_Grasping_via_Eigengrasps_A_Low-dimensional_Approach_to_a_High-complexity_Problem.pdf" target="_blank" rel="noopener">Ciocarlie et al. (2007)</a></p>
+          </details>
+          <details class="question">
+            <summary>What is often done in robotics?</summary>
+            <p>Common approaches include:</p>
+            <ul>
+                      <li><b>Underactuated hands</b> use fewer motors than joint degrees of freedom.</li>
+                      <li>Some APIs provide a command such as <code>close_hand()</code> that moves all fingers together.</li>
+                    </ul>
+          </details>
         </article>
         <div class="lab" data-lab="posture"></div>
       </section>
 
+      <section class="slide" id="slide-8" aria-labelledby="title-7">
+        <article>
+          <span class="topic">Exercise 5 · Overview</span>
+          <h1 id="title-7">From seeing the ball to lifting it</h1>
+          <p>A grasp combines perception and movement. First the robot finds the ball and estimates its position; then it places the hand, closes the fingers and moves the held ball.</p>
+          <p>Each stage depends on the one before it: an inaccurate position or approach can leave the fingers unable to surround the ball.</p>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Detect</b> · Find the ball in the camera image and use depth to estimate its position.</li>
+            <li><b>Move</b> · Open the hand and approach the ball.</li>
+            <li><b>Grasp</b> · Close the fingers around it.</li>
+            <li><b>Move</b> · Lift the ball while maintaining the grip.</li>
+          </ol>
+          <figcaption>The grasping pipeline</figcaption>
+        </figure>
+      </section>
+
       <section class="slide" id="slide-9" aria-labelledby="title-8">
         <article>
-          <span class="topic">Exercise 5 · RGB</span>
-          <h1 id="title-8">Find the ball in the image</h1>
-          <p>Implement <code>Grasper.find_the_ball()</code>. The supplied configuration opens <code>l_eye</code>. Read <code>self.get_rgb()</code> and find a compact green region. Use tolerance for shading instead of requiring an exact RGB triple.</p>
-          <p>Use the centre of the selected region. Return <code>(u, v)</code> in pixels, where <var>u</var> is the column and <var>v</var> is the row. For depth indexing, use <code>depth[v, u]</code> at valid integer pixel coordinates.</p>
+          <span class="topic">Perception · RGB</span>
+          <h1 id="title-8">Detect an object in an image</h1>
+          <p>An RGB camera measures colour at each pixel. A robot can identify an object using colour, shape or a learned detector, then locate the image region that belongs to it.</p>
           <details class="question">
-            <summary>Which pixels should determine the centre?</summary>
-            <p>Use the connected green patch on the tabletop. Its centre gives the pixel to look up in the depth image.</p>
+            <summary>Is detecting exactly “green” sufficient?</summary>
+            <p>No. Lighting and shadows change the apparent colour, so detection needs a range of shades. Other green objects can also cause false detections.</p>
+          </details>
+          <details class="question">
+            <summary>Why is a pixel position not enough to reach an object in most cases?</summary>
+            <p>A pixel gives a direction in the image, but objects at different distances can appear at the same pixel. The robot also needs depth and camera calibration.</p>
           </details>
         </article>
         <figure class="photo">
-          <img src="assets/eye-view.jpg" alt="Green ball on the tan tabletop in the left-eye camera">
-          <figcaption>Left-eye camera image · Green ball against the tabletop</figcaption>
+          <img src="../03-gaze-control/assets/eye-view-green.png" alt="Green ball on a tabletop in an illustrative eye-camera image">
+          <figcaption>Eye-camera illustration · Green ball on the table</figcaption>
         </figure>
       </section>
 
       <section class="slide" id="slide-10" aria-labelledby="title-9">
         <article>
-          <span class="topic">Exercise 5 · Depth</span>
-          <h1 id="title-9">Recover a world point</h1>
-          <p>In <code>Grasper.grasp(center)</code>, sample the matching <code>self.get_depth()</code> frame. Pass the original depth-buffer value <code>d</code> (0–1) and the pixel column and row <code>u, v</code> to <code>self.get_3d_point(u, v, d)</code> to unproject into world coordinates. <a href="https://www.open3d.org/docs/release/python_api/open3d.visualization.rendering.Scene.html#open3d.visualization.rendering.Scene.render_to_depth_image" target="_blank" rel="noopener">Open3D</a></p>
-          <p>The ray meets the visible surface before it reaches the centre. For a ray through the centre of the sphere, add one radius (0.025 m) along the unit direction from pupil to surface. This is an approximation when the image centre is off.</p>
+          <span class="topic">Perception · Depth</span>
+          <h1 id="title-9">Locate the object in 3D</h1>
+          <p>A depth measurement gives information about the visible surface along a camera ray. Combined with the pixel location and camera calibration, it can be converted into a 3D point in the camera frame.</p>
+          <div class="equation">
+            <math display="block">
+              <mi>X</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mi>u</mi><mo>−</mo><msub><mi>c</mi><mi>x</mi></msub><mo>)</mo><mi>Z</mi></mrow><msub><mi>f</mi><mi>x</mi></msub></mfrac><mo>,</mo>
+              <mspace width=".6em"/><mi>Y</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mi>v</mi><mo>−</mo><msub><mi>c</mi><mi>y</mi></msub><mo>)</mo><mi>Z</mi></mrow><msub><mi>f</mi><mi>y</mi></msub></mfrac>
+            </math>
+          </div>
+          <details class="definitions">
+            <summary>Terms and notation</summary>
+            <dl>
+              <dt>(u, v)</dt>
+              <dd>The undistorted pixel position, in pixels.</dd>
+              <dt>Z</dt>
+              <dd>Metric depth along the camera’s optical axis. Other depth formats must first be converted to Z.</dd>
+              <dt>fₓ, fᵧ</dt>
+              <dd>Camera focal lengths, in pixels.</dd>
+              <dt>(cₓ, cᵧ)</dt>
+              <dd>The camera’s principal point, in pixels.</dd>
+              <dt>X, Y</dt>
+              <dd>The point’s coordinates in the camera frame.</dd>
+            </dl>
+          </details>
+          <details class="question">
+            <summary>In our ball example, is depth at the centre of the detected ball enough for grasping?</summary>
+            <p>Not directly. The depth at the centre of the ball’s image usually locates a visible point on its surface, not its actual 3D centre. The ball’s size and shape can help estimate that centre.</p>
+          </details>
+          <details class="question">
+            <summary>If depth is not directly available, how can a robot estimate it?</summary>
+            <p>Common approaches include:</p>
+            <ul>
+                      <li><b>Stereo vision:</b> Compare corresponding points from two calibrated cameras.</li>
+                      <li><b>Multiple views:</b> Use images taken from different positions as a camera moves.</li>
+                      <li><b>Monocular estimation:</b> Estimate depth from one image, often using a learned model; metric scale may require extra information.</li>
+                      <li><b>Active sensing:</b> Measure range using structured light, a time-of-flight camera or lidar.</li>
+                    </ul>
+          </details>
         </article>
         <figure class="photo sequence">
           <ol>
-            <li><b>Pixel</b> · <code>(u, v)</code> locates the viewing ray.</li>
-            <li><b>Depth</b> · <code>get_3d_point(u, v, d)</code> locates the visible surface on that ray.</li>
-            <li><b>Radius</b> · Move 0.025 m farther along the central ray to estimate the ball centre.</li>
+            <li><b>Pixel</b> · Identify a viewing ray.</li>
+            <li><b>Depth</b> · Locate a visible surface point along that ray.</li>
+            <li><b>Transform</b> · Express the point in the robot’s frame.</li>
+            <li><b>Estimate</b> · Use the object shape to choose a grasp pose.</li>
           </ol>
-          <figcaption>Pixel → surface point → estimated centre</figcaption>
+          <figcaption>Image → depth → 3D position → grasp pose</figcaption>
         </figure>
       </section>
 
       <section class="slide" id="slide-11" aria-labelledby="title-10">
         <article>
-          <span class="topic">Exercise 5 · Movement</span>
+          <span class="topic">Grasp execution</span>
           <h1 id="title-10">Open, approach, close, lift</h1>
-          <p>The end effector is <code>r_hand</code>. Use <code>client.move_cartesian(Pose(position, orientation))</code> for a world-frame hand target in metres and an <code>[x, y, z, w]</code> quaternion. The hand target needs an offset from the estimated centre to place the fingers around the ball.</p>
-          <p>Start with an open hand above the ball. Set the wrist orientation, descend without striking the table, and close with <code>self.move_fingers(closure)</code>. Lift while maintaining the grip.</p>
-          <details class="definitions">
-            <summary>Terms and notation</summary>
-            <dl>
-              <dt>End effector</dt>
-              <dd>The robot part used to perform the task, here the right hand.</dd>
-              <dt>[x, y, z, w]</dt>
-              <dd>Unit quaternion representing the hand’s rotation. x, y, z are its vector components and w is the scalar component. Position is a separate input.</dd>
-            </dl>
+          <p>A grasp pose specifies the hand’s position and orientation relative to the object. The approach must leave room for the open fingers and avoid the object, table and other obstacles.</p>
+          <p>The robot approaches with an open hand, closes its fingers around the object and moves it while maintaining contact. A suitable grip must prevent slipping without damaging the object.</p>
+          <details class="question">
+            <summary>With grippers that do not close strictly in parallel, is clearance before grasping enough?</summary>
+            <p>No. The fingertips can sweep downward as they close and hit the table even if the open gripper fits. Clearance must be checked throughout the closing motion.</p>
           </details>
-          <aside>Try closing above or to the side of the ball. Then align the hand before you close and lift. This model assumes an aligned grip holds until you open.</aside>
         </article>
-        <div class="lab" data-lab="pickup"></div>
+        <div class="lab" data-lab="hinged-pickup"></div>
       </section>
 
       <section class="slide" id="slide-12" aria-labelledby="title-11">
         <article>
+          <span class="topic">Beyond the pipeline</span>
+          <h1 id="title-11">Other ways to plan a grasp</h1>
+          <p>The pipeline we described is an engineered approach: perception, position estimation and motion are designed as explicit stages. Other approaches use data and deep learning to predict or refine grasps.</p>
+          <p>These ideas can be combined: a learned model can suggest a grasp, while geometric planning checks reachability and collisions. Feedback can then help correct the grasp during execution.</p>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Simulation-based planning</b> · Test and optimize grasps using simulated hands and objects. <a href="https://graspit-simulator.github.io/" target="_blank" rel="noopener">GraspIt!</a></li>
+            <li><b>Candidate scoring</b> · Sample grasps and use a trained model to score them. GPD samples from a point cloud; Dex-Net uses depth images. <a href="https://journals.sagepub.com/doi/full/10.1177/0278364917735594" target="_blank" rel="noopener">GPD</a> · <a href="https://arxiv.org/abs/1703.09312" target="_blank" rel="noopener">Dex-Net 2.0</a></li>
+            <li><b>Grasp generation</b> · Predict possible gripper poses directly from a scene point cloud. <a href="https://arxiv.org/abs/2103.14127" target="_blank" rel="noopener">Contact-GraspNet</a></li>
+            <li><b>Vision and touch</b> · Combine visual and tactile information to refine object shape and replan grasps. <a href="https://arxiv.org/abs/2605.02347" target="_blank" rel="noopener">ShapeGrasp</a></li>
+            <li><b>VLA and world models</b> · VLA policies use vision and language to guide actions; world models can predict outcomes to support planning or learning. VLA examples: <a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener">RT-2-X</a> · <a href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π₀.₅</a></li>
+          </ol>
+          <figcaption>Examples of grasping approaches</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-13" aria-labelledby="title-12">
+        <article>
           <span class="topic">Exercise 5 · Assignment</span>
-          <h1 id="title-11">Find, grasp and lift the green ball</h1>
+          <h1 id="title-12">Find, grasp and lift the green ball</h1>
           <p>Switch to Studio’s <b>Normal Mode</b> and open <b>Examples &amp; Exercises → Course Exercises (1–5) → Exercise 5</b>. Complete both <code>Grasper</code> methods in <code>exercise_5.py</code> and keep their names. Use the supplied client and leave gravity on.</p>
           <p><code>Grasper(client, eye)</code> uses <code>l_eye</code> by default and also accepts <code>r_eye</code>. The green ball has a 2.5 cm radius. Use the starter helpers to read colour and depth, recover the world position and move the fingers.</p>
           <p>At return, the ball must still be held, with its bottom at least <b>5 cm vertically above the tabletop</b>.</p>

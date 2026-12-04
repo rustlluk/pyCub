@@ -52,8 +52,18 @@
 
       <section class="slide" id="slide-2" aria-labelledby="title-1">
         <article>
+          <span class="topic">Vyzkoušej úchop</span>
+          <h1 id="title-1">Zvedni míček k čárkované čáře</h1>
+          <p>Posuň otevřenou ruku kolem míčku. Stiskni <b>Sevři prsty</b> a zkus ruku zvednout. Sleduj spodní okraj míčku.</p>
+          <aside>Dokážeš míček zvednout 5 cm nad stůl a udržet ho v ruce? Co se stane, když nahoře rozevřeš prsty?</aside>
+        </article>
+        <div class="lab" data-lab="pickup"></div>
+      </section>
+
+      <section class="slide" id="slide-3" aria-labelledby="title-2">
+        <article>
           <span class="topic">Držení</span>
-          <h1 id="title-1">Udrž míček mezi dvěma prsty</h1>
+          <h1 id="title-2">Udrž míček mezi dvěma prsty</h1>
           <p>Když zvedáš něco kluzkého, prsty po povrchu snadno sklouznou. Tření je síla, která brání klouzání. Proto pomáhá prstům předmět udržet.</p>
           <details class="question">
             <summary>Zmenši tření, až míček vyklouzne. Pomůže silnější sevření?</summary>
@@ -63,43 +73,103 @@
         <div class="lab" data-lab="friction"></div>
       </section>
 
-      <section class="slide" id="slide-3" aria-labelledby="title-2">
-        <article>
-          <span class="topic">Úkol ve Studiu</span>
-          <h1 id="title-2">Sleduj robotovu ruku</h1>
-          <p>Přepni do pyCub Studia a otevři <b>Dětské ovládání (Tlačítka)</b>. V panelu <b>Pravá ruka</b> najdi řádek <b>Loket</b>.</p>
-          <aside>Stiskni <b>Ohnout</b> a sleduj, kam ruka jde. Potom stiskni <b>Natáhnout</b>. Který pohyb přiblížil ruku k tělu robota?</aside>
-        </article>
-        <figure class="photo">
-          <img src="../01-push-the-ball/assets/right-arm-cs.png" alt="Panel Pravá ruka s tlačítky Ohnout a Natáhnout">
-          <figcaption>pyCub Studio · Řádek Loket v panelu Pravá ruka</figcaption>
-        </figure>
-      </section>
-
       <section class="slide" id="slide-4" aria-labelledby="title-3">
         <article>
-          <span class="topic">Vyzkoušej úchop</span>
-          <h1 id="title-3">Zvedni míček k čárkované čáře</h1>
-          <p>Posuň otevřenou ruku kolem míčku. Stiskni <b>Sevři prsty</b> a zkus ruku zvednout. Sleduj spodní okraj míčku.</p>
-          <aside>Dokážeš míček zvednout 5 cm nad stůl a udržet ho v ruce? Co se stane, když nahoře rozevřeš prsty?</aside>
+          <span class="topic">Přemýšlej jako robot</span>
+          <h1 id="title-3">Co když míček klouže?</h1>
+          <p>Když míček klouže, robot to může zkusit znovu. Může posunout ruku nebo změnit sevření. Pamatuješ na umělou kůži z minulé prezentace? Její čidla mohou robotovi pomoci poznat dotyk.</p>
+          <aside>Zkus jemně podržet měkký míček. Co se stane, když prsty povolíš?</aside>
         </article>
-        <div class="lab" data-lab="pickup"></div>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Podívej se</b> · Vyklouzl míček?</li>
+            <li><b>Uprav úchop</b> · Posuň ruku nebo změň sevření.</li>
+            <li><b>Zkus to znovu</b> · Jemně zvedni míček.</li>
+          </ol>
+          <figcaption>Zkus to znovu, když míček klouže</figcaption>
+        </figure>
       </section>
 
       <section class="slide" id="slide-5" aria-labelledby="title-4">
         <article>
-          <span class="topic">Cvičení 5 · Tvůj úkol</span>
-          <h1 id="title-4">Najdi míček a zvedni ho o 5 cm</h1>
-          <p>Pusť video a ukaž zelený míček v obraze z kamery. Říkej „najdi“, „přibliž ruku“, „sevři“ a „zvedni“, jak iCub jednotlivé kroky provádí.</p>
-          <aside>Zkus to s měkkým míčkem a vlastní rukou. Pomocí pravítka zvedni spodní okraj míčku alespoň 5 cm nad stůl. Dokážeš ho v té výšce chvíli udržet?</aside>
-          <p>Celé cvičení v <b>Normálním režimu</b> používá program v Pythonu, který hledá míček v obraze a ovládá prsty.</p>
+          <span class="topic">Celý postup</span>
+          <h1 id="title-4">Jak dostat míček do vzduchu?</h1>
+          <p>Robot postupuje krok za krokem. Každý krok ho připraví na ten další.</p>
+          <aside>Dokážeš jednotlivé kroky předvést rukou?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Najdi</b> · Najdi míček na stole.</li>
+            <li><b>Přibliž</b> · Spusť otevřenou ruku kolem míčku.</li>
+            <li><b>Uchop</b> · Sevři prsty.</li>
+            <li><b>Zvedni</b> · Zvedni míček.</li>
+          </ol>
+          <figcaption>Kroky ke zvednutí míčku</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-6" aria-labelledby="title-5">
+        <article>
+          <span class="topic">Robotovy oči</span>
+          <h1 id="title-5">Najdeš míček?</h1>
+          <p>iCub se dívá na stůl kamerou v oku. Zelený míček na stole dobře vidí.</p>
+          <aside>Ukaž na míček. Najdeš ve svém okolí něco zeleného?</aside>
         </article>
         <figure class="photo">
-          <video controls playsinline preload="metadata" poster="assets/exercise-5.jpg" aria-label="iCub zvedá zelený míček ze stolu">
-            <source src="assets/exercise-5.webm" type="video/webm">
-            <source src="assets/exercise-5.mp4" type="video/mp4">
-          </video>
-          <figcaption>Simulátor cvičení 5 · V hlavním záběru zvedá pravá ruka zelený míček. Malé okno ukazuje, co vidí levé oko.</figcaption>
+          <img src="../03-gaze-control/assets/eye-view-green.png" alt="Zelený míček na stole v obraze kamery iCuba">
+          <figcaption>Ilustrační obraz kamery · Zelený míček na stole</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-7" aria-labelledby="title-6">
+        <article>
+          <span class="topic">Hledání míčku</span>
+          <h1 id="title-6">Kam má ruka zamířit?</h1>
+          <p>Když robot najde míček v obrázku, může zjistit, kam má na stole sáhnout.</p>
+          <aside>Ukaž na míček a předveď, jak kolem něj spustíš ruku. Co se stane, když sáhneš vedle?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Podívej se</b> · Najdi míček v obrázku.</li>
+            <li><b>Přibliž ruku</b> · Zamiř k míčku.</li>
+            <li><b>Zkontroluj</b> · Je ruka kolem něj?</li>
+          </ol>
+          <figcaption>Pohled a přiblížení ruky</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-8" aria-labelledby="title-7">
+        <article>
+          <span class="topic">Robotova ruka</span>
+          <h1 id="title-7">Nejdřív otevři, pak sevři</h1>
+          <p>Ruka potřebuje místo, aby se dostala kolem míčku. Potom se prsty sevřou a míček podrží.</p>
+          <aside>Představ si, že zvedáš míček. Dokážeš otevřít ruku, sevřít prsty a zvednout ji?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Otevři</b> · Udělej místo pro míček.</li>
+            <li><b>Sevři</b> · Jemně míček podrž.</li>
+            <li><b>Zvedni</b> · Zvedni ruku.</li>
+          </ol>
+          <figcaption>Tři kroky ke zvednutí míčku</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-9" aria-labelledby="title-8">
+        <article>
+          <span class="topic">Teď ty</span>
+          <h1 id="title-8">Dokážeš naučit robota?</h1>
+          <p>Robot potřebuje jasné pokyny, jeden krok po druhém.</p>
+          <aside>Řekni kamarádovi, jak zvednout měkký míček. Dokáže se řídit tvými pokyny?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Najdi</b> míček.</li>
+            <li><b>Přibliž</b> otevřenou ruku.</li>
+            <li><b>Sevři</b> prsty.</li>
+            <li><b>Zvedni</b> a drž.</li>
+          </ol>
+          <figcaption>Řekni kamarádovi jednotlivé kroky</figcaption>
         </figure>
       </section>
     </main>

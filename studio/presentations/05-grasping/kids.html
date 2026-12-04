@@ -52,8 +52,18 @@
 
       <section class="slide" id="slide-2" aria-labelledby="title-1">
         <article>
+          <span class="topic">Try a grasp</span>
+          <h1 id="title-1">Lift the ball to the dashed line</h1>
+          <p>Slide the open hand around the ball. Press <b>Close fingers</b> and try lifting. Watch the bottom of the ball.</p>
+          <aside>Can you keep the ball in the hand and lift it 5 cm above the table? What happens if you open the fingers up there?</aside>
+        </article>
+        <div class="lab" data-lab="pickup"></div>
+      </section>
+
+      <section class="slide" id="slide-3" aria-labelledby="title-2">
+        <article>
           <span class="topic">Grip</span>
-          <h1 id="title-1">Help the ball stay between two fingers</h1>
+          <h1 id="title-2">Help the ball stay between two fingers</h1>
           <p>When you pick up something slippery, your fingers slide more easily. Friction is the force that resists sliding and helps you hold it up.</p>
           <details class="question">
             <summary>Turn down the friction until the ball slips. Can a stronger squeeze hold it again?</summary>
@@ -63,43 +73,103 @@
         <div class="lab" data-lab="friction"></div>
       </section>
 
-      <section class="slide" id="slide-3" aria-labelledby="title-2">
-        <article>
-          <span class="topic">Studio activity</span>
-          <h1 id="title-2">Watch where the hand goes</h1>
-          <p>Switch to pyCub Studio and open <b>Kid GUI (Buttons)</b>. Find the <b>Right arm</b> panel and the <b>Elbow</b> row.</p>
-          <aside>Press <b>Bend</b> and watch where the hand goes. Then press <b>Straighten</b>. Which move brought the hand closer to the robot?</aside>
-        </article>
-        <figure class="photo">
-          <img src="../01-push-the-ball/assets/right-arm-en.png" alt="Right arm panel with the Bend and Straighten buttons">
-          <figcaption>pyCub Studio · Elbow row in the Right arm panel</figcaption>
-        </figure>
-      </section>
-
       <section class="slide" id="slide-4" aria-labelledby="title-3">
         <article>
-          <span class="topic">Try a grasp</span>
-          <h1 id="title-3">Lift the ball to the dashed line</h1>
-          <p>Slide the open hand around the ball. Press <b>Close fingers</b> and try lifting. Watch the bottom of the ball.</p>
-          <aside>Can you keep the ball in the hand and lift it 5 cm above the table? What happens if you open the fingers up there?</aside>
+          <span class="topic">Think like a robot</span>
+          <h1 id="title-3">What if the ball slips?</h1>
+          <p>If the ball slips, the robot can try again. It can move its hand or change its grip. Remember the artificial skin from the last presentation? Its sensors can help a robot detect contact.</p>
+          <aside>Try holding a soft ball gently. What happens when you loosen your fingers?</aside>
         </article>
-        <div class="lab" data-lab="pickup"></div>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Look</b> · Did the ball slip?</li>
+            <li><b>Adjust</b> · Move your hand or change your grip.</li>
+            <li><b>Try again</b> · Lift gently.</li>
+          </ol>
+          <figcaption>Try again if the ball slips</figcaption>
+        </figure>
       </section>
 
       <section class="slide" id="slide-5" aria-labelledby="title-4">
         <article>
-          <span class="topic">Exercise 5 · Your challenge</span>
-          <h1 id="title-4">Find it, then lift it 5 cm</h1>
-          <p>Play the clip and point to the green ball in iCub’s camera picture. Say “find”, “reach”, “close” and “lift” as iCub does each step.</p>
-          <aside>Try it with a soft ball and your own hand. Use a ruler to lift the bottom of the ball at least 5 cm above the table. Can you stop and hold it there?</aside>
-          <p>In <b>Normal Mode</b>, the full assignment uses Python to find the ball in the camera picture and control the fingers.</p>
+          <span class="topic">The whole journey</span>
+          <h1 id="title-4">How does the ball get into the air?</h1>
+          <p>The robot follows a series of steps. Each step helps it get ready for the next one.</p>
+          <aside>Can you act out the steps with your hand?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Find</b> · Find the ball on the table.</li>
+            <li><b>Reach</b> · Move the open hand down around it.</li>
+            <li><b>Grasp</b> · Close the fingers.</li>
+            <li><b>Lift</b> · Raise the ball.</li>
+          </ol>
+          <figcaption>Steps for picking up the ball</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-6" aria-labelledby="title-5">
+        <article>
+          <span class="topic">Robot eyes</span>
+          <h1 id="title-5">Can you spot the ball?</h1>
+          <p>iCub uses a camera in its eye to look at the table. The green ball stands out against the table.</p>
+          <aside>Point to the ball. Can you find something green near you?</aside>
         </article>
         <figure class="photo">
-          <video controls playsinline preload="metadata" poster="assets/exercise-5.jpg" aria-label="iCub picks up a green ball from a table">
-            <source src="assets/exercise-5.webm" type="video/webm">
-            <source src="assets/exercise-5.mp4" type="video/mp4">
-          </video>
-          <figcaption>Exercise 5 simulator · The main view shows the right hand lifting the green ball. The small window shows what the left eye sees.</figcaption>
+          <img src="../03-gaze-control/assets/eye-view-green.png" alt="A green ball on a table seen by iCub’s eye camera">
+          <figcaption>Eye-camera illustration · Green ball on the table</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-7" aria-labelledby="title-6">
+        <article>
+          <span class="topic">Finding the ball</span>
+          <h1 id="title-6">Where should the hand go?</h1>
+          <p>Finding the ball in the picture helps the robot work out where to reach on the table.</p>
+          <aside>Point to the ball, then pretend to move your hand down around it. What could happen if you reach beside it?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Look</b> · Find the ball in the picture.</li>
+            <li><b>Reach</b> · Move towards the ball.</li>
+            <li><b>Check</b> · Is the hand around it?</li>
+          </ol>
+          <figcaption>Looking and reaching</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-8" aria-labelledby="title-7">
+        <article>
+          <span class="topic">Robot hand</span>
+          <h1 id="title-7">First open, then close</h1>
+          <p>The hand needs room to go around the ball. Then the fingers close to hold it.</p>
+          <aside>Pretend to pick up a ball. Can you open your hand, close your fingers and lift it?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Open</b> · Make room for the ball.</li>
+            <li><b>Close</b> · Hold the ball gently.</li>
+            <li><b>Lift</b> · Raise your hand.</li>
+          </ol>
+          <figcaption>Three steps to pick up a ball</figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" id="slide-9" aria-labelledby="title-8">
+        <article>
+          <span class="topic">Your turn</span>
+          <h1 id="title-8">Can you teach a robot?</h1>
+          <p>A robot needs clear instructions, one step at a time.</p>
+          <aside>Give a friend the steps to pick up a soft ball. Can they follow your instructions?</aside>
+        </article>
+        <figure class="photo sequence">
+          <ol>
+            <li><b>Find</b> the ball.</li>
+            <li><b>Reach</b> with an open hand.</li>
+            <li><b>Close</b> your fingers.</li>
+            <li><b>Lift</b> and hold.</li>
+          </ol>
+          <figcaption>Tell a friend the steps</figcaption>
         </figure>
       </section>
     </main>
