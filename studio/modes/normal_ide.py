@@ -13,7 +13,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple, get_args
+from typing import Dict, List, Optional, Tuple, get_args
 
 from PySide6.QtCore import QFileSystemWatcher, Qt, QUrl
 from PySide6.QtGui import QKeySequence, QShortcut
@@ -43,8 +43,9 @@ from studio.resource_paths import iter_studio_data_roots
 from studio.theme import get_active_theme, get_theme_tokens
 from studio.sim_bridge import SimProcessSupervisor
 from studio.widgets.code_editor import PythonCodeEditor
+from studio.widgets.eye_previews import EyePreviews
 from studio.widgets.flow_layout import FlowLayout
-from studio.widgets.viewport import EmbeddedGLViewer, EyeCameraPanel
+from studio.widgets.viewport import EmbeddedGLViewer
 
 
 _ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
@@ -167,8 +168,6 @@ class NormalIDEMode(QWidget):
         self._tab_paths: Dict[QWidget, Optional[str]] = {}
         self._external_script: Optional[str] = None
         self._pending_tester_results_dir: Optional[str] = None
-        self._enabled_eyes: Set[str] = set()
-
         self._watcher = QFileSystemWatcher(self)
         self._watcher.fileChanged.connect(self._on_watched_file_changed)
 
@@ -323,15 +322,7 @@ class NormalIDEMode(QWidget):
 
         vis_tb = FlowLayout(h_spacing=6, v_spacing=6)
 
-        self.l_eye_btn = QPushButton()
-        self.l_eye_btn.setCheckable(True)
-        self.l_eye_btn.toggled.connect(lambda on: self._toggle_eye("l_eye", on))
-        vis_tb.addWidget(self.l_eye_btn)
-
-        self.r_eye_btn = QPushButton()
-        self.r_eye_btn.setCheckable(True)
-        self.r_eye_btn.toggled.connect(lambda on: self._toggle_eye("r_eye", on))
-        vis_tb.addWidget(self.r_eye_btn)
+        self.eye_previews = EyePreviews(self.sup, vis_tb)
 
         self.axes_btn = QPushButton()
         self.axes_btn.setCheckable(True)
@@ -364,18 +355,7 @@ class NormalIDEMode(QWidget):
         vf_lay.addWidget(self.viewer, 1)
         right_vsplit.addWidget(self._viewer_frame)
 
-        self.eyes_container = QWidget()
-        eyes_lay = QHBoxLayout(self.eyes_container)
-        eyes_lay.setContentsMargins(0, 0, 0, 0)
-        eyes_lay.setSpacing(8)
-        self.l_eye_panel = EyeCameraPanel("l_eye", "Left Eye (l_eye)")
-        self.l_eye_panel.setVisible(False)
-        self.r_eye_panel = EyeCameraPanel("r_eye", "Right Eye (r_eye)")
-        self.r_eye_panel.setVisible(False)
-        eyes_lay.addWidget(self.l_eye_panel)
-        eyes_lay.addWidget(self.r_eye_panel)
-        self.eyes_container.setVisible(False)
-        right_vsplit.addWidget(self.eyes_container)
+        right_vsplit.addWidget(self.eye_previews)
         right_vsplit.setSizes([520, 220])
 
         right_lay.addWidget(right_vsplit, 1)
@@ -401,15 +381,13 @@ class NormalIDEMode(QWidget):
         self._viewer_frame.setStyleSheet(
             f"border: 2px solid {t.border}; border-radius: 10px; background: {t.surface_alt_bg};"
         )
-        self.l_eye_panel.apply_theme(theme)
-        self.r_eye_panel.apply_theme(theme)
+        self.eye_previews.apply_theme(theme)
 
     def _connect_signals(self) -> None:
         """Connect localization and simulator supervisor signals to IDE handlers."""
         self.i18n.languageChanged.connect(lambda _l: self.retranslate_ui())
         self.sup.sceneInitialized.connect(self._on_scene_init)
         self.sup.frameReady.connect(self._on_frame)
-        self.sup.eyesUpdated.connect(self._on_eyes)
         self.sup.statusChanged.connect(self._on_status)
         self.sup.consoleOutput.connect(self._on_console)
         self.sup.scriptFinished.connect(self._on_script_finished)
@@ -419,13 +397,14 @@ class NormalIDEMode(QWidget):
     def activate_mode(self) -> None:
         """Activate the mode, sync enabled eye cameras, and start an idle preview if needed."""
         self._active = True
-        self.sup.set_enabled_eyes(self._enabled_eyes)
+        self.eye_previews.activate()
         if not self.sup.is_running():
             self.viewer.set_overlay_status(self.i18n.t("status_loading"))
             self.sup.start_interactive("ball")
 
     def deactivate_mode(self) -> None:
         """Mark the mode inactive."""
+        self.eye_previews.deactivate()
         self._active = False
 
     def open_and_run_script(self, script_path: str) -> None:
@@ -663,7 +642,7 @@ class NormalIDEMode(QWidget):
         self.console.appendPlainText(f"▶ Running {abs_p} ...\n")
         self.status_lbl.setText(f"▶ {os.path.basename(abs_p)}")
         self.viewer.set_overlay_status(f"Running {os.path.basename(abs_p)}…")
-        self.sup.set_enabled_eyes(self._enabled_eyes)
+        self.sup.set_enabled_eyes(self.eye_previews.enabled_eyes)
         self.sup.start_user_script(abs_p, working_dir=working_dir or os.path.dirname(abs_p), args=args)
 
     def stop_execution(self) -> None:
@@ -700,17 +679,6 @@ class NormalIDEMode(QWidget):
 
     # --- Eye Docks & Screenshot Exports ---
 
-    def _toggle_eye(self, eye: str, enabled: bool) -> None:
-        """Toggle an eye camera dock panel and update active eye streams on the worker."""
-        if enabled:
-            self._enabled_eyes.add(eye)
-        else:
-            self._enabled_eyes.discard(eye)
-        self.l_eye_panel.setVisible("l_eye" in self._enabled_eyes)
-        self.r_eye_panel.setVisible("r_eye" in self._enabled_eyes)
-        self.eyes_container.setVisible(bool(self._enabled_eyes))
-        self.sup.set_enabled_eyes(self._enabled_eyes)
-
     def _export_rgb(self) -> None:
         """Prompt for a PNG path and save the current 3D viewport RGB image."""
         img_dir = str(ensure_user_workspace() / "images")
@@ -736,25 +704,15 @@ class NormalIDEMode(QWidget):
         if not self._active:
             return
         self.viewer.load_scene_manifest(manifest)
+        self.eye_previews.scene_changed(manifest)
         self.viewer.set_overlay_status("")
 
     def _on_frame(self, frame: Dict) -> None:
         """Update the 3D viewer with a newly received simulation frame."""
-        if self._active:
-            self.viewer.update_frame(frame)
-
-    def _on_eyes(self, eyes: Dict) -> None:
-        """Update eye camera panels with new RGB/depth images and reveal active panels."""
         if not self._active:
             return
-        if "l_eye" in eyes:
-            self.l_eye_panel.update_eye_frames(eyes["l_eye"].get("rgb"), eyes["l_eye"].get("depth"))
-            if not self.l_eye_panel.isVisible():
-                self.l_eye_btn.setChecked(True)
-        if "r_eye" in eyes:
-            self.r_eye_panel.update_eye_frames(eyes["r_eye"].get("rgb"), eyes["r_eye"].get("depth"))
-            if not self.r_eye_panel.isVisible():
-                self.r_eye_btn.setChecked(True)
+        self.viewer.update_frame(frame)
+        self.eye_previews.update_frame(self.viewer, frame)
 
     def _on_status(self, st: Dict) -> None:
         """Update the status label, viewer overlay, and console from worker status updates."""
@@ -835,8 +793,7 @@ class NormalIDEMode(QWidget):
         self.watch_chk.setText(self.i18n.t("watch_external"))
         self.console_lbl.setText(self.i18n.t("console_output"))
         self.clear_console_btn.setText(self.i18n.t("clear_console"))
-        self.l_eye_btn.setText(self.i18n.t("show_l_eye"))
-        self.r_eye_btn.setText(self.i18n.t("show_r_eye"))
+        self.eye_previews.retranslate_ui(self.i18n)
         self.axes_btn.setText(self.i18n.t("show_axes"))
         self.save_rgb_btn.setText(self.i18n.t("save_rgb"))
         self.save_depth_btn.setText(self.i18n.t("save_depth"))

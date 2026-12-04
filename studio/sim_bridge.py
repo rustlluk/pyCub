@@ -209,9 +209,30 @@ class EmbeddedEyeWindow:
         self.dir = np.array([-0.1, 0.0, 0.0], dtype=np.float64)
         self.img_counter = 0
         self.save_images_bool = False
-        self.last_image: np.ndarray = np.full((self.HEIGHT, self.WIDTH, 3), 255, dtype=np.uint8)
-        self.last_depth_image: np.ndarray = np.ones((self.HEIGHT, self.WIDTH), dtype=np.float32)
+        self._capture_pending = False
+        self._rgb = np.full((self.HEIGHT, self.WIDTH, 3), 255, dtype=np.uint8)
+        self._depth = np.ones((self.HEIGHT, self.WIDTH), dtype=np.float32)
         self._last_inv_vp: np.ndarray = np.eye(4, dtype=np.float64)
+
+    @property
+    def last_image(self) -> np.ndarray:
+        if self._capture_pending:
+            self.capture()
+        return self._rgb
+
+    @last_image.setter
+    def last_image(self, image: np.ndarray) -> None:
+        self._rgb = image
+
+    @property
+    def last_depth_image(self) -> np.ndarray:
+        if self._capture_pending:
+            self.capture()
+        return self._depth
+
+    @last_depth_image.setter
+    def last_depth_image(self, depth: np.ndarray) -> None:
+        self._depth = depth
 
     def capture(self) -> None:
         """Render an offscreen RGB and depth frame from the eye pose via PyBullet TinyRenderer."""
@@ -251,6 +272,7 @@ class EmbeddedEyeWindow:
         except np.linalg.LinAlgError:
             self._last_inv_vp = np.eye(4, dtype=np.float64)
 
+        self._capture_pending = False
         if self.save_images_bool:
             self.save_images()
 
@@ -312,6 +334,7 @@ class EmbeddedVisualizerProxy:
         self._mesh_scales: Dict[str, float] = {}
         self._fpath_to_skin: Dict[str, Optional[str]] = {}
         self.eye_windows: Dict[str, EmbeddedEyeWindow] = {}
+        self._all_visuals_are_meshes = True
 
         self._R = np.eye(4, dtype=np.float64)
         self._R_ori = self._R[:3, :3]
@@ -398,6 +421,7 @@ class EmbeddedVisualizerProxy:
                     skin_parts_manifest.append({"part": skin_map[stem], "pcd_path": pcd_p})
 
         # 4. Eye cameras enabled in YAML config or requested dynamically by UI
+        self._next_eye_capture_ts = 0.0
         if self.client.config.eyes.l_eye:
             self.enable_eye("l_eye", True)
         if self.client.config.eyes.r_eye:
@@ -406,7 +430,6 @@ class EmbeddedVisualizerProxy:
             self.enable_eye(req_eye, True)
 
         self.is_alive = True
-        self._last_eye_stream_ts = 0.0
 
         # Emit initial scene manifest to UI
         self._put_event(
@@ -416,6 +439,7 @@ class EmbeddedVisualizerProxy:
                 "floor_z": floor_z,
                 "meshes": manifest_meshes,
                 "skin_parts": skin_parts_manifest,
+                "configured_eyes": [eye for eye in self.eye_windows if getattr(client.config.eyes, eye, False)],
                 "show_ball_counter": self._runtime_cfg.get("show_ball_counter", False),
             },
             drop_if_full=False,
@@ -423,7 +447,8 @@ class EmbeddedVisualizerProxy:
 
         # Capture initial eye images immediately if eyes are enabled so `get_camera_images` is never None
         if self.eye_windows:
-            self._capture_eyes_and_emit(force_emit=True)
+            self._refresh_eye_poses()
+            self._capture_eyes_and_emit()
 
     def enable_eye(self, eye: str, enabled: bool = True) -> None:
         """Enable or disable offscreen rendering for ``eye`` (``'l_eye'`` or ``'r_eye'``).
@@ -434,8 +459,7 @@ class EmbeddedVisualizerProxy:
         if enabled:
             if eye not in self.eye_windows:
                 self.eye_windows[eye] = EmbeddedEyeWindow(eye, self)
-                self._refresh_eye_poses()
-                self.eye_windows[eye].capture()
+                self._next_eye_capture_ts = 0.0
         else:
             if not getattr(self.client.config.eyes, eye, False):
                 self.eye_windows.pop(eye, None)
@@ -528,6 +552,7 @@ class EmbeddedVisualizerProxy:
         for m in visual_data:
             f_path = m[self.client.visualShapeData["FILE"]].decode("utf-8")
             if not f_path:
+                self._all_visuals_are_meshes = False
                 continue
             col = m[self.client.visualShapeData["COLOR"]]
             link = m[self.client.visualShapeData["LINK"]]
@@ -578,18 +603,25 @@ class EmbeddedVisualizerProxy:
         self.read_info(self.client.robot)
         self._update_transforms_dict()
 
-    def _capture_eyes_and_emit(self, force_emit: bool = False) -> None:
-        """Capture active eye cameras and emit RGB/depth payloads at up to 10 Hz."""
+    def _capture_eyes_and_emit(self) -> None:
+        """Pace preview rendering by its measured cost, up to 10 Hz."""
+        started = time.monotonic()
+        preview_due = started >= self._next_eye_capture_ts
         for ew in self.eye_windows.values():
-            ew.capture()
-        now = time.time()
-        if force_emit or (now - self._last_eye_stream_ts >= 0.10):
-            self._last_eye_stream_ts = now
-            eyes_payload = {
-                eye: {"rgb": ew.last_image, "depth": ew.last_depth_image}
-                for eye, ew in self.eye_windows.items()
-            }
-            self._put_event({"type": "eyes", "eyes": eyes_payload}, drop_if_full=True)
+            if preview_due or ew.save_images_bool:
+                ew.capture()
+        if not preview_due:
+            return
+
+        # TinyRenderer shares the simulation thread. Budget at most a quarter
+        # of its time for previews, even when a stereo pair takes over 100 ms.
+        capture_duration = time.monotonic() - started
+        self._next_eye_capture_ts = started + max(0.10, 4 * capture_duration)
+        eyes_payload = {
+            eye: {"rgb": ew.last_image, "depth": ew.last_depth_image}
+            for eye, ew in self.eye_windows.items()
+        }
+        self._put_event({"type": "eyes", "eyes": eyes_payload}, drop_if_full=True)
 
     def render(self) -> None:
         """Sync eye toggles, update scene transforms/skin/lines, and stream frame and eye events."""
@@ -631,10 +663,21 @@ class EmbeddedVisualizerProxy:
             lines_payload = dict(self.vis.custom_lines)
             self.vis.lines_dirty = False
 
+        eye_poses = {}
+        # A script can add Bullet bodies outside the Studio scene manifest.
+        # Use the sensor feed when the viewport cannot draw the whole world.
+        if self.eye_windows and self._all_visuals_are_meshes and (
+            self.client.getNumBodies() == len(self.client.other_objects) + 1
+        ):
+            eye_poses = {
+                eye: (ew.center.tolist(), ew.dir.tolist())
+                for eye, ew in self.eye_windows.items()
+            }
         self._put_event(
             {
                 "type": "frame",
                 "transforms": all_tfs,
+                "eye_poses": eye_poses,
                 "skin_transforms": all_skin_tfs if all_skin_tfs else None,
                 "skin_active": skin_active,
                 "lines": lines_payload,
@@ -643,7 +686,14 @@ class EmbeddedVisualizerProxy:
         )
 
         if self.eye_windows:
-            self._capture_eyes_and_emit(force_emit=False)
+            if eye_poses and self._runtime_cfg.get("viewport_eye_preview"):
+                for ew in self.eye_windows.values():
+                    if ew.save_images_bool:
+                        ew.capture()
+                    else:
+                        ew._capture_pending = True
+            else:
+                self._capture_eyes_and_emit()
 
 
 # =================================================================================================
@@ -972,6 +1022,8 @@ def interactive_worker_main(
                             _randomize_ball()
                         elif kind == "set_eyes":
                             runtime_cfg["enabled_eyes"] = set(msg.get("eyes", []))
+                        elif kind == "viewport_eye_preview":
+                            runtime_cfg["viewport_eye_preview"] = msg["enabled"]
                         elif kind == "stop":
                             _stop_kid_thread()
                             client.stop_robot()
@@ -1100,6 +1152,8 @@ def script_worker_main(
                     runtime_cfg["stop_requested"] = True
                 elif msg.get("cmd") == "set_eyes":
                     runtime_cfg["enabled_eyes"] = set(msg.get("eyes", []))
+                elif msg.get("cmd") == "viewport_eye_preview":
+                    runtime_cfg["viewport_eye_preview"] = msg["enabled"]
 
     def _make_proxy(client):
         """Instantiate an :class:`EmbeddedVisualizerProxy` whose ``render`` polls commands."""

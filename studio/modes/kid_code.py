@@ -32,6 +32,7 @@ from studio.theme import get_active_theme, get_theme_tokens
 from studio.sim_bridge import SimProcessSupervisor, discover_all_worlds
 from studio.widgets.code_editor import PythonCodeEditor
 from studio.widgets.confetti import ConfettiOverlay
+from studio.widgets.eye_previews import EyePreviews
 from studio.widgets.flow_layout import FlowLayout
 from studio.widgets.viewport import EmbeddedGLViewer
 
@@ -375,6 +376,7 @@ class KidCodeMode(QWidget):
         self.reset_view_btn = QPushButton()
         self.reset_view_btn.clicked.connect(lambda: self.viewer.reset_view())
         r_top.addWidget(self.reset_view_btn)
+        self.eye_previews = EyePreviews(self.sup, r_top)
         r_lay.addLayout(r_top)
 
         self.viewer_frame = QFrame()
@@ -384,7 +386,11 @@ class KidCodeMode(QWidget):
         self.viewer = EmbeddedGLViewer(self.viewer_frame)
         vf_lay.addWidget(self.viewer, 1)
         self.confetti = ConfettiOverlay(self.viewer_frame)
-        r_lay.addWidget(self.viewer_frame, 1)
+        views = QSplitter(Qt.Orientation.Vertical)
+        views.addWidget(self.viewer_frame)
+        views.addWidget(self.eye_previews)
+        views.setSizes([520, 220])
+        r_lay.addWidget(views, 1)
 
         splitter.addWidget(right_panel)
         splitter.setSizes([235, 510, 460])
@@ -413,6 +419,7 @@ class KidCodeMode(QWidget):
             f"border: 1px solid {t.console_border}; border-radius: 8px;"
         )
         self.status_lbl.setStyleSheet(f"font-weight: 700; color: {t.heading_accent};")
+        self.eye_previews.apply_theme(theme)
         self.viewer_frame.setStyleSheet(
             f"QFrame#viewerFrame {{ border: 2px solid {t.viewer_border}; border-radius: 12px; background: {t.surface_alt_bg}; }}"
         )
@@ -432,13 +439,14 @@ class KidCodeMode(QWidget):
         self._active = True
         self._populate_worlds()
         self.viewer.set_overlay_status(self.i18n.t("status_loading"))
-        self.sup.set_enabled_eyes(set())
+        self.eye_previews.activate()
         self.sup.start_interactive(self._selected_world())
 
     def deactivate_mode(self) -> None:
         """Stop any running kid script and mark the mode inactive."""
         if self._active:
             self.sup.stop_kid_code()
+            self.eye_previews.deactivate()
         self._active = False
 
     def load_code_from_scratch(self, code: str) -> None:
@@ -547,6 +555,7 @@ class KidCodeMode(QWidget):
         if not self._active:
             return
         self.viewer.load_scene_manifest(manifest)
+        self.eye_previews.scene_changed(manifest)
         self.viewer.set_overlay_status("")
         self._last_hits = 0
 
@@ -554,6 +563,7 @@ class KidCodeMode(QWidget):
         """Update the 3D viewer with a newly rendered simulator frame."""
         if self._active:
             self.viewer.update_frame(frame)
+            self.eye_previews.update_frame(self.viewer, frame)
 
     def _on_status(self, st: Dict) -> None:
         """Update status label, viewer overlay, and console from worker status updates."""
@@ -633,6 +643,7 @@ class KidCodeMode(QWidget):
         self.clear_console_btn.setText(self.i18n.t("clear_console"))
         self.restart_btn.setText(self.i18n.t("restart_world"))
         self.reset_view_btn.setText(self.i18n.t("reset_view"))
+        self.eye_previews.retranslate_ui(self.i18n)
         self.status_lbl.setText(self.i18n.t("status_ready"))
 
         self.template_combo.blockSignals(True)
