@@ -6,6 +6,7 @@ Run from repository root:
     pyinstaller --noconfirm packaging/pycub.spec
 """
 import os
+import platform
 import sys
 from pathlib import Path
 from PyInstaller.utils.hooks import collect_all, collect_submodules
@@ -81,6 +82,13 @@ hiddenimports = [
     "pip",
 ]
 
+linux_amd64 = sys.platform.startswith("linux") and platform.machine() in {"x86_64", "amd64"}
+if linux_amd64:
+    from open3d._build_config import _build_config
+
+    if _build_config["BUILD_CUDA_MODULE"]:
+        raise SystemExit("Linux amd64 packaging requires open3d-cpu. Use packaging/linux/install_amd64_deps.sh in a clean environment.")
+
 for pkg in ("open3d", "pip"):
     try:
         pkg_datas, pkg_bins, pkg_hidden = collect_all(pkg)
@@ -125,6 +133,12 @@ a = Analysis(
     ],
     noarchive=False,
 )
+
+if linux_amd64:
+    # The CPU wheel also ships optional TensorFlow and PyTorch operators.
+    ml_libraries = {"open3d_tf_ops.so", "open3d_torch_ops.so"}
+    a.binaries = [entry for entry in a.binaries if Path(entry[0]).name not in ml_libraries]
+    a.datas = [entry for entry in a.datas if Path(entry[0]).name not in ml_libraries]
 
 if sys.platform == "darwin":
     # The QtWebEngine hook can mistake Versions/Resources in the PySide6 wheel

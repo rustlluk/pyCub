@@ -107,7 +107,7 @@ const ASSET_MATCHERS = {
   "windows-exe": /Windows-x64\.exe$/i,
   "macos-arm64": /macOS-arm64\.dmg$/i,
   "macos-x64": /macOS-x86_64\.dmg$/i,
-  "linux-x64-appimage": /Linux-x86_64\.AppImage$/i,
+  "linux-x64-appimage": /Linux-(?:amd64|x86_64)\.AppImage$/i,
   "linux-arm64-appimage": /Linux-arm64\.AppImage$/i,
   "linux-amd64-deb": /_amd64\.deb$/i,
   "linux-arm64-deb": /_arm64\.deb$/i,

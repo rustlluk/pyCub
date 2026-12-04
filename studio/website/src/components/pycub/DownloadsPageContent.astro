@@ -42,7 +42,7 @@ cd pyCub/Docker
 # Inside container run:
 start-vnc-session.sh`;
 
-const buildSourceCode = `# Linux (x86_64 & arm64): produces .AppImage and .deb in packaging/out/
+const buildSourceCode = `# Linux (amd64 & arm64): produces .AppImage and .deb in packaging/out/
 bash packaging/linux/build_linux.sh
 
 # Windows (x64, requires Inno Setup 6): produces Setup .exe

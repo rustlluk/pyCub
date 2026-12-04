@@ -404,7 +404,7 @@ export const translations: Record<Locale, SiteStrings> = {
         { label: "Windows x64", ext: ".exe", assetKey: "windows-exe" },
         { label: "macOS Silicon", ext: ".dmg", assetKey: "macos-arm64" },
         { label: "macOS Intel", ext: ".dmg", assetKey: "macos-x64" },
-        { label: "Linux x64", ext: ".AppImage", assetKey: "linux-x64-appimage" },
+        { label: "Linux amd64", ext: ".AppImage", assetKey: "linux-x64-appimage" },
       ],
       allBuildsChip: "All 7 builds (.deb / arm64) →",
       pipAltLabel: "Or install via pip (Python 3.10–3.12):",
@@ -422,7 +422,7 @@ export const translations: Record<Locale, SiteStrings> = {
         { name: "Windows x64", sub: "Setup .exe installer" },
         { name: "macOS Apple Silicon", sub: "Native arm64 .dmg" },
         { name: "macOS Intel", sub: "Native x86_64 .dmg" },
-        { name: "Linux x64 & arm64", sub: "Portable .AppImage & .deb" },
+        { name: "Linux amd64 & arm64", sub: "Portable .AppImage & .deb" },
         { name: "PyPI & Docker", sub: "pip install pycub-studio" },
       ],
     },
@@ -724,8 +724,8 @@ eyes:
           language: "bash",
           description: "Works with both downloaded OS binaries and pip-installed pycub-studio (Python 3.10–3.12).",
           code: `# Standalone Linux AppImage (replace with the downloaded filename):
-chmod +x pyCub-1.0.0-Linux-x86_64.AppImage
-./pyCub-1.0.0-Linux-x86_64.AppImage --mode kid_scratch --lang cs
+chmod +x pyCub-*-Linux-amd64.AppImage
+./pyCub-*-Linux-amd64.AppImage --mode kid_scratch --lang cs
 
 # Windows / macOS binaries accept the exact same flags:
 # pyCub.exe --mode normal --run-script my_controller.py
@@ -786,12 +786,12 @@ pycub-studio`,
         },
         {
           os: "Linux",
-          arch: "x86_64 & arm64",
+          arch: "amd64 & arm64",
           format: ".AppImage & .deb",
           notes: "Portable single-file AppImage or Debian/Ubuntu .deb package.",
           howTo: "chmod +x <downloaded>.AppImage && ./<downloaded>.AppImage (or sudo dpkg -i <downloaded>.deb).",
           downloads: [
-            { label: "x86_64 .AppImage", assetKey: "linux-x64-appimage" },
+            { label: "amd64 .AppImage", assetKey: "linux-x64-appimage" },
             { label: "arm64 .AppImage", assetKey: "linux-arm64-appimage" },
             { label: "amd64 .deb", assetKey: "linux-amd64-deb" },
             { label: "arm64 .deb", assetKey: "linux-arm64-deb" },
@@ -1157,7 +1157,7 @@ pycub-studio`,
         { label: "Windows x64", ext: ".exe", assetKey: "windows-exe" },
         { label: "macOS Silicon", ext: ".dmg", assetKey: "macos-arm64" },
         { label: "macOS Intel", ext: ".dmg", assetKey: "macos-x64" },
-        { label: "Linux x64", ext: ".AppImage", assetKey: "linux-x64-appimage" },
+        { label: "Linux amd64", ext: ".AppImage", assetKey: "linux-x64-appimage" },
       ],
       allBuildsChip: "Všech 7 balíčků (.deb / arm64) →",
       pipAltLabel: "Nebo nainstalujte přes pip (Python 3.10–3.12):",
@@ -1175,7 +1175,7 @@ pycub-studio`,
         { name: "Windows x64", sub: "Instalátor Setup .exe" },
         { name: "macOS Apple Silicon", sub: "Nativní arm64 .dmg" },
         { name: "macOS Intel", sub: "Nativní x86_64 .dmg" },
-        { name: "Linux x64 & arm64", sub: "Přenosný .AppImage i .deb" },
+        { name: "Linux amd64 & arm64", sub: "Přenosný .AppImage i .deb" },
         { name: "PyPI & Docker", sub: "pip install pycub-studio" },
       ],
     },
@@ -1474,8 +1474,8 @@ eyes:
           language: "bash",
           description: "Funguje jak se staženými binárkami, tak s balíčkem pycub-studio z PyPI (Python 3.10–3.12).",
           code: `# Samostatná linuxová binárka AppImage (nahraďte názvem staženého souboru):
-chmod +x pyCub-1.0.0-Linux-x86_64.AppImage
-./pyCub-1.0.0-Linux-x86_64.AppImage --mode kid_scratch --lang cs
+chmod +x pyCub-*-Linux-amd64.AppImage
+./pyCub-*-Linux-amd64.AppImage --mode kid_scratch --lang cs
 
 # Stejné přepínače přijímá i Windows (.exe) a macOS (.app):
 # pyCub.exe --mode normal --run-script muj_skript.py
@@ -1536,12 +1536,12 @@ pycub-studio`,
         },
         {
           os: "Linux",
-          arch: "x86_64 & arm64",
+          arch: "amd64 & arm64",
           format: ".AppImage & .deb",
           notes: "Přenosný jediný soubor AppImage nebo Debian/Ubuntu balíček .deb.",
           howTo: "chmod +x <stažený_soubor>.AppImage && ./<stažený_soubor>.AppImage (nebo sudo dpkg -i <stažený_soubor>.deb).",
           downloads: [
-            { label: "x86_64 .AppImage", assetKey: "linux-x64-appimage" },
+            { label: "amd64 .AppImage", assetKey: "linux-x64-appimage" },
             { label: "arm64 .AppImage", assetKey: "linux-arm64-appimage" },
             { label: "amd64 .deb", assetKey: "linux-amd64-deb" },
             { label: "arm64 .deb", assetKey: "linux-arm64-deb" },

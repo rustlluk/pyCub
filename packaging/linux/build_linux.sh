@@ -4,10 +4,9 @@
 #   2. Portable pyCub-<version>-Linux-<arch>.AppImage
 #   3. Debian/Ubuntu package pycub-studio_<version>_<deb_arch>.deb
 #
-# By default, builds inside an isolated virtual environment at
-# packaging/work/build_venv (without inheriting system-venv or host packages).
+# By default, builds inside an isolated virtual environment in packaging/work/.
 # Pass PYTHON_BIN=/path/to/python to use a specific pre-configured interpreter,
-# or REBUILD_VENV=1 to recreate packaging/work/build_venv from scratch.
+# or REBUILD_VENV=1 to recreate the build environment from scratch.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -20,14 +19,12 @@ PYTHON_BIN="${PYTHON_BIN:-}"
 HOST_ARCH="$(uname -m)"
 case "${HOST_ARCH}" in
   x86_64|amd64)
-    DEB_ARCH="amd64"
+    PACKAGE_ARCH="amd64"
     APPIMAGE_ARCH="x86_64"
-    OUT_ARCH="x86_64"
     ;;
   aarch64|arm64)
-    DEB_ARCH="arm64"
+    PACKAGE_ARCH="arm64"
     APPIMAGE_ARCH="aarch64"
-    OUT_ARCH="arm64"
     ;;
   *)
     echo "ERROR: Unsupported Linux architecture: ${HOST_ARCH}" >&2
@@ -51,6 +48,10 @@ pick_base_python() {
 if [[ -z "${PYTHON_BIN}" ]]; then
   unset PYTHONPATH PYTHONHOME || true
   BUILD_VENV="${REPO_ROOT}/packaging/work/build_venv"
+  if [[ "${PACKAGE_ARCH}" == amd64 ]]; then
+    # Keep the CPU and CUDA distributions out of each other's site-packages.
+    BUILD_VENV="${BUILD_VENV}_amd64_cpu"
+  fi
   REQ_STAMP="${BUILD_VENV}/.deps_stamp"
   REQ_HASH="$(cat "${REPO_ROOT}/icub_pybullet/requirements.txt" "${REPO_ROOT}/studio/requirements.txt" | sha256sum | awk '{print $1}')"
 
@@ -71,8 +72,12 @@ if [[ -z "${PYTHON_BIN}" ]]; then
   if [[ ! -f "${REQ_STAMP}" ]] || [[ "$(cat "${REQ_STAMP}")" != "${REQ_HASH}" ]]; then
     echo "==> [0/3] Installing isolated build dependencies..."
     "${BUILD_VENV}/bin/python" -m pip install --upgrade pip setuptools wheel
-    "${BUILD_VENV}/bin/python" -m pip install "${REPO_ROOT}/icub_pybullet"
-    "${BUILD_VENV}/bin/python" -m pip install -r "${REPO_ROOT}/studio/requirements.txt"
+    if [[ "${PACKAGE_ARCH}" == amd64 ]]; then
+      bash "${SCRIPT_DIR}/install_amd64_deps.sh" "${BUILD_VENV}/bin/python"
+    else
+      "${BUILD_VENV}/bin/python" -m pip install "${REPO_ROOT}/icub_pybullet"
+      "${BUILD_VENV}/bin/python" -m pip install -r "${REPO_ROOT}/studio/requirements.txt"
+    fi
     "${BUILD_VENV}/bin/python" -m pip install "pyinstaller>=6.10"
     printf '%s\n' "${REQ_HASH}" > "${REQ_STAMP}"
   fi
@@ -101,8 +106,8 @@ echo "==> [1/3] Running PyInstaller (${PYTHON_BIN}, ${HOST_ARCH})..."
 
 BUNDLE_DIR="${DIST_DIR}/pyCub"
 
-echo "==> [2/3] Building Debian/Ubuntu .deb package (${DEB_ARCH})..."
-DEB_ROOT="${WORK_BASE}/deb_pkg/pycub-studio_${VERSION}_${DEB_ARCH}"
+echo "==> [2/3] Building Debian/Ubuntu .deb package (${PACKAGE_ARCH})..."
+DEB_ROOT="${WORK_BASE}/deb_pkg/pycub-studio_${VERSION}_${PACKAGE_ARCH}"
 mkdir -p "${DEB_ROOT}/DEBIAN" \
          "${DEB_ROOT}/opt/pycub-studio" \
          "${DEB_ROOT}/usr/bin" \
@@ -130,17 +135,17 @@ Package: pycub-studio
 Version: ${VERSION}
 Section: education
 Priority: optional
-Architecture: ${DEB_ARCH}
+Architecture: ${PACKAGE_ARCH}
 Maintainer: Lukas Rustler <lukas.rustler@fel.cvut.cz>
 Description: Standalone iCub Humanoid Simulator with Kid, Scratch, Python IDE, and Classroom Web Modes
 CONTROL
 
 if command -v dpkg-deb >/dev/null 2>&1; then
-  dpkg-deb --build --root-owner-group "${DEB_ROOT}" "${OUT_DIR}/pycub-studio_${VERSION}_${DEB_ARCH}.deb"
-  echo "    Built: ${OUT_DIR}/pycub-studio_${VERSION}_${DEB_ARCH}.deb"
+  dpkg-deb --build --root-owner-group "${DEB_ROOT}" "${OUT_DIR}/pycub-studio_${VERSION}_${PACKAGE_ARCH}.deb"
+  echo "    Built: ${OUT_DIR}/pycub-studio_${VERSION}_${PACKAGE_ARCH}.deb"
 fi
 
-echo "==> [3/3] Building portable .AppImage (${OUT_ARCH})..."
+echo "==> [3/3] Building portable .AppImage (${PACKAGE_ARCH})..."
 APPDIR="${WORK_BASE}/pyCub.AppDir"
 mkdir -p "${APPDIR}/usr/bin"
 cp -a "${BUNDLE_DIR}/." "${APPDIR}/usr/bin/"
@@ -172,7 +177,7 @@ if ! command -v "${APPIMAGETOOL}" >/dev/null 2>&1 && [[ ! -x "${APPIMAGETOOL}" ]
   chmod +x "${APPIMAGETOOL}"
 fi
 
-ARCH="${APPIMAGE_ARCH}" APPIMAGE_EXTRACT_AND_RUN=1 "${APPIMAGETOOL}" "${APPDIR}" "${OUT_DIR}/pyCub-${VERSION}-Linux-${OUT_ARCH}.AppImage"
-chmod +x "${OUT_DIR}/pyCub-${VERSION}-Linux-${OUT_ARCH}.AppImage"
+ARCH="${APPIMAGE_ARCH}" APPIMAGE_EXTRACT_AND_RUN=1 "${APPIMAGETOOL}" "${APPDIR}" "${OUT_DIR}/pyCub-${VERSION}-Linux-${PACKAGE_ARCH}.AppImage"
+chmod +x "${OUT_DIR}/pyCub-${VERSION}-Linux-${PACKAGE_ARCH}.AppImage"
 echo "==> Done! Artifacts written to ${OUT_DIR}:"
 ls -lh "${OUT_DIR}"

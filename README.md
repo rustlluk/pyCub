@@ -18,7 +18,7 @@
 
 ## pyCub Studio (Standalone Desktop Application)
 
-**pyCub Studio** packages the simulator into native installers and portable executables for **Windows (x64)**, **macOS (Apple Silicon `arm64` & Intel `x86_64`)**, and **Linux (`x86_64` & `arm64` `.AppImage` / `.deb`)**. All desktop modes render through a hardware-accelerated native OpenGL 3.3 / 2.1 viewport embedded directly inside the application window (no separate Open3D GUI window or browser needed).
+**pyCub Studio** packages the simulator into native installers and portable executables for **Windows (x64)**, **macOS (Apple Silicon `arm64` & Intel `x86_64`)**, and **Linux (`amd64` & `arm64` `.AppImage` / `.deb`)**. All desktop modes render through a hardware-accelerated native OpenGL 3.3 / 2.1 viewport embedded directly inside the application window (no separate Open3D GUI window or browser needed).
 
 ### Five Integrated Modes
 
@@ -77,7 +77,7 @@ On first launch, `pyCub Studio` creates a writable workspace in `~/Documents/pyC
 
 Trigger [`.github/workflows/release-standalone.yml`](.github/workflows/release-standalone.yml) manually (`workflow_dispatch`, with optional version input) or push a `v*` tag to build all five targets in parallel and attach them to a GitHub Release:
 
-- **Linux `x86_64` & `arm64`**: `.AppImage` and `.deb` (`pycub-studio`)
+- **Linux `amd64` & `arm64`**: `.AppImage` and `.deb` (`pycub-studio`)
 - **Windows `x64`**: `pyCub-Setup-<version>-Windows-x64.exe`
 - **macOS `arm64` (Apple Silicon) & `x86_64` (Intel)**: `.dmg`
 
@@ -87,7 +87,7 @@ Common prerequisites:
 - **Python 3.10–3.12** (Python 3.13+ is not yet supported by all robotics dependencies).
 - *(Optional)* If you edited documentation in `docs/source/`, `docs/source_cs/`, or `exercises/`, rebuild the offline handbook first (`python docs/build.py`) so `packaging/pycub.spec` bundles the updated `docs/handbook/`.
 
-#### Linux (`x86_64` and `arm64`)
+#### Linux (`amd64` and `arm64`)
 
 1. Install required system libraries (Debian/Ubuntu):
    ```bash
@@ -97,17 +97,17 @@ Common prerequisites:
    # On Linux arm64, also install build tools because pybullet compiles from source:
    # sudo apt-get install -y build-essential python3-dev
    ```
-2. Run the packaging script from the repository root (automatically creates an isolated `packaging/work/build_venv` unless `PYTHON_BIN` is provided):
+2. Run the packaging script from the repository root. It creates an isolated environment under `packaging/work/`. On amd64 it installs CPU-only Open3D and leaves the optional TensorFlow and PyTorch operators out of both packages.
    ```bash
    bash packaging/linux/build_linux.sh
    ```
    Optional environment variables:
    - `PYCUB_VERSION=1.4.0` — override artifact version string.
-   - `REBUILD_VENV=1` — recreate `packaging/work/build_venv` from scratch.
-   - `PYTHON_BIN=/path/to/python` — use a pre-configured interpreter that already has `icub_pybullet`, `studio/requirements.txt`, and `pyinstaller>=6.10`.
+   - `REBUILD_VENV=1` — recreate the Linux build environment from scratch.
+   - `PYTHON_BIN=/path/to/python` — use a pre-configured interpreter. On amd64, prepare a clean environment with `bash packaging/linux/install_amd64_deps.sh /path/to/python`. On arm64, install `./icub_pybullet` and `studio/requirements.txt`.
 3. Outputs in `packaging/out/`:
    - `pycub-studio_<version>_<amd64|arm64>.deb`
-   - `pyCub-<version>-Linux-<x86_64|arm64>.AppImage`
+   - `pyCub-<version>-Linux-<amd64|arm64>.AppImage`
 
 #### Windows (`x64`)
 

@@ -17,9 +17,9 @@ export const releaseAssets = {
     size: "562 MB",
   },
   "linux-x64-appimage": {
-    filename: "pyCub-1.0.0-Linux-x86_64.AppImage",
-    url: "https://github.com/rustlluk/pyCub/releases/latest/download/pyCub-1.0.0-Linux-x86_64.AppImage",
-    size: "772 MB",
+    filename: "pyCub-1.0.1-Linux-x86_64.AppImage",
+    url: "https://github.com/rustlluk/pyCub/releases/download/v2026-12-04/pyCub-1.0.1-Linux-x86_64.AppImage",
+    size: "782 MB",
   },
   "linux-arm64-appimage": {
     filename: "pyCub-1.0.0-Linux-arm64.AppImage",

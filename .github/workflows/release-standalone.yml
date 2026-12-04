@@ -19,7 +19,7 @@ on:
           - macOS-arm64
           - Windows-x64
           - Linux
-          - Linux-x86_64
+          - Linux-amd64
           - Linux-arm64
   push:
     tags:
@@ -49,7 +49,7 @@ jobs:
 
           selected = (os.environ.get("SELECTED_TARGET") or "all").strip()
           all_targets = [
-              {"target": "Linux-x86_64", "os": "ubuntu-22.04", "arch": "x64"},
+              {"target": "Linux-amd64", "os": "ubuntu-22.04", "arch": "x64"},
               {"target": "Linux-arm64", "os": "ubuntu-22.04-arm", "arch": "arm64"},
               {"target": "Windows-x64", "os": "windows-latest", "arch": "x64"},
               {"target": "macOS-arm64", "os": "macos-15", "arch": "arm64"},
@@ -122,6 +122,10 @@ jobs:
         shell: bash
         run: |
           python -m pip install --upgrade pip setuptools wheel
+          if [[ "${{ matrix.target }}" == "Linux-amd64" ]]; then
+            bash packaging/linux/install_amd64_deps.sh python
+            exit 0
+          fi
           if [[ "${{ matrix.target }}" == "macOS-x86_64" ]]; then
             # Open3D 0.19.0 is the last wheel supporting Intel macOS x86_64
             python -m pip install "open3d==0.19.0"
