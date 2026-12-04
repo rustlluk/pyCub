@@ -1,11 +1,11 @@
-import { execFileSync } from 'node:child_process';
+import AdmZip from 'adm-zip';
 import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync,
   rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const source = fileURLToPath(new URL('./', import.meta.url));
+const source = fileURLToPath(new URL('../presentations/', import.meta.url));
 const repo = resolve(source, '..', '..');
 const archive = 'pycub-presentations.zip';
 
@@ -46,11 +46,9 @@ export function packagePresentations(destination) {
       }
     }
 
-    execFileSync('zip', ['-q', '-r', join(temporary, archive), '.'], {
-      cwd: output,
-      stdio: 'inherit',
-    });
-    copyFileSync(join(temporary, archive), join(output, archive));
+    const zip = new AdmZip();
+    zip.addLocalFolder(output);
+    zip.writeZip(join(output, archive));
     // The website copy has the archive alongside it.
     const library = join(output, 'index.html');
     writeFileSync(library, readFileSync(library, 'utf8').replace('id="download" hidden', 'id="download"'));

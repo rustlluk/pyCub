@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "path";
 import { loadEnv } from "vite";
-import { packagePresentations } from "../presentations/package.mjs";
+import { packagePresentations } from "./package-presentations.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const env = loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), "PUBLIC_");

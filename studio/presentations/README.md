@@ -6,7 +6,7 @@ Use **Dark mode** to change the theme in the library or a deck. Use **Fullscreen
 
 On the Studio website, open **Presentations** and select **Download ZIP** in the **Offline presentations** card. Extract the archive and open its `index.html`. The archive contains all editions, local media, interactive diagrams, and the exercise files linked from the slides. Handbook and research links open their public pages.
 
-The website assembles the ZIP from the generated decks using the `zip` command. It runs when `npm run dev` starts and near the end of `npm run build`. The production ZIP is written to `studio/website/dist/presentations/pycub-presentations.zip`. Preview and download requests serve the archive already on disk.
+The website assembles the ZIP from the generated decks using the `adm-zip` Node.js package. It runs when `npm run dev` starts and near the end of `npm run build`. The production ZIP is written to `studio/website/dist/presentations/pycub-presentations.zip`. Preview and download requests serve the archive already on disk.
 
 In the desktop app, choose **Presentations** next to **Handbook** in the main window. The same button is available inside the Handbook viewer. The presentations use the Studio app’s language and theme when they open. The handbook assignments and exercise files also open from the bundled course materials. Use the main window’s **Fullscreen** button or **F11** to fill the screen. Press **Esc** or **F11** to return to the previous window size.
 

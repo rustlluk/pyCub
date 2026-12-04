@@ -37,6 +37,7 @@
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "1.7.3",
     "@tailwindcss/typography": "^0.5.20",
+    "adm-zip": "^0.6.1",
     "astro": "^7.4.13",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
