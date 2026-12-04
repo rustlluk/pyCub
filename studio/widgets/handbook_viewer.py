@@ -89,6 +89,15 @@ if HAS_WEBENGINE:
     class _HandbookWebPage(QWebEnginePage):
         """Keep local handbook navigation in-app; open external HTTP(S) links in system browser."""
 
+        def __init__(self, parent: QWidget) -> None:
+            super().__init__(parent)
+            self.newWindowRequested.connect(self._open_external_window)
+
+        def _open_external_window(self, request) -> None:
+            url = request.requestedUrl()
+            if url.scheme() in ("http", "https"):
+                QDesktopServices.openUrl(url)
+
         def acceptNavigationRequest(self, url: QUrl, nav_type, is_main_frame: bool) -> bool:
             """Open external HTTP(S) links in the system browser while keeping local navigation in-app."""
             if url.scheme() in ("http", "https"):

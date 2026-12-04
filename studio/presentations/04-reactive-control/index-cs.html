@@ -46,7 +46,7 @@
             <source src="assets/exercise-4.webm" type="video/webm">
             <source src="assets/exercise-4.mp4" type="video/mp4">
           </video>
-          <figcaption>Záběr ze Studia · Čtyři pokusy za sebou. Míček padá nejdřív k noze, potom k paži. V posledních dvou pokusech padají míčky k noze a jedné paži, potom k noze a oběma pažím.</figcaption>
+          <figcaption>Záběr ze Studia · Přehrávání rychlostí 0,625×. Čtyři pokusy za sebou. Míček padá nejdřív k noze, potom k paži. V posledních dvou pokusech padají míčky k noze a jedné paži, potom k noze a oběma pažím.</figcaption>
         </figure>
       </section>
 
@@ -55,7 +55,7 @@
           <span class="topic">Zpětná vazba</span>
           <h1 id="title-1">Reagujte na aktuální stav</h1>
           <p>Padající míček se může v různých okamžicích dotknout různých článků. Když tester zjistí nový krok simulace, metoda <code>RRMC.process()</code> načte aktuální údaje z kůže a určí povel.</p>
-          <p>RRMC převádí požadovanou rychlost bodu podél souřadnicových os na rychlosti kloubů v aktuální konfiguraci. Při pohybu končetiny mohou stejné kloubové rychlosti vyvolat jinou kartézskou rychlost.</p>
+          <p>Metoda <b>Resolved-Rate Motion Control (RRMC)</b> převádí požadovanou kartézskou rychlost bodu na rychlosti kloubů v aktuální konfiguraci. Při pohybu končetiny mohou stejné kloubové rychlosti vyvolat jinou kartézskou rychlost. <a href="https://doi.org/10.1109/TMMS.1969.299896" target="_blank" rel="noopener">Whitney (1969)</a></p>
         </article>
         <figure class="photo sequence">
           <ol>
@@ -63,7 +63,7 @@
             <li>Zvolte rychlost úhybu a převeďte ji na rychlosti kloubů.</li>
             <li>Odešlete povel. Tester posune simulaci a kůže změří nový stav.</li>
           </ol>
-          <figcaption>Jeden cyklus reaktivního řízení · <a href="https://doi.org/10.1109/TMMS.1969.299896">Whitney (1969)</a></figcaption>
+          <figcaption>Jeden cyklus reaktivního řízení</figcaption>
         </figure>
       </section>
 
@@ -90,11 +90,11 @@
       <section class="slide" id="slide-4" aria-labelledby="title-3">
         <article>
           <span class="topic">Kůže v simulátoru</span>
-          <h1 id="title-3">Míček zaznamená jiný článek</h1>
+          <h1 id="title-3">Míček zaznamená jiný link</h1>
           <p>V dalším pokusu dopadne míček na zvednutou levou holeň. Klikněte na <b>Ukázat dotyk</b> a všimněte si, kde se tentokrát objeví červené taxely.</p>
           <details class="question">
-            <summary>Který článek má v tomto pokusu uhnout?</summary>
-            <p>Levý bérec. Jeho taxely dávají regulátoru informaci o dotyku přímo na tomto článku.</p>
+            <summary>Který link má v tomto pokusu uhnout?</summary>
+            <p>Levá holeň. Její taxely regulátoru hlásí, kde se jí míček dotkl.</p>
           </details>
         </article>
         <figure class="photo" data-skin-compare>
@@ -111,16 +111,12 @@
         <article>
           <span class="topic">Proč robot potřebuje kůži</span>
           <h1 id="title-4">Dotyk mimo záběr kamery</h1>
-          <p>Čidla na předloktí, trupu a dalších částech těla zaznamenávají dotyk přímo v místě, kde nastal. Podle této informace může regulátor rozhodnout, zda pohyb zastavit, uhnout nebo změnit dráhu.</p>
-          <p>Dotyková čidla na těle iCuba · <a href="https://www.iit.it/documents/175012/591433/delprete.pdf/ea0f6af6-1f12-f649-430f-b2d04565add1#page=24">Del Prete</a></p>
+          <p>Robotická kůže určí místo dotyku i mimo záběr kamery. Když iCub zavadí předloktím o polici, regulátor podle místa dotyku může pohyb zastavit, uhnout nebo změnit dráhu. <a href="https://ieeexplore.ieee.org/abstract/document/8812712" target="_blank" rel="noopener">Cheng et al. (2019)</a></p>
+          <p>Dotyk pomáhá hledat i ve tmě. V jednom pokusu robot pohyboval paží nad stolem a podle dotyků na kůži našel předměty, které pak uchopil. <a href="https://ieeexplore.ieee.org/abstract/document/11697315" target="_blank" rel="noopener">Bartunek et al. (2026)</a></p>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li>Robot sahá po hrnku na polici.</li>
-            <li>Předloktím zavadí o hranu police mimo záběr kamery.</li>
-            <li>Čidla na předloktí zaznamenají místo dotyku. Robot může zastavit a zkusit jiný pohyb.</li>
-          </ol>
-          <figcaption>Sahání pro hrnek na polici</figcaption>
+        <figure class="photo">
+          <img src="assets/shelf-contact.jpg" alt="iCub sahá po oranžovém hrnku. Červené tečky zespodu na předloktí ukazují, kde se dotýká hrany police.">
+          <figcaption>Simulátor pyCub · Červené tečky ukazují, kde iCub ucítil dotyk police.</figcaption>
         </figure>
       </section>
 
@@ -133,7 +129,7 @@
             <summary>Co může regulátor udělat, když předmět začne klouzat?</summary>
             <p>Může trochu zesílit stisk nebo změnit úchop. Křehký předmět přitom nesmí sevřít tak silně, aby ho poškodil.</p>
           </details>
-          <p>Rozpoznání začínajícího prokluzu čidlem GelSight · <a href="https://people.csail.mit.edu/yuan_wz/GelSight1/ICRA15_2740_FI.pdf">Yuan et al.</a></p>
+          <p>Použití taktilní informace · <a href="https://ieeexplore.ieee.org/document/9136877" target="_blank" rel="noopener">Li et al.</a></p>
         </article>
         <figure class="photo">
           <img src="assets/grasp-approach.jpg" alt="Detail otevřené ruky iCuba nad zeleným míčkem na stole">
@@ -150,15 +146,18 @@
             <summary>Proč při reakci na dotyk záleží na tom, co robot právě dělá?</summary>
             <p>V režimu vedení může na dotyk reagovat pohybem podle pokynu. Při automatickém pohybu může po nečekaném dotyku zastavit.</p>
           </details>
-          <p>Vedení robota dotykem při společném úkolu · <a href="https://doi.org/10.1002/aisy.202100047">Armleder et al.</a></p>
+          <p>Lidé si s robotem mohou také zahrát. Při stolní hře iCub pomocí kamery, čidel přiblížení a dotyku upravoval pohyby paží, když spoluhráč sáhl přes stůl · <a href="https://ieeexplore.ieee.org/abstract/document/10758235" target="_blank" rel="noopener">Rozlivek et al. (2025)</a></p>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li>Člověk dotykem na paži navede ruku robota na správné místo.</li>
-            <li>Robot přidrží plakát u stěny, zatímco ho člověk připevní.</li>
-          </ol>
-          <figcaption>Společné věšení plakátu</figcaption>
-        </figure>
+        <div class="guidance-scenes">
+          <figure class="photo">
+            <img src="assets/touch-guidance.jpg" alt="Člověk se dotýká iCubova předloktí. Čidla pod jeho prsty svítí červeně.">
+            <figcaption>V simulátoru člověk dotykem navádí iCubovu paži.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/holding-poster.jpg" alt="iCub přitlačuje plakát rukou ke stěně, zatímco člověk lepí pásku na jeho horní okraj.">
+            <figcaption>iCub drží plakát u stěny, zatímco ho člověk přilepuje.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="slide" id="slide-8" aria-labelledby="title-7">
@@ -179,18 +178,25 @@
         <article>
           <span class="topic">Rychlost úhybu</span>
           <h1 id="title-8">Pohybujte se proti směru normály</h1>
-          <p>Jako reprezentativní bod <i>p</i> použijte průměrnou polohu bodů vybraného shluku. Vypočtěte průměr jeho vnějších normál a normalizujte ho na jednotkový vektor <i>n̂</i>. Před dělením ověřte délku vektoru.</p>
-          <div class="equation"><b>v</b><sub>d</sub> = −<i>s</i><b>n̂</b> &nbsp; (rychlost <i>s</i> v m/s)</div>
-          <p>Vnější normála kůže míří k detekované překážce. Opačný směr udává požadovaný úhyb. Rychlost a jakobián vyjádřete ve stejné soustavě.</p>
+          <p>Bod <span class="inline-math"><var class="vector">p</var></span> je průměrná poloha bodů ve shluku. Zprůměrujte jejich vnější normály a výsledek vydělte jeho délkou, pokud je nenulová. Získáte jednotkovou normálu <span class="inline-math"><var class="vector">n̂</var></span>.</p>
+          <div class="equation">
+            <math display="block">
+              <msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mo>=</mo><mo>−</mo><mi>s</mi>
+              <mover accent="true"><mi class="vector" mathvariant="normal">n</mi><mo>^</mo></mover>
+            </math>
+          </div>
+          <p>Znaménko minus obrací směr normály. Rychlost úhybu má velikost <var>s</var>, udávanou v metrech za sekundu (m/s). Rychlost a jakobián vyjádřete ve stejné soustavě.</p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>p</dt>
+              <dt><span class="inline-math"><var class="vector">p</var></span></dt>
               <dd>Průměrná poloha aktivních bodů v metrech ve společné soustavě.</dd>
-              <dt>n̂</dt>
+              <dt><span class="inline-math"><var class="vector">n̂</var></span></dt>
               <dd>Jednotkový vektor ve směru průměrné vnější normály. Stříška označuje délku 1.</dd>
-              <dt>v<sub>d</sub>, s</dt>
-              <dd>Vektor požadované rychlosti úhybu a její velikost v m/s. Znaménko minus obrací směr normály.</dd>
+              <dt><span class="inline-math"><var class="vector">v</var><sub><var>d</var></sub></span></dt>
+              <dd>Vektor požadované rychlosti úhybu, v m/s.</dd>
+              <dt><span class="inline-math"><var>s</var></span></dt>
+              <dd>Velikost požadované rychlosti úhybu, v m/s.</dd>
             </dl>
           </details>
           <details class="question">
@@ -205,22 +211,28 @@
         <article>
           <span class="topic">Diferenciální kinematika</span>
           <h1 id="title-9">Jakobián závisí na poloze kloubů</h1>
-          <div class="equation"><b>v</b> = J(<b>q</b>) <b>q̇</b> &nbsp; · &nbsp; J<sub>ij</sub> = ∂p<sub>i</sub>/∂q<sub>j</sub></div>
-          <p>Každý sloupec udává lineární rychlost bodu při pohybu jednoho kloubu rychlostí 1 rad/s. V prostoru má polohový jakobián 3 řádky a jeden sloupec pro každý kloub. Geometrický jakobián má navíc 3 řádky pro úhlovou rychlost.</p>
+          <div class="equation">
+            <math display="block">
+              <mi class="vector" mathvariant="normal">v</mi><mo>=</mo><mi>J</mi>
+              <mo>(</mo><mi class="vector" mathvariant="normal">q</mi><mo>)</mo><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover>
+            </math>
+          </div>
+          <p>Jakobián má jeden řádek pro každou složku rychlosti a jeden sloupec pro každý kloub. U paže s <span class="inline-math"><var>n</var></span> klouby závisí jeho rozměry na tom, co na konci paže sledujeme.</p>
+          <ul>
+            <li><b>Poloha v rovině:</b> <span class="inline-math">2 × <var>n</var></span> pro <var class="axis">x</var> a <var class="axis">y</var>. Začněte maticí <span class="inline-math">2 × 2</span> a přidávejte klouby. Sledujte, jak přibývají sloupce.</li>
+            <li><b>Poloha v prostoru:</b> <span class="inline-math">3 × <var>n</var></span> pro <var class="axis">x</var>, <var class="axis">y</var> a <var class="axis">z</var>. Paže se šesti klouby má matici <span class="inline-math">3 × 6</span>.</li>
+            <li><b>Poloha a orientace v prostoru:</b> <span class="inline-math">6 × <var>n</var></span>. Geometrický jakobián přidává tři řádky pro úhlovou rychlost.</li>
+          </ul>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>p, v</dt>
+              <dt><span class="inline-math"><var class="vector">p</var>, <var class="vector">v</var></span></dt>
               <dd>Poloha a lineární rychlost bodu v pevné soustavě.</dd>
-              <dt>q, q̇</dt>
+              <dt><span class="inline-math"><var class="vector">q</var>, <var class="vector">q̇</var></span></dt>
               <dd>Úhly kloubů a jejich rychlosti v rad/s. Tečka nad symbolem značí derivaci podle času.</dd>
-              <dt>J(q), Jᵢⱼ</dt>
-              <dd>Matice jakobiánu pro aktuální úhly. Prvek i, j udává změnu souřadnice pᵢ na malou změnu úhlu qⱼ při pevných ostatních kloubech. Znak ∂ označuje tuto parciální derivaci.</dd>
+              <dt><span class="inline-math"><var>J</var>(<var class="vector">q</var>), <var>J</var><sub><var>ij</var></sub></span></dt>
+              <dd>Matice jakobiánu pro aktuální úhly. Prvek <span class="inline-math"><var>i</var>, <var>j</var></span> udává změnu souřadnice <span class="inline-math"><var>p</var><sub><var>i</var></sub></span> na malou změnu úhlu <span class="inline-math"><var>q</var><sub><var>j</var></sub></span> při pevných ostatních kloubech. Znak <span class="inline-math">∂</span> označuje tuto parciální derivaci.</dd>
             </dl>
-          </details>
-          <details class="question">
-            <summary>Natáhněte paži na 0°. Může se její konec pohybovat vodorovně?</summary>
-            <p>Otáčení kloubů v této poloze udělí konci paže jen svislou rychlost. Malé ohnutí umožní i vodorovnou složku.</p>
           </details>
         </article>
         <div class="lab" data-lab="arm"></div>
@@ -228,158 +240,211 @@
 
       <section class="slide" id="slide-11" aria-labelledby="title-10">
         <article>
-          <span class="topic">Inverze a pseudoinverze</span>
-          <h1 id="title-10">Vypočtěte rychlosti kloubů</h1>
-          <div class="equation"><b>q̇</b> = J<sup>−1</sup><b>v</b><sub>d</sub> &nbsp; nebo &nbsp; <b>q̇</b> = J<sup>+</sup><b>v</b><sub>d</sub></div>
-          <p>Čtvercový jakobián plné hodnosti dává jediné přesné řešení. Řešte soustavu lineárních rovnic. Mooreova–Penroseova pseudoinverze funguje i pro obdélníkové a singulární matice. Minimalizuje chybu rychlosti a při více řešeních vybírá nejmenší normu kloubových rychlostí.</p>
+          <span class="topic">Rychlosti kloubů</span>
+          <h1 id="title-10">Pohyb doprava</h1>
+          <p>Zkuste rychlost 1 cm/s s ohnutým i nataženým loktem.</p>
+          <div class="equation">
+            <math display="block">
+              <mtable columnalign="left left"><mtr><mtd><mtext>Inverze</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Pseudoinverze</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mo>+</mo></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msup><mrow><mo>(</mo><mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Transpozice</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr></mtable>
+            </math>
+          </div>
+          <p>Rozepsaný tvar Mooreovy–Penroseovy pseudoinverze platí, pokud jsou řádky matice <span class="inline-math"><var>J</var></span> lineárně nezávislé.</p>
+          <details class="question">
+            <summary>Čeho jste si všimli při hraní s grafem?</summary>
+            <p>Inverze i pseudoinverze dosáhnou požadované rychlosti ve většině poloh. Pouze v singularitě, kdy oba články leží v jedné přímce, pseudoinverze nedokáže přesně dosáhnout požadované rychlosti doprava. Inverze v této poloze není definovaná. Transpozice je definovaná v každé poloze, ale v tomto příkladu požadované rychlosti nedosáhne.</p>
+          </details>
+          <details class="question">
+            <summary>Co je singularita?</summary>
+            <p>Singularita je poloha, ve které se konec paže nemůže posouvat nebo otáčet v určitém směru. Když se paže úplně narovná nebo se osy kloubů v zápěstí dostanou do jedné přímky, některé klouby umožňují stejný pohyb. V tom okamžiku žádná kombinace kloubových rychlostí nedokáže konec paže posunout nebo otočit ve ztraceném směru.</p>
+          </details>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>q̇, v<sub>d</sub></dt>
-              <dd>Úhlové rychlosti kloubů v rad/s a požadovaná kartézská rychlost úhybu v m/s.</dd>
-              <dt>J⁻¹, J⁺</dt>
-              <dd>Inverze a pseudoinverze matice J, která převádí rychlosti kloubů na rychlost bodu.</dd>
-              <dt>σ</dt>
-              <dd>Singulární hodnota udává rychlost bodu na jednotku kloubové rychlosti v odpovídajícím směru. Nulová hodnota označuje ztracený směr pohybu.</dd>
-              <dt>diag(a, b)</dt>
-              <dd>Matice s a a b na hlavní diagonále a nulami mimo ni.</dd>
+              <dt><span class="inline-math"><var class="vector">q̇</var>, <var class="vector">v</var><sub><var>d</var></sub></span></dt>
+              <dd>Úhlové rychlosti ramene a lokte (rad/s) a požadovaná rychlost konce paže v soustavě grafu (m/s).</dd>
+              <dt><span class="inline-math"><var>J</var><sup>−1</sup>, <var>J</var><sup>+</sup>, <var>J</var><sup>T</sup></span></dt>
+              <dd>Inverze, pseudoinverze a transpozice jakobiánu.</dd>
             </dl>
           </details>
-          <p>Malá nenulová singulární hodnota <span class="inline-math">σ</span> znamená zesílení <span class="inline-math">1/σ</span> v daném směru. Blízko singularity tak i pomalý úhyb může vyžadovat vysoké kloubové rychlosti. Pro <span class="inline-math">σ = 0</span> se daná složka vynechá.</p>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li>Příklad v jedné poloze s <span class="inline-math">J = diag(0,50; 0,02) m/rad</span> a požadovanou rychlostí 0,10 m/s v jedné z os.</li>
-            <li>Podél první osy je potřeba rychlost <span class="inline-math">0,10 / 0,50 = 0,20 rad/s</span>.</li>
-            <li>Podél druhé osy je potřeba rychlost <span class="inline-math">0,10 / 0,02 = 5,00 rad/s</span>.</li>
-          </ol>
-          <figcaption>Dva nezávislé směry ve zjednodušeném jakobiánu</figcaption>
-        </figure>
+        <div class="lab" data-lab="arm-inverse"></div>
       </section>
 
       <section class="slide" id="slide-12" aria-labelledby="title-11">
         <article>
-          <span class="topic">Transponovaný jakobián</span>
-          <h1 id="title-11">Najděte směr v prostoru kloubů</h1>
-          <div class="equation"><b>q̇</b> = α J<sup>T</sup><b>v</b><sub>d</sub> &nbsp; (α &gt; 0)</div>
-          <p>Transpozice převádí požadovanou rychlost na směr v prostoru kloubů. Výsledná rychlost je <span class="inline-math">αJJ<sup>T</sup><b>v</b><sub>d</sub></span>. Její velikost a směr závisí na konfiguraci a zesílení. Ve slabě ovladatelných směrech jsou povely malé.</p>
-          <details class="definitions">
-            <summary>Pojmy a značení</summary>
-            <dl>
-              <dt>q̇, v<sub>d</sub></dt>
-              <dd>Úhlové rychlosti kloubů v rad/s a požadovaná kartézská rychlost úhybu v m/s.</dd>
-              <dt>J, Jᵀ</dt>
-              <dd>Jakobián a jeho transpozice, která zamění řádky a sloupce.</dd>
-              <dt>α</dt>
-              <dd>Kladné zesílení, které určuje velikost povelu pro rychlosti kloubů.</dd>
-            </dl>
+          <span class="topic">RRMC</span>
+          <h1 id="title-11">Pohyb k cíli</h1>
+          <p>RRMC v každé poloze převádí požadovanou rychlost na rychlosti kloubů. Rozepsaný tvar Mooreovy–Penroseovy pseudoinverze platí, pokud jsou řádky matice <span class="inline-math"><var>J</var></span> lineárně nezávislé.</p>
+          <div class="equation">
+            <math display="block">
+              <mtable columnalign="left left"><mtr><mtd><mtext>Inverze</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Pseudoinverze</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mo>+</mo></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msup><mrow><mo>(</mo><mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Transpozice</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mtext>Škálovaná transpozice</mtext></mtd><mtd><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><mi>α</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub></mtd></mtr></mtable>
+            </math>
+          </div>
+          <p>Nastavte cíl v soustavě nástroje. Posun <var class="axis">x</var> vede podél nástroje a posun <var class="axis">y</var> doleva. Cíl zachovává výchozí směr konce paže. Zvolte Jeden krok nebo Spustit a sledujte pohyb k oranžovému cíli.</p>
+          <details class="question">
+            <summary>Co se v každém kroku mění?</summary>
+            <p>Cíl zůstává na místě. Regulátor určí zbývající chybu polohy a natočení, přepočítá jakobián a podle něj pootočí rameno, loket i zápěstí.</p>
           </details>
-          <aside>Při úhlu lokte 60° přepínejte mezi pseudoinverzí a transpozicí. Porovnejte směr a délku šipky výsledné rychlosti.</aside>
         </article>
-        <div class="lab" data-lab="arm"></div>
+        <div>
+            <div class="lab" data-lab="arm-rrmc"></div>
+            <details class="question">
+          <summary>Jakých rozdílů jste si všimli?</summary>
+          <p>Konec paže se s inverzí i pseudoinverzí pohybuje téměř po přímce. Při transpozici je dráha více zakřivená a konec paže potřebuje k dosažení cíle více kroků.</p>
+        </details>
+            <details class="question">
+          <summary>V nabídce je také škálovaná transpozice. Co podle vás znamená?</summary>
+          <p>Pro lineární rychlost konce paže dávají inverze i pseudoinverze kloubové rychlosti přímo v <span class="inline-math">rad/s</span>. Po vynásobení transponovaným jakobiánem má výsledek jednotku <span class="inline-math">m<sup>2</sup>/(rad·s)</span>. Abychom dostali <span class="inline-math">rad/s</span>, musí mít měřítko <span class="inline-math"><var>α</var></span> jednotku <span class="inline-math">(rad/m)<sup>2</sup></span>. V grafu obsahuje vektor <span class="inline-math"><var class="vector">e</var></span> zbývající chybu polohy a natočení. Pro krok ve směru daném transpozicí minimalizuje předpokládanou kvadratickou chybu měřítko</p>
+          <div class="equation">
+            <math display="block">
+              <msub><mi>α</mi><mo>∗</mo></msub><mo>=</mo><mfrac>
+                  <msup><mrow><mo>‖</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mi class="vector" mathvariant="normal">e</mi><mo>‖</mo></mrow><mn>2</mn></msup>
+                  <msup><mrow><mo>‖</mo><mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup><mi class="vector" mathvariant="normal">e</mi><mo>‖</mo></mrow><mn>2</mn></msup>
+                </mfrac>
+            </math>
+          </div>
+        </details>
+          </div>
       </section>
 
       <section class="slide" id="slide-13" aria-labelledby="title-12">
         <article>
-          <span class="topic">Tlumené nejmenší čtverce</span>
-          <h1 id="title-12">Omezte rychlosti kloubů za cenu větší chyby</h1>
-          <div class="equation">min<sub><b>q̇</b></sub> ‖J<b>q̇</b> − <b>v</b><sub>d</sub>‖² + λ²‖<b>q̇</b>‖²</div>
-          <div class="equation"><b>q̇</b> = J<sup>T</sup>(JJ<sup>T</sup> + λ²I)<sup>−1</sup><b>v</b><sub>d</sub> &nbsp; (λ &gt; 0)</div>
-          <p>Výraz v závorce použijte jako matici soustavy lineárních rovnic. Zesílení je <span class="inline-math">σ/(σ² + λ²)</span>. Větší λ může snížit rychlosti kloubů a zároveň zvětšit chybu rychlosti úhybu.</p>
-          <details class="definitions">
-            <summary>Pojmy a značení</summary>
-            <dl>
-              <dt>q̇, v<sub>d</sub></dt>
-              <dd>Úhlové rychlosti kloubů v rad/s a požadovaná kartézská rychlost úhybu v m/s.</dd>
-              <dt>J, Jᵀ, I</dt>
-              <dd>Jakobián, jeho transpozice a jednotková matice (jedničky na diagonále). Exponent −1 značí inverzní matici.</dd>
-              <dt>λ, σ</dt>
-              <dd>Tlumení a singulární hodnota matice J, zde v m/rad. Posuvník λ určuje penalizaci velkých kloubových rychlostí.</dd>
-              <dt>min, ‖…‖</dt>
-              <dd>Hledáme rychlosti kloubů s nejmenším součtem čtverců délek. První délka měří chybu rychlosti, druhá velikost kloubových rychlostí.</dd>
-            </dl>
-          </details>
-          <aside>Nastavte loket na 5°. Porovnejte pseudoinverzi s tlumenými nejmenšími čtverci a potom zvyšte λ. Sledujte obě normy.</aside>
+          <span class="topic">Řízení síly a statika</span>
+          <h1 id="title-12">Kdy použít transpozici jakobiánu?</h1>
+          <p>Při držení plakátu u stěny iCub zadává sílu <span class="inline-math"><var class="vector">F</var></span> (N), kterou působí rukou. Rovnost výkonů ji převádí na momenty kloubů <span class="inline-math"><var class="vector">τ</var></span> (N·m), i v singulární poloze. Jde o momenty pro kontakt; gravitaci zanedbáváme.</p>
+          <div class="equation">
+            <math display="block">
+              <msup><mi class="vector" mathvariant="normal">τ</mi><mi mathvariant="normal">T</mi></msup><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover>
+                <mo>=</mo><msup><mi class="vector" mathvariant="normal">F</mi><mi mathvariant="normal">T</mi></msup>
+                <mo>(</mo><mi>J</mi><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>)</mo><mo>⇒</mo>
+                <mi class="vector" mathvariant="normal">τ</mi><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup>
+                <mi class="vector" mathvariant="normal">F</mi>
+            </math>
+          </div>
+          <p>Rovnost výkonů platí pro libovolnou myšlenou rychlost kloubů <span class="inline-math"><var class="vector">q̇</var></span>, při níž je rychlost ruky <span class="inline-math"><var class="vector">v</var> = <var>J</var><var class="vector">q̇</var></span>, i když je paže v klidu.</p>
+          <aside>Při řízení polohy může být transpozice užitečným přiblížením. Pokud orientace není důležitá, paže s více než třemi stupni volnosti může do stejného bodu v 3D prostoru dosáhnout různě. Výsledek závisí na poloze a zesílení; u singularit může být konvergence pomalá.</aside>
         </article>
-        <div class="lab" data-lab="arm-damped"></div>
+        <div>
+            <figure class="photo">
+          <img src="assets/holding-poster.jpg" alt="iCub drží plakát u stěny a člověk ho připevňuje páskou.">
+          <figcaption>Stěna působí na ruku opačnou silou. Potřebné momenty v kloubech závisí na poloze paže.</figcaption>
+        </figure>
+          </div>
       </section>
 
       <section class="slide" id="slide-14" aria-labelledby="title-13">
         <article>
-          <span class="topic">Rozhraní cvičení</span>
-          <h1 id="title-13">Použijte jakobián zasaženého článku</h1>
-          <p>Pomocí <code>self.get_body_part_from_skin_part(skin_part)</code> najděte příslušný řetězec. Zavolejte <code>jac, joints = client.compute_jacobian(chain, end=skin_part)</code>.</p>
-          <p>První tři řádky udávají lineární rychlost počátku článku. Pro těžiště shluku posunuté o <b>r</b> má každý sloupec tvar <span class="inline-math"><b>j</b><sub>v</sub> + <b>j</b><sub>ω</sub> × <b>r</b></span>, vše v soustavě jakobiánu. Rychlost počátku článku je aproximací rychlosti kontaktu.</p>
+          <span class="topic">Tlumené nejmenší čtverce</span>
+          <h1 id="title-13">Omezte rychlosti kloubů za cenu větší chyby</h1>
+          <div class="equation">
+            <math display="block">
+              <munder><mi>min</mi><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover></munder><mspace width=".2em"/>
+              <msup><mrow><mo>‖</mo><mi>J</mi><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>−</mo><msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mo>‖</mo></mrow><mn>2</mn></msup>
+              <mo>+</mo><msup><mi>λ</mi><mn>2</mn></msup><msup><mrow><mo>‖</mo><mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>‖</mo></mrow><mn>2</mn></msup>
+            </math>
+            <math display="block">
+              <mover accent="true"><mi class="vector" mathvariant="normal">q</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup>
+              <msup><mrow><mo>(</mo><mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">T</mi></msup>
+                <mo>+</mo><msup><mi>λ</mi><mn>2</mn></msup><mi>I</mi><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup>
+              <msub><mi class="vector" mathvariant="normal">v</mi><mi>d</mi></msub><mspace width="1em"/><mo stretchy="false">(</mo><mi>λ</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="false">)</mo>
+            </math>
+          </div>
+          <p>Soustavu v závorce řešte jako lineární soustavu. Zesílení je <span class="inline-math"><var>σ</var>/(<var>σ</var><sup>2</sup> + <var>λ</var><sup>2</sup>)</span>. Tlumení se používá, když má u singularity přednost stabilita před přesným sledováním rychlosti.</p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>j<sub>v</sub>, j<sub>ω</sub></dt>
-              <dd>Lineární a úhlová část sloupce jakobiánu pro jeden kloub.</dd>
-              <dt>r</dt>
-              <dd>Vektor od počátku článku ke kontaktu v metrech. Vektorový součin × udává příspěvek k lineární rychlosti v posunutém bodě.</dd>
+              <dt><span class="inline-math"><var class="vector">q̇</var>, <var class="vector">v</var><sub><var>d</var></sub></span></dt>
+              <dd>Úhlové rychlosti kloubů v rad/s a požadovaná kartézská rychlost úhybu v m/s.</dd>
+              <dt><span class="inline-math"><var>J</var>, <var>J</var><sup>T</sup>, <var>I</var></span></dt>
+              <dd>Jakobián, jeho transpozice a jednotková matice (jedničky na diagonále). Exponent −1 značí inverzní matici.</dd>
+              <dt><span class="inline-math"><var>λ</var>, <var>σ</var></span></dt>
+              <dd>Tlumení a singulární hodnota matice J, zde v m/rad. Posuvník λ určuje penalizaci velkých kloubových rychlostí.</dd>
+              <dt><span class="inline-math">min, ‖…‖</span></dt>
+              <dd>Hledáme rychlosti kloubů s nejmenším součtem čtverců délek. První délka měří chybu rychlosti, druhá velikost kloubových rychlostí.</dd>
             </dl>
           </details>
-          <p>Ověřte, že počet sloupců odpovídá počtu kloubů. Dodržte pořadí sloupců při předávání rychlostí v rad/s metodě <code>client.move_velocity(joints, rates)</code>.</p>
+          <details class="question">
+            <summary>Jak tato metoda souvisí s pseudoinverzí?</summary>
+            <p>Když se tlumení blíží nule, tlumené řešení se blíží řešení pomocí pseudoinverze. Nastavte <span class="inline-math"><var>λ</var> = 0</span> a přepínejte mezi oběma metodami. Obě dávají stejné rychlosti kloubů i při úplně natažené paži.</p>
+          </details>
+          <details class="question">
+            <summary>Která metoda se podle vás používá nejčastěji?</summary>
+            <p>Záleží na regulátoru. V blízkosti singularity se často používá metoda tlumených nejmenších čtverců, protože při narovnávání paže omezuje nárůst rychlostí kloubů. <a href="https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf" target="_blank" rel="noopener">Buss (2009)</a></p>
+          </details>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li><code>r_forearm</code> patří do <code>right_arm</code>.</li>
-            <li><code>end="r_forearm"</code> nastaví konec řetězce na článek předloktí.</li>
-            <li>Řetězec paže začíná článkem <code>chest</code>. Před řešením otočte vektor úhybu ze světové soustavy do jeho soustavy.</li>
-          </ol>
-          <figcaption>Příklad kontaktu na paži</figcaption>
-        </figure>
+        <div class="lab" data-lab="arm-damped"></div>
       </section>
 
       <section class="slide" id="slide-15" aria-labelledby="title-14">
         <article>
-          <span class="topic">Souběžné kontakty</span>
-          <h1 id="title-14">Odešlete jeden povel pro každý kloub</h1>
-          <p>Různé končetiny lze řídit nezávisle. Pokud dva zasažené články sdílejí klouby, sestavte společnou soustavu z řádků obou úloh. Ve sloupcích mimo daný řetězec použijte nuly. Tlumené řešení umožní kompromis mezi protichůdnými požadavky.</p>
-          <p>Před odesláním povelů omezte rychlosti kloubů. Uložte si, které klouby jste řídili v minulém kroku. Klouby, jež už nejsou potřeba, zastavte pomocí <code>client.stop_robot(joints)</code>.</p>
+          <span class="topic">RRMC s tlumením</span>
+          <h1 id="title-14">Co se děje na hranici dosahu?</h1>
+          <p>Oranžový cíl leží <span class="inline-math">15 cm</span> před koncem paže ve směru osy <var class="axis">x</var> nástroje, přibližně <span class="inline-math">2 cm</span> za hranicí dosahu paže.</p>
+          <p>Při <span class="inline-math"><var>λ</var> = 0</span> zvolte <b>Spustit</b> a sledujte loket při natahování paže. Přibližuje se konec paže k cíli, i když loket kmitá sem a tam?</p>
+          <aside>Zvolte <b>Vrátit paži</b>, nastavte <span class="inline-math"><var>λ</var> = 0,10 m/rad</span> a pokus zopakujte. Co se děje s celkovou rychlostí kloubů, když chyba polohy přetrvává?</aside>
+          <details class="question">
+            <summary>Co zde tlumení zlepší?</summary>
+            <p>V obou případech zůstane chyba polohy asi <span class="inline-math">2 cm</span>. Bez tlumení úhel lokte v každém kroku přechází přes <span class="inline-math">0°</span> a mění znaménko. S tlumením se loket ustálí v natažené poloze.</p>
+          </details>
+          <details class="question">
+            <summary>Jak poznáte, kdy pohyb zastavit?</summary>
+            <p>Sledujte konec paže po několik kroků. Pokud se téměř nehýbe nebo kmitá, aniž by se přibližoval k cíli, může řídicí systém pohyb zastavit. Dalším vodítkem je nízká manipulovatelnost při téměř natažené paži. Její konec už lze ve směru natažení posunout jen nepatrně.</p>
+          </details>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li>Vyberte jeden shluk na každém aktivním článku.</li>
-            <li>Vyřešte všechny aktivní úlohy úhybu a odešlete jednu rychlost pro každý zúčastněný kloub.</li>
-            <li>Zjistěte, které kontakty skončily, a zastavte pouze klouby, jejichž úlohy skončily.</li>
-          </ol>
-          <figcaption>Krok řízení při kontaktu na několika článcích</figcaption>
-        </figure>
+        <div class="lab" data-lab="arm-rrmc" data-damping></div>
       </section>
 
       <section class="slide" id="slide-16" aria-labelledby="title-15">
         <article>
-          <span class="topic">Porovnání metod</span>
-          <h1 id="title-15">Ověřte směr, rychlost a zastavení</h1>
-          <p>Začněte s jedním kontaktem. Porovnejte počáteční naměřenou rychlost článku s požadovaným úhybem. Její složka ve směru <span class="inline-math">−n̂</span>, tedy proti vnější normále, má být kladná. Porovnejte dosaženou rychlost v m/s a nejvyšší kloubovou rychlost v rad/s.</p>
-          <p>Pak spusťte scénář s více končetinami. Ověřte, že každá zasažená končetina reaguje i v okamžiku, kdy na jiné končetině kontakt zanikne.</p>
-          <p>Metody práce s jakobiánem · <a href="https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf">Buss (2009)</a> · <a href="https://doi.org/10.1109/TSMC.1986.289285">Wampler (1986)</a></p>
+          <span class="topic">Manipulovatelnost</span>
+          <h1 id="title-15">Kterým směrem se konec paže pohne nejrychleji?</h1>
+          <p>Zelená <b>elipsa rychlostní manipulovatelnosti</b> ukazuje, jak snadno se může konec paže v této poloze pohybovat jednotlivými směry. <a href="https://doi.org/10.1177/027836498500400201" target="_blank" rel="noopener">Yoshikawa (1985)</a></p>
+          <p>Zvolte si směr ze středu elipsy. Čím dál je v tomto směru její okraj, tím rychleji se může konec paže tímto směrem pohybovat.</p>
+          <aside>Narovnejte loket na <span class="inline-math">0°</span> a pak otočte ramenem. Který směr pohybu zmizí?</aside>
+          <details class="question">
+            <summary>Jak to vysvětluje předchozí snímek?</summary>
+            <p>Při plném natažení se elipsa zúží na úsečku kolmou k paži. Konec paže se stále může pohybovat do strany, ale ve směru podél paže je jeho okamžitá rychlost nulová. Proto se zastavil před cílem za hranicí dosahu.</p>
+          </details>
         </article>
-        <figure class="photo">
-          <video controls playsinline preload="metadata" poster="assets/exercise-4.jpg" aria-label="Čtyři běhy simulátoru, ve kterých iCub uhýbá padajícím míčkům">
-            <source src="assets/exercise-4.webm" type="video/webm">
-            <source src="assets/exercise-4.mp4" type="video/mp4">
-          </video>
-          <figcaption>Záběr ze Studia · Čtyři pokusy za sebou. Míček padá nejdřív k noze, potom k paži. V posledních dvou pokusech padají míčky k noze a jedné paži, potom k noze a oběma pažím.</figcaption>
-        </figure>
+        <div class="lab" data-lab="manipulability"></div>
       </section>
 
       <section class="slide" id="slide-17" aria-labelledby="title-16">
         <article>
-          <span class="topic">Vznik a zánik kontaktu</span>
-          <h1 id="title-16">Zrušte jeden kontakt po druhém</h1>
-          <p>Každé tlačítko představuje míček zaznamenaný u jiného článku. Čárkovaná čára ukazuje, kde byla končetina před úhybem.</p>
-          <aside>Zapněte obě ruce i nohu. Odstraňte míček u levé ruky. Které povely k úhybu mají zůstat aktivní?</aside>
-          <p>Model ukazuje požadovaný pohyb nezávislých končetin. Regulátor musí počítat se společnými klouby a jejich mezemi.</p>
+          <span class="topic">Rozhraní pyCub</span>
+          <h1 id="title-16">Získejte jakobián zvoleného článku</h1>
+          <p>pyCub umí vypočítat jakobián pro zvolený článek. Ve cvičení 4 použijte zasaženou část kůže jako konec jejího kinematického řetězce.</p>
+          <p>Vrácená matice převádí rychlosti kloubů na rychlost článku; sloupce odpovídají pořadí vrácených kloubů. První tři řádky popisují lineární rychlost počátku článku.</p>
+          <aside>Před řešením vyjádřete rychlost úhybu v základní soustavě řetězce. Rychlost počátku článku přibližuje rychlost v místě kontaktu.</aside>
         </article>
-        <div class="lab" data-lab="retreat"></div>
+        <figure class="photo snippet">
+          <pre class="python"><code>skin_part = <span class="string">"r_forearm"</span>
+chain = self.<span class="function">get_body_part_from_skin_part</span>(skin_part)
+
+jac, joints = self.client.<span class="function">compute_jacobian</span>(
+    chain, end=skin_part
+)
+linear_jac = jac[:<span class="number">3</span>, :]
+<span class="comment"># Columns correspond to joints in order</span></code></pre>
+          <figcaption>Příklad v RRMC · Jakobián pravého předloktí</figcaption>
+        </figure>
       </section>
 
       <section class="slide" id="slide-18" aria-labelledby="title-17">
         <article>
+          <span class="topic">Cvičení 4 · Ukázka</span>
+          <h1 id="title-17">Sledujte reakci na kontakt</h1>
+          <p>Vyberte scénář a přehrajte záznam ze simulátoru rychlostí 0,625×. Každý padající míček vytvoří samostatnou úlohu úhybu. K videím se později vraťte a porovnejte je se svými výsledky.</p>
+          <aside>Porovnejte scénáře <b>Noha a paže</b> a <b>Noha a obě paže</b>. Ověřte úhyb všech zasažených končetin a zvažte, jak regulátor zpracuje souběžné kontakty.</aside>
+          <p>Váš regulátor má každou zasaženou část kůže posunout proti normále kontaktu. Sledujte všechny zasažené končetiny, nejen tu, která se pohne první.</p>
+        </article>
+        <div class="lab" data-lab="simulator-drop"></div>
+      </section>
+
+      <section class="slide" id="slide-19" aria-labelledby="title-18">
+        <article>
           <span class="topic">Cvičení 4 · Zadání</span>
-          <h1 id="title-17">Nechte uhnout každou zasaženou končetinu</h1>
+          <h1 id="title-18">Nechte uhnout každou zasaženou končetinu</h1>
           <p>Přepněte do <b>Normálního režimu</b> Studia a zvolte <b>Příklady &amp; Cvičení → Course Exercises (1–5) → Exercise 4</b>. Doplňte metodu <code>process()</code> třídy <code>RRMC</code> v souboru <code>exercise_4.py</code> a zachovejte tyto názvy. Použijte objekt předaný do <code>RRMC(client)</code>, nechte zapnutou gravitaci a volání <code>update_simulation()</code> přenechte testeru.</p>
           <p>Na každé zasažené části kůže použijte jeden kontakt z největšího shluku aktivních taxelů (kožních čidel). Pomocí RRMC zadejte rychlosti kloubů tak, aby každá zasažená část uhnula proti normále dotyku.</p>
           <p>Klikněte na <b>Spustit tester cvičení</b>. Studio přejde mezi čtyřmi scénáři automaticky. Sledujte, zda uhne každá zasažená končetina.</p>

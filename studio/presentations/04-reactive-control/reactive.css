@@ -21,6 +21,22 @@ h1:lang(cs) {
   font-size: 1.15em;
 }
 
+.guidance-scenes {
+  display: grid;
+  gap: .75rem;
+}
+
+.guidance-scenes figcaption {
+  padding: .5rem .85rem;
+}
+
+@media screen and (min-width: 761px) {
+  .guidance-scenes {
+    width: min(100%, 59vh);
+    justify-self: center;
+  }
+}
+
 .lab canvas {
   display: block;
   width: 100%;
@@ -93,6 +109,97 @@ h1:lang(cs) {
   opacity: .55;
 }
 
+.arm-matrices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem;
+  padding: .5rem;
+  background: var(--math-paper);
+  color: var(--math-ink);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-lab="arm"] .arm-matrices {
+  grid-template-columns: 1fr;
+}
+
+.jacobian-scroll {
+  overflow-x: auto;
+}
+
+.jacobian-scroll > div {
+  width: max-content;
+  min-width: 100%;
+}
+
+.joint-sliders {
+  display: grid;
+  gap: .45em;
+  width: 100%;
+}
+
+[data-lab="arm-rrmc"] ~ .question {
+  margin: .5em 0 0;
+}
+
+@media (min-width: 1000px) {
+  [data-lab="arm-rrmc"] {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(9.5em, 1fr);
+  }
+
+  [data-lab="arm-rrmc"] :is(.lab-title, output) {
+    grid-column: 1 / -1;
+  }
+
+  [data-lab="arm-rrmc"] .controls {
+    align-content: center;
+  }
+
+  [data-lab="arm-rrmc"] :is(.slider, .method) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  [data-lab="arm-rrmc"] :is(.slider, .method) > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  [data-lab="arm-rrmc"] canvas {
+    align-self: center;
+  }
+}
+
+@media (min-width: 1000px) {
+  .joint-sliders:has(> :nth-child(3)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.arm-matrices math,
+.matrix-label var {
+  font-family: var(--math-font);
+}
+
+.arm-matrices math {
+  font-size: .9em;
+}
+
+.matrix-label {
+  font-size: .73em;
+  margin-bottom: .15rem;
+}
+
+.matrix-label span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.arm-lab output {
+  white-space: pre-line;
+  padding-block: .65rem;
+}
+
 @media (min-width: 761px) and (max-height: 820px) {
   .slide {
     padding-block: 1.5rem;
@@ -101,10 +208,40 @@ h1:lang(cs) {
   h1 {
     font-size: clamp(2.4rem, 3.75vw, 4.25rem);
   }
+
+  .arm-lab canvas {
+    max-height: 21vh;
+    object-fit: contain;
+  }
+
+  [data-lab="arm"] canvas {
+    max-height: 32vh;
+  }
+
+}
+
+@media (min-width: 761px) and (max-width: 999px) and (max-height: 820px) {
+  [data-lab="arm-rrmc"] canvas {
+    max-height: 35vh;
+    object-fit: contain;
+  }
 }
 
 @media (max-width: 760px) {
   .photo video {
     max-height: 48vh;
+  }
+}
+
+@media (max-width: 375px) {
+  .arm-matrices {
+    grid-template-columns: 1fr;
+  }
+
+  .arm-matrices > :not(.jacobian-scroll) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .45rem;
   }
 }

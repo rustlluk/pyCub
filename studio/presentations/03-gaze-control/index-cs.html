@@ -65,8 +65,8 @@
           </details>
         </article>
         <figure class="photo">
-          <img src="assets/shared-attention.webp" alt="Dva kamarádi se dívají na červený míček na stole mezi nimi">
-          <figcaption>Oba kamarádi zaměřili pohled na stejnou věc.</figcaption>
+          <img src="assets/shared-attention.webp" alt="iCub a člověk sklánějí hlavu k červenému míčku na stole mezi nimi.">
+          <figcaption>Simulátor pyCub · iCub a jeho spoluhráč se dívají na stejný míček.</figcaption>
         </figure>
       </section>
 
@@ -87,21 +87,27 @@
         <article>
           <span class="topic">Aktuální a cílový směr</span>
           <h1 id="title-3">Změřte úhel mezi dvěma paprsky</h1>
-          <p>Oba vstupy jsou vektory délky 1 ve společné pevné soustavě simulátoru. <code>head_direction</code> (<var>g</var>) je lokální osa <var class="axis">z</var> hlavy převedená do souřadnic světa. <code>head_ball_direction</code> (<var>b</var>) míří od hlavy k míčku.</p>
-          <div class="equation">θ = atan2(‖<b>g</b> × <b>b</b>‖, <b>g</b> · <b>b</b>)</div>
-          <p>Velikost vektorového součinu dává <span class="inline-math">sin θ</span>, skalární součin dává <span class="inline-math">cos θ</span>. Z nich dostanete úhel v radiánech.</p>
+          <p>Oba vstupy jsou vektory délky 1 ve společné pevné soustavě simulátoru. <code>head_direction</code> (<var class="vector">g</var>) je lokální osa <var class="axis">z</var> hlavy převedená do souřadnic světa. <code>head_ball_direction</code> (<var class="vector">b</var>) míří od hlavy k míčku.</p>
+          <div class="equation">
+            <math display="block">
+              <mi>θ</mi><mo>=</mo><mi>atan2</mi><mo>(</mo>
+              <mo>‖</mo><mi class="vector" mathvariant="normal">g</mi><mo>×</mo><mi class="vector" mathvariant="normal">b</mi><mo>‖</mo><mo>,</mo>
+              <mi class="vector" mathvariant="normal">g</mi><mo>⋅</mo><mi class="vector" mathvariant="normal">b</mi><mo>)</mo>
+            </math>
+          </div>
+          <p>Velikost vektorového součinu dává <span class="inline-math">sin <var>θ</var></span>, skalární součin dává <span class="inline-math">cos <var>θ</var></span>. Z nich dostanete úhel v radiánech.</p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>g, b</dt>
+              <dt><span class="inline-math"><var class="vector">g</var>, <var class="vector">b</var></span></dt>
               <dd>Jednotkové vektory ve směru pohledu a od hlavy k míčku.</dd>
-              <dt>θ</dt>
-              <dd>Úhel mezi paprsky bez znaménka, od 0 do π radiánů (180°).</dd>
-              <dt>×, ‖…‖</dt>
+              <dt><span class="inline-math"><var>θ</var></span></dt>
+              <dd>Úhel mezi paprsky bez znaménka, od 0 do <var>π</var> radiánů (180°).</dd>
+              <dt><span class="inline-math">×, ‖…‖</span></dt>
               <dd>Vektorový součin a pak délka výsledného vektoru. Pro souběžné směry je výsledek 0, pro kolmé 1.</dd>
-              <dt>·</dt>
+              <dt><span class="inline-math">⋅</span></dt>
               <dd>Skalární součin. Je kladný pro ostrý úhel, nulový pro pravý a záporný pro tupý.</dd>
-              <dt>atan2(y, x)</dt>
+              <dt><span class="inline-math">atan2(<var>y</var>, <var>x</var>)</span></dt>
               <dd>Určí úhel ze sinu a kosinu s využitím obou znamének.</dd>
             </dl>
           </details>

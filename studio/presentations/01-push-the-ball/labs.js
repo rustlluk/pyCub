@@ -1,16 +1,16 @@
 // All diagram coordinates are computed from the same 10 cm + 10 cm model.
 const kids = document.body.classList.contains('kids');
 const cs = document.documentElement.lang === 'cs';
-const tr = (en, cz) => cs ? cz : en;
-const number = new Intl.NumberFormat(cs ? 'cs' : 'en', {minimumFractionDigits: 1, maximumFractionDigits: 1});
-const coords = (x, y) => cs ? `(${x}; ${y})` : `(${x}, ${y})`;
+const tr = (en, cz) => (cs ? cz : en);
+const number = new Intl.NumberFormat(cs ? 'cs' : 'en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const decimal = (value) => number.format(value).replace('-', '−');
+const angleLabel = (angle) => String(Math.round(angle)).replace('-', '−') + '°';
+const coords = (x, y) => (cs ? `(${x}; ${y})` : `(${x}, ${y})`);
 const blue = '#0065bd';
 const orange = '#c75a16';
-const radians = degrees => degrees * Math.PI / 180;
-const degrees = angle => angle * 180 / Math.PI;
-const polar = (origin, length, angle) => [
-  origin[0] + length * Math.cos(angle), origin[1] - length * Math.sin(angle),
-];
+const radians = (degrees) => (degrees * Math.PI) / 180;
+const degrees = (angle) => (angle * 180) / Math.PI;
+const polar = (origin, length, angle) => [origin[0] + length * Math.cos(angle), origin[1] - length * Math.sin(angle)];
 function line(a, b, color, width, extra = '') {
   return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" ${extra}/>`;
 }
@@ -25,31 +25,40 @@ function angleArc(center, radius, from, to, color) {
   if (from === to) return '';
   const start = polar(center, radius, radians(from));
   const end = polar(center, radius, radians(to));
-  return `<path d="M${start.join(',')} A${radius},${radius} 0 0 ${to < from ? 1 : 0} ${end.join(',')}" fill="none" stroke="${color}" stroke-width="2"/>`;
+  return `<path d="M${start.join(',')} A${radius},${radius} 0 0 ${to < from ? 1 : 0} ${end.join(
+    ',',
+  )}" fill="none" stroke="${color}" stroke-width="2"/>`;
 }
 function projectionTriangle(start, end, angle, color) {
   const corner = [end[0], start[1]];
-  const run = end[0] - start[0], rise = end[1] - start[1];
+  const run = end[0] - start[0],
+    rise = end[1] - start[1];
   const dash = 'stroke-dasharray="4 4"';
   const radius = 26;
   const markerSize = Math.min(7, Math.abs(run) / 2, Math.abs(rise) / 2);
-  const points = [start, corner, end].map(point => point.join(',')).join(' ');
-  let markup = `<polygon points="${points}" fill="${color}" fill-opacity=".12"/>`
-    + line(start, corner, color, 2, dash)
-    + line(corner, end, color, 2, dash);
+  const points = [start, corner, end].map((point) => point.join(',')).join(' ');
+  let markup =
+    `<polygon points="${points}" fill="${color}" fill-opacity=".12"/>` +
+    line(start, corner, color, 2, dash) +
+    line(corner, end, color, 2, dash);
   if (markerSize >= 2) {
-    const dx = -Math.sign(run) * markerSize, dy = Math.sign(rise) * markerSize;
-    markup += `<path d="M${corner[0] + dx},${corner[1]} v${dy} h${-dx}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
+    const dx = -Math.sign(run) * markerSize,
+      dy = Math.sign(rise) * markerSize;
+    markup += `<path d="M${corner[0] + dx},${
+      corner[1]
+    } v${dy} h${-dx}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
   }
   if (angle !== 0) {
-    markup += line(start, [start[0] + radius + 10, start[1]], color, 2, dash)
-      + angleArc(start, radius, 0, angle, color);
+    markup +=
+      line(start, [start[0] + radius + 10, start[1]], color, 2, dash) + angleArc(start, radius, 0, angle, color);
   }
   return markup;
 }
 function projectionReadout(x, color, rows) {
-  return line([x, 277], [x + 14, 277], color, 4)
-    + rows.map((row, i) => `<text x="${i === 0 ? x + 23 : x}" y="${282 + 20 * i}">${row}</text>`).join('');
+  return (
+    line([x, 277], [x + 14, 277], color, 4) +
+    rows.map((row, i) => `<text x="${i === 0 ? x + 23 : x}" y="${282 + 20 * i}">${row}</text>`).join('')
+  );
 }
 function projectionComponents(start, end, subscript, color, labels) {
   const [dx, dy] = [end[0] - start[0], end[1] - start[1]];
@@ -59,18 +68,30 @@ function projectionComponents(start, end, subscript, color, labels) {
     { axis: 'y', origin: corner, offset: [0, dy], outside: [dx < 0 ? -1 : 1, 0] },
   ];
   let markup = '';
-  for (const { axis, origin: [x, y], offset: [run, rise], outside: [ox, oy] } of components) {
+  for (const {
+    axis,
+    origin: [x, y],
+    offset: [run, rise],
+    outside: [ox, oy],
+  } of components) {
     const length = Math.hypot(run, rise);
     if (length < 0.01) continue;
 
     // Keep each label beside its projection and stagger it if its neighbour is close.
     const position = (fraction, gap) => [x + fraction * run + gap * ox, y + fraction * rise + gap * oy];
     const gap = axis === 'x' ? 17 : 23;
-    const candidates = [position(0.5, gap), position(0.25, gap), position(0.75, gap),
-      position(0.5, gap + 20), position(0.5, -gap), position(0.5, gap + 40), position(0.5, -gap - 20)];
-    const [labelX, labelY] = candidates.find(([px, py]) =>
-      labels.every(([lx, ly]) => Math.abs(px - lx) >= 31 || Math.abs(py - ly) >= 18)
-    ) ?? candidates[0];
+    const candidates = [
+      position(0.5, gap),
+      position(0.25, gap),
+      position(0.75, gap),
+      position(0.5, gap + 20),
+      position(0.5, -gap),
+      position(0.5, gap + 40),
+      position(0.5, -gap - 20),
+    ];
+    const [labelX, labelY] =
+      candidates.find(([px, py]) => labels.every(([lx, ly]) => Math.abs(px - lx) >= 31 || Math.abs(py - ly) >= 18)) ??
+      candidates[0];
     labels.push([labelX, labelY]);
     markup += `<text class="fk-component" x="${labelX}" y="${labelY}" text-anchor="middle" dominant-baseline="central"
       style="fill:${color};font-weight:600" stroke="#f6fafb" stroke-width="3" paint-order="stroke">Δ${axis}${subscript}</text>`;
@@ -86,12 +107,20 @@ function projectionComponents(start, end, subscript, color, labels) {
   return markup;
 }
 function armLinks(base, joint, tip) {
-  return line(base, joint, blue, 14) + line(joint, tip, orange, 11)
-    + dot(base, 10, '#e7f5ff', blue) + dot(joint, 8, 'white', blue) + dot(tip, 6, 'white', '#192d3e');
+  return (
+    line(base, joint, blue, 14) +
+    line(joint, tip, orange, 11) +
+    dot(base, 10, '#e7f5ff', blue) +
+    dot(joint, 8, 'white', blue) +
+    dot(tip, 6, 'white', '#192d3e')
+  );
 }
 function inverseConstruction(x, y, shoulder, elbow, length) {
-  const base = [33, 171], reference = [253, 171], scale = 6;
-  const violet = '#7049a0', dash = 'stroke-dasharray="5 4"';
+  const base = [33, 171],
+    reference = [253, 171],
+    scale = 6;
+  const violet = '#7049a0',
+    dash = 'stroke-dasharray="5 4"';
   const joint = polar(base, length * scale, radians(shoulder));
   const target = [base[0] + x * scale, base[1] - y * scale];
   const referenceJoint = [reference[0] + length * scale, reference[1]];
@@ -104,17 +133,21 @@ function inverseConstruction(x, y, shoulder, elbow, length) {
   const rightTitle = tr('Upper arm along x', 'Nadloktí podél osy x');
   const leftRows = [
     `L₁ = L₂ = ${length} cm`,
-    `r = ${number.format(Math.hypot(x, y))} cm · α = ${Math.round(alpha)}°`,
-    `180° − |q₂| = ${Math.round(interior)}°`,
+    `r = ${decimal(Math.hypot(x, y))} cm · α = ${angleLabel(alpha)}`,
+    `180° − |q₂| = ${angleLabel(interior)}`,
   ];
   const rightRows = [
     'x₀ = L₁ + L₂ cos q₂',
     'y₀ = L₂ sin q₂',
-    `β = ${Math.round(beta)}° · q₁ = α − β = ${Math.round(shoulder)}°`,
+    `β = ${angleLabel(beta)} · q₁ = α − β = ${angleLabel(shoulder)}`,
   ];
-  const points = [base, joint, target].map(point => point.join(',')).join(' ');
-  const axes = [base, reference].map(([ox, oy]) => `<path d="M${ox - 18} ${oy} h186 m-5 -3 l5 3 -5 3 M${ox} ${oy + 79} v-173 m-3 5 l3 -5 3 5" fill="none" stroke="#a1b5bf"/>
-    <text x="${ox + 166}" y="${oy + 16}">x</text><text x="${ox + 8}" y="${oy - 88}">y</text>`).join('');
+  const points = [base, joint, target].map((point) => point.join(',')).join(' ');
+  const axes = [base, reference]
+    .map(
+      ([ox, oy]) => `<path d="M${ox - 18} ${oy} h186 m-5 -3 l5 3 -5 3 M${ox} ${oy + 79} v-173 m-3 5 l3 -5 3 5" fill="none" stroke="#a1b5bf"/>
+    <text x="${ox + 166}" y="${oy + 16}">x</text><text x="${ox + 8}" y="${oy - 88}">y</text>`,
+    )
+    .join('');
   const textRows = (rows, left) => rows.map((row, i) => `<text x="${left}" y="${268 + 20 * i}">${row}</text>`).join('');
   const directionLabel = (origin, angle, symbol) => {
     const [labelX, labelY] = polar(origin, 37, radians(angle / 2));
@@ -145,13 +178,25 @@ function inverseConstruction(x, y, shoulder, elbow, length) {
   return { plot, measurements: [leftTitle, ...leftRows, rightTitle, ...rightRows] };
 }
 function armLab(el, inverse) {
-  const [svg, controls, output] = setup(el, inverse ? tr('Choose a target', 'Vyber cíl') : tr('Two-link arm', 'Dvoučlánková paže'));
+  const [svg, controls, output] = setup(
+    el,
+    inverse ? tr('Choose a target', 'Vyber cíl') : tr('Two-link arm', 'Dvoučlánková paže'),
+  );
   // Angles increase counterclockwise. +x is right and +y is up.
-  const base = [161, 184], scale = 8, length = 10;
+  const base = [161, 184],
+    scale = 8,
+    length = 10;
   const hasTriangles = el.dataset.lab.endsWith('-triangles');
-  let shoulder = 0, elbow = 90, branch = 1, selected = 0;
+  let shoulder = 0,
+    elbow = 90,
+    branch = 1,
+    selected = 0;
   let showTriangles = false;
-  const targets = [[10, 10], [15, 4], [25, 0]];
+  const targets = [
+    [10, 10],
+    [15, 4],
+    [25, 0],
+  ];
   const sliders = [];
   const choices = [];
   let flip;
@@ -159,18 +204,30 @@ function armLab(el, inverse) {
     [tr('Near', 'Blízko'), tr('Across', 'Stranou'), tr('Far away', 'Daleko')].forEach((label, index) => {
       const button = document.createElement('button');
       button.textContent = label;
-      button.onclick = () => { selected = index; draw(); };
+      button.onclick = () => {
+        selected = index;
+        draw();
+      };
       controls.append(button);
       choices.push(button);
     });
     flip = document.createElement('button');
     flip.textContent = tr('Flip elbow', 'Otočit loket');
-    flip.onclick = () => { branch *= -1; draw(); };
+    flip.onclick = () => {
+      branch *= -1;
+      draw();
+    };
     controls.append(flip);
   } else {
-    for (const [label, min, max, val] of [[tr('Shoulder', 'Rameno'), 0, 90, hasTriangles ? 30 : 0], [tr('Elbow', 'Loket'), -90, 90, hasTriangles ? 30 : 90]]) {
+    for (const [label, min, max, val] of [
+      [tr('Shoulder', 'Rameno'), 0, 90, hasTriangles ? 30 : 0],
+      [tr('Elbow', 'Loket'), -90, 90, hasTriangles ? 30 : 90],
+    ]) {
       const wrapper = document.createElement('label');
-      wrapper.innerHTML = `<span>${label}</span><input aria-label="${label} (${tr("angle in degrees", "úhel ve stupních")})" type="range" min="${min}" max="${max}" value="${val}"><span></span>`;
+      wrapper.innerHTML = `<span>${label}</span><input aria-label="${label} (${tr(
+        'angle in degrees',
+        'úhel ve stupních',
+      )})" type="range" min="${min}" max="${max}" value="${val}"><span></span>`;
       const input = wrapper.querySelector('input');
       input.oninput = draw;
       controls.append(wrapper);
@@ -180,7 +237,8 @@ function armLab(el, inverse) {
   if (hasTriangles) {
     const toggle = document.createElement('button');
     toggle.type = 'button';
-    toggle.textContent = inverse ? tr('Show triangles', 'Zobrazit trojúhelníky')
+    toggle.textContent = inverse
+      ? tr('Show triangles', 'Zobrazit trojúhelníky')
       : tr('Show triangles and measurements', 'Zobrazit trojúhelníky a hodnoty');
     toggle.setAttribute('aria-pressed', 'false');
     toggle.onclick = () => {
@@ -192,7 +250,7 @@ function armLab(el, inverse) {
   }
   function draw() {
     const [x, y] = targets[selected];
-    const cosElbow = (x*x + y*y - 200) / 200;
+    const cosElbow = (x * x + y * y - 200) / 200;
     const reachable = !inverse || Math.abs(cosElbow) <= 1;
     if (inverse) {
       // For an unreachable target, illustrate a fully extended arm toward it.
@@ -202,8 +260,10 @@ function armLab(el, inverse) {
       choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
       flip.disabled = !reachable;
     } else {
-      [shoulder, elbow] = sliders.map(input => Number(input.value));
-      sliders.forEach(input => { input.nextElementSibling.textContent = input.value + '°'; });
+      [shoulder, elbow] = sliders.map((input) => Number(input.value));
+      sliders.forEach((input) => {
+        input.nextElementSibling.textContent = angleLabel(input.valueAsNumber);
+      });
     }
     const forearm = shoulder + elbow;
     const joint = polar(base, length * scale, radians(shoulder));
@@ -215,15 +275,36 @@ function armLab(el, inverse) {
     let components = '';
     if (showTriangles && !inverse) {
       const links = [
-        { start: base, end: joint, angle: shoulder, color: blue, subscript: '₁', x: 20, angles: `q₁ = ${shoulder}°` },
-        { start: joint, end: tip, angle: forearm, color: orange, subscript: '₂', x: 232, angles: `q₂ = ${elbow}° · q₁ + q₂ = ${forearm}°` },
+        {
+          start: base,
+          end: joint,
+          angle: shoulder,
+          color: blue,
+          subscript: '₁',
+          x: 20,
+          angles: `q₁ = ${angleLabel(shoulder)}`,
+        },
+        {
+          start: joint,
+          end: tip,
+          angle: forearm,
+          color: orange,
+          subscript: '₂',
+          x: 232,
+          angles: `q₂ = ${angleLabel(elbow)} · q₁ + q₂ = ${angleLabel(forearm)}`,
+        },
       ];
-      const cm = pixels => number.format(Math.abs(pixels) < 0.05 * scale ? 0 : pixels / scale);
+      const cm = (pixels) => decimal(Math.abs(pixels) < 0.05 * scale ? 0 : pixels / scale);
       const labels = [];
       plot += '<g class="fk-triangles">';
-      for (const {start, end, angle, color, subscript, x, angles} of links) {
-        const dx = cm(end[0] - start[0]), dy = cm(start[1] - end[1]);
-        const rows = [`L${subscript} = ${length} cm`, angles, `${coords('Δx' + subscript, 'Δy' + subscript)} = ${coords(dx, dy)} cm`];
+      for (const { start, end, angle, color, subscript, x, angles } of links) {
+        const dx = cm(end[0] - start[0]),
+          dy = cm(start[1] - end[1]);
+        const rows = [
+          `L${subscript} = ${length} cm`,
+          angles,
+          `${coords('Δx' + subscript, 'Δy' + subscript)} = ${coords(dx, dy)} cm`,
+        ];
         measurements.push(rows.join('. '));
         plot += projectionTriangle(start, end, angle, color) + projectionReadout(x, color, rows);
         components += projectionComponents(start, end, subscript, color, labels);
@@ -238,49 +319,95 @@ function armLab(el, inverse) {
       measurements.push(...construction.measurements);
     }
     svg.innerHTML = plot;
-    const cmX = number.format((tip[0] - base[0]) / scale);
-    const cmY = number.format((base[1] - tip[1]) / scale);
-    const pose = `${tr("Shoulder", "Rameno")} ${Math.round(shoulder)}° · ${tr("Elbow", "Loket")} ${Math.round(elbow)}°`;
-    let message = `${tr("Hand", "Ruka")} ${coords(cmX, cmY)} cm`;
+    const cmX = decimal((tip[0] - base[0]) / scale);
+    const cmY = decimal((base[1] - tip[1]) / scale);
+    const pose = `${tr('Shoulder', 'Rameno')} ${angleLabel(shoulder)} · ${tr('Elbow', 'Loket')} ${angleLabel(elbow)}`;
+    let message = `${tr('Hand', 'Ruka')} ${coords(cmX, cmY)} cm`;
     if (inverse) {
-      message = reachable ? (kids ? tr('The hand touches the ball!', 'Ruka se dotýká míčku!') : `${tr("Target", "Cíl")} ${coords(x, y)} cm · ${pose}`)
-        : (kids ? tr('Fully stretched! The ball is still too far.', 'Ruka je úplně natažená! Míček je pořád moc daleko.') : tr('Target (25, 0) cm · Fully extended, 5 cm short', 'Cíl (25; 0) cm · Při plném natažení chybí 5 cm'));
-      if (showTriangles && !reachable) message += tr('. The three sides cannot form a triangle.', '. Tyto tři strany nemohou vytvořit trojúhelník.');
+      message = reachable
+        ? kids
+          ? tr('The hand touches the ball!', 'Ruka se dotýká míčku!')
+          : `${tr('Target', 'Cíl')} ${coords(x, y)} cm · ${pose}`
+        : kids
+          ? tr('Fully stretched! The ball is still too far.', 'Ruka je úplně natažená! Míček je pořád moc daleko.')
+          : tr('Target (25, 0) cm · Fully extended, 5 cm short', 'Cíl (25; 0) cm · Při plném natažení chybí 5 cm');
+      if (showTriangles && !reachable)
+        message += tr('. The three sides cannot form a triangle.', '. Tyto tři strany nemohou vytvořit trojúhelník.');
     }
     output.textContent = message;
-    svg.setAttribute('aria-label', [pose, `${tr("Hand", "Ruka")} ${coords(cmX, cmY)} cm`, inverse ? message : '', ...measurements].filter(Boolean).join('. '));
+    svg.setAttribute(
+      'aria-label',
+      [pose, `${tr('Hand', 'Ruka')} ${coords(cmX, cmY)} cm`, inverse ? message : '', ...measurements]
+        .filter(Boolean)
+        .join('. '),
+    );
   }
   draw();
 }
 function feedbackLab(el) {
-  const [svg, controls, output] = setup(el, kids ? tr('Aim for the flag', 'Zamiř na vlajku') : tr('Joint feedback simulator', 'Zpětnovazební řízení kloubu'));
-  const targetAngle = 60, base = [125, 245];
+  const [svg, controls, output] = setup(
+    el,
+    kids ? tr('Aim for the flag', 'Zamiř na vlajku') : tr('Joint feedback simulator', 'Zpětnovazební řízení kloubu'),
+  );
+  const targetAngle = 60,
+    base = [125, 245];
   let angle = 0;
   for (const [label, change] of [
-    [tr('Take a step', 'Udělat krok'), () => { angle += 0.5 * (targetAngle - angle); }],
-    [tr('Give it a nudge', 'Šťouchnout'), () => { angle = Math.max(-20, angle - 20); }],
-    [tr('Reset', 'Začít znovu'), () => { angle = 0; }],
+    [
+      tr('Take a step', 'Udělat krok'),
+      () => {
+        angle += 0.5 * (targetAngle - angle);
+      },
+    ],
+    [
+      tr('Give it a nudge', 'Šťouchnout'),
+      () => {
+        angle = Math.max(-20, angle - 20);
+      },
+    ],
+    [
+      tr('Reset', 'Začít znovu'),
+      () => {
+        angle = 0;
+      },
+    ],
   ]) {
     const button = document.createElement('button');
     button.textContent = label;
-    button.onclick = () => { change(); draw(); };
+    button.onclick = () => {
+      change();
+      draw();
+    };
     controls.append(button);
   }
   function draw() {
     const goal = polar(base, 172, radians(targetAngle));
     const tip = polar(base, 172, radians(angle));
-    svg.innerHTML = line(base, goal, '#647b90', 2, 'stroke-dasharray="5 6"')
-      + `<path d="M${goal[0]} ${goal[1]} v-34 l28 8 -28 10" stroke="#98431d" fill="#ffc46d"/>`
-      + line(base, tip, blue, 14) + dot(base, 11, 'white', blue) + dot(tip, 7, 'white', blue);
-    output.textContent = kids ? (targetAngle - angle < 1 ? tr('Within one degree of the flag!', 'Do směru k vlajce chybí méně než jeden stupeň!') : tr(`Still ${number.format(targetAngle-angle)}° to turn.`, `Zbývá otočit o ${number.format(targetAngle-angle)}°.`))
-      : `${tr("Reference", "Cíl")} 60° · ${tr("Measured", "Naměřeno")} ${number.format(angle)}° · ${tr("Error", "Odchylka")} ${number.format(targetAngle-angle)}°`;
+    svg.innerHTML =
+      line(base, goal, '#647b90', 2, 'stroke-dasharray="5 6"') +
+      `<path d="M${goal[0]} ${goal[1]} v-34 l28 8 -28 10" stroke="#98431d" fill="#ffc46d"/>` +
+      line(base, tip, blue, 14) +
+      dot(base, 11, 'white', blue) +
+      dot(tip, 7, 'white', blue);
+    output.textContent = kids
+      ? targetAngle - angle < 1
+        ? tr('Within one degree of the flag!', 'Do směru k vlajce chybí méně než jeden stupeň!')
+        : tr(
+            `Still ${number.format(targetAngle - angle)}° to turn.`,
+            `Zbývá otočit o ${number.format(targetAngle - angle)}°.`,
+          )
+      : `${tr('Reference', 'Cíl')} 60° · ${tr('Measured', 'Naměřeno')} ${number.format(angle)}° · ${tr(
+          'Error',
+          'Odchylka',
+        )} ${number.format(targetAngle - angle)}°`;
     svg.setAttribute('aria-label', tr('Joint aiming for a flag. ', 'Paže míří k vlajce. ') + output.textContent);
   }
   draw();
 }
 function jogLab(el) {
   const [svg, controls, output] = setup(el, tr('Elbow practice', 'Trénink s loktem'));
-  const base = [70, 242], elbow = [210, 242];
+  const base = [70, 242],
+    elbow = [210, 242];
   const goalAngle = 65;
   const goal = polar(elbow, 155, radians(goalAngle));
   let angle = 45;
@@ -291,10 +418,15 @@ function jogLab(el) {
   const select = document.createElement('select');
   for (const size of [5, 15, 30]) select.add(new Option(size + '°', size));
   select.value = step;
-  select.onchange = () => { step = Number(select.value); };
+  select.onchange = () => {
+    step = Number(select.value);
+  };
   stepLabel.append(select);
   controls.append(stepLabel);
-  for (const [label, direction] of [[tr('Bend', 'Ohnout'), 1], [tr('Straighten', 'Natáhnout'), -1]]) {
+  for (const [label, direction] of [
+    [tr('Bend', 'Ohnout'), 1],
+    [tr('Straighten', 'Natáhnout'), -1],
+  ]) {
     const button = document.createElement('button');
     button.textContent = label;
     button.onclick = () => {
@@ -305,13 +437,20 @@ function jogLab(el) {
   }
   function draw() {
     const tip = polar(elbow, 155, radians(angle));
-    svg.innerHTML = line(base, elbow, blue, 14) + line(elbow, tip, orange, 11)
-      + dot(base, 10, 'white', blue) + dot(elbow, 8, 'white', blue)
-      + dot(goal, 12, 'none', blue) + dot(tip, 6, 'white', '#192d3e');
+    svg.innerHTML =
+      line(base, elbow, blue, 14) +
+      line(elbow, tip, orange, 11) +
+      dot(base, 10, 'white', blue) +
+      dot(elbow, 8, 'white', blue) +
+      dot(goal, 12, 'none', blue) +
+      dot(tip, 6, 'white', '#192d3e');
     const gap = goalAngle - angle;
-    const hint = gap === 0 ? tr('In the ring!', 'Přímo v kroužku!')
-      : gap > 0 ? tr('Bend a little more.', 'Ještě trochu ohni loket.')
-        : tr('Past the ring. Try straightening.', 'Už jsi za kroužkem. Zkus loket natáhnout.');
+    const hint =
+      gap === 0
+        ? tr('In the ring!', 'Přímo v kroužku!')
+        : gap > 0
+          ? tr('Bend a little more.', 'Ještě trochu ohni loket.')
+          : tr('Past the ring. Try straightening.', 'Už jsi za kroužkem. Zkus loket natáhnout.');
     output.textContent = `${tr('Elbow', 'Loket')} ${angle}° · ${hint}`;
     svg.setAttribute('aria-label', output.textContent);
   }
@@ -339,8 +478,10 @@ function pushLab(el) {
   const start = [216, 143];
   // The model draws 3 SVG units per centimetre. The ball centre is a point.
   const edges = [
-    { angle: -90, gap: 35 }, { angle: 0, gap: 47 },
-    { angle: 90, gap: 22 }, { angle: 180, gap: 46 },
+    { angle: -90, gap: 35 },
+    { angle: 0, gap: 47 },
+    { angle: 90, gap: 22 },
+    { angle: 180, gap: 46 },
   ];
   const point = (angle, distance) => polar(start, distance, radians(-angle));
 
@@ -363,12 +504,18 @@ function pushLab(el) {
       ${tried ? line(start, ball, orange, 3, 'stroke-dasharray="4 6"') : ''}
       ${dot(ball, 10, '#b83045', 'white')}`;
 
-    const outcome = travel > gap ? tr('Over the edge!', 'Míček přejel přes okraj!')
-      : travel === gap ? tr('Right at the edge.', 'Přímo na okraji.')
-        : tr('Still on the table.', 'Míček zůstal na stole.');
+    const outcome =
+      travel > gap
+        ? tr('Over the edge!', 'Míček přejel přes okraj!')
+        : travel === gap
+          ? tr('Right at the edge.', 'Přímo na okraji.')
+          : tr('Still on the table.', 'Míček zůstal na stole.');
     output.textContent = tried
       ? `${outcome} ${tr('Edge distance', 'Vzdálenost k okraji')} ${gap} cm.`
-      : tr('The hand starts behind the ball. Choose a direction and try it.', 'Ruka začíná za míčkem. Zvol směr a vyzkoušej ho.');
+      : tr(
+          'The hand starts behind the ball. Choose a direction and try it.',
+          'Ruka začíná za míčkem. Zvol směr a vyzkoušej ho.',
+        );
     svg.setAttribute('aria-label', `${edge.selectedOptions[0].textContent} · ${travel} cm · ${output.textContent}`);
   }
 
@@ -377,9 +524,9 @@ function pushLab(el) {
   draw(false);
 }
 
-document.querySelectorAll('[data-lab]').forEach(el => {
+document.querySelectorAll('[data-lab]').forEach((el) => {
   if (el.dataset.lab === 'control') feedbackLab(el);
-  else if (el.dataset.lab === "jog") jogLab(el);
+  else if (el.dataset.lab === 'jog') jogLab(el);
   else if (el.dataset.lab === 'push') pushLab(el);
   else armLab(el, el.dataset.lab === 'ik' || el.dataset.lab === 'ik-triangles');
 });

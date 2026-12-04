@@ -28,7 +28,6 @@ figcaption,output{display:block;color:var(--muted);border-top:1px solid var(--ed
 aside{margin:1.15em 0 0;border-left:4px solid var(--blue);padding:.6em 1em;background:var(--callout);font-size:.93em}
 .kids aside{background:var(--activity);border-color:var(--amber)}
 .equation,pre{padding:.9em 1em;background:var(--math-paper);border-radius:8px;font-size:.92em;overflow:auto}
-.equation{font-family:Georgia,serif;line-height:1.7}
 pre{background:#142d43;color:#ecf6ff;font-size:.78em;line-height:1.65}
 .python {
   background: var(--python-paper, #eef3f8);
@@ -74,13 +73,6 @@ article code{overflow-wrap:anywhere}
   overflow-wrap: anywhere;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-}
-
-.axis {
-  color: var(--math-ink);
-  font-family: ui-monospace, Consolas, monospace;
-  font-style: normal;
-  font-weight: 700;
 }
 
 .question {
@@ -132,6 +124,7 @@ article code{overflow-wrap:anywhere}
 }
 
 :root {
+  --math-font: "Cambria Math", "STIX Two Math", "DejaVu Math TeX Gyre", math, serif;
   --subtle: #f6fafb;
   --callout: #ebf4fa;
   --math-paper: #eaf1f5;
@@ -178,18 +171,49 @@ article code{overflow-wrap:anywhere}
 }
 
 .inline-math,
-var:not(.axis) {
+var {
   color: var(--math-ink);
-  font-family: Cambria, Georgia, serif;
-  font-weight: 600;
+  font-family: var(--math-font);
 }
 
-.inline-math {
+.inline-math,
+var.axis:not(.inline-math *) {
   padding: .07em .28em;
   border-radius: .25em;
   background: var(--math-paper);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+.equation math {
+  color: var(--math-ink);
+  font-family: var(--math-font);
+  font-size: 1.1em;
+  min-width: max-content;
+}
+
+.equation math + math {
+  margin-top: .35em;
+}
+
+@media (max-width: 350px) {
+  .equation {
+    padding-inline: .6em;
+  }
+
+  .equation math {
+    font-size: .95em;
+  }
+}
+
+.vector {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.slide :is(sub, sup) {
+  line-height: 0;
 }
 
 .equation + .equation {

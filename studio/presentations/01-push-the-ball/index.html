@@ -61,7 +61,7 @@
         <article>
           <span class="topic">The model</span>
           <h1 id="title-1">How do you describe the same pose?</h1>
-          <p>In <b>joint space</b>, a pose is a list of joint angles. In our tabletop model, <span class="inline-math">q₁</span> measures the upper arm from the horizontal axis, and <span class="inline-math">q₂</span> measures the forearm relative to the upper arm.</p>
+          <p>In <b>joint space</b>, a pose is a list of joint angles. In our tabletop model, <span class="inline-math"><var>q</var><sub>1</sub></span> measures the upper arm from the horizontal axis, and <span class="inline-math"><var>q</var><sub>2</sub></span> measures the forearm relative to the upper arm.</p>
           <p>In <b>task space</b>, describe where the hand is with <var class="axis">x</var> and <var class="axis">y</var> coordinates measured from the shoulder. A full 3D hand pose also includes orientation.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
@@ -84,18 +84,27 @@
         <article>
           <span class="topic">Forward kinematics</span>
           <h1 id="title-2">Where will the hand land?</h1>
-          <p>Each link adds a displacement. The forearm points at <span class="inline-math">q₁ + q₂</span> because its hinge moves with the upper arm.</p>
-          <div class="equation">x = L₁ cos q₁ + L₂ cos(q₁ + q₂)<br>y = L₁ sin q₁ + L₂ sin(q₁ + q₂)</div>
+          <p>Each link adds a displacement. The forearm points at <span class="inline-math"><var>q</var><sub>1</sub> + <var>q</var><sub>2</sub></span> because its hinge moves with the upper arm.</p>
+          <div class="equation">
+            <math display="block">
+              <mi>x</mi><mo>=</mo><msub><mi>L</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo>
+              <msub><mi>L</mi><mn>2</mn></msub><mi>cos</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo>)</mo>
+            </math>
+            <math display="block">
+              <mi>y</mi><mo>=</mo><msub><mi>L</mi><mn>1</mn></msub><mi>sin</mi><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo>
+              <msub><mi>L</mi><mn>2</mn></msub><mi>sin</mi><mo>(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo>)</mo>
+            </math>
+          </div>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>x, y</dt>
+              <dt><span class="inline-math"><var>x</var>, <var>y</var></span></dt>
               <dd>Horizontal and vertical coordinates of the hand, in centimetres from the shoulder.</dd>
-              <dt>q₁, q₂</dt>
+              <dt><span class="inline-math"><var>q</var><sub>1</sub>, <var>q</var><sub>2</sub></span></dt>
               <dd>Shoulder angle from the horizontal and forearm angle relative to the upper arm, respectively.</dd>
-              <dt>L₁, L₂</dt>
+              <dt><span class="inline-math"><var>L</var><sub>1</sub>, <var>L</var><sub>2</sub></span></dt>
               <dd>Lengths of the upper arm and forearm. Each is 10 cm here.</dd>
-              <dt>cos, sin</dt>
+              <dt><span class="inline-math">cos, sin</span></dt>
               <dd>Cosine gives the horizontal fraction of a link’s length and sine the vertical fraction, for an angle measured from the x-axis.</dd>
             </dl>
           </details>
@@ -105,9 +114,9 @@
           </details>
           <details class="derivation question">
             <summary>How do the triangles give these equations?</summary>
-            <p>Turn on <b>Show triangles and measurements</b>. Each coloured link is the longest side of a right triangle. The dashed sides give its horizontal and vertical displacements, <var>Δx</var> and <var>Δy</var>. Left and down count as negative.</p>
-            <p>Let <var>θ</var> be the angle from the positive x direction and <var>L</var> the link length. The ratios are <span class="inline-math">cos θ = Δx / L</span> and <span class="inline-math">sin θ = Δy / L</span>. Multiply by <var>L</var> to get <span class="inline-math">Δx = L cos θ</span> and <span class="inline-math">Δy = L sin θ</span>.</p>
-            <p>Use <span class="inline-math">θ = q₁</span> for link 1 and <span class="inline-math">θ = q₁ + q₂</span> for link 2. Add the blue and orange horizontal terms for <var class="axis">x</var>, and the vertical terms for <var class="axis">y</var>.</p>
+            <p>Turn on <b>Show triangles and measurements</b>. Each coloured link is the longest side of a right triangle. The dashed sides give its horizontal and vertical displacements, Δ<var>x</var> and Δ<var>y</var>. Left and down count as negative.</p>
+            <p>Let <var>θ</var> be the angle from the positive <var class="axis">x</var> direction and <var>L</var> the link length. The ratios are <span class="inline-math">cos <var>θ</var> = Δ<var>x</var> / <var>L</var></span> and <span class="inline-math">sin <var>θ</var> = Δ<var>y</var> / <var>L</var></span>. Multiply by <var>L</var> to get <span class="inline-math">Δ<var>x</var> = <var>L</var> cos <var>θ</var></span> and <span class="inline-math">Δ<var>y</var> = <var>L</var> sin <var>θ</var></span>.</p>
+            <p>Use <span class="inline-math"><var>θ</var> = <var>q</var><sub>1</sub></span> for link 1 and <span class="inline-math"><var>θ</var> = <var>q</var><sub>1</sub> + <var>q</var><sub>2</sub></span> for link 2. Add the blue and orange horizontal terms for <var class="axis">x</var>, and the vertical terms for <var class="axis">y</var>.</p>
           </details>
         </article>
         <div class="lab" data-lab="fk-triangles"></div>
@@ -118,21 +127,48 @@
           <span class="topic">Inverse kinematics</span>
           <h1 id="title-3">One point, two elbows</h1>
           <p>Start with the hand target and work backward to the joint angles. Pick the target at (10, 10) cm and flip the elbow in the diagram.</p>
-          <div class="equation">c = (x² + y² − L₁² − L₂²) / (2 L₁ L₂)<br>q₂ = ± arccos(c)<br>q₁ = atan2(y, x) − atan2(L₂ sin q₂, L₁ + L₂ cos q₂)</div>
+          <div class="equation">
+            <math display="block">
+              <mi>c</mi><mo>=</mo><mfrac>
+                <mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo>
+                  <msubsup><mi>L</mi><mn>1</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>L</mi><mn>2</mn><mn>2</mn></msubsup></mrow>
+                <mrow><mn>2</mn><msub><mi>L</mi><mn>1</mn></msub><msub><mi>L</mi><mn>2</mn></msub></mrow>
+              </mfrac>
+            </math>
+            <math display="block">
+              <msub><mi>q</mi><mn>2</mn></msub><mo>=</mo><mo>±</mo><mi>arccos</mi><mo>(</mo><mi>c</mi><mo>)</mo>
+            </math>
+            <math display="block">
+              <msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><mi>α</mi><mo>−</mo><mi>β</mi>
+            </math>
+            <math display="block">
+              <mi>α</mi><mo>=</mo><mi>atan2</mi><mo>(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo>)</mo>
+            </math>
+            <math display="block">
+              <mi>β</mi><mo>=</mo><mi>atan2</mi><mo>(</mo><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo>
+              <msub><mi>x</mi><mn>0</mn></msub><mo>)</mo>
+            </math>
+            <math display="block">
+              <msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo>
+              <msub><mi>L</mi><mn>2</mn></msub><mi>cos</mi><msub><mi>q</mi><mn>2</mn></msub><mo>,</mo>
+              <mspace width=".5em"/><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><msub><mi>L</mi><mn>2</mn></msub>
+              <mi>sin</mi><msub><mi>q</mi><mn>2</mn></msub>
+            </math>
+          </div>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>x, y</dt>
+              <dt><span class="inline-math"><var>x</var>, <var>y</var></span></dt>
               <dd>Target hand coordinates from the shoulder in centimetres.</dd>
-              <dt>q₁, q₂</dt>
+              <dt><span class="inline-math"><var>q</var><sub>1</sub>, <var>q</var><sub>2</sub></span></dt>
               <dd>Shoulder angle from the horizontal and forearm angle relative to the upper arm, respectively.</dd>
-              <dt>L₁, L₂</dt>
+              <dt><span class="inline-math"><var>L</var><sub>1</sub>, <var>L</var><sub>2</sub></span></dt>
               <dd>Lengths of the upper arm and forearm. Each is 10 cm here.</dd>
-              <dt>c, arccos, ±</dt>
-              <dd>The formula gives c = cos q₂. Arccos recovers the angle magnitude. The two signs give the two elbow bends where both are possible.</dd>
-              <dt>α, β</dt>
+              <dt><span class="inline-math"><var>c</var>, arccos, ±</span></dt>
+              <dd>The formula gives <var>c</var> = cos <var>q</var><sub>2</sub>. Arccos recovers the angle magnitude. The two signs give the two elbow bends where both are possible.</dd>
+              <dt><span class="inline-math"><var>α</var>, <var>β</var></span></dt>
               <dd>On the left, α points from the shoulder to the target. On the right, β points from the shoulder to the hand with the upper arm pointing straight right and the elbow still bent by the same amount. Measure both angles from horizontal right. Counterclockwise angles are positive.</dd>
-              <dt>atan2(y, x)</dt>
+              <dt><span class="inline-math">atan2(<var>y</var>, <var>x</var>)</span></dt>
               <dd>Signed angle from the positive x-axis for a point (x, y). The vertical coordinate goes first and the horizontal coordinate goes second.</dd>
             </dl>
           </details>
@@ -142,9 +178,9 @@
           </details>
           <details class="derivation question">
             <summary>How do we work out the two joint angles?</summary>
-            <p>Turn on <b>Show triangles</b>. On the left, the dashed side from shoulder to target has length <var>r</var>, with <span class="inline-math">r² = x² + y²</span>. The angle inside the triangle at the elbow is <span class="inline-math">180° − |q₂|</span>. The bars give the magnitude of the bend. The law of cosines gives <span class="inline-math">x² + y² = L₁² + L₂² + 2 L₁ L₂ cos q₂</span>.</p>
-            <p>Isolate <span class="inline-math">cos q₂</span> to get <var>c</var>. Taking <span class="inline-math">arccos(c)</span> gives the size of the bend, and both signs give the same cosine. With 10 cm links and a target at (10, 10) cm, <span class="inline-math">c = 0</span>, so <span class="inline-math">q₂ = ±90°</span>.</p>
-            <p>The target direction on the left is <span class="inline-math">α = atan2(y, x)</span>. The hand direction on the right is <span class="inline-math">β = atan2(y₀, x₀)</span>, where <span class="inline-math">x₀</span> and <span class="inline-math">y₀</span> are the hand coordinates in the right diagram. Rotate the shoulder by the angle difference <span class="inline-math">q₁ = α − β</span>.</p>
+            <p>Turn on <b>Show triangles</b>. On the left, the dashed side from shoulder to target has length <var>r</var>, with <span class="inline-math"><var>r</var><sup>2</sup> = <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup></span>. The angle inside the triangle at the elbow is <span class="inline-math">180° − |<var>q</var><sub>2</sub>|</span>. The bars give the magnitude of the bend. The law of cosines gives <span class="inline-math"><var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> = <math><msubsup><mi>L</mi><mn>1</mn><mn>2</mn></msubsup></math> + <math><msubsup><mi>L</mi><mn>2</mn><mn>2</mn></msubsup></math> + 2 <var>L</var><sub>1</sub> <var>L</var><sub>2</sub> cos <var>q</var><sub>2</sub></span>.</p>
+            <p>Isolate <span class="inline-math">cos <var>q</var><sub>2</sub></span> to get <var>c</var>. Taking <span class="inline-math">arccos(<var>c</var>)</span> gives the size of the bend, and both signs give the same cosine. With 10 cm links and a target at (10, 10) cm, <span class="inline-math"><var>c</var> = 0</span>, so <span class="inline-math"><var>q</var><sub>2</sub> = ±90°</span>.</p>
+            <p>The target direction on the left is <span class="inline-math"><var>α</var> = atan2(<var>y</var>, <var>x</var>)</span>. The hand direction on the right is <span class="inline-math"><var>β</var> = atan2(<var>y</var><sub>0</sub>, <var>x</var><sub>0</sub>)</span>, where <span class="inline-math"><var>x</var><sub>0</sub></span> and <span class="inline-math"><var>y</var><sub>0</sub></span> are the hand coordinates in the right diagram. Rotate the shoulder by the angle difference <span class="inline-math"><var>q</var><sub>1</sub> = <var>α</var> − <var>β</var></span>.</p>
           </details>
         </article>
         <div class="lab" data-lab="ik-triangles"></div>
@@ -155,14 +191,19 @@
           <span class="topic">Workspace</span>
           <h1 id="title-4">Can the arm reach every target?</h1>
           <p>For this ideal arm with unrestricted joints, a target at distance <var>r</var> from the shoulder is reachable when</p>
-          <div class="equation">|L₁ − L₂| ≤ r ≤ L₁ + L₂</div>
+          <div class="equation">
+            <math display="block">
+              <mo>|</mo><msub><mi>L</mi><mn>1</mn></msub><mo>−</mo><msub><mi>L</mi><mn>2</mn></msub><mo>|</mo>
+              <mo>≤</mo><mi>r</mi><mo>≤</mo><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><msub><mi>L</mi><mn>2</mn></msub>
+            </math>
+          </div>
           <p>Joint limits, obstacles and a required palm orientation can narrow the workspace. Try the far target in the diagram.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>L₁, L₂</dt>
+              <dt><span class="inline-math"><var>L</var><sub>1</sub>, <var>L</var><sub>2</sub></span></dt>
               <dd>Lengths of the upper arm and forearm.</dd>
-              <dt>|L₁ − L₂| and L₁ + L₂</dt>
+              <dt><span class="inline-math">|<var>L</var><sub>1</sub> − <var>L</var><sub>2</sub>|</span> and <span class="inline-math"><var>L</var><sub>1</sub> + <var>L</var><sub>2</sub></span></dt>
               <dd>Shortest and longest possible reach. The bars take the absolute value of the difference.</dd>
               <dt>Workspace</dt>
               <dd>The set of points the hand can reach.</dd>
@@ -174,8 +215,8 @@
           </details>
           <details class="derivation question">
             <summary>Where do the reach limits come from?</summary>
-            <p>Straighten the elbow and both links point in the same direction. Their lengths add to give the farthest reach, <span class="inline-math">L₁ + L₂</span>. Fold the elbow all the way and the links point in opposite directions. The nearest reach is their absolute difference, <span class="inline-math">|L₁ − L₂|</span>.</p>
-            <p>As the elbow bends, the distance changes continuously between these two limits. In the ideal arm, turning the shoulder lets you reach any direction at that distance. With two 10 cm links, <span class="inline-math">0 cm ≤ r ≤ 20 cm</span>, so the 25 cm target is 5 cm beyond reach.</p>
+            <p>Straighten the elbow and both links point in the same direction. Their lengths add to give the farthest reach, <span class="inline-math"><var>L</var><sub>1</sub> + <var>L</var><sub>2</sub></span>. Fold the elbow all the way and the links point in opposite directions. The nearest reach is their absolute difference, <span class="inline-math">|<var>L</var><sub>1</sub> − <var>L</var><sub>2</sub>|</span>.</p>
+            <p>As the elbow bends, the distance changes continuously between these two limits. In the ideal arm, turning the shoulder lets you reach any direction at that distance. With two 10 cm links, <span class="inline-math">0 cm ≤ <var>r</var> ≤ 20 cm</span>, so the 25 cm target is 5 cm beyond reach.</p>
           </details>
         </article>
         <div class="lab" data-lab="ik"></div>
@@ -186,17 +227,26 @@
           <span class="topic">Motion</span>
           <h1 id="title-5">Give the joints time to move</h1>
           <p>IK supplies a candidate endpoint. To reach it over time, a planner chooses intermediate joint targets and respects speed limits.</p>
-          <div class="equation">qᵣ(t) = (1 − s(t)) q<sub>start</sub> + s(t) q<sub>goal</sub><br>0 ≤ s(t) ≤ 1</div>
+          <div class="equation">
+            <math display="block">
+              <msub><mi>q</mi><mi>r</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+              <mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo><msub><mi>q</mi><mtext>start</mtext></msub>
+              <mo>+</mo><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><msub><mi>q</mi><mtext>goal</mtext></msub>
+            </math>
+            <math display="block">
+              <mn>0</mn><mo>≤</mo><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>≤</mo><mn>1</mn>
+            </math>
+          </div>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
               <dt>IK</dt>
               <dd>Inverse kinematics finds joint angles for a target hand pose.</dd>
-              <dt>qᵣ(t)</dt>
-              <dd>Reference joint angle at time t. Apply the same rule to each joint.</dd>
-              <dt>q<sub>start</sub>, q<sub>goal</sub></dt>
+              <dt><span class="inline-math"><var>q</var><sub><var>r</var></sub>(<var>t</var>)</span></dt>
+              <dd>Reference joint angle at time <var>t</var>. Apply the same rule to each joint.</dd>
+              <dt><span class="inline-math"><var>q</var><sub>start</sub>, <var>q</var><sub>goal</sub></span></dt>
               <dd>Starting angle and goal angle for that joint.</dd>
-              <dt>s(t)</dt>
+              <dt><span class="inline-math"><var>s</var>(<var>t</var>)</span></dt>
               <dd>Fraction of the planned change at time t, from 0 at the start to 1 at the goal.</dd>
             </dl>
           </details>
@@ -215,17 +265,24 @@
         <article>
           <span class="topic">Feedback control</span>
           <h1 id="title-6">Measure the gap. Correct it.</h1>
-          <p>A joint sensor measures the current angle <var>q</var>. The controller compares it with the reference <var>qᵣ</var> and commands the actuator. The next measurement closes the loop.</p>
-          <div class="equation">e = qᵣ − q<br>v = Kₚ e</div>
+          <p>A joint sensor measures the current angle <var>q</var>. The controller compares it with the reference <var>q</var><sub><var>r</var></sub> and commands the actuator. The next measurement closes the loop.</p>
+          <div class="equation">
+            <math display="block">
+              <mi>e</mi><mo>=</mo><msub><mi>q</mi><mi>r</mi></msub><mo>−</mo><mi>q</mi>
+            </math>
+            <math display="block">
+              <mi>v</mi><mo>=</mo><msub><mi>K</mi><mi>p</mi></msub><mi>e</mi>
+            </math>
+          </div>
           <p>In this model, each step removes half the remaining angle error. Disturb the joint and watch the next correction.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>q, qᵣ</dt>
+              <dt><span class="inline-math"><var>q</var>, <var>q</var><sub><var>r</var></sub></span></dt>
               <dd>Measured and reference angles in the same units.</dd>
-              <dt>e, v</dt>
+              <dt><span class="inline-math"><var>e</var>, <var>v</var></span></dt>
               <dd>Signed angular error and commanded angular velocity.</dd>
-              <dt>Kₚ</dt>
+              <dt><span class="inline-math"><var>K</var><sub><var>p</var></sub></span></dt>
               <dd>Proportional gain. It sets how much angular velocity the controller commands per unit of angular error.</dd>
             </dl>
           </details>

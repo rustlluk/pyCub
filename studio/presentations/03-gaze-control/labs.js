@@ -1,19 +1,34 @@
 const cs = document.documentElement.lang === 'cs';
 const kids = document.body.classList.contains('kids');
-const labels = cs ? {
-  model: 'Pohled shora · Zjednodušený model',
-  head: 'Hlava', ball: 'Míček', gaze: 'Směr pohledu', target: 'Směr k míčku',
-  aligned: 'iCub se dívá na míček!', left: 'Otoč hlavu doleva.', right: 'Otoč hlavu doprava.',
-  angle: 'Úhel mezi paprsky', correction: 'Korekce v modelu',
-} : {
-  model: 'Top view · Simplified model',
-  head: 'Head', ball: 'Ball', gaze: 'Gaze direction', target: 'Direction to the ball',
-  aligned: 'iCub is looking at the ball!', left: 'Turn the head left.', right: 'Turn the head right.',
-  angle: 'Opening angle', correction: 'Turn in the model',
-};
+const labels = cs
+  ? {
+      model: 'Pohled shora · Zjednodušený model',
+      head: 'Hlava',
+      ball: 'Míček',
+      gaze: 'Směr pohledu',
+      target: 'Směr k míčku',
+      aligned: 'iCub se dívá na míček!',
+      left: 'Otoč hlavu doleva.',
+      right: 'Otoč hlavu doprava.',
+      angle: 'Úhel mezi paprsky',
+      correction: 'Korekce v modelu',
+    }
+  : {
+      model: 'Top view · Simplified model',
+      head: 'Head',
+      ball: 'Ball',
+      gaze: 'Gaze direction',
+      target: 'Direction to the ball',
+      aligned: 'iCub is looking at the ball!',
+      left: 'Turn the head left.',
+      right: 'Turn the head right.',
+      angle: 'Opening angle',
+      correction: 'Turn in the model',
+    };
 
-const radians = degrees => degrees * Math.PI / 180;
-const formatSigned = new Intl.NumberFormat(cs ? 'cs' : 'en', { signDisplay: 'exceptZero' });
+const radians = (degrees) => (degrees * Math.PI) / 180;
+const signed = new Intl.NumberFormat(cs ? 'cs' : 'en', { signDisplay: 'exceptZero' });
+const signedAngle = (angle) => signed.format(angle).replace('-', '−') + '°';
 const headColor = '#0065bd';
 const ballColor = '#b02436';
 
@@ -77,8 +92,12 @@ for (const panel of document.querySelectorAll('[data-lab="aim"], [data-lab="came
       ctx.fill();
     }
     const visibility = visible
-      ? (cs ? 'Míček v záběru' : 'Ball in view')
-      : (cs ? 'Míček mimo záběr' : 'Ball out of view');
+      ? cs
+        ? 'Míček v záběru'
+        : 'Ball in view'
+      : cs
+        ? 'Míček mimo záběr'
+        : 'Ball out of view';
     ctx.fillStyle = '#182c40';
     ctx.font = '600 23px system-ui, sans-serif';
     ctx.textAlign = 'center';
@@ -91,16 +110,20 @@ for (const panel of document.querySelectorAll('[data-lab="aim"], [data-lab="came
     const ballAngle = Number(ball.value);
     const headAngle = Number(head.value);
     const turn = ballAngle - headAngle;
-    const ballText = `${formatSigned.format(ballAngle)}°`;
-    const headText = `${formatSigned.format(headAngle)}°`;
+    const ballText = signedAngle(ballAngle);
+    const headText = signedAngle(headAngle);
     ballValue.textContent = ballText;
     headValue.textContent = headText;
     ball.setAttribute('aria-valuetext', ballText);
     head.setAttribute('aria-valuetext', headText);
 
     result.textContent = kids
-      ? (turn === 0 ? labels.aligned : turn < 0 ? labels.left : labels.right)
-      : `${labels.angle} ${Math.abs(turn)}° · ${labels.correction} ${formatSigned.format(turn)}°`;
+      ? turn === 0
+        ? labels.aligned
+        : turn < 0
+          ? labels.left
+          : labels.right
+      : `${labels.angle} ${Math.abs(turn)}° · ${labels.correction} ${signedAngle(turn)}`;
 
     const a = radians(headAngle - 90);
     const b = radians(ballAngle - 90);
@@ -169,10 +192,11 @@ for (const panel of document.querySelectorAll('[data-lab="aim"], [data-lab="came
 
   panel.addEventListener('input', draw);
   const correction = panel.querySelector('.correct-gaze');
-  if (correction) correction.addEventListener('click', () => {
-    const error = ball.valueAsNumber - head.valueAsNumber;
-    head.valueAsNumber += Math.sign(error) * Math.ceil(Math.abs(error) / 2);
-    draw();
-  });
+  if (correction)
+    correction.addEventListener('click', () => {
+      const error = ball.valueAsNumber - head.valueAsNumber;
+      head.valueAsNumber += Math.sign(error) * Math.ceil(Math.abs(error) / 2);
+      draw();
+    });
   draw();
 }

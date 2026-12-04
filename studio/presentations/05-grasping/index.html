@@ -71,21 +71,30 @@
         <article>
           <span class="topic">Coulomb friction</span>
           <h1 id="title-2">Forces that keep a contact from slipping</h1>
-          <div class="equation">‖<b>f</b><sub>t</sub>‖ ≤ μ f<sub>n</sub> &nbsp; · &nbsp; f<sub>n</sub> ≥ 0 &nbsp; · &nbsp; θ = arctan μ</div>
-          <p>The inward normal force <span class="inline-math"><i>f</i><sub>n</sub></span> is a push. The tangential force <span class="inline-math"><b>f</b><sub>t</sub></span> lies along the surface. The static friction coefficient <span class="inline-math">μ</span> sets the cone half-angle <span class="inline-math">θ</span>. A required contact force outside the cone cannot be supported without slip.</p>
+          <div class="equation">
+            <math display="block">
+              <mo>‖</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>t</mi></msub><mo>‖</mo>
+              <mo>≤</mo><mi>μ</mi><msub><mi>f</mi><mi>n</mi></msub><mo>,</mo>
+              <mspace width=".5em"/><msub><mi>f</mi><mi>n</mi></msub><mo>≥</mo><mn>0</mn>
+            </math>
+            <math display="block">
+              <mi>θ</mi><mo>=</mo><mi>arctan</mi><mspace width=".16em"/><mi>μ</mi>
+            </math>
+          </div>
+          <p>The inward normal force <span class="inline-math"><var>f</var><sub><var>n</var></sub></span> is a push. The tangential force <span class="inline-math"><var class="vector">f</var><sub><var>t</var></sub></span> lies along the surface. The static friction coefficient <span class="inline-math"><var>μ</var></span> sets the cone half-angle <span class="inline-math"><var>θ</var></span>. A required contact force outside the cone cannot be supported without slip.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>fₙ, fₜ</dt>
+              <dt><span class="inline-math"><var>f</var><sub><var>n</var></sub>, <var class="vector">f</var><sub><var>t</var></sub></span></dt>
               <dd>Inward force magnitude and tangential force vector at the contact, in newtons. The bars ‖…‖ take the vector’s length.</dd>
-              <dt>μ, θ</dt>
+              <dt><span class="inline-math"><var>μ</var>, <var>θ</var></span></dt>
               <dd>Unitless static friction coefficient and the angle from the normal to the cone’s edge. Arctan gives the angle whose tangent equals μ.</dd>
               <dt>Friction cone</dt>
               <dd>Set of forces the finger can transmit without slipping. Greater squeeze allows more force along the surface.</dd>
             </dl>
           </details>
           <details class="question">
-            <summary>Drag <span class="inline-math">μ</span> down with the squeeze fixed. What changes?</summary>
+            <summary>Drag <span class="inline-math"><var>μ</var></span> down with the squeeze fixed. What changes?</summary>
             <p>The friction cones narrow. Once the forces needed to support the object lie outside the cones, the grip slips.</p>
           </details>
         </article>
@@ -96,21 +105,25 @@
         <article>
           <span class="topic">Lift against gravity</span>
           <h1 id="title-3">Squeeze gives friction room to act</h1>
-          <div class="equation">2 μ f<sub>n</sub> ≥ mg</div>
-          <p>In this static example, two opposite point contacts at the same height share the weight equally. Each needs an upward tangential force of <span class="inline-math"><i>mg</i>/2</span>. Their horizontal pushes cancel.</p>
+          <div class="equation">
+            <math display="block">
+              <mn>2</mn><mi>μ</mi><msub><mi>f</mi><mi>n</mi></msub><mo>≥</mo><mi>m</mi><mi>g</mi>
+            </math>
+          </div>
+          <p>In this static example, two opposite point contacts at the same height share the weight equally. Each needs an upward tangential force of <span class="inline-math"><var>m</var><var>g</var>/2</span>. Their horizontal pushes cancel.</p>
           <p>Increasing the squeeze enlarges the available tangential force at that contact. In Exercise 5 a slow lift makes it easier to tell whether the ball is slipping or was pushed away during closure.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>fₙ, μ</dt>
-              <dd>Squeeze force per finger in newtons, and the static friction coefficient. Each finger can supply up to μfₙ of tangential force.</dd>
-              <dt>m, g, mg</dt>
-              <dd>Mass in kilograms, gravitational acceleration (about 9.81 m/s²), and weight in newtons.</dd>
+              <dt><span class="inline-math"><var>f</var><sub><var>n</var></sub>, <var>μ</var></span></dt>
+              <dd>Squeeze force per finger in newtons, and the static friction coefficient. Each finger can supply up to <var>μ</var><var>f</var><sub><var>n</var></sub> of tangential force.</dd>
+              <dt><span class="inline-math"><var>m</var>, <var>g</var>, <var>m</var><var>g</var></span></dt>
+              <dd>Mass in kilograms, gravitational acceleration (about 9.81 m/s<sup>2</sup>), and weight in newtons.</dd>
             </dl>
           </details>
           <details class="question">
-            <summary>Set <span class="inline-math">μ</span> to 0.25. How much squeeze per finger holds a 0.10 kg object?</summary>
-            <p>About 1.96 N per finger. Each contact supports half the weight, so the minimum normal force is <span class="inline-math">mg/(2μ)</span>.</p>
+            <summary>Set <span class="inline-math"><var>μ</var></span> to 0.25. How much squeeze per finger holds a 0.10 kg object?</summary>
+            <p>About 1.96 N per finger. Each contact supports half the weight, so the minimum normal force is <span class="inline-math"><var>m</var><var>g</var>/(2<var>μ</var>)</span>.</p>
           </details>
         </article>
         <div class="lab" data-lab="friction"></div>
@@ -120,15 +133,21 @@
         <article>
           <span class="topic">Contact wrenches</span>
           <h1 id="title-4">Factor in the moment arm</h1>
-          <div class="equation"><b>w</b><sub>i</sub> = (<b>f</b><sub>i</sub>, <b>r</b><sub>i</sub> × <b>f</b><sub>i</sub>)</div>
-          <p>A wrench combines force (N) and torque (N·m). <b>r</b><sub>i</sub> runs from a chosen object origin to contact <i>i</i>. Use the same origin and axes for every wrench before adding them.</p>
+          <div class="equation">
+            <math display="block">
+              <msub><mi class="vector" mathvariant="normal">w</mi><mi>i</mi></msub><mo>=</mo>
+              <mo>(</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>i</mi></msub><mo>,</mo><msub><mi class="vector" mathvariant="normal">r</mi><mi>i</mi></msub>
+              <mo>×</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>i</mi></msub><mo>)</mo>
+            </math>
+          </div>
+          <p>A wrench combines force (N) and torque (N·m). <var class="vector">r</var><sub><var>i</var></sub> runs from a chosen object origin to contact <var>i</var>. Use the same origin and axes for every wrench before adding them.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>i, wᵢ</dt>
+              <dt><span class="inline-math"><var>i</var>, <var class="vector">w</var><sub><var>i</var></sub></span></dt>
               <dd>Contact index and that contact’s combined force-and-torque vector.</dd>
-              <dt>fᵢ, rᵢ</dt>
-              <dd>Contact force and offset to the contact from the chosen origin. The cross product rᵢ × fᵢ gives the torque about that origin.</dd>
+              <dt><span class="inline-math"><var class="vector">f</var><sub><var>i</var></sub>, <var class="vector">r</var><sub><var>i</var></sub></span></dt>
+              <dd>Contact force and offset to the contact from the chosen origin. The cross product <var class="vector">r</var><sub><var>i</var></sub> × <var class="vector">f</var><sub><var>i</var></sub> gives the torque about that origin.</dd>
             </dl>
           </details>
           <p>At static equilibrium the summed contact wrench balances the external wrench. A lift needs upward force to balance gravity and enough torque authority to handle off-centre contact and disturbances.</p>
@@ -152,17 +171,17 @@
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>Fₓ, Fᵧ</dt>
+              <dt><span class="inline-math"><var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub></span></dt>
               <dd>Net sideways and upward force, in newtons. This diagram fixes the sideways component at zero.</dd>
-              <dt>τ/R</dt>
-              <dd>Twisting torque τ divided by the contact’s distance R from the centre. This puts both plot axes in newtons.</dd>
-              <dt>μ</dt>
-              <dd>Static friction coefficient. Larger μ allows more sideways force at each contact for the same squeeze.</dd>
+              <dt><span class="inline-math"><var>τ</var>/<var>R</var></span></dt>
+              <dd>Twisting torque <var>τ</var> divided by the contact’s distance <var>R</var> from the centre. This puts both plot axes in newtons.</dd>
+              <dt><span class="inline-math"><var>μ</var></span></dt>
+              <dd>Static friction coefficient. Larger <var>μ</var> allows more sideways force at each contact for the same squeeze.</dd>
               <dt>Convex hull</dt>
               <dd>Smallest convex region containing the listed points, including the zero-force case. It represents combinations of the available contact forces.</dd>
             </dl>
           </details>
-          <aside>This slice models two opposing contacts at distance <span class="inline-math">R</span> from the centre. Set twist to zero, then add twist and see how much upward force is still available.</aside>
+          <aside>This slice models two opposing contacts at distance <var>R</var> from the centre. Set twist to zero, then add twist and see how much upward force is still available.</aside>
         </article>
         <div class="lab" data-lab="wrench"></div>
       </section>
@@ -171,18 +190,18 @@
         <article>
           <span class="topic">Grasp quality</span>
           <h1 id="title-6">What disturbances can it resist?</h1>
-          <p>A grasp has force closure if it can resist forces and torques in every direction. Two hard point contacts cannot resist twisting around the line joining them. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/">Modern Robotics §12.2.3</a></p>
-          <p>Ferrari–Canny <span class="inline-math">ε</span> measures the margin against the hardest disturbance to resist. The larger the sphere that fits around zero in wrench space, the larger the margin. <a href="https://doi.org/10.1109/ROBOT.1992.219918">Ferrari &amp; Canny (1992)</a></p>
+          <p>A grasp has force closure if it can resist forces and torques in every direction. Two hard point contacts cannot resist twisting around the line joining them. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/" target="_blank" rel="noopener">Modern Robotics §12.2.3</a></p>
+          <p>Ferrari–Canny <var>ε</var> measures the margin against the hardest disturbance to resist. The larger the sphere that fits around zero in wrench space, the larger the margin. <a href="https://doi.org/10.1109/ROBOT.1992.219918" target="_blank" rel="noopener">Ferrari &amp; Canny (1992)</a></p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>Fₓ, Fᵧ</dt>
+              <dt><span class="inline-math"><var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub></span></dt>
               <dd>Net sideways and upward force, in newtons. This diagram fixes the sideways component at zero.</dd>
-              <dt>τ/R</dt>
-              <dd>Twisting torque τ divided by the contact’s distance R from the centre. This puts both plot axes in newtons.</dd>
-              <dt>μ</dt>
-              <dd>Static friction coefficient. Larger μ allows more sideways force at each contact for the same squeeze.</dd>
-              <dt>ε in the full GWS</dt>
+              <dt><span class="inline-math"><var>τ</var>/<var>R</var></span></dt>
+              <dd>Twisting torque <var>τ</var> divided by the contact’s distance <var>R</var> from the centre. This puts both plot axes in newtons.</dd>
+              <dt><span class="inline-math"><var>μ</var></span></dt>
+              <dd>Static friction coefficient. Larger <var>μ</var> allows more sideways force at each contact for the same squeeze.</dd>
+              <dt><var>ε</var> in the full GWS</dt>
               <dd>Radius of the largest sphere centred at zero in the full grasp wrench space. Use the same norm, force budget and torque scale across grasps. Force closure requires a positive radius.</dd>
             </dl>
           </details>
@@ -195,17 +214,23 @@
         <article>
           <span class="topic">Eigengrasps</span>
           <h1 id="title-7">Coordinate many joints with a few numbers</h1>
-          <div class="equation"><b>q</b> = <b>q</b><sub>0</sub> + E<b>a</b></div>
-          <p>Each column of <span class="inline-math">E</span> describes one way to move the fingers together. A few coefficients <span class="inline-math">a</span> make planning easier and limit the reachable postures. <a href="https://doi.org/10.1177/0278364909105606">Ciocarlie &amp; Allen (2009)</a></p>
+          <div class="equation">
+            <math display="block">
+              <mi class="vector" mathvariant="normal">q</mi><mo>=</mo>
+              <msub><mi class="vector" mathvariant="normal">q</mi><mn>0</mn></msub>
+              <mo>+</mo><mi>E</mi><mi class="vector" mathvariant="normal">a</mi>
+            </math>
+          </div>
+          <p>Each column of <var>E</var> describes one way to move the fingers together. A few coefficients <var class="vector">a</var> make planning easier and limit the reachable postures. <a href="https://doi.org/10.1177/0278364909105606" target="_blank" rel="noopener">Ciocarlie &amp; Allen (2009)</a></p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>q, q₀</dt>
+              <dt><span class="inline-math"><var class="vector">q</var>, <var class="vector">q</var><sub>0</sub></span></dt>
               <dd>Finger joint angles for the chosen grasp and the reference posture.</dd>
-              <dt>E, a</dt>
+              <dt><span class="inline-math"><var>E</var>, <var class="vector">a</var></span></dt>
               <dd>Matrix of posture directions (eigengrasps) and the coefficients giving how far to follow each direction.</dd>
               <dt>PCA</dt>
-              <dd>Principal component analysis finds the main directions of variation across example postures. You can use those directions as the columns of E.</dd>
+              <dd>Principal component analysis finds the main directions of variation across example postures. You can use those directions as the columns of <var>E</var>.</dd>
             </dl>
           </details>
           <p>In Exercise 5, <code>move_fingers(closure)</code> moves ten joints between their limits using a single value from 0 to 1.</p>
@@ -219,7 +244,7 @@
           <span class="topic">Exercise 5 · RGB</span>
           <h1 id="title-8">Find the ball in the image</h1>
           <p>Implement <code>Grasper.find_the_ball()</code>. The supplied configuration opens <code>l_eye</code>. Read <code>self.get_rgb()</code> and find a compact green region. Use tolerance for shading instead of requiring an exact RGB triple.</p>
-          <p>Use the centre of the selected region. Return <code>(u, v)</code> in pixels, where <i>u</i> is the column and <i>v</i> is the row. For depth indexing, use <code>depth[v, u]</code> at valid integer pixel coordinates.</p>
+          <p>Use the centre of the selected region. Return <code>(u, v)</code> in pixels, where <var>u</var> is the column and <var>v</var> is the row. For depth indexing, use <code>depth[v, u]</code> at valid integer pixel coordinates.</p>
           <details class="question">
             <summary>Which pixels should determine the centre?</summary>
             <p>Use the connected green patch on the tabletop. Its centre gives the pixel to look up in the depth image.</p>
@@ -235,7 +260,7 @@
         <article>
           <span class="topic">Exercise 5 · Depth</span>
           <h1 id="title-9">Recover a world point</h1>
-          <p>In <code>Grasper.grasp(center)</code>, sample the matching <code>self.get_depth()</code> frame. Pass the original depth-buffer value <code>d</code> (0–1) and the pixel column and row <code>u, v</code> to <code>self.get_3d_point(u, v, d)</code> to unproject into world coordinates. <a href="https://www.open3d.org/docs/release/python_api/open3d.visualization.rendering.Scene.html#open3d.visualization.rendering.Scene.render_to_depth_image">Open3D</a></p>
+          <p>In <code>Grasper.grasp(center)</code>, sample the matching <code>self.get_depth()</code> frame. Pass the original depth-buffer value <code>d</code> (0–1) and the pixel column and row <code>u, v</code> to <code>self.get_3d_point(u, v, d)</code> to unproject into world coordinates. <a href="https://www.open3d.org/docs/release/python_api/open3d.visualization.rendering.Scene.html#open3d.visualization.rendering.Scene.render_to_depth_image" target="_blank" rel="noopener">Open3D</a></p>
           <p>The ray meets the visible surface before it reaches the centre. For a ray through the centre of the sphere, add one radius (0.025 m) along the unit direction from pupil to surface. This is an approximation when the image centre is off.</p>
         </article>
         <figure class="photo sequence">

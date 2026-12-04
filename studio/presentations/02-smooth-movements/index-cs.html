@@ -58,11 +58,18 @@
           <span class="topic">Kartézská dráha</span>
           <h1 id="title-1">Jak vést ruku po úhlopříčce?</h1>
           <p>Cíl je o +5 cm podél osy&nbsp;<var class="axis">x</var> a o −5 cm podél osy&nbsp;<var class="axis">y</var> od startu. Pohyb po jedné ose a pak po druhé nakreslí L. Po úhlopříčce urazí ruka v obou osách stejný díl <var>s</var> posunu.</p>
-          <div class="equation"><var>p</var>(<var>s</var>) = <var>p</var><sub>0</sub> + <var>s</var> Δ<var>p</var>, &nbsp; 0 ≤ <var>s</var> ≤ 1</div>
-          <p><var>p</var>(<var>s</var>) je poloha ruky po uražení dílu <var>s</var> dráhy. <var>p</var><sub>0</sub> je start a Δ<var>p</var> celý posun. Jezdec mění <var>s</var>, tedy projetou část dráhy. Při 0 je ruka na startu, při 1 v cíli.</p>
+          <div class="equation">
+            <math display="block">
+              <mi class="vector" mathvariant="normal">p</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo>
+              <msub><mi class="vector" mathvariant="normal">p</mi><mn>0</mn></msub><mo>+</mo>
+              <mi>s</mi><mi mathvariant="normal">Δ</mi><mi class="vector" mathvariant="normal">p</mi><mo>,</mo>
+              <mspace width="1em"/><mn>0</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mn>1</mn>
+            </math>
+          </div>
+          <p><span class="inline-math"><var class="vector">p</var>(<var>s</var>)</span> je poloha ruky po uražení dílu <var>s</var> dráhy. <span class="inline-math"><var class="vector">p</var><sub>0</sub></span> je start a <span class="inline-math">Δ<var class="vector">p</var></span> celý posun. Jezdec mění <var>s</var>, tedy projetou část dráhy. Při 0 je ruka na startu, při 1 v cíli.</p>
           <details class="question">
             <summary>Jaké jsou posuny v polovině úhlopříčky?</summary>
-            <p>Pro <span class="inline-math">s = 0,5</span> je ruka o +2,5 cm podél osy&nbsp;<var class="axis">x</var> a o −2,5 cm podél osy&nbsp;<var class="axis">y</var> od startu.</p>
+            <p>Pro <span class="inline-math"><var>s</var> = 0,5</span> je ruka o +2,5 cm podél osy&nbsp;<var class="axis">x</var> a o −2,5 cm podél osy&nbsp;<var class="axis">y</var> od startu.</p>
           </details>
         </article>
         <div class="lab" data-lab="line"></div>
@@ -91,31 +98,34 @@
         <article>
           <span class="topic">Kartézská dráha</span>
           <h1 id="title-3">Kružnice leží v rovině</h1>
-          <p>Začněte středem <var>c</var> a poloměrem <var>R</var>. V rovině&nbsp;<var class="axis">yz</var> míří jednotkové vektory <var>u</var> a <var>v</var> podél os&nbsp;<var class="axis">y</var> a&nbsp;<var class="axis">z</var>. Když <var>s</var> roste od 0 do 1, úhel <var>θ</var> opíše jednu celou otáčku.</p>
-          <div class="equation"><math display="block">
-            <mi>p</mi><mo>(</mo><mi>θ</mi><mo>)</mo><mo>=</mo><mi>c</mi><mo>+</mo>
-            <mi>R</mi><mo>(</mo><mi>cos</mi><mspace width=".16em"/><mi>θ</mi><mspace width=".16em"/><mi>u</mi><mo>+</mo>
-            <mi>sin</mi><mspace width=".16em"/><mi>θ</mi><mspace width=".16em"/><mi>v</mi><mo>)</mo>
-          </math>
-          <math display="block">
-            <mi>c</mi><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub><mo>−</mo><mi>R</mi><mi>u</mi><mo>,</mo>
-            <mspace width="1em"/>
-            <mi>θ</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>s</mi>
-          </math></div>
+          <p>Začněte středem <var class="vector">c</var> a poloměrem <var>R</var>. V rovině&nbsp;<var class="axis">yz</var> míří jednotkové vektory <var class="vector">u</var> a <var class="vector">v</var> podél os&nbsp;<var class="axis">y</var> a&nbsp;<var class="axis">z</var>. Když <var>s</var> roste od 0 do 1, úhel <var>θ</var> opíše jednu celou otáčku.</p>
+          <div class="equation">
+            <math display="block">
+              <mi class="vector" mathvariant="normal">p</mi><mo>(</mo><mi>θ</mi><mo>)</mo><mo>=</mo>
+              <mi class="vector" mathvariant="normal">c</mi><mo>+</mo><mi>R</mi><mo>(</mo>
+              <mi>cos</mi><mspace width=".16em"/><mi>θ</mi><mspace width=".16em"/><mi class="vector" mathvariant="normal">u</mi><mo>+</mo>
+              <mi>sin</mi><mspace width=".16em"/><mi>θ</mi><mspace width=".16em"/><mi class="vector" mathvariant="normal">v</mi><mo>)</mo>
+            </math>
+            <math display="block">
+              <mi class="vector" mathvariant="normal">c</mi><mo>=</mo><msub><mi class="vector" mathvariant="normal">p</mi><mn>0</mn></msub>
+              <mo>−</mo><mi>R</mi><mi class="vector" mathvariant="normal">u</mi><mo>,</mo>
+              <mspace width="1em"/><mi>θ</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>s</mi>
+            </math>
+          </div>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>p(θ), p₀</dt>
-              <dd>Poloha ruky pro úhel θ a výchozí poloha.</dd>
-              <dt>u, v</dt>
+              <dt><span class="inline-math"><var class="vector">p</var>(<var>θ</var>), <var class="vector">p</var><sub>0</sub></span></dt>
+              <dd>Poloha ruky pro úhel <var>θ</var> a výchozí poloha.</dd>
+              <dt><span class="inline-math"><var class="vector">u</var>, <var class="vector">v</var></span></dt>
               <dd>Navzájem kolmé vektory délky 1, které udávají dva směry v rovině kružnice.</dd>
-              <dt>cos θ, sin θ</dt>
-              <dd>Podíly poloměru v obou směrech. Celá otáčka má 2π radiánů.</dd>
+              <dt><span class="inline-math">cos <var>θ</var>, sin <var>θ</var></span></dt>
+              <dd>Podíly poloměru v obou směrech. Celá otáčka má 2<var>π</var> radiánů.</dd>
             </dl>
           </details>
           <details class="question">
             <summary>Proč je střed posunutý vůči výchozímu bodu?</summary>
-            <p>Ruka začíná na obvodu. Posuneme-li střed o jeden poloměr proti směru <var>u</var>, vyjde <var>p</var>(0) právě ve výchozím bodě <var>p</var><sub>0</sub>.</p>
+            <p>Ruka začíná na obvodu. Posuneme-li střed o jeden poloměr proti směru <var class="vector">u</var>, vyjde <span class="inline-math"><var class="vector">p</var>(0)</span> právě ve výchozím bodě <span class="inline-math"><var class="vector">p</var><sub>0</sub></span>.</p>
           </details>
         </article>
         <div class="lab" data-lab="circle"></div>
@@ -210,7 +220,7 @@
         </article>
         <figure class="photo sequence">
           <ol>
-            <li>Odečtěte plánovanou polohu ruky <span class="inline-math">p(t)</span> v čase <span class="inline-math">t</span>.</li>
+            <li>Odečtěte plánovanou polohu ruky <span class="inline-math"><var class="vector">p</var>(<var>t</var>)</span> v čase <var>t</var>.</li>
             <li>Pomocí inverzní kinematiky určete cíle kloubů.</li>
             <li>Proveďte kroky simulace a změřte polohu ruky.</li>
             <li>V určeném čase zadejte další cíl.</li>
@@ -267,9 +277,9 @@ client.<span class="function">wait_motion_done</span>()</code></pre>
         </article>
         <figure class="photo sequence">
           <ol>
-            <li><b><var>C⁰</var> · Poloha</b><br>Nový plán začíná na stejném místě.</li>
-            <li><b><var>C¹</var> · Poloha a rychlost</b><br>Při přepnutí zůstane stejný směr i velikost rychlosti.</li>
-            <li><b><var>C²</var> · Poloha, rychlost a zrychlení</b><br>Zůstane stejná i změna rychlosti za jednotku času.</li>
+            <li><b><var>C</var><sup>0</sup> · Poloha</b><br>Nový plán začíná na stejném místě.</li>
+            <li><b><var>C</var><sup>1</sup> · Poloha a rychlost</b><br>Při přepnutí zůstane stejný směr i velikost rychlosti.</li>
+            <li><b><var>C</var><sup>2</sup> · Poloha, rychlost a zrychlení</b><br>Zůstane stejná i změna rychlosti za jednotku času.</li>
           </ol>
           <figcaption>Každá úroveň zachovává při přepnutí víc vlastností pohybu</figcaption>
         </figure>

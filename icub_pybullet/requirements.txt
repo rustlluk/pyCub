@@ -3,7 +3,6 @@ open3d>=0.19.0
 scipy
 pybullet; sys_platform != "darwin"
 pybullet-arm64==3.2.8; sys_platform == "darwin"
-roboticstoolbox-python>=1.4.0
 opencv-python
 psutil
 transforms3d

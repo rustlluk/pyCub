@@ -8,7 +8,7 @@ Run from repository root:
 import os
 import sys
 from pathlib import Path
-from PyInstaller.utils.hooks import collect_all, collect_submodules, copy_metadata
+from PyInstaller.utils.hooks import collect_all, collect_submodules
 
 SPEC_DIR = os.path.dirname(os.path.abspath(SPEC))
 REPO_ROOT = os.path.abspath(os.path.join(SPEC_DIR, ".."))
@@ -90,32 +90,6 @@ for pkg in ("open3d", "pip"):
     except Exception:
         pass
 
-# roboticstoolbox only needs its Python/C-extension modules for compute_jacobian();
-# skip rtbdata/robot_descriptions/cpp-extensions (~157 MB of unused meshes, models, headers).
-try:
-    datas += copy_metadata("xacrodoc")
-except Exception:
-    pass
-
-for pkg in ("spatialmath", "spatialgeometry", "xacrodoc"):
-    try:
-        hiddenimports += collect_submodules(pkg)
-    except Exception:
-        pass
-
-try:
-    hiddenimports += collect_submodules(
-        "roboticstoolbox",
-        filter=lambda name: not name.startswith((
-            "roboticstoolbox.blocks",
-            "roboticstoolbox.demo",
-            "roboticstoolbox.backends.swift",
-            "roboticstoolbox.backends.PyPlot",
-        )),
-    )
-except Exception:
-    pass
-
 hiddenimports += collect_submodules("OpenGL.platform")
 
 if sys.platform == "win32":
@@ -148,12 +122,6 @@ a = Analysis(
         "nvidia",
         "tensorflow",
         "tensorboard",
-        "rtbdata",
-        "robot_descriptions",
-        "roboticstoolbox.blocks",
-        "roboticstoolbox.demo",
-        "roboticstoolbox.backends.swift",
-        "roboticstoolbox.backends.PyPlot",
     ],
     noarchive=False,
 )

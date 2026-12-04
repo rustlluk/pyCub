@@ -71,21 +71,30 @@
         <article>
           <span class="topic">Coulombovo tření</span>
           <h1 id="title-2">Kdy kontakt neproklouzne</h1>
-          <div class="equation">‖<b>f</b><sub>t</sub>‖ ≤ μ f<sub>n</sub> &nbsp; · &nbsp; f<sub>n</sub> ≥ 0 &nbsp; · &nbsp; θ = arctan μ</div>
-          <p>Normálová síla <span class="inline-math"><i>f</i><sub>n</sub></span> tlačí dovnitř. Tečná síla <span class="inline-math"><b>f</b><sub>t</sub></span> působí podél povrchu. Součinitel statického tření <span class="inline-math">μ</span> určuje poloviční úhel kužele <span class="inline-math">θ</span>. Požadovanou sílu mimo kužel kontakt bez prokluzu neudrží.</p>
+          <div class="equation">
+            <math display="block">
+              <mo>‖</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>t</mi></msub><mo>‖</mo>
+              <mo>≤</mo><mi>μ</mi><msub><mi>f</mi><mi>n</mi></msub><mo>,</mo>
+              <mspace width=".5em"/><msub><mi>f</mi><mi>n</mi></msub><mo>≥</mo><mn>0</mn>
+            </math>
+            <math display="block">
+              <mi>θ</mi><mo>=</mo><mi>arctan</mi><mspace width=".16em"/><mi>μ</mi>
+            </math>
+          </div>
+          <p>Normálová síla <span class="inline-math"><var>f</var><sub><var>n</var></sub></span> tlačí dovnitř. Tečná síla <span class="inline-math"><var class="vector">f</var><sub><var>t</var></sub></span> působí podél povrchu. Součinitel statického tření <span class="inline-math"><var>μ</var></span> určuje poloviční úhel kužele <span class="inline-math"><var>θ</var></span>. Požadovanou sílu mimo kužel kontakt bez prokluzu neudrží.</p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>fₙ, fₜ</dt>
+              <dt><span class="inline-math"><var>f</var><sub><var>n</var></sub>, <var class="vector">f</var><sub><var>t</var></sub></span></dt>
               <dd>Velikost síly kolmo dovnitř a vektor tečné síly v kontaktu, v newtonech. Značka ‖…‖ udává délku vektoru.</dd>
-              <dt>μ, θ</dt>
+              <dt><span class="inline-math"><var>μ</var>, <var>θ</var></span></dt>
               <dd>Bezrozměrný součinitel statického tření a úhel mezi normálou a okrajem kužele. Arkustangens je úhel, jehož tangens je μ.</dd>
               <dt>Třecí kužel</dt>
               <dd>Množina sil, které může prst přenést bez prokluzu. Silnější sevření dovolí větší sílu podél povrchu.</dd>
             </dl>
           </details>
           <details class="question">
-            <summary>Snižujte <span class="inline-math">μ</span> při stejném sevření. Co se změní?</summary>
+            <summary>Snižujte <span class="inline-math"><var>μ</var></span> při stejném sevření. Co se změní?</summary>
             <p>Třecí kužely se zúží. Jakmile síly potřebné k udržení předmětu leží mimo kužely, úchop proklouzne.</p>
           </details>
         </article>
@@ -96,21 +105,25 @@
         <article>
           <span class="topic">Zvedání proti gravitaci</span>
           <h1 id="title-3">Silnější sevření umožní větší tření</h1>
-          <div class="equation">2 μ f<sub>n</sub> ≥ mg</div>
-          <p>V tomto statickém příkladu nesou dva protilehlé bodové kontakty ve stejné výšce tíhu napůl. Každý potřebuje tečnou sílu <span class="inline-math"><i>mg</i>/2</span> směrem vzhůru. Vodorovné tlaky se vyruší.</p>
+          <div class="equation">
+            <math display="block">
+              <mn>2</mn><mi>μ</mi><msub><mi>f</mi><mi>n</mi></msub><mo>≥</mo><mi>m</mi><mi>g</mi>
+            </math>
+          </div>
+          <p>V tomto statickém příkladu nesou dva protilehlé bodové kontakty ve stejné výšce tíhu napůl. Každý potřebuje tečnou sílu <span class="inline-math"><var>m</var><var>g</var>/2</span> směrem vzhůru. Vodorovné tlaky se vyruší.</p>
           <p>Silnější sevření zvyšuje dostupnou tečnou sílu v kontaktu. Ve cvičení 5 při pomalém zvedání lépe poznáte, zda míček prokluzuje, nebo zda ho prsty odstrčily už při sevření.</p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>fₙ, μ</dt>
-              <dd>Síla sevření na jeden prst v newtonech a součinitel statického tření. Každý prst přenese tečnou sílu nejvýše μfₙ.</dd>
-              <dt>m, g, mg</dt>
-              <dd>Hmotnost v kilogramech, tíhové zrychlení (asi 9,81 m/s²) a tíha v newtonech.</dd>
+              <dt><span class="inline-math"><var>f</var><sub><var>n</var></sub>, <var>μ</var></span></dt>
+              <dd>Síla sevření na jeden prst v newtonech a součinitel statického tření. Každý prst přenese tečnou sílu nejvýše <var>μ</var><var>f</var><sub><var>n</var></sub>.</dd>
+              <dt><span class="inline-math"><var>m</var>, <var>g</var>, <var>m</var><var>g</var></span></dt>
+              <dd>Hmotnost v kilogramech, tíhové zrychlení (asi 9,81 m/s<sup>2</sup>) a tíha v newtonech.</dd>
             </dl>
           </details>
           <details class="question">
-            <summary>Nastavte <span class="inline-math">μ</span> na 0,25. Jakou silou musí každý prst svírat předmět o hmotnosti 0,10 kg?</summary>
-            <p>Přibližně 1,96 N na prst. Každý kontakt nese polovinu tíhy, takže minimální normálová síla je <span class="inline-math">mg/(2μ)</span>.</p>
+            <summary>Nastavte <span class="inline-math"><var>μ</var></span> na 0,25. Jakou silou musí každý prst svírat předmět o hmotnosti 0,10 kg?</summary>
+            <p>Přibližně 1,96 N na prst. Každý kontakt nese polovinu tíhy, takže minimální normálová síla je <span class="inline-math"><var>m</var><var>g</var>/(2<var>μ</var>)</span>.</p>
           </details>
         </article>
         <div class="lab" data-lab="friction"></div>
@@ -120,15 +133,21 @@
         <article>
           <span class="topic">Síly a momenty v kontaktu</span>
           <h1 id="title-4">Započítejte rameno síly</h1>
-          <div class="equation"><b>w</b><sub>i</sub> = (<b>f</b><sub>i</sub>, <b>r</b><sub>i</sub> × <b>f</b><sub>i</sub>)</div>
-          <p>Vektor „wrench“ sdružuje sílu (N) a moment síly (N·m). <b>r</b><sub>i</sub> vede od zvoleného počátku předmětu ke kontaktu <i>i</i>. Před sčítáním vyjádřete všechny síly i momenty ve společné soustavě.</p>
+          <div class="equation">
+            <math display="block">
+              <msub><mi class="vector" mathvariant="normal">w</mi><mi>i</mi></msub><mo>=</mo>
+              <mo>(</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>i</mi></msub><mo>,</mo><msub><mi class="vector" mathvariant="normal">r</mi><mi>i</mi></msub>
+              <mo>×</mo><msub><mi class="vector" mathvariant="normal">f</mi><mi>i</mi></msub><mo>)</mo>
+            </math>
+          </div>
+          <p>Vektor „wrench“ sdružuje sílu (N) a moment síly (N·m). <var class="vector">r</var><sub><var>i</var></sub> vede od zvoleného počátku předmětu ke kontaktu <var>i</var>. Před sčítáním vyjádřete všechny síly i momenty ve společné soustavě.</p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>i, wᵢ</dt>
+              <dt><span class="inline-math"><var>i</var>, <var class="vector">w</var><sub><var>i</var></sub></span></dt>
               <dd>Index kontaktu a vektor síly a momentu tohoto kontaktu.</dd>
-              <dt>fᵢ, rᵢ</dt>
-              <dd>Síla v kontaktu a vektor od zvoleného počátku ke kontaktu. Vektorový součin rᵢ × fᵢ udává moment vůči tomuto počátku.</dd>
+              <dt><span class="inline-math"><var class="vector">f</var><sub><var>i</var></sub>, <var class="vector">r</var><sub><var>i</var></sub></span></dt>
+              <dd>Síla v kontaktu a vektor od zvoleného počátku ke kontaktu. Vektorový součin <var class="vector">r</var><sub><var>i</var></sub> × <var class="vector">f</var><sub><var>i</var></sub> udává moment vůči tomuto počátku.</dd>
             </dl>
           </details>
           <p>Ve statické rovnováze součet sil a momentů kontaktů vyrovnává vnější zatížení. Při zvedání působíte vzhůru proti tíze a potřebujete také vyrovnávat momenty od nesouměrných kontaktů nebo vnějších poruch.</p>
@@ -152,17 +171,17 @@
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>Fₓ, Fᵧ</dt>
+              <dt><span class="inline-math"><var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub></span></dt>
               <dd>Výsledná vodorovná a svislá síla v newtonech. V diagramu je vodorovná složka nulová.</dd>
-              <dt>τ/R</dt>
-              <dd>Krouticí moment τ dělený vzdáleností R kontaktu od středu. Obě osy grafu tak mají jednotku newton.</dd>
-              <dt>μ</dt>
-              <dd>Součinitel statického tření. Větší μ umožní při stejném sevření větší tečnou sílu v kontaktu.</dd>
+              <dt><span class="inline-math"><var>τ</var>/<var>R</var></span></dt>
+              <dd>Krouticí moment τ dělený vzdáleností <var>R</var> kontaktu od středu. Obě osy grafu tak mají jednotku newton.</dd>
+              <dt><span class="inline-math"><var>μ</var></span></dt>
+              <dd>Součinitel statického tření. Větší <var>μ</var> umožní při stejném sevření větší tečnou sílu v kontaktu.</dd>
               <dt>Konvexní obal</dt>
               <dd>Nejmenší konvexní oblast obsahující dané body včetně nuly. Zahrnuje kombinace dostupných sil v kontaktech.</dd>
             </dl>
           </details>
-          <aside>Řez modeluje dva protilehlé kontakty ve vzdálenosti <span class="inline-math">R</span> od středu. Nastavte nulový moment, pak ho zvyšte a sledujte, kolik síly vzhůru zbývá.</aside>
+          <aside>Řez modeluje dva protilehlé kontakty ve vzdálenosti <var>R</var> od středu. Nastavte nulový moment, pak ho zvyšte a sledujte, kolik síly vzhůru zbývá.</aside>
         </article>
         <div class="lab" data-lab="wrench"></div>
       </section>
@@ -171,18 +190,18 @@
         <article>
           <span class="topic">Kvalita úchopu</span>
           <h1 id="title-6">Jakému zatížení úchop odolá?</h1>
-          <p>Silový uzávěr znamená, že úchop odolá síle i momentu v každém směru. Dva tvrdé bodové kontakty nevyrovnají moment kolem své spojnice. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/">Modern Robotics §12.2.3</a></p>
-          <p>Ferrariho–Cannyho <span class="inline-math">ε</span> měří rezervu v nejméně odolném směru. Čím větší koule se vejde kolem nuly v prostoru sil a momentů, tím větší je rezerva. <a href="https://doi.org/10.1109/ROBOT.1992.219918">Ferrari &amp; Canny (1992)</a></p>
+          <p>Silový uzávěr znamená, že úchop odolá síle i momentu v každém směru. Dva tvrdé bodové kontakty nevyrovnají moment kolem své spojnice. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/" target="_blank" rel="noopener">Modern Robotics §12.2.3</a></p>
+          <p>Ferrariho–Cannyho <var>ε</var> měří rezervu v nejméně odolném směru. Čím větší koule se vejde kolem nuly v prostoru sil a momentů, tím větší je rezerva. <a href="https://doi.org/10.1109/ROBOT.1992.219918" target="_blank" rel="noopener">Ferrari &amp; Canny (1992)</a></p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>Fₓ, Fᵧ</dt>
+              <dt><span class="inline-math"><var>F</var><sub><var>x</var></sub>, <var>F</var><sub><var>y</var></sub></span></dt>
               <dd>Výsledná vodorovná a svislá síla v newtonech. V diagramu je vodorovná složka nulová.</dd>
-              <dt>τ/R</dt>
-              <dd>Krouticí moment τ dělený vzdáleností R kontaktu od středu. Obě osy grafu tak mají jednotku newton.</dd>
-              <dt>μ</dt>
-              <dd>Součinitel statického tření. Větší μ umožní při stejném sevření větší tečnou sílu v kontaktu.</dd>
-              <dt>ε v celém GWS</dt>
+              <dt><span class="inline-math"><var>τ</var>/<var>R</var></span></dt>
+              <dd>Krouticí moment τ dělený vzdáleností <var>R</var> kontaktu od středu. Obě osy grafu tak mají jednotku newton.</dd>
+              <dt><span class="inline-math"><var>μ</var></span></dt>
+              <dd>Součinitel statického tření. Větší <var>μ</var> umožní při stejném sevření větší tečnou sílu v kontaktu.</dd>
+              <dt><var>ε</var> v celém GWS</dt>
               <dd>Poloměr největší koule se středem v nule v celém prostoru sil a momentů úchopu. Pro srovnání použijte stejnou normu, limit sil i měřítko momentu. Silový uzávěr vyžaduje kladný poloměr.</dd>
             </dl>
           </details>
@@ -195,14 +214,20 @@
         <article>
           <span class="topic">Eigengraspy</span>
           <h1 id="title-7">Mnoho kloubů, několik parametrů</h1>
-          <div class="equation"><b>q</b> = <b>q</b><sub>0</sub> + E<b>a</b></div>
-          <p>Každý sloupec <span class="inline-math">E</span> popisuje jeden společný pohyb prstů. S několika koeficienty <span class="inline-math">a</span> je plánování jednodušší a výběr poloh menší. <a href="https://doi.org/10.1177/0278364909105606">Ciocarlie &amp; Allen (2009)</a></p>
+          <div class="equation">
+            <math display="block">
+              <mi class="vector" mathvariant="normal">q</mi><mo>=</mo>
+              <msub><mi class="vector" mathvariant="normal">q</mi><mn>0</mn></msub>
+              <mo>+</mo><mi>E</mi><mi class="vector" mathvariant="normal">a</mi>
+            </math>
+          </div>
+          <p>Každý sloupec <var>E</var> popisuje jeden společný pohyb prstů. S několika koeficienty <var class="vector">a</var> je plánování jednodušší a výběr poloh menší. <a href="https://doi.org/10.1177/0278364909105606" target="_blank" rel="noopener">Ciocarlie &amp; Allen (2009)</a></p>
           <details class="definitions">
             <summary>Pojmy a značení</summary>
             <dl>
-              <dt>q, q₀</dt>
+              <dt><span class="inline-math"><var class="vector">q</var>, <var class="vector">q</var><sub>0</sub></span></dt>
               <dd>Úhly kloubů prstů při zvoleném úchopu a ve výchozí konfiguraci.</dd>
-              <dt>E, a</dt>
+              <dt><span class="inline-math"><var>E</var>, <var class="vector">a</var></span></dt>
               <dd>Matice směrů změny konfigurace (eigengraspů) a koeficienty, které určují posun v každém směru.</dd>
               <dt>PCA</dt>
               <dd>Analýza hlavních komponent hledá hlavní směry změn mezi vzorovými polohami. Ty lze použít jako sloupce matice E.</dd>
@@ -219,7 +244,7 @@
           <span class="topic">Cvičení 5 · RGB</span>
           <h1 id="title-8">Najděte míček v obraze</h1>
           <p>Doplňte <code>Grasper.find_the_ball()</code>. Konfigurace otevře <code>l_eye</code>. Načtěte <code>self.get_rgb()</code> a najděte kompaktní zelenou oblast. Kvůli osvětlení použijte toleranci barev.</p>
-          <p>Vraťte střed vybrané oblasti jako <code>(u, v)</code> v pixelech. Souřadnice <i>u</i> je sloupec, <i>v</i> je řádek. Pro přístup k hloubce použijte <code>depth[v, u]</code> s platnými celočíselnými indexy.</p>
+          <p>Vraťte střed vybrané oblasti jako <code>(u, v)</code> v pixelech. Souřadnice <var>u</var> je sloupec, <var>v</var> je řádek. Pro přístup k hloubce použijte <code>depth[v, u]</code> s platnými celočíselnými indexy.</p>
           <details class="question">
             <summary>Ze kterých pixelů určíte střed?</summary>
             <p>Použijte souvislou zelenou oblast na desce stolu. Její střed určuje pixel pro odečet hloubky.</p>
@@ -235,7 +260,7 @@
         <article>
           <span class="topic">Cvičení 5 · Hloubka</span>
           <h1 id="title-9">Najděte bod ve světové soustavě</h1>
-          <p>V <code>Grasper.grasp(center)</code> použijte odpovídající snímek z <code>self.get_depth()</code>. Původní hodnotu hloubkového bufferu <code>d</code> (0–1) a sloupec a řádek pixelu <code>u, v</code> předejte do <code>self.get_3d_point(u, v, d)</code>, která ji s pixelem převede na světové souřadnice. <a href="https://www.open3d.org/docs/release/python_api/open3d.visualization.rendering.Scene.html#open3d.visualization.rendering.Scene.render_to_depth_image">Open3D</a></p>
+          <p>V <code>Grasper.grasp(center)</code> použijte odpovídající snímek z <code>self.get_depth()</code>. Původní hodnotu hloubkového bufferu <code>d</code> (0–1) a sloupec a řádek pixelu <code>u, v</code> předejte do <code>self.get_3d_point(u, v, d)</code>, která ji s pixelem převede na světové souřadnice. <a href="https://www.open3d.org/docs/release/python_api/open3d.visualization.rendering.Scene.html#open3d.visualization.rendering.Scene.render_to_depth_image" target="_blank" rel="noopener">Open3D</a></p>
           <p>Paprsek protne viditelný povrch před středem. Pro paprsek procházející středem koule přičtěte jeden poloměr (0,025 m) v jednotkovém směru od zornice k povrchu. Při nepřesné poloze pixelu středu jde o aproximaci.</p>
         </article>
         <figure class="photo sequence">

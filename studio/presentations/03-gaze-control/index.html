@@ -65,8 +65,8 @@
           </details>
         </article>
         <figure class="photo">
-          <img src="assets/shared-attention.webp" alt="Two friends look down at a red ball between them">
-          <figcaption>Both friends are looking at the same target.</figcaption>
+          <img src="assets/shared-attention.webp" alt="iCub and a person tilt their heads toward a red ball on the table between them.">
+          <figcaption>pyCub simulator · iCub and its teammate look at the same ball.</figcaption>
         </figure>
       </section>
 
@@ -87,21 +87,27 @@
         <article>
           <span class="topic">Current and desired directions</span>
           <h1 id="title-3">Measure the gap between two rays</h1>
-          <p>Both inputs are vectors of length 1 in the simulator’s fixed coordinate frame. <code>head_direction</code> (<var>g</var>) is the head’s local <var class="axis">z</var>-axis rotated into the world. <code>head_ball_direction</code> (<var>b</var>) points from the head to the ball.</p>
-          <div class="equation">θ = atan2(‖<b>g</b> × <b>b</b>‖, <b>g</b> · <b>b</b>)</div>
-          <p>The cross-product norm gives <span class="inline-math">sin θ</span> and the dot product gives <span class="inline-math">cos θ</span>. Together they give the opening angle in radians.</p>
+          <p>Both inputs are vectors of length 1 in the simulator’s fixed coordinate frame. <code>head_direction</code> (<var class="vector">g</var>) is the head’s local <var class="axis">z</var>-axis rotated into the world. <code>head_ball_direction</code> (<var class="vector">b</var>) points from the head to the ball.</p>
+          <div class="equation">
+            <math display="block">
+              <mi>θ</mi><mo>=</mo><mi>atan2</mi><mo>(</mo>
+              <mo>‖</mo><mi class="vector" mathvariant="normal">g</mi><mo>×</mo><mi class="vector" mathvariant="normal">b</mi><mo>‖</mo><mo>,</mo>
+              <mi class="vector" mathvariant="normal">g</mi><mo>⋅</mo><mi class="vector" mathvariant="normal">b</mi><mo>)</mo>
+            </math>
+          </div>
+          <p>The cross-product norm gives <span class="inline-math">sin <var>θ</var></span> and the dot product gives <span class="inline-math">cos <var>θ</var></span>. Together they give the opening angle in radians.</p>
           <details class="definitions">
             <summary>Terms and notation</summary>
             <dl>
-              <dt>g, b</dt>
+              <dt><span class="inline-math"><var class="vector">g</var>, <var class="vector">b</var></span></dt>
               <dd>Unit vectors pointing along the gaze and from the head to the ball, respectively.</dd>
-              <dt>θ</dt>
-              <dd>Unsigned angle between the rays, from 0 to π radians (180°).</dd>
-              <dt>×, ‖…‖</dt>
+              <dt><span class="inline-math"><var>θ</var></span></dt>
+              <dd>Unsigned angle between the rays, from 0 to <var>π</var> radians (180°).</dd>
+              <dt><span class="inline-math">×, ‖…‖</span></dt>
               <dd>Cross product, then vector length. For these unit vectors the result is 0 for aligned rays and 1 for perpendicular rays.</dd>
-              <dt>·</dt>
+              <dt><span class="inline-math">⋅</span></dt>
               <dd>Dot product. It is positive for acute angles, zero at a right angle, and negative for obtuse angles.</dd>
-              <dt>atan2(y, x)</dt>
+              <dt><span class="inline-math">atan2(<var>y</var>, <var>x</var>)</span></dt>
               <dd>Recovers the angle from its sine and cosine, using the sign of each.</dd>
             </dl>
           </details>

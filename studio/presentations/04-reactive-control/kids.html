@@ -46,7 +46,7 @@
             <source src="assets/exercise-4.webm" type="video/webm">
             <source src="assets/exercise-4.mp4" type="video/mp4">
           </video>
-          <figcaption>Studio viewport · Four runs in order. A ball falls toward the leg, then the arm. The last two runs combine the leg with one arm and then both arms.</figcaption>
+          <figcaption>Studio viewport · 0.625× playback. Four runs in order. A ball falls toward the leg, then the arm. The last two runs combine the leg with one arm and then both arms.</figcaption>
         </figure>
       </section>
 
@@ -101,16 +101,13 @@
         <article>
           <span class="topic">Why robots use skin</span>
           <h1 id="title-4">What if the robot can’t see the bump?</h1>
-          <p>Just like you, a robot can touch something that it can’t see. Sensors on its arms or body can tell it where it bumped into something.</p>
-          <aside>Look at the shelf example. Where would you put a sensor to help the robot notice the bump?</aside>
+          <p>iCub reaches for the cup and bumps the shelf with its forearm. Sensors in its skin can tell where it touched the shelf.</p>
+          <p>A robot can also feel around with its arm to find things in the dark.</p>
+          <aside>Find the red dots. What’s between them and iCub’s eyes?</aside>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li>The robot reaches for a cup on a shelf.</li>
-            <li>Its forearm touches the shelf edge outside the camera’s view.</li>
-            <li>The forearm sensors report where it touched. The robot can stop and try a different path.</li>
-          </ol>
-          <figcaption>Reaching into a shelf</figcaption>
+        <figure class="photo">
+          <img src="assets/shelf-contact.jpg" alt="iCub reaches for an orange cup. Red dots beneath its forearm mark where it touches the shelf edge.">
+          <figcaption>pyCub simulator · The red dots show where iCub felt the shelf.</figcaption>
         </figure>
       </section>
 
@@ -132,15 +129,19 @@
           <span class="topic">People and robots</span>
           <h1 id="title-6">Can you guide a robot by touch?</h1>
           <p>If a robot is set up to follow your touch, its skin tells it where you are pressing. It can use that signal to move its arm while you work together.</p>
+          <p>You can play games with a robot, too. In a card game, iCub can move its arm out of the way when the other player reaches across the table.</p>
           <aside>Imagine the robot is helping you hang a poster. How could you show it where to put its hand?</aside>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li>A person touches the robot’s arm to guide its hand to the right spot.</li>
-            <li>The robot keeps its hand against the poster while the person fastens it.</li>
-          </ol>
-          <figcaption>Helping a person hang a poster</figcaption>
-        </figure>
+        <div class="guidance-scenes">
+          <figure class="photo">
+            <img src="assets/touch-guidance.jpg" alt="A person touches iCub’s forearm. The sensors under their fingers light up red.">
+            <figcaption>In the simulator, a person guides iCub’s arm by touch.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/holding-poster.jpg" alt="iCub presses one hand against a poster while the person applies tape to its top edge.">
+            <figcaption>iCub holds the poster against the wall while the person tapes it up.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="slide" id="slide-8" aria-labelledby="title-7">

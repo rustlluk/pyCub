@@ -67,7 +67,7 @@ On first launch, `pyCub Studio` creates a writable workspace in `~/Documents/pyC
 - `extra_packages/` — Automatically added to `sys.path` in simulation and script workers for third-party libraries not bundled in the installer.
 - `scripts/`, `projects/`, `exercises/`, `examples/`, `images/` — Saved Python scripts, Scratch `.pycub_blocks` projects, unpacked course exercises, and exported RGB/Depth screenshots.
 
-**External scripts & packages without system Python:** Scripts in Mode 4 or `--run-script` run in an isolated worker using Studio's bundled Python runtime (`pybullet`, `numpy`, `scipy`, `open3d`, `roboticstoolbox`, `spatialmath`, `matplotlib`, etc.). Click **Packages / Python** in the top bar to install PyPI packages into `extra_packages/`, attach `site-packages` from an existing virtual environment, or select an external Python executable for Mode 4 scripts.
+**External scripts & packages without system Python:** Scripts in Mode 4 or `--run-script` run in an isolated worker using Studio's bundled Python runtime (`pybullet`, `numpy`, `scipy`, `open3d`, `matplotlib`, etc.). Click **Packages / Python** in the top bar to install PyPI packages into `extra_packages/`, attach `site-packages` from an existing virtual environment, or select an external Python executable for Mode 4 scripts.
 
 ---
 

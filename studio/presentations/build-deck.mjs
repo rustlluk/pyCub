@@ -40,7 +40,12 @@ export function pythonBlock(source) {
 
 export const axis = name => `<var class="axis">${name}</var>`;
 export const inlineMath = expression => `<span class="inline-math">${expression}</span>`;
-export const equation = expression => `<div class="equation">${expression}</div>`;
+export const externalLink = (label, url) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
+export const equation = (...rows) => `<div class="equation">
+${rows.map(row => `  <math display="block">
+${indent(row.trim(), 4)}
+  </math>`).join('\n')}
+</div>`;
 export const definitions = (lang, entries) => `<details class="definitions">
   <summary>${lang === 'cs' ? 'Pojmy a značení' : 'Terms and notation'}</summary>
   <dl>
@@ -48,9 +53,9 @@ ${entries.map(([label, explanation]) => `    <dt>${label}</dt>
     <dd>${explanation}</dd>`).join('\n')}
   </dl>
 </details>`;
-export const question = (text, answer) => `<details class="question">
+export const question = (text, answer, ...blocks) => `<details class="question">
   <summary>${text}</summary>
-  <p>${answer}</p>
+  <p>${answer}</p>${blocks.map(block => '\n' + indent(block, 2)).join('')}
 </details>`;
 export const steps = (items, caption) => `<figure class="photo sequence">
   <ol>

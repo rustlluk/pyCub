@@ -185,12 +185,12 @@ to connect to the best available instance.</p>
 <dl class="py data">
 <dt class="sig sig-object py" id="kid_ui_landing.PAGE">
 <span class="sig-prename descclassname"><span class="pre">kid_ui_landing.</span></span><span class="sig-name descname"><span class="pre">PAGE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Multiline-String</span></em><a class="headerlink" href="#kid_ui_landing.PAGE" title="Link to this definition"></a></dt>
-<dd><details><summary>Show Value</summary><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;&lt;!doctype html&gt;</span>
-<span class="sd">&lt;html lang=&quot;cs&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</span>
+<dd><details><summary>Show Value</summary><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""&lt;!doctype html&gt;</span>
+<span class="sd">&lt;html lang="cs"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</span>
 <span class="sd">&lt;title&gt;pyCub – Výběr robota&lt;/title&gt;</span>
 <span class="sd">&lt;style&gt;</span>
 <span class="sd">  * { box-sizing: border-box; }</span>
-<span class="sd">  body { font-family: &quot;Comic Sans MS&quot;, &quot;Trebuchet MS&quot;, sans-serif; background: #eef6ff; margin: 0; padding: 14px; }</span>
+<span class="sd">  body { font-family: "Comic Sans MS", "Trebuchet MS", sans-serif; background: #eef6ff; margin: 0; padding: 14px; }</span>
 <span class="sd">  #container { max-width: 960px; margin: 0 auto; }</span>
 <span class="sd">  h1 { color: #1b4f8a; margin: 0; font-size: 1.5em; }</span>
 <span class="sd">  h2 { color: #1b4f8a; margin: 0 0 10px; font-size: 1.15em; }</span>
@@ -226,119 +226,119 @@ to connect to the best available instance.</p>
 <span class="sd">  .users-pill.occupied { background: #fff3cd; color: #856404; }</span>
 <span class="sd">  .connect-btn { width: 100%; margin-top: 4px; font-weight: bold; }</span>
 <span class="sd">&lt;/style&gt;&lt;/head&gt;&lt;body&gt;</span>
-<span class="sd">&lt;div id=&quot;container&quot;&gt;</span>
-<span class="sd">  &lt;div id=&quot;heading&quot;&gt;</span>
-<span class="sd">    &lt;h1 data-i18n=&quot;heading&quot;&gt;&lt;/h1&gt;</span>
-<span class="sd">    &lt;button id=&quot;language&quot; onclick=&quot;toggleLanguage()&quot;&gt;&lt;/button&gt;</span>
+<span class="sd">&lt;div id="container"&gt;</span>
+<span class="sd">  &lt;div id="heading"&gt;</span>
+<span class="sd">    &lt;h1 data-i18n="heading"&gt;&lt;/h1&gt;</span>
+<span class="sd">    &lt;button id="language" onclick="toggleLanguage()"&gt;&lt;/button&gt;</span>
 <span class="sd">  &lt;/div&gt;</span>
 
-<span class="sd">  &lt;section id=&quot;auto-box&quot;&gt;</span>
-<span class="sd">    &lt;div id=&quot;auto-info&quot;&gt;</span>
-<span class="sd">      &lt;h2 data-i18n=&quot;autoTitle&quot; style=&quot;margin-bottom:2px&quot;&gt;&lt;/h2&gt;</span>
-<span class="sd">      &lt;div id=&quot;auto-hint&quot;&gt;…&lt;/div&gt;</span>
+<span class="sd">  &lt;section id="auto-box"&gt;</span>
+<span class="sd">    &lt;div id="auto-info"&gt;</span>
+<span class="sd">      &lt;h2 data-i18n="autoTitle" style="margin-bottom:2px"&gt;&lt;/h2&gt;</span>
+<span class="sd">      &lt;div id="auto-hint"&gt;…&lt;/div&gt;</span>
 <span class="sd">    &lt;/div&gt;</span>
-<span class="sd">    &lt;button id=&quot;auto-btn&quot; data-i18n=&quot;autoConnect&quot; onclick=&quot;autoConnect()&quot; disabled&gt;&lt;/button&gt;</span>
+<span class="sd">    &lt;button id="auto-btn" data-i18n="autoConnect" onclick="autoConnect()" disabled&gt;&lt;/button&gt;</span>
 <span class="sd">  &lt;/section&gt;</span>
 
 <span class="sd">  &lt;section&gt;</span>
-<span class="sd">    &lt;h2 data-i18n=&quot;instancesTitle&quot;&gt;&lt;/h2&gt;</span>
-<span class="sd">    &lt;div id=&quot;instances&quot;&gt;&lt;/div&gt;</span>
+<span class="sd">    &lt;h2 data-i18n="instancesTitle"&gt;&lt;/h2&gt;</span>
+<span class="sd">    &lt;div id="instances"&gt;&lt;/div&gt;</span>
 <span class="sd">  &lt;/section&gt;</span>
 <span class="sd">&lt;/div&gt;</span>
 <span class="sd">&lt;script&gt;</span>
 <span class="sd">const TEXT = {</span>
 <span class="sd">  cs: {</span>
-<span class="sd">    pageTitle: &quot;pyCub – Výběr robota&quot;,</span>
-<span class="sd">    heading: &quot;🤖 pyCub – Výběr robota&quot;,</span>
-<span class="sd">    switchLanguage: &quot;English&quot;,</span>
-<span class="sd">    autoTitle: &quot;🚀 Rychlé připojení&quot;,</span>
-<span class="sd">    autoConnect: &quot;🚀 Automaticky připojit&quot;,</span>
-<span class="sd">    autoBest: &quot;Doporučená instance:&quot;,</span>
-<span class="sd">    autoWaiting: &quot;⏳ Spouštím instance, chvilku strpení…&quot;,</span>
-<span class="sd">    instancesTitle: &quot;🖥️ Běžící instance&quot;,</span>
-<span class="sd">    instanceName: &quot;Instance&quot;,</span>
-<span class="sd">    bestBadge: &quot;⭐ Nejlepší volba&quot;,</span>
-<span class="sd">    addressLabel: &quot;IP a port:&quot;,</span>
-<span class="sd">    usersLabel: &quot;👥 Připojení uživatelé:&quot;,</span>
-<span class="sd">    stateLabel: &quot;Stav:&quot;,</span>
-<span class="sd">    connectBtn: &quot;🔗 Připojit&quot;,</span>
-<span class="sd">    connectingSuffix: &quot;připojování&quot;,</span>
-<span class="sd">    usersCount: n =&gt; n === 1 ? &quot;1 uživatel&quot; : (n &gt;= 2 &amp;&amp; n &lt;= 4 ? n + &quot; uživatelé&quot; : n + &quot; uživatelů&quot;),</span>
+<span class="sd">    pageTitle: "pyCub – Výběr robota",</span>
+<span class="sd">    heading: "🤖 pyCub – Výběr robota",</span>
+<span class="sd">    switchLanguage: "English",</span>
+<span class="sd">    autoTitle: "🚀 Rychlé připojení",</span>
+<span class="sd">    autoConnect: "🚀 Automaticky připojit",</span>
+<span class="sd">    autoBest: "Doporučená instance:",</span>
+<span class="sd">    autoWaiting: "⏳ Spouštím instance, chvilku strpení…",</span>
+<span class="sd">    instancesTitle: "🖥️ Běžící instance",</span>
+<span class="sd">    instanceName: "Instance",</span>
+<span class="sd">    bestBadge: "⭐ Nejlepší volba",</span>
+<span class="sd">    addressLabel: "IP a port:",</span>
+<span class="sd">    usersLabel: "👥 Připojení uživatelé:",</span>
+<span class="sd">    stateLabel: "Stav:",</span>
+<span class="sd">    connectBtn: "🔗 Připojit",</span>
+<span class="sd">    connectingSuffix: "připojování",</span>
+<span class="sd">    usersCount: n =&gt; n === 1 ? "1 uživatel" : (n &gt;= 2 &amp;&amp; n &lt;= 4 ? n + " uživatelé" : n + " uživatelů"),</span>
 <span class="sd">    states: {</span>
-<span class="sd">      ready: &quot;✅ Připraveno&quot;,</span>
-<span class="sd">      busy: &quot;🏃 Robot se hýbe&quot;,</span>
-<span class="sd">      loading: &quot;⏳ Načítání…&quot;,</span>
-<span class="sd">      starting: &quot;⏳ Spouštění…&quot;,</span>
-<span class="sd">      stopped: &quot;⏹️ Zastaveno&quot;,</span>
-<span class="sd">      closed: &quot;🪟 Ukončeno&quot;,</span>
-<span class="sd">      offline: &quot;🔌 Offline&quot;</span>
+<span class="sd">      ready: "✅ Připraveno",</span>
+<span class="sd">      busy: "🏃 Robot se hýbe",</span>
+<span class="sd">      loading: "⏳ Načítání…",</span>
+<span class="sd">      starting: "⏳ Spouštění…",</span>
+<span class="sd">      stopped: "⏹️ Zastaveno",</span>
+<span class="sd">      closed: "🪟 Ukončeno",</span>
+<span class="sd">      offline: "🔌 Offline"</span>
 <span class="sd">    }</span>
 <span class="sd">  },</span>
 <span class="sd">  en: {</span>
-<span class="sd">    pageTitle: &quot;pyCub – Choose a robot&quot;,</span>
-<span class="sd">    heading: &quot;🤖 pyCub – Choose a robot&quot;,</span>
-<span class="sd">    switchLanguage: &quot;Čeština&quot;,</span>
-<span class="sd">    autoTitle: &quot;🚀 Quick connect&quot;,</span>
-<span class="sd">    autoConnect: &quot;🚀 Auto-connect&quot;,</span>
-<span class="sd">    autoBest: &quot;Recommended instance:&quot;,</span>
-<span class="sd">    autoWaiting: &quot;⏳ Starting instances, please wait…&quot;,</span>
-<span class="sd">    instancesTitle: &quot;🖥️ Running instances&quot;,</span>
-<span class="sd">    instanceName: &quot;Instance&quot;,</span>
-<span class="sd">    bestBadge: &quot;⭐ Best choice&quot;,</span>
-<span class="sd">    addressLabel: &quot;IP &amp; port:&quot;,</span>
-<span class="sd">    usersLabel: &quot;👥 Connected users:&quot;,</span>
-<span class="sd">    stateLabel: &quot;Status:&quot;,</span>
-<span class="sd">    connectBtn: &quot;🔗 Connect&quot;,</span>
-<span class="sd">    connectingSuffix: &quot;connecting&quot;,</span>
-<span class="sd">    usersCount: n =&gt; n === 1 ? &quot;1 user&quot; : n + &quot; users&quot;,</span>
+<span class="sd">    pageTitle: "pyCub – Choose a robot",</span>
+<span class="sd">    heading: "🤖 pyCub – Choose a robot",</span>
+<span class="sd">    switchLanguage: "Čeština",</span>
+<span class="sd">    autoTitle: "🚀 Quick connect",</span>
+<span class="sd">    autoConnect: "🚀 Auto-connect",</span>
+<span class="sd">    autoBest: "Recommended instance:",</span>
+<span class="sd">    autoWaiting: "⏳ Starting instances, please wait…",</span>
+<span class="sd">    instancesTitle: "🖥️ Running instances",</span>
+<span class="sd">    instanceName: "Instance",</span>
+<span class="sd">    bestBadge: "⭐ Best choice",</span>
+<span class="sd">    addressLabel: "IP &amp; port:",</span>
+<span class="sd">    usersLabel: "👥 Connected users:",</span>
+<span class="sd">    stateLabel: "Status:",</span>
+<span class="sd">    connectBtn: "🔗 Connect",</span>
+<span class="sd">    connectingSuffix: "connecting",</span>
+<span class="sd">    usersCount: n =&gt; n === 1 ? "1 user" : n + " users",</span>
 <span class="sd">    states: {</span>
-<span class="sd">      ready: &quot;✅ Ready&quot;,</span>
-<span class="sd">      busy: &quot;🏃 Busy&quot;,</span>
-<span class="sd">      loading: &quot;⏳ Loading…&quot;,</span>
-<span class="sd">      starting: &quot;⏳ Starting…&quot;,</span>
-<span class="sd">      stopped: &quot;⏹️ Stopped&quot;,</span>
-<span class="sd">      closed: &quot;🪟 Closed&quot;,</span>
-<span class="sd">      offline: &quot;🔌 Offline&quot;</span>
+<span class="sd">      ready: "✅ Ready",</span>
+<span class="sd">      busy: "🏃 Busy",</span>
+<span class="sd">      loading: "⏳ Loading…",</span>
+<span class="sd">      starting: "⏳ Starting…",</span>
+<span class="sd">      stopped: "⏹️ Stopped",</span>
+<span class="sd">      closed: "🪟 Closed",</span>
+<span class="sd">      offline: "🔌 Offline"</span>
 <span class="sd">    }</span>
 <span class="sd">  }</span>
 <span class="sd">};</span>
 
-<span class="sd">let language = &quot;cs&quot;;</span>
+<span class="sd">let language = "cs";</span>
 <span class="sd">let latestData = null;</span>
 
 <span class="sd">function applyLanguage() {</span>
 <span class="sd">  document.documentElement.lang = language;</span>
 <span class="sd">  document.title = TEXT[language].pageTitle;</span>
-<span class="sd">  for (const el of document.querySelectorAll(&quot;[data-i18n]&quot;))</span>
+<span class="sd">  for (const el of document.querySelectorAll("[data-i18n]"))</span>
 <span class="sd">    el.textContent = TEXT[language][el.dataset.i18n];</span>
-<span class="sd">  document.getElementById(&quot;language&quot;).textContent = TEXT[language].switchLanguage;</span>
+<span class="sd">  document.getElementById("language").textContent = TEXT[language].switchLanguage;</span>
 <span class="sd">  if (latestData) render(latestData);</span>
 <span class="sd">}</span>
 
 <span class="sd">function toggleLanguage() {</span>
-<span class="sd">  language = language === &quot;cs&quot; ? &quot;en&quot; : &quot;cs&quot;;</span>
+<span class="sd">  language = language === "cs" ? "en" : "cs";</span>
 <span class="sd">  applyLanguage();</span>
 <span class="sd">}</span>
 
 <span class="sd">function targetUrl(inst, resId) {</span>
-<span class="sd">  const host = (location.hostname &amp;&amp; location.hostname !== &quot;0.0.0.0&quot;) ? location.hostname : inst.ip;</span>
-<span class="sd">  const base = location.protocol + &quot;//&quot; + host + &quot;:&quot; + inst.port;</span>
-<span class="sd">  return resId ? base + &quot;/?res=&quot; + encodeURIComponent(resId) : base;</span>
+<span class="sd">  const host = (location.hostname &amp;&amp; location.hostname !== "0.0.0.0") ? location.hostname : inst.ip;</span>
+<span class="sd">  const base = location.protocol + "//" + host + ":" + inst.port;</span>
+<span class="sd">  return resId ? base + "/?res=" + encodeURIComponent(resId) : base;</span>
 <span class="sd">}</span>
 
 <span class="sd">function displayAddress(inst) {</span>
 <span class="sd">  const addrs = (inst.addresses &amp;&amp; inst.addresses.length) ? inst.addresses : [inst.ip];</span>
-<span class="sd">  if (location.hostname &amp;&amp; location.hostname !== &quot;localhost&quot; &amp;&amp; location.hostname !== &quot;127.0.0.1&quot;) {</span>
-<span class="sd">    return location.hostname + &quot;:&quot; + inst.port;</span>
+<span class="sd">  if (location.hostname &amp;&amp; location.hostname !== "localhost" &amp;&amp; location.hostname !== "127.0.0.1") {</span>
+<span class="sd">    return location.hostname + ":" + inst.port;</span>
 <span class="sd">  }</span>
-<span class="sd">  return addrs.map(ip =&gt; ip + &quot;:&quot; + inst.port).join(&quot; / &quot;);</span>
+<span class="sd">  return addrs.map(ip =&gt; ip + ":" + inst.port).join(" / ");</span>
 <span class="sd">}</span>
 
 <span class="sd">async function reserveAndGo(payload, fallbackInst) {</span>
 <span class="sd">  try {</span>
-<span class="sd">    const resp = await fetch(&quot;/api/reserve&quot;, {</span>
-<span class="sd">      method: &quot;POST&quot;,</span>
-<span class="sd">      headers: {&quot;Content-Type&quot;: &quot;application/json&quot;},</span>
+<span class="sd">    const resp = await fetch("/api/reserve", {</span>
+<span class="sd">      method: "POST",</span>
+<span class="sd">      headers: {"Content-Type": "application/json"},</span>
 <span class="sd">      body: JSON.stringify(payload || {})</span>
 <span class="sd">    });</span>
 <span class="sd">    if (resp.ok) {</span>
@@ -364,70 +364,70 @@ to connect to the best available instance.</p>
 
 <span class="sd">function render(data) {</span>
 <span class="sd">  const t = TEXT[language];</span>
-<span class="sd">  const autoBtn = document.getElementById(&quot;auto-btn&quot;);</span>
-<span class="sd">  const autoHint = document.getElementById(&quot;auto-hint&quot;);</span>
+<span class="sd">  const autoBtn = document.getElementById("auto-btn");</span>
+<span class="sd">  const autoHint = document.getElementById("auto-hint");</span>
 
 <span class="sd">  if (data.best) {</span>
 <span class="sd">    autoBtn.disabled = false;</span>
 <span class="sd">    const count = data.best.effective_users ?? data.best.users;</span>
-<span class="sd">    autoHint.textContent = t.autoBest + &quot; &quot; + t.instanceName + &quot; &quot; + data.best.id +</span>
-<span class="sd">      &quot; (&quot; + displayAddress(data.best) + &quot; – &quot; + t.usersCount(count) + &quot;)&quot;;</span>
+<span class="sd">    autoHint.textContent = t.autoBest + " " + t.instanceName + " " + data.best.id +</span>
+<span class="sd">      " (" + displayAddress(data.best) + " – " + t.usersCount(count) + ")";</span>
 <span class="sd">  } else {</span>
 <span class="sd">    autoBtn.disabled = true;</span>
 <span class="sd">    autoHint.textContent = t.autoWaiting;</span>
 <span class="sd">  }</span>
 
-<span class="sd">  const box = document.getElementById(&quot;instances&quot;);</span>
-<span class="sd">  box.innerHTML = &quot;&quot;;</span>
+<span class="sd">  const box = document.getElementById("instances");</span>
+<span class="sd">  box.innerHTML = "";</span>
 <span class="sd">  for (const inst of data.instances) {</span>
 <span class="sd">    const isBest = data.best &amp;&amp; data.best.id === inst.id;</span>
 <span class="sd">    const effective = inst.effective_users ?? inst.users;</span>
 <span class="sd">    const pending = inst.pending || 0;</span>
-<span class="sd">    const card = document.createElement(&quot;div&quot;);</span>
-<span class="sd">    card.className = &quot;card&quot; + (isBest ? &quot; best&quot; : &quot;&quot;) + (!inst.online ? &quot; offline&quot; : &quot;&quot;);</span>
+<span class="sd">    const card = document.createElement("div");</span>
+<span class="sd">    card.className = "card" + (isBest ? " best" : "") + (!inst.online ? " offline" : "");</span>
 
-<span class="sd">    const header = document.createElement(&quot;div&quot;);</span>
-<span class="sd">    header.className = &quot;card-header&quot;;</span>
-<span class="sd">    const title = document.createElement(&quot;span&quot;);</span>
-<span class="sd">    title.className = &quot;card-title&quot;;</span>
-<span class="sd">    title.textContent = &quot;🤖 &quot; + t.instanceName + &quot; &quot; + inst.id;</span>
+<span class="sd">    const header = document.createElement("div");</span>
+<span class="sd">    header.className = "card-header";</span>
+<span class="sd">    const title = document.createElement("span");</span>
+<span class="sd">    title.className = "card-title";</span>
+<span class="sd">    title.textContent = "🤖 " + t.instanceName + " " + inst.id;</span>
 <span class="sd">    header.appendChild(title);</span>
 <span class="sd">    if (isBest) {</span>
-<span class="sd">      const badge = document.createElement(&quot;span&quot;);</span>
-<span class="sd">      badge.className = &quot;badge best&quot;;</span>
+<span class="sd">      const badge = document.createElement("span");</span>
+<span class="sd">      badge.className = "badge best";</span>
 <span class="sd">      badge.textContent = t.bestBadge;</span>
 <span class="sd">      header.appendChild(badge);</span>
 <span class="sd">    }</span>
 <span class="sd">    card.appendChild(header);</span>
 
-<span class="sd">    const addr = document.createElement(&quot;div&quot;);</span>
-<span class="sd">    addr.className = &quot;addr&quot;;</span>
+<span class="sd">    const addr = document.createElement("div");</span>
+<span class="sd">    addr.className = "addr";</span>
 <span class="sd">    addr.textContent = displayAddress(inst);</span>
 <span class="sd">    card.appendChild(addr);</span>
 
-<span class="sd">    const usersRow = document.createElement(&quot;div&quot;);</span>
-<span class="sd">    usersRow.className = &quot;meta&quot;;</span>
-<span class="sd">    const usersLabel = document.createElement(&quot;span&quot;);</span>
+<span class="sd">    const usersRow = document.createElement("div");</span>
+<span class="sd">    usersRow.className = "meta";</span>
+<span class="sd">    const usersLabel = document.createElement("span");</span>
 <span class="sd">    usersLabel.textContent = t.usersLabel;</span>
-<span class="sd">    const usersPill = document.createElement(&quot;span&quot;);</span>
-<span class="sd">    usersPill.className = &quot;users-pill &quot; + (effective === 0 ? &quot;free&quot; : &quot;occupied&quot;);</span>
-<span class="sd">    usersPill.textContent = pending &gt; 0 ? (inst.users + &quot; (+&quot; + pending + &quot; &quot; + t.connectingSuffix + &quot;)&quot;) : String(inst.users);</span>
+<span class="sd">    const usersPill = document.createElement("span");</span>
+<span class="sd">    usersPill.className = "users-pill " + (effective === 0 ? "free" : "occupied");</span>
+<span class="sd">    usersPill.textContent = pending &gt; 0 ? (inst.users + " (+" + pending + " " + t.connectingSuffix + ")") : String(inst.users);</span>
 <span class="sd">    usersRow.appendChild(usersLabel);</span>
 <span class="sd">    usersRow.appendChild(usersPill);</span>
 <span class="sd">    card.appendChild(usersRow);</span>
 
-<span class="sd">    const stateRow = document.createElement(&quot;div&quot;);</span>
-<span class="sd">    stateRow.className = &quot;meta&quot;;</span>
-<span class="sd">    const stateLabel = document.createElement(&quot;span&quot;);</span>
+<span class="sd">    const stateRow = document.createElement("div");</span>
+<span class="sd">    stateRow.className = "meta";</span>
+<span class="sd">    const stateLabel = document.createElement("span");</span>
 <span class="sd">    stateLabel.textContent = t.stateLabel;</span>
-<span class="sd">    const stateVal = document.createElement(&quot;span&quot;);</span>
+<span class="sd">    const stateVal = document.createElement("span");</span>
 <span class="sd">    stateVal.textContent = t.states[inst.state] || inst.state;</span>
 <span class="sd">    stateRow.appendChild(stateLabel);</span>
 <span class="sd">    stateRow.appendChild(stateVal);</span>
 <span class="sd">    card.appendChild(stateRow);</span>
 
-<span class="sd">    const btn = document.createElement(&quot;button&quot;);</span>
-<span class="sd">    btn.className = &quot;connect-btn&quot;;</span>
+<span class="sd">    const btn = document.createElement("button");</span>
+<span class="sd">    btn.className = "connect-btn";</span>
 <span class="sd">    btn.textContent = t.connectBtn;</span>
 <span class="sd">    btn.disabled = !inst.online;</span>
 <span class="sd">    btn.onclick = () =&gt; connectTo(inst);</span>
@@ -439,7 +439,7 @@ to connect to the best available instance.</p>
 
 <span class="sd">async function refresh() {</span>
 <span class="sd">  try {</span>
-<span class="sd">    latestData = await (await fetch(&quot;/api/instances&quot;)).json();</span>
+<span class="sd">    latestData = await (await fetch("/api/instances")).json();</span>
 <span class="sd">    render(latestData);</span>
 <span class="sd">  } catch (e) {}</span>
 <span class="sd">}</span>
@@ -448,7 +448,7 @@ to connect to the best available instance.</p>
 <span class="sd">refresh();</span>
 <span class="sd">setInterval(refresh, 1000);</span>
 <span class="sd">&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 </pre></div>
 </div>
 </details></dd></dl>

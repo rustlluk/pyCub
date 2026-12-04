@@ -84,8 +84,8 @@ def check(view, filename, count):
             if (componentLabels.join(' ') !== 'Δx₁ Δy₁ Δx₂ Δy₂') return false;
             const elbow = construction.querySelectorAll('input')[1];
             elbow.value = -90; elbow.dispatchEvent(new Event('input'));
-            if (!svg.textContent.includes('q₁ + q₂ = -60°') ||
-                !svg.textContent.includes(cs ? '(5,0; -8,7) cm' : '(5.0, -8.7) cm')) return false;
+            if (!svg.textContent.includes('q₁ + q₂ = −60°') ||
+                !svg.textContent.includes(cs ? '(5,0; −8,7) cm' : '(5.0, −8.7) cm')) return false;
             toggle.click();
             if (toggle.getAttribute('aria-pressed') !== 'false' || svg.querySelector('polygon') || elbow.value !== '-90') return false;
             const inverse = slides[3].querySelector('[data-lab=ik-triangles]');
@@ -98,7 +98,7 @@ def check(view, filename, count):
             const directions = [...inversePlot.querySelectorAll('text')].map(label => label.textContent);
             if (!directions.includes('α') || !directions.includes('β')) return false;
             flip.click();
-            if (!inversePlot.textContent.includes('β = -45° · q₁ = α − β = 90°')) return false;
+            if (!inversePlot.textContent.includes('β = −45° · q₁ = α − β = 90°')) return false;
             far.click();
             if (!flip.disabled || inversePlot.querySelector('polygon')) return false;
             across.click();
@@ -121,7 +121,7 @@ def check(view, filename, count):
           const ik = document.querySelector('[data-lab=ik]');
           const buttons = ik.querySelectorAll('button');
           buttons[3].click();
-          if (!ik.querySelector('svg').getAttribute('aria-label').includes(cs ? 'Loket -90°' : 'Elbow -90°')) return false;
+          if (!ik.querySelector('svg').getAttribute('aria-label').includes(cs ? 'Loket −90°' : 'Elbow −90°')) return false;
           buttons[2].click();
           if (!buttons[3].disabled) return false;
           const ctrl = document.querySelector('[data-lab=control]');

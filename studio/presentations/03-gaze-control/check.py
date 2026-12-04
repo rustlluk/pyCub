@@ -101,7 +101,7 @@ def check(view, filename, count):
           }
           const angle = cs ? 'Úhel mezi paprsky' : 'Opening angle';
           return right.startsWith(angle + ' 10°') && right.endsWith('+10°') &&
-            left.startsWith(angle + ' 10°') && left.endsWith('-10°') &&
+            left.startsWith(angle + ' 10°') && left.endsWith('−10°') &&
             aligned.startsWith(angle + ' 0°');
         })()
     """), filename

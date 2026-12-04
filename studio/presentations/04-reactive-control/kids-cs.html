@@ -46,7 +46,7 @@
             <source src="assets/exercise-4.webm" type="video/webm">
             <source src="assets/exercise-4.mp4" type="video/mp4">
           </video>
-          <figcaption>Záběr ze Studia · Čtyři pokusy za sebou. Míček padá nejdřív k noze, potom k paži. V posledních dvou pokusech padají míčky k noze a jedné paži, potom k noze a oběma pažím.</figcaption>
+          <figcaption>Záběr ze Studia · Přehrávání rychlostí 0,625×. Čtyři pokusy za sebou. Míček padá nejdřív k noze, potom k paži. V posledních dvou pokusech padají míčky k noze a jedné paži, potom k noze a oběma pažím.</figcaption>
         </figure>
       </section>
 
@@ -101,16 +101,13 @@
         <article>
           <span class="topic">Proč robot potřebuje kůži</span>
           <h1 id="title-4">Co když robot nevidí, do čeho narazil?</h1>
-          <p>Stejně jako ty se robot může dotknout něčeho, co nevidí. Čidla na rukou a těle mu prozradí, kde do něčeho narazil.</p>
-          <aside>Podívej se na příklad s policí. Kam bys dal čidlo, aby robot náraz poznal?</aside>
+          <p>iCub sahá po hrnku a předloktím narazí do police. Čidla v kůži mu prozradí, kde se police dotkl.</p>
+          <p>Robot může rukou hledat věci i potmě, jen podle hmatu.</p>
+          <aside>Najdi červené tečky. Co je mezi nimi a iCubovýma očima?</aside>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li>Robot sahá po hrnku na polici.</li>
-            <li>Předloktím zavadí o hranu police mimo záběr kamery.</li>
-            <li>Čidla na předloktí zaznamenají místo dotyku. Robot může zastavit a zkusit jiný pohyb.</li>
-          </ol>
-          <figcaption>Sahání pro hrnek na polici</figcaption>
+        <figure class="photo">
+          <img src="assets/shelf-contact.jpg" alt="iCub sahá po oranžovém hrnku. Červené tečky zespodu na předloktí ukazují, kde se dotýká hrany police.">
+          <figcaption>Simulátor pyCub · Červené tečky ukazují, kde iCub ucítil dotyk police.</figcaption>
         </figure>
       </section>
 
@@ -132,15 +129,19 @@
           <span class="topic">Lidé a roboti</span>
           <h1 id="title-6">Dá se robot vést dotykem?</h1>
           <p>Robot se dá nastavit tak, aby se nechal vést dotykem. Čidla v kůži mu prozradí, kde na něj tlačíš. Podle toho může pohnout rukou a pomoct ti s úkolem.</p>
+          <p>S robotem si můžeš i zahrát. Když spoluhráč při hře sáhne přes stůl, iCub umí rukou uhnout.</p>
           <aside>Představ si, že ti robot pomáhá pověsit plakát. Jak mu ukážeš, kam má položit ruku?</aside>
         </article>
-        <figure class="photo sequence">
-          <ol>
-            <li>Člověk dotykem na paži navede ruku robota na správné místo.</li>
-            <li>Robot přidrží plakát u stěny, zatímco ho člověk připevní.</li>
-          </ol>
-          <figcaption>Společné věšení plakátu</figcaption>
-        </figure>
+        <div class="guidance-scenes">
+          <figure class="photo">
+            <img src="assets/touch-guidance.jpg" alt="Člověk se dotýká iCubova předloktí. Čidla pod jeho prsty svítí červeně.">
+            <figcaption>V simulátoru člověk dotykem navádí iCubovu paži.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/holding-poster.jpg" alt="iCub přitlačuje plakát rukou ke stěně, zatímco člověk lepí pásku na jeho horní okraj.">
+            <figcaption>iCub drží plakát u stěny, zatímco ho člověk přilepuje.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="slide" id="slide-8" aria-labelledby="title-7">

@@ -7,11 +7,6 @@
   background: #f6fafb;
 }
 
-.equation math {
-  margin-block: .2em;
-  font-size: clamp(1.1rem, 1.7vw, 1.5rem);
-}
-
 .lab .controls label {
   grid-template-columns: minmax(5em, 8.5em) minmax(0, 1fr);
   align-items: center;

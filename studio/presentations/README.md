@@ -56,7 +56,9 @@ A slide source entry contains the topic, the heading, an array of body blocks, a
 ]
 ```
 
-Use a `<code>` element for a command or API name in a sentence and `<pre><code>` for a multi-line snippet. Use `inlineMath('q₁ + q₂')` for short expressions, `axis('x')` for axes, and `equation(...)` for display math. Explain terms and symbols in the text or use `definitions(lang, [[label, explanation], ...])` on the same slide. The shared `question(text, answer)` helper displays the question and reveals its answer when clicked or activated with the keyboard. Use a short activity instruction for an open-ended task, such as inventing a Scratch program. See [AGENTS.md](AGENTS.md) for teaching, layout, and capture guidance.
+Use a `<code>` element for a command or API name in a sentence and `<pre><code>` for a multi-line snippet. Use `<var>` for individual variables, `axis('x')` for axes, and `inlineMath('<var>q</var><sub>1</sub> + <var>q</var><sub>2</sub>')` for short expressions. Use the same notation in `definitions(lang, [[label, explanation], ...])`. Pass each row of a display equation as a MathML fragment to `equation(...)`. Use the `vector` class on inline `<var>` and display `<mi mathvariant="normal">` elements for bold upright vectors. Use `−` for subtraction and negative values, `×` for explicit multiplication, and `⋅` for the dot product. Keep decimal separators local to the edition.
+
+The shared `question(text, answer)` helper displays the question and reveals its answer when clicked or activated with the keyboard. Use a short activity instruction for an open-ended task, such as inventing a Scratch program. See [AGENTS.md](AGENTS.md) for teaching, layout, and capture guidance.
 
 If you change `build-deck.mjs`, regenerate all five lessons. If you change the shared browser CSS or JavaScript, the existing HTML loads the change directly. Preview the decks that use it.
 
